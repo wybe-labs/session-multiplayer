@@ -9,8 +9,8 @@
 - **Neko brukte ~$1 mrd. egenkapital for å nå ~10 klinikker.** Rundene var Series A på €60m i juli 2023 med 1 klinikk [1], Series B på $260m til $1,8 mrd. post-money i januar 2025 med 3 klinikker [3] og Series C på $700m i juli 2026 (rapportert ~$7 mrd., ikke bekreftet av selskapet) med ~8 klinikker [10]. Det blir ~$100m per klinikk, men pengene gikk mest til egen maskinvare og FoU. Vi skal ikke kopiere den kapitalprofilen.
 - **Nekos tempo:** Neko hadde 2 klinikker i 2023, 3 i 2024 og ~6 i 2025. I desember 2026 har de ~8 i Europa og 2 i USA: New York åpnet 24.9.2026 og Miami 9.12.2026 (Miami-datoen har bare én kilde) [2][4–7][11][14]. Fra kunngjøring til åpning har det tatt 1–8 måneder. New York ble lovet til «våren 2026» og åpnet i september [9][11].
 - **Vår kapitalplan (estimat, egen vurdering):** Seed på 65 MNOK (≈ €6m) i Q1 2027, Series A på ~215 MNOK (≈ €20m) i Q2–Q3 2028, venture-gjeld og leasing på ~90 MNOK i 2029 og Series B på ~590 MNOK (≈ €55m) i Q1 2030. Det gir **~975 MNOK (≈ €91m) i samlet kapital**, **21 klinikker ved utgangen av 2031** og positiv EBITDA på konsernnivå fra 2031. Det tilsvarer ~€4m per klinikk, mot Nekos ~$100m.
-- **Capex per klinikk (estimat):** Flaggskipet i Oslo koster 22–33 MNOK (middels 27), og en standardklinikk med 4 suiter koster 15–24 MNOK (middels 19). Helsetjenester er unntatt fra mva, så vi får ikke fradrag for inngående mva. Det legger ~25 % på ombygging og utstyr (notat 02).
-- **Enhetsøkonomi (estimat):** En moden klinikk tar ~11 000 skann per år, omsetter ~44 MNOK og har EBITDA på klinikknivå på 28–32 %. Break-even ligger på ~6 700 skann per år. Månedlig break-even kommer etter 6–12 måneder, og investeringen er tilbakebetalt etter 30–42 måneder. Til sammenligning har Synsam et mål om 2,5 års tilbakebetaling per butikk [29] og hadde 23,5 % EBITDA i 2025 [28]. Medicover-konsernet hadde 15,6 % [33].
+- **Capex per klinikk (estimat):** Flaggskipet i Oslo koster 22–33 MNOK (middels 27), og en standardklinikk med 4 suiter koster 15–24 MNOK (middels 19). Helsetjenester er unntatt fra mva, så vi får ikke fradrag for inngående mva. Det legger ~25 % på ombygging og utstyr (notat 02). Regnes de 25 % fullt, blir tallene ≈23–37 MNOK (middels ~29,5) og ≈16–26,5 MNOK (middels ~20,5) (korrigert, se 5.1).
+- **Enhetsøkonomi (estimat):** En moden klinikk tar ~11 000 skann per år, omsetter ~44 MNOK og har EBITDA på klinikknivå på 25–28 % (korrigert fra 28–32 %). Break-even ligger på ~7 000–7 300 skann per år (korrigert fra ~6 700). Månedlig break-even kommer etter 6–12 måneder, og investeringen er tilbakebetalt etter ~42–50 måneder (korrigert fra 30–42 måneder, se 5.2). Til sammenligning har Synsam et mål om 2,5 års tilbakebetaling per butikk [29] og hadde 23,5 % EBITDA i 2025 [28]. Medicover-konsernet hadde 15,6 % [33].
 - **Telemedisin over grenser er mulig, men smalere enn mange tror.** EU-domstolen avgjorde 11.9.2025 i C-115/24 at «telemedisin» bare omfatter helsehjelp som gis *utelukkende* via IKT. Da gjelder loven i landet der tilbyderen er etablert. Fysisk behandling følger lovene i pasientens land [36]. En sentral hudlege-hub i Oslo kan derfor gjøre andregangsvurderinger. Selve skannet og legesamtalen må likevel følge lokale regler.
 - **Partnerskap som gir fart:** If samler helseforsikringen sin i Norge, Sverige og Danmark i Oona Health fra 1.1.2027 og har ~1 mill. nordiske kunder [67]. I Norge hadde 893 203 personer behandlingsforsikring i juli 2026 [65]. Bupa UK gjør forebygging til standard fra 1.9.2026 [68]. Neko har ingen kunngjorte arbeidsgiveravtaler ennå [16][17], så B2B-markedet ligger åpent.
 - **Interessekonflikt:** Lakestar, General Catalyst, Atomico, Lightspeed og O.G. Venture Partners eier alle i Neko [1][3][10]. Prima Materia er Daniel Eks investeringsselskap [60], og Ek eier drøyt 40 % av Neko (notat 01). Vi bør ikke bruke tid på disse. De beste kandidatene er Northzone, Kinnevik, EQT, Creandum, Alliance Venture og Investinor/Aleap [55–57].
@@ -35,9 +35,9 @@
 | 23.10.2025 | London Covent Garden | 7 skannerom, «titusener» skann/år | [6][73] |
 | 14.01.2026 | NYC kunngjort til «våren 2026» | – | [9] |
 | 28.01.2026 | Birmingham (Livery St.) | 25 000 skann/år | [7] |
-| Tidlig 2026 | London Victoria (151 Buckingham Palace Rd.), åpningsdato ikke verifisert | n/a | [15][76] |
-| Jun. 2026 | Ny Stockholm-klinikk med neste generasjon egne skannere | n/a | [12] |
-| 15.07.2026 | **Series C $700m**, ~$7 mrd. (ikke bekreftet av selskapet) | 100 000+ medlemmer, 350 000+ på venteliste. 92 002 skann per 30.06.2026 | [10][18] |
+| Senest 9.6.2026 | London Victoria (151 Buckingham Palace Rd., eget selskap Neko Health Victoria Ltd) står på Nekos offisielle klinikkliste. Eksakt åpningsdato er ikke verifisert (korrigert) | n/a | [15][76][78] |
+| Jun. 2026 | Stockholm-klinikk med neste generasjon egne skannere. Klinikklisten per 9.6.2026 viser fortsatt bare 2 klinikker i Stockholm (Östermalmstorg og Mood), og Sifted omtaler en «oppusset første klinikk». Dette er altså trolig en oppgradering, ikke en tredje klinikk (korrigert) | n/a | [12][78] |
+| 15.07.2026 | **Series C $700m**, ledet av Lightspeed med O.G. Venture Partners som medleder. ~$7 mrd. er rapportert av FT og ikke bekreftet av selskapet | Selskapet oppgir at «over 100 000» har tatt en skanning (ikke det samme som medlemmer: data story oppgir 80 858 medlemmer og 92 002 skann per 30.06.2026). 350 000+ på venteliste (korrigert) | [10][18] |
 | 24.09.2026 | New York SoHo (300 Lafayette), $499 | ~11 000 sq ft (≈1 020 m²), 7 rom | [11], notat 01 |
 | 09.12.2026 | Miami, 3. etasje i **Aventura Mall** (kjøpesenter) | n/a, én kilde | [14] |
 | Jan. 2027 | NYC Brookfield Place (planlagt) | – | [13] |
@@ -145,10 +145,14 @@ Referansetallene fra Neko er ~5 000 skann per suite per år og ~24 m² per 1 000
 | IT, nettverk og AV | 0,5 / 0,8 / 1 | 0,4 / 0,6 / 0,8 |
 | Utvikling av designsystem (engangskostnad) | 1,5 / 2 / 2,5 | 0 |
 | Kostnader før åpning (lønn, opplæring, lansering) | 3 / 4 / 4,5 | 2,5 / 3 / 3,5 |
-| Ikke-fradragsberettiget mva (25 %) | 3 / 2,2* / 2 | 1,6 / 1,9 / 2,2 |
-| **Sum** | **22 / 27 / 33** | **15 / 19 / 24** |
+| Ikke-fradragsberettiget mva (25 %), slik opprinnelig oppført | 3 / 2,2* / 2 | 1,6 / 1,9 / 2,2 |
+| **Sum, opprinnelig** | **22 / 27 / 33** | **15 / 19 / 24** |
+| Ikke-fradragsberettiget mva, 25 % av ombygging + utstyr + lab + IT (korrigert) | 3,6 / 4,7 / 6,0 | 2,7 / 3,5 / 4,6 |
+| **Sum med full mva (korrigert)** | **≈23 / 29,5 / 37** | **≈16 / 20,5 / 26,5** |
 
 *Lavere fordi deler av utstyret leases. Depositum eller bankgaranti for husleien (~6 måneder) kommer i tillegg og binder kontanter.
+
+**Korrigert i kvalitetssjekk:** Den opprinnelige mva-linjen var ikke 25 % av noe grunnlag. Den var lavere i høyt enn i lavt scenario, og den så ut til å være satt for å treffe rundtallene. Hvis utstyr leases, bør det tas ut av capex-linjen. Ellers må mva regnes fullt. Middelsestimatet øker da med ~2,5 MNOK for flaggskipet og ~1,6 MNOK per standardklinikk. Målet om standardklinikk ≤20 MNOK (kap. 8 og 9) blir dermed stramt. Kapitalplanen i 6.2 er ikke regnet om. Effekten er grovt +35 MNOK i capex 2027–2031, som tas fra bufferen på ~380 MNOK (estimat).
 
 Til sammenligning ligger et høyspesifisert kontorinteriør i London på £434/sq ft (≈ 60 000 kr/m²) [71]. Medisinske poliklinikker i USA ligger på $412/sq ft (2026) [71]. Vårt anslag forutsetter norske priser og at utleier tar en del av ombyggingen.
 
@@ -161,11 +165,11 @@ Til sammenligning ligger et høyspesifisert kontorinteriør i London på £434/s
 | Omsetning | ~44 MNOK |
 | Variable kostnader (lab, forbruk, betaling, andregangsvurdering) | ~1 000 kr/skann = 11 MNOK |
 | Faste kostnader (15–19 årsverk ≈ 17–18 MNOK, husleie ~2,3 MNOK, annet ~1,5) | ~20–22 MNOK |
-| **EBITDA på klinikknivå** | **~12–14 MNOK (28–32 %)** |
-| Break-even | ~6 700 skann/år (≈ 22 per dag med 6-dagersuke) |
+| **EBITDA på klinikknivå** | **~11–12 MNOK (25–28 %)** (korrigert: 44 − 11 − 20,8–21,8 MNOK. Opprinnelig oppgitt 12–14 MNOK, 28–32 %, som ikke stemmer med radene over) |
+| Break-even | ~7 000–7 300 skann/år (≈ 22–23 per dag med 6-dagersuke) (korrigert: faste kostnader 20,8–21,8 MNOK delt på dekningsbidrag 2 990 kr per skann. Opprinnelig ~6 700) |
 | Opptrapping | År 1: ~45 %, år 2: ~80 %, år 3: ~95 % av moden drift |
 | Månedlig break-even | Måned 6–12. Raskere med forhåndssolgt venteliste. Generelle bransjetall: 12–36 mnd. [72] |
-| Tilbakebetaling av capex | 30–42 mnd. Mål: ≤30 mnd. med bidrag fra utleier og leasing |
+| Tilbakebetaling av capex | ~42–50 mnd. med opptrappingen over og fulle faste kostnader fra første måned (korrigert: opprinnelig 30–42 mnd. Med 20 MNOK capex og 21,3 MNOK faste kostnader blir kumulativ klinikk-EBITDA ca. −6,5 / −1,5 / +8,5 / +20 MNOK etter år 1–4). Mål: ≤30 mnd. Det krever lavere faste kostnader i år 1, bidrag fra utleier og leasing |
 
 ### 5.3 Margin-referanser
 
@@ -176,7 +180,7 @@ Til sammenligning ligger et høyspesifisert kontorinteriør i London på £434/s
 | Affidea (bildediagnostikk) | ~21 % (€90m / €430m) | Udatert | [34] |
 | Nuffield Health | ~8 % (£123m / £1,48 mrd.) | FY25 | [32] |
 | Prenuvo | «Lønnsom», ~$100m i omsetning | 2024 | [19] |
-| **Vårt mål (estimat)** | Klinikk 28–32 %, konsern 10–15 % ved 20+ klinikker | 2031+ | – |
+| **Vårt mål (estimat)** | Klinikk 25–28 % med dagens forutsetninger (korrigert fra 28–32 %; 30 % krever høyere pris eller lavere faste kostnader), konsern 10–15 % ved 20+ klinikker | 2031+ | – |
 
 ---
 
@@ -284,7 +288,7 @@ Ved utgangen av 2031 står det ~380 MNOK igjen, som gir handlingsrom for 2032. E
 - **Bemanning:** Mangel på hudleger og fastleger kan bremse åpningene.
 - **Leieforpliktelser:** 21 tiårige kontrakter er en stor forpliktelse etter IFRS 16. Vi trenger break-klausuler.
 - **Omdømme:** Kritikk om overdiagnostikk og om belastning på fastlegene, og «Vælg Klogt» i Danmark (notat 01, 11).
-- **Åpne spørsmål:** (a) Kan EIC-fondet gå inn med egenkapital i norske selskaper? (b) Gjelder vilkårene i IN oppstartslån fortsatt i 2026? (c) Blir forslaget om én SkatteFUNN-ramme per konsern vedtatt? (d) Faktisk ombyggingspris i Oslo: hent tilbud fra 2–3 entreprenører. (e) Interesse hos Oona Health og Storebrand. (f) Er Nekos klinikk i Victoria åpnet, og når? (g) Dr.Dropins faktiske konserntall (annonsørinnholdet er udatert).
+- **Åpne spørsmål:** (a) Kan EIC-fondet gå inn med egenkapital i norske selskaper? (b) Gjelder vilkårene i IN oppstartslån fortsatt i 2026? (c) Blir forslaget om én SkatteFUNN-ramme per konsern vedtatt? (d) Faktisk ombyggingspris i Oslo: hent tilbud fra 2–3 entreprenører. (e) Interesse hos Oona Health og Storebrand. (f) Når åpnet Nekos klinikk i Victoria? Den står på klinikklisten per 9.6.2026, men vi har ingen dato (korrigert). (g) Dr.Dropins faktiske konserntall (annonsørinnholdet er udatert).
 
 ---
 
@@ -367,3 +371,58 @@ Ved utgangen av 2031 står det ~380 MNOK igjen, som gir handlingsrom for 2032. E
 75. EQS, Jacobs Holding/Curaeos: https://eqs-news.com/news/corporate/jacobs-holding-ag-curaeos-to-become-part-of-colosseum-dental-group-jacobs-holding-further-strengthens-its-leading-global-dental-services-platform/1467898
 76. Hero Magazine, Neko 2026: https://hero-magazine.com/article/289599/neko-health
 77. Confidentials, Manchester: https://confidentials.com/manchester/neko-health-set-to-launch-in-manchester
+78. Neko Health, offisiell klinikkliste (PDF, generert 9.6.2026): https://legal.nekohealth.com/documents/clinics/global/2026-06-clinics.en.pdf (lagt til i kvalitetssjekk)
+79. SOU 2026:61, ikraftträdande og övergångsbestämmelser: https://lagen.nu/sou/2026:61 (lagt til i kvalitetssjekk)
+80. Tweede Kamer, Aanhangsel ah-tk-20262027-166 (svar fra minister Hermans, mottatt 29.9.2026): https://www.tweedekamer.nl/downloads/document?id=2026D47112 (lagt til i kvalitetssjekk)
+81. Skatteetaten, opsjoner i oppstartsselskaper (vilkår fra 13.3.2025): https://www.skatteetaten.no/en/business-and-organisation/reporting-and-industries/third-part-data/bank-finans-og-forsikring/opsjoner-i-oppstartsselskap/om-ordningen-med-tildelte-opsjoner-i-sma-oppstartsselskaper/ (lagt til i kvalitetssjekk)
+82. Tech.eu, Tandem Health Series B ledet av Scaleup Europe Fund (forvaltet av EQT) (14.9.2026): https://tech.eu/2026/09/14/swedish-healthtech-tandem-health-scores-100m-series-b-led-by-eus-eur5bn-tech-startup-fund/ (lagt til i kvalitetssjekk)
+
+---
+
+## 12. Kvalitetssjekk
+
+*Utført 12.12.2026 av en kritisk gjennomgang av notat 10, 11 og 12 (helseøkonomi og EU-regulering). Vi kontrollerte de mest beslutningsrelevante påstandene med websøk mot primærkilder der det var mulig. Rettelser i teksten er merket «(korrigert)».*
+
+### 12.1 Hva vi kontrollerte
+
+| # | Påstand | Resultat | Kilde |
+|---|---|---|---|
+| 1 | Nekos klinikker i Europa: 4 i London, 1 i Manchester, 1 i Birmingham, 2 i Stockholm | **Bekreftet.** Nekos egen klinikkliste per 9.6.2026 viser 6 klinikker i Storbritannia (Spitalfields, Marylebone, Covent Garden, Lincoln Square, Colmore Row og Victoria), hver med eget Ltd, og 2 i Stockholm (Östermalmstorg og Mood) | [78] |
+| 2 | Neko i USA: New York SoHo 24.9.2026 ($499), Miami Aventura Mall 9.12.2026, Brookfield Place i jan. 2027 | **Bekreftet.** Miami har bare én kilde (Haute Living) | [11][13][14] |
+| 3 | Nekos runder: A €60m (5.7.2023, ledet av Lakestar), B $260m til $1,8 mrd. (22.1.2025), C $700m (15.7.2026, ledet av Lightspeed, O.G. som medleder) | **Bekreftet.** Verdsettelsen ~$7 mrd. kommer fra FT og er ikke bekreftet av Neko. TechCrunch nevner også Prima Materia i A-runden | [1][3][10] |
+| 4 | Neko lanserer i Tyskland i 2027 | **Delvis bekreftet.** Bare stillingsannonser (medisinsk direktør, byggeprosjektleder, People Partner) via aggregatorer, datert mai–okt. 2026. Ingen pressemelding | notat 10 [S15] |
+| 5 | Nederland: WBO-tillatelse aldri gitt for total body scan, og endringsforslaget trukket 24.1.2025 | **Bekreftet** i svar fra minister Hermans (VWS), mottatt 29.9.2026 | [80] |
+| 6 | Danmark: generelle helsesjekker uten indikasjon er momspliktige | **Bekreftet i substans**, men **feil kildehenvisning**: SKM2020.260.SR gjelder noe annet. Riktig er SKM2011.48.SR (og SKM2008.490.SR) | notat 11 |
+| 7 | Tyskland: BGH III ZR 38/23 (4.4.2024) gjør pakkepris ugyldig også når en juridisk person selger | **Bekreftet** (fulgt opp i III ZR 279/23, 13.6.2024) | notat 11 |
+| 8 | Norsk opsjonsordning: 150 årsverk, 200 MNOK balanse, 12 år, driftsinntekter ≤80 MNOK (fra 13.3.2025) | **Bekreftet.** Grensen for driftsinntekter ble ikke hevet, så rådet om å tildele tidlig står seg | [81] |
+| 9 | Storbritannia godtar CE-merket utstyr på ubestemt tid (21.10.2026) | **Bekreftet.** UKCA-ruten består. Vilkårene i det endelige svaret er ikke lest i detalj | notat 11 |
+| 10 | Høyrisikokrav i KI-forordningen for KI i MDR-utstyr fra 2.8.2028 | **Bekreftet.** Forordning (EU) 2026/1744 ble publisert i EUT 24.7.2026 og trådte i kraft 27.7.2026. Frittstående høyrisiko-KI fra 2.12.2027 | notat 11 |
+| 11 | Sverige: IVO-tillatelse fra 1.1.2030 (SOU 2026:61) | **Bekreftet og supplert** med overgangsregler (til 31.12.2032 for dem som har meldt seg) og kontrollregler fra 1.1.2028 | [79] |
+| 12 | Finland: LVV overtok Valvira og AVI 1.1.2026 | **Bekreftet** | notat 11 |
+| 13 | Irland 46 % med helseforsikring (2,55 mill., utgangen av 2025); Norge 893 203 med behandlingsforsikring (juli 2026); If samler NO, SE og DK i Oona Health fra 1.1.2027 (~1 mill. kunder) | **Bekreftet** | notat 10 [S33], [65][67] |
+| 14 | Danmark: «godt 3 millioner» med helseforsikring via jobben | **Svakt.** Tallet er Dansk Sundhedssikrings eget («op til 3 millioner» i des. 2026). Ikke uavhengig bekreftet | notat 10 [S31] |
+| 15 | Investorer: Tandem Health $100m Series B ledet av Scaleup Europe Fund (forvaltet av EQT), med Kinnevik og Northzone | **Bekreftet** | [55][82] |
+| 16 | EU-domstolen C-115/24 (11.9.2025): telemedisin er bare helsehjelp som gis utelukkende via IKT | **Bekreftet** via flere juridiske kommentarer. Selve dommen er ikke lest | [36] |
+
+### 12.2 Hva vi endret
+
+1. **Notat 12, 5.1 Capex:** Mva-linjen var ikke 25 % av grunnlaget, og den var lavere i høyt enn i lavt scenario. Med full mva blir flaggskipet ≈23 / 29,5 / 37 MNOK (før 22 / 27 / 33) og standardklinikken ≈16 / 20,5 / 26,5 MNOK (før 15 / 19 / 24). Sammendraget er oppdatert.
+2. **Notat 12, 5.2 Enhetsøkonomi:** EBITDA per klinikk er 11–12 MNOK (25–28 %), ikke 12–14 MNOK (28–32 %). Break-even er ~7 000–7 300 skann per år, ikke ~6 700. Tilbakebetaling med oppgitt opptrapping er ~42–50 mnd., ikke 30–42. Sammendraget og målet i 5.3 er oppdatert.
+3. **Notat 12, 2.1 Tidslinje:** Victoria står på Nekos klinikkliste per 9.6.2026. «Ny Stockholm-klinikk» i juni 2026 er trolig en oppgradering, ikke en tredje klinikk. «100 000+ medlemmer» er endret til «100 000+ har tatt en skanning», og det er satt opp mot 80 858 medlemmer i data story. Leder og medleder i Series C er lagt til.
+4. **Notat 11, moms i Danmark:** Feil dom (SKM2020.260.SR) er erstattet med SKM2011.48.SR, SKM2010.218.SR og SKM2008.490.SR.
+5. **Notat 11, Sverige:** Overgangsregelen i SOU 2026:61 er lagt til. Den gir en virksomhet som åpner før 2030 og melder seg til IVO, rett til å drive uten tillatelse til 31.12.2032.
+6. **Notat 11, legelisens i Danmark:** Kravet om «tilladelse til selvstændigt virke» og 2026-gebyrene (3 689 kr / 5 463 kr) er lagt til.
+7. **Notat 10, København-pris:** 2 750 SEK er ca. 2 615 NOK, ikke 2 900. Vi har også lagt inn at det er i konflikt med Oslo-prisen på 3 990 kr og de høyere danske lønningene.
+8. **Notat 10, sensitivitetsanalyse:** Beskrivelsen av vektene er rettet. Kostnadsvekten ble også halvert til 5, ellers ville summen vært 105. Tallene er etterregnet og stemmer.
+9. **Notat 10, Neko-tabell og forsikring:** Stockholm-adressene og London-klinikkene er rettet etter klinikklisten. Medlemmer og skanninger er presisert. Nyere norsk forsikringstall er lagt til. Det danske «3 mill.»-tallet er merket som selskapets eget.
+10. **Kilder:** [S41] er lagt til i notat 10, to kilder i notat 11 og [78]–[82] i notat 12.
+
+### 12.3 Gjenstående usikkerhet og avvik mellom notatene
+
+- **Kapitalplanen (6.2) er ikke regnet om** etter rettelsene i 5.1 og 5.2. Grovt anslag: +35 MNOK capex og lavere klinikk-EBITDA i 2027–2031. Bufferen på ~380 MNOK tåler det, men positiv konsern-EBITDA i 2031 (+13 MNOK) er da usikker. Modellen bør regnes om før den vises til investorer.
+- **Notatene sier ulike ting om rekkefølgen av land.** Notat 10: Bergen, Stavanger og Trondheim 2028–29, København 2029 H2, Dublin 2030, Milano eller Wien 2031. Notat 11: Sverige eller Danmark 2028, Sveits og Storbritannia 2029. Notat 12: København 2028, Zürich 2029, Stockholm 2030, London 2031. Zürich er nr. 17 av 20 i scoringen i notat 10, men ligger i 2029-bølgen i notat 12. Founder må velge én hovedplan.
+- **Notatene sier ulike ting om capex.** Notat 10 bruker 35–60 MNOK for flaggskip og 15–25 MNOK for kompaktklinikk. Notat 12 bruker 23–37 MNOK for flaggskip (korrigert). Det trengs ett felles anslag, helst med tilbud fra entreprenører.
+- **Moms i Danmark:** Praksis (SKM2011.48.SR) taler for at en generell skanning uten indikasjon blir momspliktig. Planen for København bør derfor regne med 25 % mva som hovedscenario, ikke som risiko.
+- **Nederland:** Statsrådens svar sier at et tilbud i Nederland om en skanning som *utføres i utlandet*, ikke faller inn under WBO. Det åpner for å betjene nederlandske kunder fra en klinikk utenfor Nederland. Dette må vurderes juridisk.
+- **Kunne ikke verifiseres:** Om GLOBOCAN-tallene for melanom virkelig er 2024-estimater (IARC har publisert GLOBOCAN 2022). Ek-eierskap på «drøyt 40 %» (notat 01). Nekos gjenkjøpsrate på 75–80 %. Prenuvos planer for Sverige og Sveits. Bupas «My Prevention Plan». Om BEK 1206/2024 om behandlingssteder fortsatt gjelder (retsinformation kan vise den som historisk), og årsgebyret hos STPS for 2026. Vilkårene for IN-oppstartslån i 2026.
+- **Neko i Tyskland og Miami** hviler på stillingsannonser og én artikkel. Neko-dataene ellers kommer i stor grad fra selskapet selv eller fra sekundærkilder.

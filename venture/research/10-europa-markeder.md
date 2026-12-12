@@ -7,7 +7,7 @@
 ## 1. Sammendrag
 
 - **Rekkefølgen etter Oslo:** Norge først, så Danmark, så utvalgte engelskvennlige og lite konkurranseutsatte byer på kontinentet. Den vektede modellen (seksjon 4) gir **Trondheim, Stavanger og Bergen (75–77 av 100)**, deretter **København (74,5)**, Aarhus (71,5), Helsingfors (68,5) og Göteborg (67,5). Utenfor Norden ligger Milano, London og Dublin likt (65,5). London faller likevel bort, fordi Neko allerede har fire klinikker der.
-- **København er det sterkeste markedet utenfor Norge.** Det holder også når vi fjerner vekten for nærhet til Oslo (1. plass i sensitivitetsanalysen). Danmark har Europas høyeste melanominsidens (27,8 per 100 000, aldersstandardisert [S5]), og rundt 3 millioner dansker har helseforsikring via jobben [S31]. Neko har ingen klinikk der og har ikke varslet noen.
+- **København er det sterkeste markedet utenfor Norge.** Det holder også når vi fjerner vekten for nærhet til Oslo (1. plass i sensitivitetsanalysen). Danmark har Europas høyeste melanominsidens (27,8 per 100 000, aldersstandardisert [S5]), og rundt 3 millioner dansker har helseforsikring via jobben ifølge selskapet selv [S31] (korrigert: ikke uavhengig bekreftet). Neko har ingen klinikk der og har ikke varslet noen.
 - **Nekos utbredelse per desember 2026:** 2 klinikker i Stockholm, 4 i London, 1 i Manchester og 1 i Birmingham (åpnet 28.01.2026) [S13][S14]. I USA har de New York (24.09.2026) og Miami (09.12.2026), og New York nr. 2 kommer i januar 2027 [S12]. Selskapet hentet USD 700 mill. i juli 2026 [S16]. En stillingsannonse viser **planlagt lansering i Tyskland i 2027**, med Berlin som arbeidssted [S15]. Vi fant ingen offentlige signaler om Norge, Danmark, Finland, Nederland, Irland eller Sør-Europa.
 - **Her bør vi ikke konkurrere direkte med Neko de neste 3–4 årene:** Stockholm (hjemmebanen deres, 2 750 kr per skanning [S11]), London (Neko til £299, Prenuvo til £2 499 og Ezra/Function til £2 395 [S17–S19]) og Tyskland (Neko kommer i 2027, og Aeon og Ahead er etablert [S20–S22]).
 - **Amsterdam er regulatorisk stengt.** Etter nederlandsk lov (WBO) krever screening for kreft en tillatelse, og den er «aldri gitt» for en totalkroppsskanning. Reformforslaget ble trukket 24.01.2025 [S26].
@@ -60,9 +60,9 @@
 
 | Land | Egenbetaling, andel av helseutgifter [S4] | Egenbetaling per innb., USD PPP [S4] | Privat helseforsikring | Vurdering |
 |---|---|---|---|---|
-| Norge | 13,7 % (2023) | 1 304 | 874 396 personer per juni 2025 (ca. 16 %), ca. 88 % betalt av arbeidsgiver [S29] | Høy kjøpekraft; forsikringskanalen vokser |
+| Norge | 13,7 % (2023) | 1 304 | 874 396 personer per juni 2025 (ca. 16 %), ca. 88 % betalt av arbeidsgiver [S29]. Nyere tall: 893 203 per juli 2026 (korrigert, se notat 12 [65]) | Høy kjøpekraft; forsikringskanalen vokser |
 | Sverige | 13,4 % (2024) | 1 040 | 826 442 personer ved utgangen av 2025 (ca. 8 %) [S30] | Moden kultur for helsesjekk (Werlabs fra 595 kr [S37]) |
-| Danmark | 13,9 % (2024) | 1 007 | «Godt 3 millioner» via arbeidsgiver (ca. 50 %; tallet kommer fra selskapet selv) [S31] | Sterkest B2B-kanal i Norden |
+| Danmark | 13,9 % (2024) | 1 007 | «Godt 3 millioner» via arbeidsgiver (ca. 50 %; tallet kommer fra selskapet selv) [S31]. I des. 2026 skrev samme selskap «op til 3 millioner». Vi fant ingen uavhengig bekreftelse, og frivillige helseforsikringer finansierte bare ca. 3 % av danske helseutgifter i 2025 ([Danmarks Statistik](https://www.dst.dk/nyt/54381)) (korrigert) | Sterkest B2B-kanal i Norden |
 | Finland | 14,1 % (2023) | 907 | Utbredt (estimat ca. 25 %, egen vurdering) | Sterk privat førstelinje (Terveystalo, Mehiläinen) |
 | Nederland | 11,8 % (2024) | 966 | Grunnforsikring er obligatorisk; forebyggende skanning dekkes ikke [S25] | Lav privat betalingskultur |
 | Tyskland | 10,7 % (2024) | 945 | Ca. 10 % har full privat forsikring (PKV) (estimat, egen vurdering ut fra [S38]) | Selvbetalte tjenester (IGeL) er vanlige, men GOÄ forbyr fastpris |
@@ -100,7 +100,7 @@ ASR er aldersstandardisert til verdensstandard (GLOBOCAN-estimat for 2024, IARC 
 | By | Neko Health | Andre aktører og priser |
 |---|---|---|
 | Oslo, Bergen, Stavanger, Trondheim | Ingen klinikk og ingen signaler | Dr. Dropin: kartlegging av føflekker med FotoFinder til 1 995 kr (Oslo, Bergen, Stavanger) [S27]. Ingen tilbyr skanning av hele kroppen med samme konsept. |
-| Stockholm | 2 klinikker: den første fra 2023 og Mood på Regeringsgatan 61a, 4 skannerom, 2026. **2 750 kr** [S11] | Werlabs fra 595 kr [S37]; Aleris, Capio |
+| Stockholm | 2 klinikker: Östermalmstorg (Sibyllegatan 35) og Mood (Regeringsgatan 61, 4 skannerom). Nekos offisielle klinikkliste per 9.6.2026 viser bare disse to; hvilket år hver adresse åpnet er ikke verifisert (korrigert) [S11][S41]. **2 750 kr** [S11] | Werlabs fra 595 kr [S37]; Aleris, Capio |
 | Göteborg | Ingen | Werlabs; regionale aktører. Det er sannsynlig at Neko kommer hit neste gang de utvider i Sverige (estimat). |
 | København, Aarhus | Ingen | Aleris: hudkreftscreening som tillegg til en helsesjekk, 2 200 DKK [S28]. Klinik Q har FotoFinder. Mølholm (Vejle): helsesjekk til 6 500–29 900 DKK [S28]. |
 | Helsingfors | Ingen | Terveystalo, Mehiläinen (sterk tradisjon for bedriftshelsetjeneste) |
@@ -110,12 +110,12 @@ ASR er aldersstandardisert til verdensstandard (GLOBOCAN-estimat for 2024, IARC 
 | Hamburg | Stilling som medisinsk direktør i Tyskland var oppført i Hamburg [S15] | Aeon i Tyskland |
 | Zürich | Ingen | Aeon i Zürich og Bern: CHF 2 490, 2 990 eller 6 990 [S20]. Ahead fra CHF 1 990 (prisen er usikker) [S22]. |
 | Wien | Ingen | Aware-laboratorium; private klinikker (estimat) |
-| London | **4 klinikker** (Marylebone 2024, Spitalfields 2025 osv.), **£299** [S13][S17][S40] | Prenuvo, Fitzrovia (24.11.2025): £2 499 [S18]. Ezra/Function via Alliance Medical: £2 395 og £2 695 [S19]. |
+| London | **4 klinikker**: Marylebone (2024), Spitalfields (2025), Covent Garden (2025) og Victoria (står på Nekos klinikkliste per 9.6.2026, eksakt åpningsdato ikke verifisert) (korrigert) [S13][S40][S41]. **£299** [S17] | Prenuvo, Fitzrovia (24.11.2025): £2 499 [S18]. Ezra/Function via Alliance Medical: £2 395 og £2 695 [S19]. |
 | Dublin | Ingen | Private sykehusgrupper (estimat) |
 | Paris | Ingen | Zoī: €3 600 per år (2023-pris) [S24]. Det er offentlig debatt om overdiagnostikk (2026). |
 | Milano, Madrid, Barcelona | Ingen | Tradisjonelle «check-up»-klinikker (estimat) |
 
-Nekos omfang: 80 858 medlemmer og 92 002 skanninger fra 31.01.2023 til 30.06.2026, og mer enn 350 000 på ventelisten [S16]. Birmingham-klinikken kan levere opptil 25 000 skanninger i året ved full drift [S14].
+Nekos omfang: 80 858 medlemmer og 92 002 skanninger fra 31.01.2023 til 30.06.2026, og mer enn 350 000 på ventelisten [S16]. Selskapet oppga samtidig i Series C-meldingen (15.7.2026) at «over 100 000» i Storbritannia og Sverige har tatt en skanning. Tallene måler ulike ting og bør ikke blandes (korrigert). Birmingham-klinikken kan levere opptil 25 000 skanninger i året ved full drift [S14].
 
 ### 3.5 Kostnader, språk og regulatorisk friksjon
 
@@ -181,7 +181,7 @@ Leienivåene gjelder de dyreste gatene. En klinikk kan ligge i en sidegate eller
 
 Poengene per kriterium er egen vurdering basert på tabellene i seksjon 3.
 
-**Sensitivitetsanalyse.** Her er nærhet satt til 0, og vekten er flyttet til størrelse, kjøpekraft og betalingsvilje (20/20/20). Da blir rekkefølgen **København 74,0**, Stavanger 72,5, Trondheim 72,0, London 72,0, Milano 70,5, Bergen 70,5, Aarhus 70,0, Dublin 69,5, Wien 68,0, Zürich 67,5 og Helsingfors 67,5. København er robust nr. 1 utenfor Norge. Når vi ser bort fra hvor ledig markedet er, er London det største enkeltmarkedet. Milano, Dublin og Wien er de beste kandidatene på kontinentet. Stockholm havner sist (61,5) fordi Neko allerede er der.
+**Sensitivitetsanalyse.** Her er nærhet satt til 0 og kostnadsvekten halvert fra 10 til 5. De 15 frigjorte poengene er flyttet til størrelse, kjøpekraft og betalingsvilje (20/20/20), slik at summen fortsatt er 100. Tallene under er etterregnet med disse vektene (korrigert beskrivelse: tidligere sto det bare at nærhetsvekten var flyttet, noe som gir sum 105). Da blir rekkefølgen **København 74,0**, Stavanger 72,5, Trondheim 72,0, London 72,0, Milano 70,5, Bergen 70,5, Aarhus 70,0, Dublin 69,5, Wien 68,0, Zürich 67,5 og Helsingfors 67,5. København er robust nr. 1 utenfor Norge. Når vi ser bort fra hvor ledig markedet er, er London det største enkeltmarkedet. Milano, Dublin og Wien er de beste kandidatene på kontinentet. Stockholm havner sist (61,5) fordi Neko allerede er der.
 
 ---
 
@@ -210,7 +210,7 @@ Antagelse: 2 % av innbyggerne 30–64 år tar en skanning hvert år når klinikk
 
 **Her er det smart å konkurrere direkte:**
 1. **Norge.** Neko er ikke her, og bevisstheten er allerede skapt gjennom svenske og britiske medier. Vi har fordeler på norsk språk, lokale leger, avtaler med forsikringsselskapene om behandlingsforsikring (874 000 forsikrede [S29]) og den høyeste melanomdødeligheten i utvalget [S5]. Målet er å være «den norske Neko» før Neko kommer.
-2. **København og Aarhus.** Neko er ikke her. Nærmeste Neko-klinikk ligger i Stockholm, en flytur unna. Den danske arbeidsgiverkanalen (ca. 3 mill. dekket [S31]) passer for B2B-salg. Prisen bør ligge på nivå med Neko Stockholm, 2 750 kr eller ca. 2 900 NOK (estimat for kurs).
+2. **København og Aarhus.** Neko er ikke her. Nærmeste Neko-klinikk ligger i Stockholm, en flytur unna. Den danske arbeidsgiverkanalen (ca. 3 mill. dekket [S31]) passer for B2B-salg. Prisen bør ligge på nivå med Neko Stockholm, 2 750 SEK eller ca. 2 600 NOK (korrigert: med Norges Bank-kursen i notat 12, 1 SEK = 0,951 NOK, blir 2 750 SEK ca. 2 615 NOK, ikke 2 900). Merk at dette ligger godt under Oslo-prisen i notat 12 (3 990 kr), selv om danske lønninger er ~30 % høyere enn norske (se seksjon 9).
 3. **Dublin.** Engelsk språk, 46 % har helseforsikring [S33], og Neko er ikke der. Byen er en billig test av engelskspråklig drift og markedsføring uten å måtte gå inn i London.
 
 **Her bør vi unngå Neko (2027–2030):**
@@ -307,3 +307,4 @@ Antagelse: 2 % av innbyggerne 30–64 år tar en skanning hvert år når klinikk
 - [S38] PKV Zahlenbericht: https://www.pkv.de/fileadmin/user_upload/PKV/3_PDFs/Publikationen/Zahlenbericht_2024.pdf
 - [S39] Neko Manchester: https://hypebeast.com/2025/9/neko-health-expands-to-manchester
 - [S40] Neko Spitalfields: https://www.nekohealth.com/neko-health-spitalfields
+- [S41] Neko Health, offisiell klinikkliste (PDF, generert 9.6.2026): https://legal.nekohealth.com/documents/clinics/global/2026-06-clinics.en.pdf (lagt til i kvalitetssjekk)
