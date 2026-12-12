@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="240" height="240">
+  <title>Krino – symbol «Måleringen» (skisse v0.2, for bruk ≥ 48 px)</title>
+  <!-- 60 radielle målestreker (hver 6°), fra r=44 til r=52.
+       Laget som dash-mønster på en sirkel r=48: omkrets 301.593 / 60 = 5.02655 per periode. -->
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#0E1A24" stroke-width="8"
+          stroke-dasharray="1.6 3.42655" stroke-dashoffset="0.8" transform="rotate(-90 60 60)"/>
+  <!-- Nullpunktet: én signalstrek kl. 12, fra r=52 inn til r=26 -->
+  <rect x="58.25" y="8" width="3.5" height="26" fill="#19B3A1"/>
+</svg>
