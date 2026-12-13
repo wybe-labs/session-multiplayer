@@ -1,6 +1,6 @@
 # Krino-appen – produktspesifikasjon
 
-*Versjon 1.0, 12.12.2026. Eier: CTO (rollen ansettes jan.–mars 2027). Klinisk eier: medisinsk direktør. Styrende dokumenter: `BESLUTNINGER.md` og `brand/brandplattform.md`. Der denne spesifikasjonen spriker fra dem, gjelder de. Klikkbar prototype: `app/index.html` (skjermbilder i `app/screens/`). Tall merket «estimat» er egne vurderinger.*
+*Versjon 1.1, 13.12.2026 (oppdatert til BESLUTNINGER v1.2 og finansmodell v1.2). Eier: CTO (ansettes jan. 2027). Klinisk eier: medisinsk direktør. Styrende dokumenter: `BESLUTNINGER.md` og `brand/brandplattform.md`. Der denne spesifikasjonen spriker fra dem, gjelder de. Klikkbar prototype: `app/index.html` (skjermbilder i `app/screens/`). Tall merket «estimat» er egne vurderinger.*
 
 ---
 
@@ -10,7 +10,7 @@
 - **MVP er klar til åpningen av Krino Majorstuen 1.11.2027**, etter en pilot med 400 kunder i oktober 2027. Versjon 1.1 kommer i 2028 (andre besøk, Bursdagstimen og fornyelse), og versjon 2 i 2029 (wearables, hjemmeprøve mellom besøkene, flere land og EHDS-eksport).
 - **Appen er ikke medisinsk utstyr i MVP.** Den gjør ingen egen tolkning. Egen KI (risikomotor og endringsdeteksjon av føflekker) bygges separat i Krino Tech AS under ISO 13485, med mål om CE-merke i klasse IIa i 2029.
 - **Teknologi:** React Native, backend i Azure Norway East med reserve i Norway West, BankID via Criipto eller Signicat, WebMed som EPJ (API er et krav), labsvar fra Fürst via Norsk helsenett, betaling via Adyen (kort og Vipps).
-- **Team og kostnad:** sju roller, bygget på lønn i hovedkontoret (CTO, tre utviklere og designer fra jan.–mars 2027) pluss 1,25 MNOK inkl. mva kjøpt eksternt. Appen har ingen egen capex-linje utover dette (notat 08 og 09).
+- **Team og kostnad:** sju roller, bygget på lønn i hovedkontoret (CTO fra januar 2027, tre utviklere og designer fra februar 2027) pluss 1,25 MNOK inkl. mva kjøpt eksternt. Appen har ingen egen capex-linje utover dette (notat 08 og 09).
 - **Vi måler tre ting først:** aktivering før besøket, andel som ser svarene innen 48 timer, og andel som gir uttrykkelig samtykke til fornyelse.
 
 ---
@@ -21,7 +21,7 @@
 
 > Krino-appen er en rolig følgesvenn for kroppen din, år etter år. Den viser hva som er stille, hva legen vil at du følger med på, og hva målingene ikke kan si.
 
-Neko Health har vist at formatet – én time, én pris, lege samme dag og en app – fungerer. Vi vinner der Neko får kritikk: maks tre signaler i stedet for hundrevis av tall, nordiske referanser og retningslinjer, og en fastlege som får vite det hun trenger, når kunden vil det. Appen skal gjøre dette synlig hver gang den åpnes. Slagordet gjelder også her: **«Mer signal. Mindre støy.»**
+Neko Health har vist at formatet – én time, én pris, lege samme dag og en app – fungerer. Vi vinner der Neko får kritikk: maks tre signaler i stedet for hundrevis av tall, nordiske referanser og retningslinjer, og en fastlege som får vite det hun trenger, med mindre kunden har reservert seg. Appen skal gjøre dette synlig hver gang den åpnes. Slagordet gjelder også her: **«Mer signal. Mindre støy.»**
 
 ### 1.2 Prinsipper (gjelder hver skjerm og hver release)
 
@@ -31,7 +31,7 @@ Neko Health har vist at formatet – én time, én pris, lege samme dag og en ap
 | 2 | **Funn formidles av mennesker** | Alvorlige funn formidles ansikt til ansikt eller på telefon, aldri bare i appen. Push-varsler sier bare at noe er klart, aldri hva (brandplattform kap. 3 og 10). |
 | 3 | **Ro** | Ingen rødfarge, ingen nedtelling, ingen helsescore, ingen poeng, streaks eller rangering. Status vises alltid med ikon og tekst, aldri bare farge. |
 | 4 | **Ærlighet** | Hver skjerm med resultater lenker til *Hva vi ikke vet*. Vi viser kilden når vi bruker statistikk. |
-| 5 | **Fastlegen er en partner** | Fastlegebrevet sendes via Norsk helsenett med samtykke, og vi følger selv opp det vi finner i 12 måneder. |
+| 5 | **Fastlegen er en partner** | Fastlegebrevet (epikrise, hpl. § 26) sendes via Norsk helsenett som standard, og kunden kan reservere seg (hpl. § 29). Vi følger selv opp det vi finner i 12 måneder. |
 | 6 | **Personvern innebygd** | Data i Norge og EØS, egne krypteringsnøkler, innsynslogg i appen og ingen tredjepartssporing. |
 | 7 | **For alle** | WCAG 2.1 AA, bokmål og engelsk fra dag én, og dansk, finsk og svensk klargjort. |
 | 8 | **Nøktern tekst** | All tekst følger helsepersonelloven § 13 og ordlisten i brandplattformen, og medisinsk direktør godkjenner den før publisering. |
@@ -56,7 +56,9 @@ Neko Health har vist at formatet – én time, én pris, lege samme dag og en ap
 | **Bedriftsansatt** | Arbeidsgiver betaler (3 290–3 890 kr per ansatt) | Samme app og samme personvern. Arbeidsgiver ser ingenting |
 | **Krino Sammen** | To personer samme dag (8 290 kr) | Hver sin konto. Ingen deling mellom partnere uten eget samtykke |
 | **Lege, sykepleier, hudlege** | Klinisk personell i Krino Helse AS og eksterne hudleger | Bruker legedashbordet (ikke appen), men skriver det kunden leser |
-| **Fastlegen** | Mottar Fastlegebrevet | Kort, strukturert epikrise via Norsk helsenett, ingen ekstra arbeid uten grunn |
+| **Fastlegen** | Mottar Fastlegebrevet (sendes som standard, kunden kan reservere seg) | Kort, strukturert epikrise via Norsk helsenett, ingen ekstra arbeid uten grunn |
+
+**Priser i spesifikasjonen og prototypen:** Prisene over og i prototypen er prislisten ved lansering, som gjelder 2027–2028: 4 490 kr, Grunnlegger 3 690 kr, Medlem 3 790 kr/år, Sammen 8 290 kr og Bedrift 3 890 / 3 590 / 3 290 kr. Prisene følger prissteget og KPI (BESLUTNINGER §3). Hvis prisporten nås i november 2028, blir listeprisen 4 990 kr fra 1.1.2029, og alle segmentpriser øker med 11,1 %. Fra 2030 justeres prisene med KPI (3 %). Medlemmer som har betalt, beholder prisen til fornyelse. Prisene ligger derfor som konfigurasjon og ikke i koden.
 
 ### 2.2 Brukerhistorier
 
@@ -66,9 +68,9 @@ Neko Health har vist at formatet – én time, én pris, lege samme dag og en ap
 |---|---|---|---|---|---|
 | U01 | ny kunde | logge inn med BankID | jeg slipper passord og vet at det er trygt | BankID via OIDC-megler. Appen ber aldri om fødselsnummer, passord eller kortnummer | M |
 | U02 | ny kunde | få vite hvor dataene mine lagres og hvem som er ansvarlig | jeg kan stole på tjenesten | Samtykkeskjerm med Krino Helse AS, Azure Norge og egne nøkler | M |
-| U03 | ny kunde | velge om Fastlegebrevet skal sendes | jeg bestemmer selv | Bryter med forklaring av hpl. §§ 26 og 29. Endringen logges som `Samtykke` | M |
+| U03 | ny kunde | reservere meg mot Fastlegebrevet hvis jeg ikke vil at det sendes | jeg bestemmer selv | Brevet sendes som standard. Reservasjonsbryter med forklaring av hpl. §§ 26 og 29. Endringen logges i `Samtykke` (type fastlegebrev/reservasjon) | M |
 | U04 | ny kunde | velge hvilke varsler jeg får | jeg ikke får funn på låseskjermen | Varsler uten innhold. Tre nivåer: praktiske, bare timer, ingen | M |
-| U05 | kunde | bestille time og betale på forhånd | besøket er avklart | Booking mot ledige slots (45 min), Adyen med kort og Vipps, angrerett 14 dager forklart | M |
+| U05 | kunde | bestille time, betale på forhånd og sjekke inn digitalt | besøket er avklart, og jeg slipper skranke | Booking mot ledige slots (45 min), Adyen med kort og Vipps, angrerett 14 dager forklart. Digital innsjekk med BankID før timen: samtykker, «Før du kjøper» og helseskjema. Verten ser at kunden er klar. Det gjør at verten bruker ca. 12 min per kunde (BESLUTNINGER §4) | M |
 | U06 | kunde | fylle ut helseskjema før besøket | timen brukes på det viktige | Skjema lagres i EPJ. Kan lagres og fortsettes | M |
 | U07 | kunde | se ringen min etter besøket | jeg ser at nesten alt er stille | Ringen vises først når legen har godkjent besøket | M |
 | U08 | kunde | lese de tre signalene med legens notat | jeg vet hva jeg skal følge med på | Maks tre, i legens rekkefølge, med hva det betyr og ikke betyr, og kilder | M |
@@ -100,11 +102,12 @@ Neko Health har vist at formatet – én time, én pris, lege samme dag og en ap
 ### 3.1 MVP – versjon 1.0 (pilot okt. 2027, åpning 1.11.2027)
 
 **Med:**
-- Onboarding: BankID, samtykke (data, fastlegebrev, forskning), varsler.
+- Onboarding: BankID, samtykke (data og forskning), informasjon om at Fastlegebrevet sendes som standard med mulighet for reservasjon, varsler.
 - Bestilling og forhåndsbetaling (Adyen: kort og Vipps), angrerett, endring og avbestilling.
+- Digital innsjekk med BankID før besøket, og selvbetjente garderobeskap (BESLUTNINGER §4).
 - Helseskjema før besøket.
 - *Ringen din* (startskjerm), *Tre signaler* med signaldetalj, *Grunnlinjen* (første besøk som nullpunkt), *Hudkartet*, *Blodsvar* (ca. 33 analyser gruppert), *Hva vi ikke vet*.
-- *Del med fastlegen*: status og PDF av Fastlegebrevet, bryter for motsetning.
+- *Del med fastlegen*: status og PDF av Fastlegebrevet, bryter for reservasjon.
 - Sikre meldinger med klinikken.
 - Profil og personvern: språk (nb/en), utseende, samtykker, innsynslogg, eksport (PDF og FHIR), sletting av konto, logg ut.
 - Varsler uten innhold (APNs og FCM).
@@ -120,6 +123,7 @@ Neko Health har vist at formatet – én time, én pris, lege samme dag og en ap
 - Video- og telefonoppfølging ved avvik, bestilt fra signalet.
 - Krino Bedrift (arbeidsgiverkode), Krino Sammen og innløsning av gavekort.
 - Valg av klinikk og pop-up (Bergen og Stavanger, 2. halvår 2028).
+- Ny prisliste fra 1.1.2029 legges inn i 4. kvartal 2028 hvis prisporten nås. Listeprisen blir 4 990 kr og segmentprisene +11,1 %, mens betalte medlemmer beholder prisen til fornyelse (BESLUTNINGER §3). Prisene er konfigurasjon og krever ingen ny appversjon.
 - Valgfri produktstatistikk (av som standard), se 13.
 - Andre runde med brukertest og tilgjengelighetsrevisjon.
 
@@ -127,7 +131,7 @@ Neko Health har vist at formatet – én time, én pris, lege samme dag og en ap
 
 - **Wearables:** Apple Health (HealthKit), Health Connect (Android) og Oura (API). Bare lesing, med eget samtykke per kilde. Vises som kontekst ved siden av klinikkmålingene, uten tolkning, varsler eller terskler. Data som kunden legger inn selv, holdes adskilt fra journalen til legen har vurdert dem.
 - **Hjemmeprøve mellom besøkene:** rekvireres av legen ved et signal (for eksempel vitamin D eller HbA1c), analyseres hos laboratoriepartner og vises etter legegodkjenning. Mva og produktavgrensning avklares før lansering (notat 08: ingen frittstående produkter før 2029).
-- **Flere land:** dansk, finsk og engelsk (Danmark), med lokal e-ID via megleren. Hvert land har eget behandlingsansvarlig selskap, og plattformen leveres fra Tech AS. Rekkefølgen følger utrullingsplanen: København 2. kvartal 2030, Helsinki 4. kvartal 2030 og Dublin 3. kvartal 2031. Versjon 2 skal derfor være flerspråklig og flerlandsklar et år før.
+- **Flere land:** dansk, finsk og engelsk (Danmark), med lokal e-ID via megleren. Hvert land har eget behandlingsansvarlig selskap, og plattformen leveres fra Tech AS. Rekkefølgen følger utrullingsplanen: København 2. kvartal 2030 og Helsinki 4. kvartal 2030. De andre klinikkene til og med 2031 er norske (Vika, Bergen, Trondheim og Stavanger). Neste bølge fra 2032 er ikke i Base. Den kan være Dublin, Stockholm og Zürich eller Hamburg (BESLUTNINGER §8). Versjon 2 skal derfor være flerspråklig og flerlandsklar et år før København.
 - **EHDS-eksport:** pasientsammendrag i det europeiske utvekslingsformatet (EEHRxF) innen 26.3.2029, med laboratoriesvar, bilder og epikriser innen 26.3.2031. EØS-innlemmelse i Norge er ikke avklart, men vi bygger etter forordningen (EU) 2025/327.
 - **KI-modul (CE klasse IIa, Krino Tech AS):** risikomotor og endringsdeteksjon av føflekker. Den lanseres bare etter CE-merking, som egen modul bak en regulatorisk port (se 10.3).
 
@@ -164,7 +168,7 @@ Prototypen bruker samme navn som hash i adressen (`app/index.html#ringen`). Data
 | Skjerm | Prototype | Formål | Viktige regler |
 |---|---|---|---|
 | Velkommen | `#velkommen` | Første møte: Måleringen tegner seg, «Mer signal. Mindre støy.», BankID-knapp | Alltid mørk. Ringen tegnes med klokka på 600 ms, signalstreken sist, og ikke ved redusert bevegelse. Aldri som spinner |
-| Samtykke | `#samtykke` | Hvor dataene ligger, at legen godkjenner alt, fastlegebrev (på) og forskning (av) | Forskning er av som standard. Alt kan endres senere |
+| Samtykke | `#samtykke` | Hvor dataene ligger, at legen godkjenner alt, fastlegebrev (sendes som standard, kan reserveres) og forskning (av) | Forskning er av som standard. Alt kan endres senere |
 | Varsler | `#varsler` | Velge varsler | «Vi sender aldri funn som push-varsel.» Eksempelvarsel uten innhold |
 | Ringen din | `#ringen` | Startskjerm. 60 nøkkelmål som streker. Nesten alt i Grafitt, maks tre i Krino Signal, «følg med» i Rav | Sentrum er tomt. Tekstalternativ og listevisning for skjermleser. Fjorårets prikker fra versjon 1.1 |
 | Tre signaler | `#signaler` | Legens prioritering, ett hovedråd for året og hva som skjer videre | Maks tre håndheves i datamodellen |
@@ -173,8 +177,8 @@ Prototypen bruker samme navn som hash i adressen (`app/index.html#ringen`). Data
 | Hudkartet | `#hudkartet` | Føflekker som lyspunkter på mørk silhuett, forside og bakside. Endrede punkter får tynn Rav-ring | Bilder er fra CE-merket utstyr i klinikken. Appen gjør ingen egen vurdering |
 | Blodsvar | `#blodsvar` | Ca. 33 analyser gruppert (lipider, sukker, nyre, lever, jern, stoffskifte, vitaminer, betennelse, blodstatus) | Filter «Bare følg med». Laboratoriets referanseområder. Ingen tumormarkører |
 | Hva vi ikke vet | `#ikke-vet` | Hva målingene ikke kan si, og hvorfor vi lar noen tester være | Lenket fra alle resultatskjermer |
-| Del med fastlegen | `#fastlegen` | Fastlegebrevet: innhold, status og bryter | Forklarer §§ 26 og 29. Viser hva fastlegen *ikke* får |
-| Bestilling og medlemskap | `#bestill` | Neste besøk (Bursdagstimen), medlemskap 3 790 kr/år og Krino Hud | Fornyelse krever avkrysning. «Betaling med Vipps eller kort skjer her (prototype – ingen betaling)» i prototypen |
+| Del med fastlegen | `#fastlegen` | Fastlegebrevet: innhold, status og reservasjonsbryter | Forklarer §§ 26 og 29. Viser hva fastlegen *ikke* får |
+| Bestilling og medlemskap | `#bestill` | Neste besøk (Bursdagstimen), medlemskap 3 790 kr/år og Krino Hud | Fornyelse krever avkrysning. «Betaling med Vipps eller kort skjer her (prototype – ingen betaling)» i prototypen. Prisene er lanseringsprisene for 2027–2028 (se 2.1) |
 | Meldinger | `#meldinger` | Sikker innboks med klinikken | Svar innen én virkedag. 116 117 og 113 alltid synlige |
 | Meg | `#meg` | Navet for alt som ikke er fane | – |
 | Profil og personvern | `#profil` | Språk, utseende, samtykker, innsynslogg, eksport, sletting og logg ut | Sletting krever at kunden skriver SLETT |
@@ -231,7 +235,7 @@ Prototypen bruker samme navn som hash i adressen (`app/index.html#ringen`). Data
 | **Laboratorium** | Rekvisisjon og svar for blodpanelet | Standardiserte elektroniske labmeldinger (rekvisisjon og svarrapport) via Norsk helsenett meldingstjener | Fürst Medisinsk Laboratorium. Sykehuslaboratorium som reserve | M | Svar går til EPJ, legen godkjenner og så publiseres de. Løfte: svar i appen innen 48 timer |
 | **Hurtigtest** | HbA1c og lipider i samtalen | Utstyrets eksport til EPJ | Abbott Afinion 2 | M | Noklus-kvalitetssikret |
 | **Utstyr** | Bilder og målinger | DICOM (hud, netthinne), XML/PDF (EKG, ABI/PWV, kroppssammensetning) | FotoFinder ATBM, ELI 280, MESI mTABLET, seca, Optomed, iCare | M | Kontraktskrav: dokumentert eksport eller API. Ingen proprietære låser (notat 05) |
-| **Fastlegebrev og epikrise** | Hpl. § 26, med motsetningsrett etter § 29 | Strukturert epikrise via Norsk helsenett meldingstjener, med applikasjonskvittering (apprec). Mottaker fra Fastlegeregisteret og Adresseregisteret | Norsk helsenett | M | Status vises i appen. Medlemskap i Norsk helsenett: 1 495–8 826 kr/mnd (2026-priser, notat 02) |
+| **Fastlegebrev og epikrise** | Hpl. § 26 (sendes som standard), med reservasjonsrett etter § 29 | Strukturert epikrise via Norsk helsenett meldingstjener, med applikasjonskvittering (apprec). Mottaker fra Fastlegeregisteret og Adresseregisteret | Norsk helsenett | M | Status vises i appen. Medlemskap i Norsk helsenett: 1 495–8 826 kr/mnd (2026-priser, notat 02) |
 | **Betaling** | Forhåndsbetaling, medlemskap, Krino Hud | Adyen Drop-in (kort, Vipps), tokenisering, 3-D Secure | Adyen (også terminal i klinikken) | M | Appen ser aldri kortdata. Ca. 50 kr per måling i variabel kost (BESLUTNINGER 4) |
 | **Booking** | Ledige tider for 4→5 suiter, 45 minutter målinger og 20 minutter lege | REST mot egen bookingtjeneste, synkronisert med timeboken i EPJ | Egen tjeneste i plattformen, eller WebMeds timebok hvis API-et dekker behovet. Avgjøres i mars 2027 | M | Angrerett 14 dager (angrerettloven § 21). Ved time innen 14 dager kreves uttrykkelig samtykke etter § 22 c |
 | **Meldinger** | Sikker kontakt med klinikken | Egen meldingstjeneste, lagret til EPJ | Plattformen | M | Svarmål én virkedag |
@@ -278,7 +282,7 @@ Prototypen bruker samme navn som hash i adressen (`app/index.html#ringen`). Data
 | **Lesjon** | `id`, `personId`, ID på kroppskartet (for eksempel B12), side (forside eller bakside), koordinater på silhuetten, anatomisk sted (SNOMED CT), første gang sett, bilder (DICOM-referanser), diameter per år, endringsstatus, vurderinger (lege eller hudlege, dato) | har mange Målinger og bilder over tid | BodyStructure, Observation og Media/ImagingStudy | FotoFinder via integrasjonsmotor, vurdering i EPJ |
 | **Blodsvar** | `id`, `besøkId`, rekvisisjonsnummer, laboratorium, prøvetidspunkt, mottatt, status (foreløpig, endelig, korrigert), analyser (Målinger) | tilhører Besøk | DiagnosticReport | Fürst via Norsk helsenett til EPJ |
 | **Legegodkjenning** | `id`, objekt (type, id, versjon), godkjent av (HPR og rolle), tidspunkt, kommentar, publiseringstidspunkt, eventuell tilbaketrekking med begrunnelse | peker på Besøk, Signal, Blodsvar, Lesjonsvurdering eller tekst | Provenance | Legedashbord |
-| **Samtykke** | `id`, `personId`, type (vilkår, fastlegebrev/motsetning, forskning, varsler, fornyelse av medlemskap, produktstatistikk, wearables per kilde), status, tekstversjon, tidspunkt, kanal, tilbaketrukket | tilhører Person | Consent | Plattformen, kopi i EPJ |
+| **Samtykke** | `id`, `personId`, type (vilkår, fastlegebrev/reservasjon, forskning, varsler, fornyelse av medlemskap, produktstatistikk, wearables per kilde), status, tekstversjon, tidspunkt, kanal, tilbaketrukket | tilhører Person | Consent | Plattformen, kopi i EPJ |
 | **Deling** | `id`, `personId`, mottaker (fastlege med HPR, eksport, annen virksomhet), innhold (dokumentreferanse og versjon), kanal (helsenettet, PDF, FHIR), tidspunkt, kvittering (apprec), status | tilhører Person, styres av Samtykke | Communication, DocumentReference og AuditEvent | Plattformen og meldingstjener |
 
 **Støtteentiteter:** Medlemskap (periode, pris, fornyelsessamtykke), Bestilling og Betaling (Adyen-referanse, aldri kortdata), Melding, Tilgangslogg (AuditEvent), Innholdsversjon (godkjente tekster).
@@ -310,9 +314,14 @@ BESLUTNINGER kap. 1 slår fast: *«I år 1 er det ingen egen diagnostisk program
 
 ### 10.2 Hvorfor KI-modulen ligger i Krino Tech AS
 
-Unntaket for egentilvirkning i MDR art. 5(5) gjelder bare utstyr som lages og brukes i samme helseinstitusjon. Det faller bort når koden ligger i et eget selskap, når datterselskaper i andre land bruker den, eller når pasienter legger inn data utenfra (MDCG 2023-1, notat 11). Krino skal til fire land innen 2031, så unntaket holder uansett ikke. BESLUTNINGER kap. 1 legger derfor IP, app, ISO 13485 og MDR-produsentrollen i **Krino Tech AS**.
+Unntaket for egentilvirkning i MDR art. 5(5) gjelder bare utstyr som lages og brukes i samme helseinstitusjon. Det faller bort når koden ligger i et eget selskap, når datterselskaper i andre land bruker den, eller når pasienter legger inn data utenfra (MDCG 2023-1, notat 11). Krino skal til tre land innen 2031 (Norge, Danmark og Finland), med en neste bølge fra 2032, så unntaket holder uansett ikke. BESLUTNINGER kap. 1 legger derfor IP, app, ISO 13485 og MDR-produsentrollen i **Krino Tech AS**.
 
-**Åpent punkt som må lukkes før 1.3.2027:** Brandplattformen 11.4 sier at egen programvare bygges i Krino Helse AS for å beholde art. 5(5), og bruker «Krino Holding AS» som morselskap. BESLUTNINGER (nyere og styrende) bruker Krino Group AS og Krino Tech AS. Vi følger BESLUTNINGER. Det påvirker ikke MVP, fordi appen ikke er medisinsk utstyr, men brandplattformen bør oppdateres.
+**Lukket 13.12.2026:** Brandplattformen 11.4 er oppdatert til strukturen i BESLUTNINGER §1:
+- **Krino Group AS** er morselskapet for investorer og opsjoner.
+- **Krino Tech AS** eier IP, merkevare, app og dataplattform. Selskapet har ISO 13485 og blir MDR-produsent.
+- **Krino Helse AS** driver klinikkene i Norge og er behandlingsansvarlig.
+
+Konsekvensen for MVP er ingen, fordi appen ikke er medisinsk utstyr.
 
 ### 10.3 Veien til CE klasse IIa (Krino Tech AS)
 
@@ -379,7 +388,7 @@ Nettside, app og selvbetjening skal følge WCAG 2.1, og Uutilsynet fører tilsyn
 
 ### 14.1 Team (sju roller)
 
-Notat 05 anslår ca. 7 årsverk til en MVP (produktleder, designer, 2 mobil/frontend, 2 backend, 0,5 QA og 0,5 sikkerhet/DevOps). BESLUTNINGER kap. 6 bemanner hovedkontoret med CTO, tre utviklere og designer fra jan.–mars 2027. Vi dekker resten med innkjøp og klinisk produkteierskap:
+Notat 05 anslår ca. 7 årsverk til en MVP (produktleder, designer, 2 mobil/frontend, 2 backend, 0,5 QA og 0,5 sikkerhet/DevOps). BESLUTNINGER kap. 6 bemanner hovedkontoret med CTO, tre utviklere og designer fra jan.–mars 2027. Finansmodellen har CTO fra januar og de tre utviklerne og designeren fra februar 2027. Vi dekker resten med innkjøp og klinisk produkteierskap:
 
 | # | Rolle | Form | Start | Ansvar |
 |---|---|---|---|---|
@@ -387,18 +396,18 @@ Notat 05 anslår ca. 7 årsverk til en MVP (produktleder, designer, 2 mobil/fron
 | 2 | Produktdesigner | Ansatt | Feb. 2027 | App, booking, legedashbord og klinikkskjermer. Eier designsystemet |
 | 3 | Utvikler, mobil (React Native) | Ansatt | Feb. 2027 | Appen på iOS og Android |
 | 4 | Utvikler, backend og plattform | Ansatt | Feb. 2027 | API, FHIR-tjeneste, booking, samtykke, tilgangslogg |
-| 5 | Utvikler, integrasjon og data | Ansatt | Mars–mai 2027 | WebMed, Fürst, Norsk helsenett, utstyr, Adyen |
+| 5 | Utvikler, integrasjon og data | Ansatt | Feb. 2027 | WebMed, Fürst, Norsk helsenett, utstyr, Adyen |
 | 6 | QA og testing på enheter (ca. 0,5) | Innkjøpt | Mai 2027 | Testplan, regresjon, tilgjengelighet |
-| 7 | Sikkerhet og DevOps (ca. 0,5) | Innkjøpt, deretter ansatt med utvikler nr. 4–5 i 2028 | Apr. 2027 | Infrastruktur som kode, overvåking, beredskap |
+| 7 | Sikkerhet og DevOps (ca. 0,5) | Innkjøpt, deretter ansatt med utvikler nr. 4 (2029) og nr. 5 (2030) | Apr. 2027 | Infrastruktur som kode, overvåking, beredskap |
 
-**Klinisk produkteier:** medisinsk direktør (ca. 0,2 årsverk fra mai 2027) godkjenner protokoller, terskler og all tekst. **Fra 2028:** kvalitet og regulatorisk 0,5 årsverk, og utviklerteamet vokser fra 3 til 5 (notat 06) for versjon 1.1, versjon 2 og KI-modulen.
+**Klinisk produkteier:** medisinsk direktør (ca. 0,2 årsverk fra mai 2027) godkjenner protokoller, terskler og all tekst. **Fra 2028:** kvalitet og regulatorisk 0,5 årsverk (1,0 i 2029). Utviklerteamet vokser fra 3 til 4 i 2029 og til 5 fra 2030, og designer fra 1 til 1,5 fra 2030 (finansmodellen). Det dekker versjon 1.1, versjon 2 og KI-modulen.
 
 ### 14.2 Budsjett
 
 | Post | Beløp | Kilde |
 |---|---|---|
-| Lønn til appteamet, fullt år (lastet med sosiale kostnader og pensjon) | CTO 1,78 + utviklere 3 × 1,31 = 3,93 + designer 1,12 = **6,83 MNOK/år** | Notat 06 |
-| Lønn til appteamet i 2027 | **ca. 6,0–6,4 MNOK** (egen beregning med CTO fra januar og øvrige fra feb.–mars). Notat 06 §10.4 har 2,38 (CEO og CTO), 1,97 (utviklere) og 0,65 (designer), men regnet med åpning 1.9.2027 og senere oppstart | Notat 06, BESLUTNINGER kap. 6 |
+| Lønn til appteamet, fullt år (lastet med sosiale kostnader og pensjon) | CTO 1,79 + utviklere 3 × 1,34 = 4,03 + designer 1,15 = **6,98 MNOK/år** (2027-lønn × 1,28) | Finansmodellen, BESLUTNINGER kap. 4 |
+| Lønn til appteamet i 2027 | **ca. 6,5 MNOK** (finansmodellen: CTO fra januar, utviklere og designer fra februar). Notat 06 §10.4 har 2,38 (CEO og CTO), 1,97 (utviklere) og 0,65 (designer), men regnet med åpning 1.9.2027 og senere oppstart | Notat 06, BESLUTNINGER kap. 6 |
 | Eksternt kjøp (capex 2027) | **1,25 MNOK inkl. mva** (1,0 MNOK eks. mva), del av flaggskipets capex på 25,1 MNOK | BESLUTNINGER kap. 5, notat 08 |
 | Forslag til fordeling av 1,25 MNOK | QA og testing 0,30 · integrasjonsbistand (WebMed, helsenettet, Fürst) 0,35 · brukertester med eldre og synshemmede 0,15 · illustrasjon, innhold og engelsk språkvask 0,15 · uavhengig kodegjennomgang for sikkerhet 0,15 · buffer 0,15 | Egen vurdering |
 | Ikke med i appbudsjettet | DPIA, Normen og pen-test (150–600 k) og WCAG-revisjon (50–150 k) ligger i det regulatoriske budsjettet | Notat 02 |
@@ -424,7 +433,7 @@ Notat 05 anslår ca. 7 årsverk til en MVP (produktleder, designer, 2 mobil/fron
 | **1.11.2027** | **Versjon 1.0, åpning av Krino Majorstuen** | – |
 | 1. kvartal 2028 | 1.0.x: stabilisering og tilbakemeldinger fra piloten | – |
 | 2.–3. kvartal 2028 | **Versjon 1.1:** Bursdagstimen og fornyelse (før de første fornyelsene i nov. 2028), Krino Hud, video, Bedrift, Sammen, gavekort, pop-up Bergen og Stavanger | Ny DPIA-vurdering |
-| 4. kvartal 2028 | Fjorårets ring og flere punkter i grunnlinjen, når de første kommer tilbake | – |
+| 4. kvartal 2028 | Fjorårets ring og flere punkter i grunnlinjen, når de første kommer tilbake. Ny prisliste fra 1.1.2029 hvis prisporten nås i nov. 2028 | Prisporten (BESLUTNINGER §3) |
 | 2029 | **Versjon 2:** EHDS-eksport (innen 26.3.2029), wearables, hjemmeprøve, flerspråklig og flerlandsklar (dansk og finsk). KI-modulen bare etter CE-merke | Regulatorisk port for KI-modulen |
 
 **Rytme:** utgivelse annenhver uke, med trinnvis utrulling (10 %, 50 %, 100 %) og funksjonsbrytere. Kritiske feil rettes samme dag. Tekstendringer publiseres fra innholdssystemet uten ny appversjon, etter godkjenning.
@@ -439,12 +448,12 @@ Notat 05 anslår ca. 7 årsverk til en MVP (produktleder, designer, 2 mobil/fron
 
 | KPI | Definisjon | Mål år 1 | Kilde |
 |---|---|---|---|
-| **Aktivering** | Andel betalende kunder som har logget inn, gitt samtykke og fylt ut helseskjema før besøket | ≥ 85 % | Plattformen |
+| **Aktivering** | Andel betalende kunder som har logget inn, gitt samtykke, fylt ut helseskjema og sjekket inn digitalt før besøket | ≥ 85 % | Plattformen |
 | **Svar sett innen 48 t** | Andel kunder som åpner blodsvarene innen 48 timer etter at legen har publisert dem | ≥ 80 % | Lesekvittering i plattformen |
 | Svartid | Andel blodsvar publisert innen 48 timer etter prøvetaking | ≥ 95 % | EPJ og plattformen |
-| **Fornyelsessamtykke** | Andel som gir uttrykkelig samtykke til ny måling eller medlemskap innen 12 måneder | Førstegangskunder ≥ 45 % (modellen), medlemmer ≥ 80 % (modellen). Port for Series A: gjenkjøp eller forhåndsbetaling ≥ 50 % | Plattformen, BESLUTNINGER kap. 4 og 9 |
+| **Fornyelsessamtykke** | Andel som gir uttrykkelig samtykke til ny måling eller medlemskap innen 12 måneder | Førstegangskunder ≥ 45 % (modellen), medlemmer ≥ 80 % (modellen). Port for Series A (okt. 2028): ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time | Plattformen, BESLUTNINGER kap. 4 og 9 |
 | Månedlig retur | Andel aktive kunder som åpner appen minst én gang i måneden de første 3 månedene etter besøket | ≥ 50 % | Driftsdata, aggregert |
-| Fastlegedeling | Andel som motsetter seg Fastlegebrevet | Følges, uten mål | Samtykke |
+| Fastlegedeling | Andel som reserverer seg mot Fastlegebrevet | Følges, uten mål. Medisinsk direktør gjennomgår en høy eller økende andel | Samtykke (reservasjon) |
 | Meldinger | Andel meldinger besvart innen én virkedag | ≥ 95 % | Meldingstjenesten |
 | NPS | Etter besøk og app, spurt i appen | ≥ 70 (port for Series A) | Appen |
 | Krasjfrie økter | Andel økter uten krasj | ≥ 99,8 % | Egen krasjinnsamling |
@@ -459,7 +468,7 @@ Notat 05 anslår ca. 7 årsverk til en MVP (produktleder, designer, 2 mobil/fron
 
 | # | Spørsmål eller risiko | Eier | Frist |
 |---|---|---|---|
-| 1 | Selskap for egen programvare: Tech AS (BESLUTNINGER) eller Helse AS (brandplattform 11.4). Anbefaling: Tech AS, oppdater brandplattformen | CEO og CTO | 1.3.2027 |
+| 1 | Selskap for egen programvare. **Lukket:** Krino Tech AS (BESLUTNINGER §1). Brandplattformen 11.4 er oppdatert 13.12.2026 | CEO og CTO | Lukket |
 | 2 | Regulatorisk vurdering av ringens geometri (10.1 punkt 4) | Medisinsk direktør | Aug. 2027 |
 | 3 | *Hva vi ikke vet* som fane eller fast lenke (4) | Merkevareeier og medisinsk direktør | 30.6.2027 |
 | 4 | Om WebMeds API dekker publisering, booking og meldinger. Ellers egen tjeneste | CTO | Mars 2027 |

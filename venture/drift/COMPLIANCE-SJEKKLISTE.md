@@ -1,6 +1,6 @@
 # Compliance-sjekkliste – fra stiftelse til åpning 1.11.2027
 
-*Versjon 1.0, 12.12.2026. Eier: founder & CEO. Medisinsk direktør eier de kliniske punktene fra mai 2027, og kvalitet og regulatorisk fra januar 2028. Grunnlag: BESLUTNINGER §§ 1, 5, 7 og 11, notat 02 (§§ 2–3), notat 04 (§§ 6–7), notat 05, notat 08 (§§ 3–5), notat 09 (§§ 2–4) og notat 11. Kostnadene er eks. mva med mindre annet står. «Lav–høy» er spennet i kildenotatet. Mva er ikke fradragsberettiget for Krino Helse AS (mval. § 3-2).*
+*Versjon 1.1, 13.12.2026 (oppdatert til BESLUTNINGER v1.2 og finansmodell v1.2). Eier: founder & CEO. Medisinsk direktør eier de kliniske punktene fra mai 2027, og kvalitet og regulatorisk fra januar 2028. Grunnlag: BESLUTNINGER §§ 1, 5, 7 og 11, notat 02 (§§ 2–3), notat 04 (§§ 6–7), notat 05, notat 08 (§§ 3–5), notat 09 (§§ 2–4) og notat 11. Kostnadene er eks. mva med mindre annet står. «Lav–høy» er spennet i kildenotatet. Mva er ikke fradragsberettiget for Krino Helse AS (mval. § 3-2).*
 
 **Statuskoder:** [ ] ikke startet · [~] pågår · [x] ferdig. Frister henger sammen med `TIDSPLAN-2027.md`.
 
@@ -47,14 +47,14 @@
 |---|---|---|---|---|---|---|---|
 | D1 | **Avklaringsbrev til Helsedirektoratet:** Faller to Afinion-apparater (HbA1c og lipider) inn under unntaket for «lite vesentlig del»? | FOR-2000-12-01-1276 § 2 | CEO, medisinsk direktør (signert), advokat | **Sendes jan. 2027** | Inngår i A3 | notat 08 §§ 3.4–3.5, BESLUTNINGER §7 | [ ] |
 | D2 | Signere **medisinsk direktør** med skriftlig delegert faglig ansvar | Hpl. § 16, forskrift om ledelse § 3 | CEO | **Des. 2026–jan. 2027.** Starter senest mai 2027 | Lønn (`BEMANNING.md`) | BESLUTNINGER §6 | [~] |
-| D3 | Styringssystem etter forskrift om ledelse og kvalitetsforbedring §§ 6–9, med avvikssystem | Shtjl. § 3-4 a, FOR-2016-10-28-1250 | Medisinsk direktør | Jun.–aug. 2027 | Intern + verktøy (inngår i compliance-rammen) | notat 02 §3 #9, `KLINISK-STYRING.md` | [ ] |
+| D3 | Styringssystem etter forskrift om ledelse og kvalitetsforbedring §§ 6–9, med avvikssystem | Spesialisthelsetjenesteloven § 3-4 a, FOR-2016-10-28-1250 | Medisinsk direktør | Jun.–aug. 2027 | Intern + verktøy (inngår i compliance-rammen) | notat 02 §3 #9, `KLINISK-STYRING.md` | [ ] |
 | D4 | Klinisk protokoll, indikasjonsliste og terskelregister signert | Hpl. §§ 4 og 6 | Medisinsk direktør | **1.8.2027** | Intern | `MALEPROTOKOLL.md` | [ ] |
-| D5 | «Før du kjøper», samtykker og juridisk gjennomgang av markedsføring. Revisjon av universell utforming for nettside og app | Hpl. §§ 10 og 13, pbrl. § 3-2 | Medisinsk direktør, advokat | Jun. 2027 | 50 000–150 000 (mid 100 000) | notat 02 §3 #10 | [ ] |
+| D5 | «Før du kjøper», samtykker og juridisk gjennomgang av markedsføring. Informasjon om at Fastlegebrevet (epikrise) sendes som standard, og om retten til å reservere seg. Digital innsjekk med BankID og forhåndsbetaling i appen. Revisjon av universell utforming for nettside og app | Hpl. §§ 10, 13, 26 og 29, pbrl. § 3-2 | Medisinsk direktør, advokat | Jun. 2027 | 50 000–150 000 (mid 100 000) | notat 02 §3 #10 | [ ] |
 | D6 | Medisinsk faglig råd etablert, med konstituerende møte | – | Medisinsk direktør | Mai 2027 | Honorar per møte [avtales] | notat 02 §2.9, `KLINISK-STYRING.md` §6 | [ ] |
 | D7 | **Ekstern faglig revisjon** før kundepiloten | – | Medisinsk direktør, styret | **Uke 37–39 i 2027** | [Tilbud innhentes]. Dekkes av compliance-rammen | BESLUTNINGER §11, `KLINISK-STYRING.md` §7 | [ ] |
 | D8 | **Melde virksomheten til NPE** senest én uke etter at vi begynner å yte helsehjelp. Piloten på ansatte er helsehjelp | Pasientskadeloven, hpl. § 20, NPE-forskriften §§ 6 og 9 | Klinikksjef | **Før piloten på ansatte (uke 39 i 2027)** | Ca. 0,20–0,27 MNOK per år. 3,5 lege-FTE à 27 800 kr (uten spesialitet) eller 76 000 kr (spesialist), + 7 FTE à 560 kr. Risikoklassen kontrolleres med NPE | notat 02 §2.5 | [ ] |
 | D9 | Melde bemanningen til NPE hvert år innen 1. februar | NPE-forskriften § 9 | Klinikksjef | 1.2.2028 | – | notat 02 §2.5 | [ ] |
-| D10 | Rutiner for meldeplikt: Ukom/Helsetilsynet (shtjl. § 3-3 a), DMP (håndteringsforskriften § 16) og Datatilsynet (art. 33) | Se kolonnen | Medisinsk direktør | Aug. 2027 | Intern | `KLINISK-STYRING.md` §4.2 | [ ] |
+| D10 | Rutiner for meldeplikt: Helsetilsynet og Ukom **straks** ved dødsfall eller svært alvorlig skade med uventet utfall (spesialisthelsetjenesteloven § 3-3 a; notat 02 oppgir feilaktig 5 virkedager). DMP (håndteringsforskriften § 16) og Datatilsynet (art. 33, 72 timer) | Se kolonnen | Medisinsk direktør | Aug. 2027 | Intern | `KLINISK-STYRING.md` §4.2 | [ ] |
 | D11 | HPR-sjekk av alt helsepersonell ved ansettelse og deretter hvert år | Hpl. § 48 | Klinikksjef | Ved hver ansettelse | Intern | notat 02 §4 | [ ] |
 | D12 | Avtaler med hudlegepanel (2–3 konsulenter, 350 kr per sak, svar innen 48 t) og øyelege-partner (ca. 50 kr per måling) | Hpl. § 4 | Medisinsk direktør | Jul. 2027 | Variabel kostnad | BESLUTNINGER §2, notat 05 §7, notat 06 §7 | [ ] |
 
@@ -83,7 +83,7 @@
 | F2 | **Brukerplikter etter håndteringsforskriften:** utstyrsregister, plassering og bruk etter bruksanvisningen (§§ 9–10), planlagt og dokumentert vedlikehold (§ 11) og dokumentert opplæring av alle, også vikarer (§ 8) | FOR-2013-11-29-1373 §§ 7–17 | Klinikksjef | **Før installasjon (sep. 2027)** | Serviceavtaler 1,30 MNOK per år eks. mva | notat 02 §2.6, notat 08 §2.1 | [ ] |
 | F3 | **Rutine for melding til DMP** uten unødig opphold ved hendelser med utstyr. Utstyret tas vare på | Håndteringsforskriften § 16 | Klinikksjef, medisinsk direktør | Aug. 2027 | Intern | notat 02 §2.6 | [ ] |
 | F4 | Vekter i klasse III etter NAWI. Avklare kontrollintervall med Justervesenet | NAWI-direktivet 2014/31/EU | Klinikksjef | Før innkjøp (mar.–apr. 2027) | – | notat 05 §3.5 | [ ] |
-| F5 | **Laboratorieavtale med Fürst.** Skriftlig bekreftelse på oppdragsanalyser til full pris uten refusjon. Fastpris med mål ≤ 650 kr for panelet, og kort kontrakt. Sykehuslaboratorium som reserve | FOR-2003-06-27-959 § 1 | CEO, medisinsk direktør | **Apr. 2027** | Variabel kostnad, 550 kr per måling i modellen | BESLUTNINGER §§ 4 og 11, notat 08 §3 | [ ] |
+| F5 | **Laboratorieavtale med Fürst.** Skriftlig bekreftelse på oppdragsanalyser til full pris uten refusjon. Fastpris med mål ≤ 500 kr for panelet og tak på 650 kr (Helfo-takst ca. 372 kr), og kort kontrakt. Sykehuslaboratorium som reserve | FOR-2003-06-27-959 § 1 | CEO, medisinsk direktør | **Apr. 2027** | Variabel kostnad. Modellen har 500 kr per måling i Base, med 650 kr som reserve. Nedside har 700 kr | BESLUTNINGER §§ 4 og 11, notat 08 §3 | [ ] |
 | F6 | **Noklus**: melding om ekstern kvalitetskontroll for Afinion | – | Bioingeniør, medisinsk direktør | Apr.–aug. 2027 | 10 000–30 000 per år | notat 02 §2.7 | [ ] |
 | F7 | Rutine for kritiske verdier: Fürst ringer rekvirent, og lege ringer kunden samme dag | Hpl. § 4 | Medisinsk direktør | Aug. 2027 | Intern | notat 02 §2.7 | [ ] |
 
@@ -123,7 +123,7 @@
 | I1 | Godkjenningsprosess for markedsføring i drift, med logg og liste over forbudte påstander | Hpl. § 13, markedsføringsloven §§ 6–7 | CEO, medisinsk direktør (signert) | **14.01.2027** | 0,08 MNOK inkl. mva i 2027 | notat 08 §5.4, `KLINISK-STYRING.md` §9 | [ ] |
 | I2 | Vilkår for depositum-testen: full refusjon, kunden får prisen som ble vist, og testen er ikke et tidsbegrenset tilbud | Markedsføringsloven § 7 | CEO, advokat | Feb. 2027 | Inngår i A3 | notat 08 §5.3 | [ ] |
 | I3 | **Angrerettvilkår:** 14 dager. Ved time innen 14 dager kreves uttrykkelig samtykke, og kunden bekrefter at angreretten går tapt når tjenesten er levert. Informasjonen må være komplett, ellers blir fristen 12 måneder | Angrerettloven §§ 21 og 22 c | Advokat, CTO | **Før booking åpner (sep. 2027)** | Inngår i A3 | notat 02 §2.11 | [ ] |
-| I4 | Vilkår for gavekort (gyldige i 3 år, full pris), medlemskap (fornyes bare med uttrykkelig samtykke), uteblivelse og grunnleggerpris (fast sluttdato 31.01.2028) | Angrerettloven, markedsføringsloven § 7 | Advokat | Sep. 2027 | Inngår i A3 | BESLUTNINGER §3, notat 07 §7.5 | [ ] |
+| I4 | Vilkår for gavekort (gyldige i 3 år, full pris), medlemskap (fornyes bare med uttrykkelig samtykke), uteblivelse og grunnleggerpris (de 2 000 første, fast sluttdato 31.01.2028). Vilkårene må også dekke prissteget 1.1.2029: 4 990 kr for nye kjøp hvis porten nås, og deretter KPI fra 2030. Medlemmer som har betalt, beholder prisen til fornyelse. For gavekort kjøpt før 1.1.2029 gjelder [vilkår fastsettes av founder] | Angrerettloven, markedsføringsloven § 7 | Advokat | Sep. 2027 | Inngår i A3 | BESLUTNINGER §3, notat 07 §7.5 | [ ] |
 | I5 | Avtalemaler for B2B og forsikring: bare aggregat ved 20 eller flere, ingen individdata | GDPR, hpl. § 21 | Advokat | Okt. 2027 | Inngår i A3 | BESLUTNINGER §3 | [ ] |
 
 ## J. Forsikring og garantier
@@ -141,7 +141,7 @@
 | K2 | KI-forordningen, vedlegg I (KI i medisinsk utstyr) | Gjelder fra **2.8.2028** | Leverandørene (FotoFinder og EKG-algoritmen) må etterleve. Vi krever dokumentasjon. Påvirker eget IIa-løp i 2029 | CTO | notat 02 §2.6, BESLUTNINGER §1 |
 | K3 | Norsk KI-lov (Nkom som koordinerende tilsyn) | Lovproposisjon planlagt **våren 2027** | Følges | CTO | notat 02 §2.6 |
 | K4 | Forenkling av MDR og IVDR, COM(2025) 1023 | Forslag, ikke vedtatt per des. 2026 | Kan endre klassifisering og frister | CTO | notat 02 §2.6 |
-| K5 | Hjemmel for godkjenningskrav for private (shtjl. § 4-1) | Hjemmel finnes, forskrift ikke varslet | Kan gi krav om godkjenning og påvirke legerekruttering | CEO | notat 02 §§ 2.2 og 4, notat 06 §8 |
+| K5 | Hjemmel for godkjenningskrav for private (spesialisthelsetjenesteloven § 4-1) | Hjemmel finnes, forskrift ikke varslet | Kan gi krav om godkjenning og påvirke legerekruttering | CEO | notat 02 §§ 2.2 og 4, notat 06 §8 |
 | K6 | Laboratorierefusjon for helprivate | Forslag trukket 27.3.2026, debatten fortsetter | Vi budsjetterer uten refusjon | CEO | notat 02 §2.7 |
 | K7 | NPR-rapportering for private | Innføres gradvis etter varsel fra FHI | EPJ må støtte basismelding | CTO | notat 02 §2.8 |
 | K8 | Mva-regler | Basecase er fullt unntak uten fradrag | BFU (B1) | CEO | BESLUTNINGER §11 |

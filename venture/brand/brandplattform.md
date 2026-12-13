@@ -1,6 +1,6 @@
 # Brandplattform: KRINO
 
-*Endelig merkevareplattform, versjon 1.0. Dato: 12.12.2026. Utarbeidet av merkevaredommer (nordisk merkevarestrateg og varemerkekyndig jurist) på grunnlag av tre uavhengige konsepter:*
+*Endelig merkevareplattform, versjon 1.1. Dato: 13.12.2026. Selskapsnavn, Fastlegebrevet og Europa er oppdatert til `BESLUTNINGER.md` v1.2 (versjon 1.0: 12.12.2026). Utarbeidet av merkevaredommer (nordisk merkevarestrateg og varemerkekyndig jurist) på grunnlag av tre uavhengige konsepter:*
 - *A, Nordisk natur:* `konsept-nordisk-natur.md`
 - *B, Klinisk presisjon:* `konsept-klinisk-presisjon.md`
 - *C, Menneskelig varme:* `konsept-menneskelig-varme.md`
@@ -14,7 +14,7 @@
 | | |
 |---|---|
 | **Navn** | **Krino** (skrives «krino» i logoen og «Krino» i løpende tekst) |
-| **Juridisk navn** | **Krino Helse AS** er driftsselskapet (klinikk og egen programvare i samme selskap, se 11.4). **Krino Holding AS** er morselskapet. Internasjonalt brukes kjennetegnet *Krino Health*. |
+| **Juridisk navn** | **Krino Group AS** er morselskapet. **Krino Tech AS** eier IP, merkevare, app og dataplattform. **Krino Helse AS** driver klinikkene i Norge (se 11.4). Internasjonalt brukes kjennetegnet *Krino Health*. |
 | **Hovedprodukt** | **Krino Kroppsmåling**, på engelsk *Krino Baseline*. Første besøk setter ditt **nullpunkt**. |
 | **Slagord** | **Mer signal. Mindre støy.** På engelsk: *More signal. Less noise.* |
 | **Løfte** | Vi måler det som kan endre en beslutning. En lege forteller deg samme dag hva som betyr noe, og hva som ikke gjør det. |
@@ -130,7 +130,7 @@ Vi bruker ett hovedmerke og beskrivende undernavn. Det skal ikke finnes undermer
 | Nivå | Norsk | Engelsk | Innhold |
 |---|---|---|---|
 | Masterbrand | **Krino** | Krino | Klinikker, app og selskap |
-| Hovedprodukt | **Krino Kroppsmåling** | *Krino Baseline* | Omtrent 45 minutter målinger og 15–20 minutter legesamtale samme dag. Første besøk setter nullpunktet, og deretter anbefales ett besøk i året. |
+| Hovedprodukt | **Krino Kroppsmåling** | *Krino Baseline* | Omtrent 45 minutter målinger og 20 minutter legesamtale samme dag. Første besøk setter nullpunktet, og deretter anbefales ett besøk i året. |
 | Oppfølging | **Krino Hud** | *Krino Skin Check* | Kort, ny måling av føflekker som legen har bedt oss følge med på. Bare etter legens anbefaling, aldri som salg. |
 | Bedrift | **Krino Bedrift** | *Krino for Work* | Avtaler med arbeidsgivere. Ingen individdata går til arbeidsgiver, bare anonymisert aggregat ved 20 deltakere eller flere. |
 | App | **Krino-appen** | *Krino app* | Ringen din, Tre signaler, Grunnlinjen, Hva vi ikke vet, og deling med fastlegen. |
@@ -178,7 +178,7 @@ Vi bruker ett hovedmerke og beskrivende undernavn. Det skal ikke finnes undermer
 **Tre grunner til å tro på oss:**
 1. **Lege samme dag.** Henvisning skjer bare når det er medisinsk grunnlag, og etter offentlige retningslinjer.
 2. **Løftet mot overtesting.** Vi tilbyr ikke helkropps-MR uten indikasjon. Hvert måleelement har en skriftlig begrunnelse for hva det kan endre, og alle begrunnelsene er publisert på nettsiden under *Hva vi ikke gjør*.
-3. **Dine data, ditt valg.** Dataene lagres i Norge eller EØS, du eier dem, og med samtykke får fastlegen et strukturert brev via Norsk Helsenett.
+3. **Dine data, ditt valg.** Dataene lagres i Norge eller EØS, og du eier dem. Fastlegen får et strukturert brev via Norsk Helsenett, med mindre du reserverer deg.
 
 **Vi gjør aldri:** biohacking, «finn skjult sykdom», «optimaliser», helsescore-hjul, røde alarmprikker, frykt i reklame, eller rabatter som lokker til unødvendige tester.
 
@@ -196,7 +196,7 @@ Vi bruker ett hovedmerke og beskrivende undernavn. Det skal ikke finnes undermer
 >
 > Norge har en av verdens høyeste forekomster av føflekkreft. Mange føflekker som utvikler seg, kan oppdages på huden lenge før de blir farlige, hvis noen ser systematisk etter og sammenligner over tid. Det samme gjelder blodtrykk, blodsukker og kolesterol, som kan være stille i årevis.
 >
-> Derfor startet vi Krino. På omtrent én time måler vi kroppen din presist og setter ditt personlige nullpunkt. Samme dag setter en lege seg ved siden av deg, ikke på andre siden av et skrivebord, og forteller hva som er stille, hva du bør følge med på og hva du bør gjøre noe med. Aldri mer enn tre ting. Når vi ikke vet noe, sier vi det. Og fastlegen din får vite det samme som deg, hvis du vil.
+> Derfor startet vi Krino. På omtrent én time måler vi kroppen din presist og setter ditt personlige nullpunkt. Samme dag setter en lege seg ved siden av deg, ikke på andre siden av et skrivebord, og forteller hva som er stille, hva du bør følge med på og hva du bør gjøre noe med. Aldri mer enn tre ting. Når vi ikke vet noe, sier vi det. Og fastlegen din får vite det samme som deg, med mindre du ber oss la være.
 >
 > Det meste vi finner, er ufarlig. Det er nettopp derfor det er verdt å se.
 >
@@ -231,7 +231,7 @@ Vi bruker ett hovedmerke og beskrivende undernavn. Det skal ikke finnes undermer
 - Følg med: «Én føflekk på venstre skulder har vokst 1,2 mm siden i fjor. Det er ikke alarmerende, men vi vil at en hudlege ser på den innen fire uker. Henvisningen er sendt, og du trenger ikke gjøre noe mer i dag.»
 - Når vi sier nei: «Vi tilbyr ikke helkropps-MR uten medisinsk grunn. Det gir oftere falske funn enn nyttige svar.»
 - Om løftet: «Vi lover ikke at du lever lenger. Vi hjelper deg å vite mer om kroppen din, og å gjøre noe med det som betyr noe.»
-- Til fastlegen: «Ta med deg dette til fastlegen, eller la oss sende det for deg.»
+- Til fastlegen: «Fastlegen din får et kort brev fra oss, slik at dere har de samme tallene. Vil du ikke det, sier du bare fra.»
 - Til arbeidsgivere: «Friske ansatte er ikke et frynsegode. Det er en investering med et målbart utgangspunkt. Ingen svar går til arbeidsgiver.»
 - Feilmelding: «Vi fikk ikke hentet målingene dine akkurat nå. Ingenting er tapt. Prøv igjen om litt.»
 - Engelsk: «Your blood pressure is 128/82, slightly above ideal and very common. Here are the three things that matter today.»
@@ -364,10 +364,10 @@ Hvert besøk ender på samme måte. Opplevelsen bygger på Krinos «Måleringen 
 4. **Tre signaler.** Maks tre streker lyser opp i Krino Signal. Legen sier: «Og dette er de tre tingene som betyr noe for deg i dag.» Hvis det gjelder huden, zoomer legen inn på hudkartet med lyspunktene og viser nærbildet ved siden av fjorårets bilde.
 5. **Dagslyset kommer tilbake.** Når dere går over til planen, går lyset opp til dagslys. Dere blir enige om **ett hovedråd for året**. Er alt fint, er rådet: «Fortsett som du gjør.» Til slutt forteller legen hva målingene *ikke* kan si. *(Ett hovedråd er lånt fra Lenge.)*
 6. **Nullpunktkortet.** Du går hjem med et A6-kort på ubestrøket bomullspapir. Ringen din er preget inn, med dato, de tre signalene i Plex Mono og legens signatur. Den samme ringen ligger i appen. Ringen uten verdier kan deles åpent, mens verdiene bare vises i appen. Slik er personvernet innebygd.
-7. **Fastlegebrevet.** Med ditt samtykke får fastlegen et strukturert sammendrag via Norsk Helsenett samme dag. Henvisninger følger offentlige retningslinjer. *(Lånt fra Morild.)*
+7. **Fastlegebrevet.** Fastlegen får et strukturert sammendrag via Norsk Helsenett samme dag. Brevet sendes som standard, og du kan reservere deg (hpl. §§ 26 og 29). Henvisninger følger offentlige retningslinjer. *(Lånt fra Morild.)*
 8. **Bursdagstimen.** Vi foreslår at neste måling legges til uken rundt bursdagen din. Det er ingen automatisk fornyelse uten tydelig samtykke. Neste år tegnes den nye ringen oppå den gamle, slik at utviklingen blir synlig. *(Lånt fra Lenge.)*
 
-**Drift:** Ringen genereres automatisk fra måledataene. Legen godkjenner de tre signalene og har det kliniske ansvaret. Visningen tar omtrent 3 minutter av en legesamtale på 15–20 minutter. Alvorlige funn tas alltid opp ansikt til ansikt og følges opp med en telefon innen 48 timer.
+**Drift:** Ringen genereres automatisk fra måledataene. Legen godkjenner de tre signalene og har det kliniske ansvaret. Visningen tar omtrent 3 minutter av en legesamtale på 20 minutter. Alvorlige funn tas alltid opp ansikt til ansikt og følges opp med en telefon innen 48 timer.
 
 ---
 
@@ -375,7 +375,7 @@ Hvert besøk ender på samme måte. Opplevelsen bygger på Krinos «Måleringen 
 
 **Nettside (krino.no og krino.health):**
 - **Hero:** Måleringen tegner seg, med H1 «Mer signal. Mindre støy.» og underlinjen fra kapittel 6. Knapp: «Bestill kroppsmåling».
-- **Seksjoner:** *Hva vi måler*, *Hva vi ikke gjør* (med begrunnelsen for hvert måleelement og hva vi bevisst lar være), *Legene* (navn, ansikt og HPR-nummer), *Slik foregår det*, *Pris* (én totalpris, alt inkludert, ingen tilleggstester), *For bedrifter*, *Personvern* og *Ofte stilte spørsmål*.
+- **Seksjoner:** *Hva vi måler*, *Hva vi ikke gjør* (med begrunnelsen for hvert måleelement og hva vi bevisst lar være), *Legene* (navn, ansikt og HPR-nummer for ekte leger som er ansatt hos oss og har samtykket til å bli vist. Vi viser aldri oppdiktede leger, modeller eller stockbilder), *Slik foregår det*, *Pris* (én totalpris, alt inkludert, ingen tilleggstester), *For bedrifter*, *Personvern* og *Ofte stilte spørsmål*.
 - **Stil:** mye luft, ingen bildekarusell og ingen nedtellinger. Nettsiden finnes på norsk og engelsk fra dag én. Fontene er selvhostet, og det er ingen tredjeparts sporing uten samtykke.
 
 **App:**
@@ -403,28 +403,39 @@ Hvert besøk ender på samme måte. Opplevelsen bygger på Krinos «Måleringen 
 | 2 | krinohelse.no, krinoklinikk.no, krinohealth.no | Ledige | Videresending og vern |
 | 2 | krino.clinic, krinoclinic.com, krino.care | Ledige | Videresending og vern |
 | 2 | krino.fi, krino.is | Ledige | Klargjort for Norden |
-| 3 | krino.se, krino.dk, krino.eu | **Uverifisert** (ingen offentlig RDAP) | Sjekkes hos registrar og sikres før lansering i København (2029) |
+| 3 | krino.se, krino.dk, krino.eu | **Uverifisert** (ingen offentlig RDAP) | Sjekkes hos registrar og sikres i god tid før lanseringen i København (2. kvartal 2030) |
 | 3 | lenge.no, lengehelse.no | Ledige | Defensiv registrering av reservenavnet |
 | Langsiktig | krino.com | Tatt (1999, hostet hos SiteGround) | Forsøkes kjøpt via megler i det stille |
 | – | krino.app, krinohealth.com | Tatt (Australia, USA) | Brukes ikke |
 
-*Merk: .no krever at eieren er registrert i Enhetsregisteret. Krino Helse AS stiftes derfor først, og krino.no registreres samme dag. Fram til da sikrer vi krino.health og krinoclinic.com.*
+*Merk: .no krever at eieren er registrert i Enhetsregisteret. Krino Tech AS eier merkevaren og stiftes i desember 2026 (BESLUTNINGER §1). krino.no registreres på Tech AS samme dag. Fram til da sikrer vi krino.health og krinoclinic.com.*
 
 ### 11.2 Varemerke: neste steg, i rekkefølge
 
-1. **Denne uka:** gi en varemerkefullmektig oppdrag om full klarering av KRINO, både som ordmerke og figurmerke (Måleringen), i Patentstyret, EUIPO/TMview og WIPO Global Brand Database. Vi sjekker også status for den amerikanske søknaden 99539685. Klassene er **44** (medisinske tjenester), **9** (app og programvare), **42** (SaaS og plattform), **10** (medisinsk utstyr, hvis vi merker eget utstyr) og **35** (bedriftshelsetilbud og markedsføring). Budsjett: cirka 15 000–30 000 kr (estimat, egen vurdering).
-2. **Er klareringen grønn:** søk om norsk registrering hos Patentstyret og EU-varemerke hos EUIPO i de samme klassene. EUIPOs offisielle avgift er €850 for første klasse, €50 for andre og €150 for hver klasse fra den tredje, altså €1 350 for fem klasser. Patentstyrets avgift er etter deres gjeldende prisliste (sjekkes). Norge er ikke med i EU-varemerket, så vi trenger begge.
-3. **Senere:** en Madrid-utvidelse til Storbritannia og Sveits før eventuell lansering der, og egen klarering før USA.
+1. **Denne uka:** gi en varemerkefullmektig oppdrag om full klarering av KRINO, både som ordmerke og figurmerke (Måleringen), i Patentstyret, EUIPO/TMview og WIPO Global Brand Database. Vi sjekker også status for den amerikanske søknaden 99539685. Klassene i søknaden er **44** (medisinske tjenester), **9** (app og programvare), **42** (SaaS og plattform) og **10** (medisinsk utstyr, hvis vi merker eget utstyr) (BESLUTNINGER §1). Klasse **35** (bedriftshelsetilbud og markedsføring) vurderes av fullmektigen. Budsjett: cirka 15 000–30 000 kr (estimat, egen vurdering).
+2. **Er klareringen grønn:** søk om norsk registrering hos Patentstyret i januar 2027 i de fire klassene (BESLUTNINGER §1). Patentstyrets avgift er etter deres gjeldende prisliste (sjekkes).
+3. **Innen seks måneder:** en Madrid-søknad for EU, Storbritannia og Sveits, basert på den norske søknaden (BESLUTNINGER §1). Kostnaden står i `drift/COMPLIANCE-SJEKKLISTE.md` C4. Til sammenligning er EUIPOs offisielle avgift for en direkte EU-søknad €850 for første klasse, €50 for andre og €150 for hver klasse fra den tredje. Før USA gjør vi egen klarering.
 4. **Er klareringen rød i klasse 44 eller 9 i Norge eller EU:** bytt til reservenavnet **Lenge**. Klarer det heller ikke testen, kjør en ny navnerunde. Vi trykker ingenting før klareringen er ferdig.
 5. **Språktest:** 5–10 personer hver i Norge, Sverige, Danmark, Tyskland og Storbritannia tester uttale og assosiasjoner. Dette er særlig viktig for «krise» og «kino».
 
 ### 11.3 Foretaksnavn
 
-Vi registrerer **Krino Helse AS** og **Krino Holding AS** i Foretaksregisteret. Brreg viser ingen forvekslingsbare navn i helse. KRINO INVEST AS (eiendom) er i en helt annen bransje.
+Vi registrerer **Krino Group AS** og **Krino Tech AS** i desember 2026 og **Krino Helse AS** i januar 2027 i Foretaksregisteret (BESLUTNINGER §1). Brreg viser ingen forvekslingsbare navn i helse. KRINO INVEST AS (eiendom) er i en helt annen bransje. Navnene «Krino Group» og «Krino Tech» ble ikke søkt opp 12.12.2026, og vi sjekker dem i Brreg før stiftelsen.
 
 ### 11.4 Selskapsstruktur som støtter merkevaren
 
-Vår egen programvare (ringen, hudkartet og appen) bygges og driftes **i Krino Helse AS**, ikke i et eget tech-selskap. Slik beholder vi unntaket for egentilvirkning i MDR art. 5(5) i oppstarten (se `research/11-europa-regulering-struktur.md`). Merkevaren eies av Krino Holding AS og lisensieres til hvert landselskap (Krino Helse AS, Krino Hälsa AB, Krino Sundhed ApS og så videre).
+Strukturen følger BESLUTNINGER §1:
+
+| Selskap | Rolle |
+|---|---|
+| **Krino Group AS** | Toppselskapet. Investorer og opsjonsprogrammet (skatteloven § 5-14) |
+| **Krino Tech AS** | Eier IP, merkevaren, appen og dataplattformen. Bygger kvalitetssystem etter ISO 13485 fra 2027 og blir produsent etter MDR (mål: klasse IIa i 2029). Lisensierer merkevaren og plattformen til driftsselskapene |
+| **Krino Helse AS** | Driver klinikkene i Norge. Behandlingsansvarlig for journal og data, arbeidsgiver for klinisk personell, meldt til NPE og medlem av Norsk helsenett |
+| **Krino Danmark ApS, Krino Suomi Oy …** | Ett driftsselskap per land, som er behandlingsansvarlig i sitt land |
+
+Egen programvare (ringen, hudkartet og appen) bygges i **Krino Tech AS**, ikke i driftsselskapet. Unntaket for egentilvirkning i MDR art. 5(5) gjelder ikke når koden ligger i et eget selskap og brukes av flere landselskaper. Derfor går Tech AS gjennom ISO 13485 og MDR (se `research/11-europa-regulering-struktur.md` og `app/APP-SPEC.md` §10.2).
+
+Innen 2031 er Krino i tre land: Norge, Danmark og Finland. Det er 7 faste klinikker og én pop-up-krets. Neste bølge fra 2032 er ikke i basisplanen, og kan være Dublin, Stockholm og Zürich eller Hamburg (BESLUTNINGER §8). Merkevaren, ordlisten og den visuelle identiteten er de samme i alle land. Bare språket endres.
 
 ---
 

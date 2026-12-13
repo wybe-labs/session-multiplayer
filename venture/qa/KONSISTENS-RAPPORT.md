@@ -1,183 +1,93 @@
-# Konsistensrapport – KRINO
+# Konsistensrapport v1.2 – KRINO
 
-**Dato:** 12.12.2026
-**Rolle:** Kritisk analytiker på vegne av en investor. Vi leter etter tall som ikke stemmer, ikke etter formuleringer.
-**Rangorden:** Modellen avgjør finansielle utfall. BESLUTNINGER.md avgjør beslutninger. Notat 02, 08 og 11 avgjør regulatoriske fakta. BESLUTNINGER.md er ikke endret, fordi den eies av gründer. Avvik der er lagt under åpne punkter.
-
----
-
-## 1. Omfang og metode
-
-**Lest i sin helhet:**
-- BESLUTNINGER.md
-- finans/README.md og alle filene i finans/csv
-- FORRETNINGSPLAN.md
-- pitch/PITCH.md, pitch/TEASER.md og pitch/INVESTOR-FAQ.md
-- drift/BEMANNING.md, COMPLIANCE-SJEKKLISTE.md, KLINISK-STYRING.md, LANSERINGSPLAN.md, LEVERANDORER.md, MALEPROTOKOLL.md, STILLINGSANNONSER.md og TIDSPLAN-2027.md
-
-**Søkt gjennom etter priser og fakta:** nettside/index.html (teksten ligger i JavaScript-strenger), app/index.html og app/APP-SPEC.md.
-
-**Kryssjekket mot forskningsnotatene:**
-- notat 01 §9: Nekos medlemmer, målinger og venteliste
-- notat 02: epikrise, mva og § 3-3 a
-- notat 06: legestillinger, lønn og G
-- notat 08: break-even, kontantbehov og HK
-- notat 10 §1 og notat 12: Nekos klinikker
-
-**Modellen:** Kopien av finans/Krino_finansmodell.xlsx har md5 199afa22…, det samme som filen i repoet. Vi lastet den inn i openpyxl, lagret den uten bufrede verdier og regnet den om i LibreOffice 24.2.7.2 i headless-modus. Arbeidsfilene ligger i scratchpad (recalc/stripped.xlsx og recalc/out2/stripped.xlsx).
+**Dato:** 13.12.2026
+**Rolle:** Kritisk konsistensrevisjon etter at tre skribenter oppdaterte de avledede dokumentene til BESLUTNINGER v1.2 og finansmodell v1.2. Utgangspunktet er at det finnes feil.
+**Rangorden:** `BESLUTNINGER.md` v1.2 (med endringsloggen i §12) gjelder først. Deretter kommer `finans/README.md` og `finans/csv/*` (Base med mindre et scenario er nevnt). Research-notatene 01–12 er historiske og er ikke endret. Der de spriker, gjelder BESLUTNINGER.
+**Ikke endret:** `BESLUTNINGER.md`, `research/` og `finans/`. Avvik der er ført opp som punkter for founder (kap. 4).
 
 ---
 
-## 2. Omregning av modellen
+## 1. Metode
 
-| Kontroll | Resultat |
-|---|---|
-| Feilverdier (#REF!, #DIV/0!, #VALUE!) | 0 |
-| Kontantavstemming (Månedlig mot Kapital) | 0,000 |
-| Balansekontroll | 0,000 |
-| Årlig mot sum av Månedlig (omsetning, EBITDA, kontantstrøm, målinger) | 0 på alle |
-| Laveste ledige kapasitet | 88,6 % (ingen måned over kapasitet) |
-| Laveste kontantbeholdning | 9,28 MNOK i jan. 2027 |
-| Runway rett før Series A (nov. 2028) | 3,10 måneder (kasse 12,41 MNOK, brenning 4,00 MNOK per måned) |
-| Kontroller-arket | «ALT OK» |
-
-Alle verdiene etter omregningen er identiske med finans/README.md og finans/csv. Modellen har ingen feil som krevde endring i bygg_modell.py, så den er ikke bygget på nytt.
+1. **Faktaark.** Vi bygde `qa/FAKTAARK-v1.2.md` med 140 nummererte fakta (selskap, produkt, priser, drift, lokaler og capex, tidslinje, porter med modellverdier, tilbakebetaling per klinikk, kapital og eiertabell, årstall 2027–2033, scenarioer og merkevare). Hvert faktum har kilde i BESLUTNINGER eller i modellen.
+2. **Søk etter utdaterte uttrykk** i alle avledede filer: Dublin, Irland, irsk, «4 land», «fire land», «åtte», 650, 320 MNOK, €30, €60, 1 011, 110 mnd., 75 MNOK, 25 legeminutter, 20 min per kunde for verter, 550 kr for lab, trappetrinn, Krino Holding, «med samtykke» om fastlegebrevet, «fritatt» om mva, DKK 3 450, Statsforvalteren og «virkedager». Treff i historikk, research-sitater og forbudslister er vurdert og latt stå.
+3. **Tallseksjoner lest i sin helhet og regnet på nytt:**
+   - `FORRETNINGSPLAN.md`: nøkkeltabell, årstabell med radsummer, FTE (30,0 = Oslo 14,9 + pop-up 4,6 + HK 10,5), tabell per klinikk, tilbakebetaling, etablering, scenarioer, sensitiviteter, eiertabell og bruk av midler (15.3).
+   - `pitch/PITCH.md`, `TEASER.md` og `INVESTOR-FAQ.md`: bruk av midler (25,2 + 30,1 + 16,0 + 5,0 + 5,0 + 3,2 = 84,5), kassekurven mot `maanedlig_konsern.csv`, slide 12–15 og vedlegg, eksitregnestykket og eierandeler.
+   - `drift/*.md`: FTE per måned mot `maanedlig_klinikker.csv` (alle måneder 2027–2029 stemmer), HK-årsverk per år (summene 9,0 / 10,5 / 18,9 / 23,8 / 25,5 stemmer), lønnskost ved åpning (28,34 MNOK, regnet på nytt), pensjon, vikarbuffer, legeminutter (117 og 147 per time), kapasitet (16 104 og ca. 20 100 med suite nr. 5), trakten for driftsmåned 1–6 (2 745 målinger), driftsår 1 (7 030), CAC (7 574 nye kunder × 700 kr = 5,3 MNOK, blandet ca. 980 kr), budsjettet for 2027 (rader og kolonner summerer til 2,80), porter og P90-forskyvning.
+   - `app/APP-SPEC.md`, `brand/brandplattform.md`, `brand/assets/README.md` og `klinikk/KONSEPTBOK.md`: priser, tider, selskapsnavn, land og klinikker, varemerkeplan, capex, ombyggingsrammen (13 934 kNOK eks. mva, netto 16 284 kNOK inkl. mva etter TI) og reinvestering.
+4. **Synlig tekst i HTML.** Tekst i `nettside/index.html` (JavaScript-strenger, nb og en), `app/index.html`, `brand/brandbook.html` og `klinikk/plantegning.html` er hentet ut og sjekket for priser, datoer, minutter, mva («unntatt»), fastlegebrevet (standard med reservasjonsrett), tidslinje, selskapsnavn og forbudte ord.
+5. **Røyktest.** Etter endringene i HTML kjørte vi Playwright på 1280 og 390 px: ingen konsollfeil og ingen horisontal overflyt (kap. 5).
 
 ---
 
-## 3. Ti håndkontroller av formler (alle bestått)
+## 2. Rettelser i denne runden
 
-| # | Formel | Regnet for hånd | Modellen | Status |
+Linjenummer gjelder filen etter rettelsen.
+
+| # | Fil:linje | Gammelt | Nytt | Grunnlag |
 |---|---|---|---|---|
-| 1 | Kapasitet Oslo, nov. 2027 | 61 t/uke × 60/45 × 49,5 uker = 4 026 per suite. 4 suiter = 16 104 per år, som gir 1 342 per måned | 1 342 | OK |
-| 2 | Målvolum, driftsår 1 | 1 342 × 45 % = 603,9 | 603,9 | OK |
-| 3 | Omsetning Oslo, nov. 2027 | 416,691 × 3 690 + 90,585 × 4 145 + 48,312 × 3 590 × 2 = 2,2599 MNOK | 2,2599 | OK |
-| 4 | Variabel kostnad, nov. 2027 | 603,9 × 1 349 kr = 0,8147 MNOK | 0,8147 | OK |
-| 5 | FTE-gulv | Lege max(2,5; 2,013) = 2,5. Sykepleier max(5; 4,17) = 5 | 2,5 / 5 | OK |
-| 6 | Klinikklønn per måned | SUMPRODUCT 14 813 760 × 1,03 / 12 = 1,2715 MNOK | 1,2715 | OK |
-| 7 | Husleie Oslo per måned | 567 m² × 4 325 kr × 1,075 / 12 = 0,2197 MNOK | 0,2197 | OK |
-| 8 | HK, nov. 2028 | Lønn 14,7456 × 1,04 / 12 = 1,2780. Drift 10,5 FTE × 0,2425 / 12 × 1,03 = 0,2186 | 1,2780 / 0,2186 | OK |
-| 9 | Kontanter, nov. 2028 | 17,3654 + (−4,9247 kontantstrøm − 0,0422 leasing + 0,0094 renter) = 12,4078. Runway 12,4078 / 3,997 = 3,10 | 12,4078 / 3,104 | OK |
-| 10 | Årssum 2027 | Målinger 400 + 2 × 603,9 = 1 607,8. Omsetning 0,996 + 2 × 2,2599 = 5,5159 MNOK. Pilot 400 × 2 490 kr | 1 607,8 / 5,5159 | OK |
-
-**Ekstra kontroller:**
-- Kontantkurven: 53,1 (feb. 2027), 82,1 (mai 2027), 51,0 (okt. 2027), 42,6 (feb. 2028) og 12,4 MNOK (nov. 2028).
-- Akkumulert kontantstrøm før finansiering for jan. 2027–nov. 2028 er −84,597 MNOK. Den fordeler seg slik:
-  - Oslo capex 25,15
-  - HK 30,04
-  - klinikk-EBITDA 16,16
-  - pop-up 5,0
-  - Oslo 2 og garantier, netto etter SkatteFUNN, 5,05
-  - FoU 3,21
-- Portene i Base er ikke nådd:
-  - pop-up: 40,5 % utnyttelse i porttesten
-  - Series A: 55 % utnyttelse og Oslo-EBITDA −0,88 MNOK
-  - Series B: 1 av 3 klinikker
-- Sensitivitet: Lab 450 kr gir +1,46 MNOK mot base, og 20 legeminutter gir +1,61 MNOK. 4 990 kr ved 85 % gir +6,37 MNOK.
-- Pensjon for en lege med 1,35 MNOK (G = 136 549): 5 % + 10 % over 7,1 G gir 7,82 %, og STILLINGSANNONSER oppgir 7,8 %.
-- Utstyr i LEVERANDORER: (3,82 + 0,55 + 0,65 + 0,35) × 1,1 = 5,91 MNOK eks. mva, som gir 7,4 MNOK inkl. mva.
+| 1 | `FORRETNINGSPLAN.md:656` | «Brandplattformen omtaler «Krino Holding AS». BESLUTNINGER §1 gjelder: konsernet heter Krino Group AS.» | «Brandplattformen bruker selskapsnavnene i BESLUTNINGER §1: Krino Group AS, Krino Tech AS og Krino Helse AS.» | Brandplattformen v1.1 bruker nå Krino Group AS (§0, §11.3–11.4). Setningen var utdatert |
+| 2 | `FORRETNINGSPLAN.md:659` | «Madrid-søknaden for Norden, EU, Storbritannia og Sveits» | «Madrid-søknaden for EU, Storbritannia og Sveits» | B §1 |
+| 3 | `FORRETNINGSPLAN.md:660` | «Formell klarering er gjort før noe trykkes.» | «Formell klarering hos varemerkefullmektig gjøres før noe trykkes.» | B §1. Klareringen er ikke gjort |
+| 4 | `FORRETNINGSPLAN.md:661` | «krino.com kjøpes via megler» | «krino.com forsøkes kjøpt via megler» | B §1 |
+| 5 | `FORRETNINGSPLAN.md:1228` | «Bankgarantier og annet \| ca. −2,2» | «ca. −2,1» | Modellen: −84,469 + 49,273 + 33,05 = −2,146. Med −2,2 ble summen −84,6, ikke −84,5 |
+| 6 | `pitch/PITCH.md:25` | «Brandplattformen §0 og §11 bruker fortsatt Krino Holding AS. Decket bruker BESLUTNINGER §1 …» | «Brandplattformen §0 og §11 og decket bruker nå navnene i BESLUTNINGER §1 … Det som står åpent, er at «Krino Group» og «Krino Tech» ennå ikke er søkt opp i Brreg. Det gjøres før stiftelsen (brandplattform §11.3).» | Brandplattformen v1.1. Det åpne punktet er Brreg-søket |
+| 7 | `pitch/INVESTOR-FAQ.md:210` | «(egen omregning, effektene er ikke kjørt samlet i modellen)» | «(Sensitivitet tabell 2 kjører kombinasjonen med Base-prisen: 10,8 mot 9,5 MNOK. Det er en ren kostnadseffekt, så den blir omtrent den samme ved 3 990 kr, men det er ikke kjørt i modellen)» | `sensitivitet.csv` tabell 2: 450 kr × 20 min = 10,83, Base 9,45 |
+| 8 | `brand/brandplattform.md:415` | «Klassene er 44, 9, 42, 10 og 35» | «Klassene i søknaden er 44, 9, 42 og 10 (BESLUTNINGER §1). Klasse 35 … vurderes av fullmektigen.» | B §1. Samme formulering som brandbook |
+| 9 | `brand/brandplattform.md:416` | «søk om norsk registrering hos Patentstyret og EU-varemerke hos EUIPO i de samme klassene. EUIPOs offisielle avgift … Norge er ikke med i EU-varemerket, så vi trenger begge.» | «søk om norsk registrering hos Patentstyret i januar 2027 i de fire klassene (BESLUTNINGER §1). Patentstyrets avgift er etter deres gjeldende prisliste (sjekkes).» | B §1: EU dekkes av Madrid-søknaden |
+| 10 | `brand/brandplattform.md:417` | «Senere: en Madrid-utvidelse til Storbritannia og Sveits før eventuell lansering der, og egen klarering før USA.» | «Innen seks måneder: en Madrid-søknad for EU, Storbritannia og Sveits, basert på den norske søknaden (BESLUTNINGER §1). Kostnaden står i `drift/COMPLIANCE-SJEKKLISTE.md` C4. Til sammenligning er EUIPOs offisielle avgift for en direkte EU-søknad €850 … Før USA gjør vi egen klarering.» | B §1. EUIPO-avgiften er beholdt som sammenligning, slik at kilden i §12 fortsatt brukes |
+| 11 | `klinikk/KONSEPTBOK.md:416` | «Capex inkl. mva … Standard: 21 MNOK» | «21 MNOK (Helsinki 22 MNOK)» | B §8: Helsinki 22 MNOK |
+| 12 | `nettside/index.html:1082` | «25 legeminutter per gjest, og ingen salgsmål i rommet.» | «22 legeminutter per gjest: 20 til samtalen og 2 til forberedelse. Ingen salgsmål i rommet.» | B §4, §12 #2 |
+| 13 | `nettside/index.html:1563` | «25 doctor minutes per guest, and no sales targets in the room.» | «22 doctor minutes per guest: 20 for the consultation and 2 for preparation. No sales targets in the room.» | B §4, §12 #2 |
+| 14 | `brand/brandbook.html:642` | «Brandplattform v1.0 og founder-beslutninger v1.1» | «Brandplattform v1.1 og founder-beslutninger v1.2» | Innholdet er oppdatert til v1.2 (Stavanger, ingen irsk enhet) |
+| 15 | `brand/brandbook.html:1705` | «Bygger på brandplattform v1.0 og founder-beslutninger v1.1» | «Bygger på brandplattform v1.1 og founder-beslutninger v1.2» | Som #14 |
 
 ---
 
-## 4. Kryssjekk mellom dokumentene
+## 3. Kontrollert uten avvik
 
-| Tema | Fasit | Status etter retting |
-|---|---|---|
-| Priser: 4 490, 3 790 for medlem, 3 690 i grunnleggerpris (2 000 plasser, til 31.01.2028), pilot 2 490, Sammen 8 290, Bedrift 3 890/3 590/3 290, Forsikring 3 590, Hud 1 290 | BESLUTNINGER §3 | Likt i alle dokumentene, på nettsiden og i appen |
-| Åpning 1.11.2027 (P50) og P90 feb. 2028 | BESLUTNINGER §7 | Likt overalt |
-| Capex Oslo: 25,15 MNOK (16,5 + 7,4 + 1,25) pluss garanti | BESLUTNINGER §5 og §8 | Likt overalt |
-| Seed: 75 MNOK besluttet. Modellen har 81 (T2 = 36) | BESLUTNINGER §9 og modellen | **Rettet.** Alle dokumentene sier nå «75 MNOK, ramme inntil 81 MNOK, modelltall med 81». Se åpent punkt 1 |
-| Series A: €25m ≈ 270 MNOK i des. 2028. Series B: €60m ≈ 650 MNOK i mai 2030 | BESLUTNINGER §9 og modellen | Likt overalt |
-| Klinikker: 7 faste og en pop-up-krets i 4 land | §8-tabellen og modellen | Dokumentene følger modellen. BESLUTNINGER er ikke konsistent internt (åpent punkt 2) |
-| Målinger, omsetning og EBITDA 2027–2031 | Modellen | **Rettet.** Konsern-EBITDA 2027 var −22,0 i tre dokumenter |
-| Laveste kasse: 9,3 MNOK (jan. 2027). Trangeste punkt: 12,4 MNOK og 3,1 måneder (nov. 2028) | Modellen | Likt overalt |
-| FTE: 22,5 ved åpning, 31,9 / 69,1 / 121,9 / 147,7 ved årsslutt | Modellen | **Rettet** i FORRETNINGSPLAN kap. 12.2, der det sto at totalen var lik BESLUTNINGER |
-| Lønn: 1,35 / 1,75 MNOK, 720 k, 520 k og 900 k | BESLUTNINGER §4 | Lønnsspennene i STILLINGSANNONSER omfatter budsjettpunktene |
-| Neko | notat 01 §9, notat 10 §1 | **Rettet** i TEASER og PITCH (medlemstall og Miami) |
+- **FORRETNINGSPLAN.md:** Alle tall i nøkkeltabellen, årstabellen, tabellen per klinikk (13.7), tilbakebetalingstabellen, etableringen, scenarioene, sensitivitetene og eiertabellen stemmer med modellen. Stavanger 2033 har 12 834 målinger. Irland nevnes bare som research og neste bølge.
+- **PITCH.md og TEASER.md:** Bruk av midler summerer til 84,5 MNOK. Pop-up, Vika og garantier summerer til 10,0. Kassekurven stemmer med `maanedlig_konsern.csv` (kasse 12,5 MNOK og 3,4 måneders brenning i nov. 2028).
+- **INVESTOR-FAQ.md:** Legekost 2,14 MNOK, 520/470 kr, Q10, Q18, HK 60,5 mot 62,8 og eksitregnestykket stemmer. Investorandelen på 59,7 % er riktig med uavrundet 0,5966. Trinntabellen i Q8 (4,8 + 4,6 = 9,4 mot 9,5) har samme avrunding som README tabell 3 og er latt stå.
+- **drift/:** FTE per måned for Oslo stemmer i alle måneder jun. 2027–des. 2029 (13,5 ved åpning, 14,9 i des. 2028, 21,3 fra okt. 2029). HK-tabellen summerer riktig hvert år. Lønnskost ved åpning (15,26 + 2,24 + 10,84 = 28,34 MNOK), pensjon (105 550 kr for lege, 148 838 kr for medisinsk direktør), skifttillegg (6,8 %), vikarbuffer (0,44 mot ca. 0,35 MNOK), lønn før åpning (9,1 + 2,4 = 11,5 MNOK), sensitiviteten for 30 legeminutter (6,9 MNOK), Series A-porten (61,4 / 65,0 %, snitt 63,2 %), P90-forskyvningen (ca. 50 / 54 % i sep.–okt. 2028), forsinkelse av Series A (3,8 og 27,0 MNOK), utstyrsbudsjettet (5,91 MNOK eks. mva, 7,4 inkl. mva) og § 3-3 a («straks» til Helsetilsynet og Ukom) stemmer.
+- **APP-SPEC.md:** Priser, 12 vertsminutter, 45 min og 20 min, tre land innen 2031 og neste bølge fra 2032 (ikke i Base) stemmer. Prisene for Norsk helsenett avviker i form fra COMPLIANCE-SJEKKLISTE E5, men begge gjengir tabellen i notat 02 riktig.
+- **brandplattform.md:** Krino Group AS, Krino Tech AS og Krino Helse AS, Krino Danmark ApS og Krino Suomi Oy, fastlegebrevet som standard med reservasjonsrett, 7 faste klinikker i 3 land og 20 minutter lege stemmer. Dublin nevnes bare i uttaletesten og som mulig neste bølge.
+- **KONSEPTBOK.md:** 567 m², ombyggingsrammen, utstyret (7 383 kNOK), capex 25,1 + 1,2, København 30 MNOK, reinvestering (Oslo nov. 2032 7,4 MNOK, pop-up aug. 2033 5,0 MNOK), 22 legeminutter og rekkefølgen i utrullingen stemmer.
+- **HTML:** Nettsiden har riktige priser (4 490, 3 690 for de 2 000 første til 31.01.2028, 3 790, 8 290, 3 890 / 3 590 / 3 290, 1 290 / 1 490 / 1 690 kr), «unntatt fra mva», fastlegebrev «med mindre du reserverer deg», tidslinjen med Stavanger i 2031 og 70 / 45 / 20 minutter. Appen har fastlegebrevet på som standard med mulighet til å si nei, og 12 vertsminutter i flyten. Plantegningen har 22 legeminutter, 12 vertsminutter og 5,33 kunder i timen. Forbudte ord finnes bare i forbudslister.
 
 ---
 
-## 5. Avvik funnet og rettet
+## 4. Punkter for founder
 
-### 5.1 Tall som var forskjellige mellom dokumentene, og regnefeil
+**Fra skribentene (kontrollert der det var mulig):**
 
-| # | Fil:linje | Før | Etter | Grunnlag |
-|---|---|---|---|---|
-| 1 | finans/README.md:39 | Konsern-EBITDA 2027 −22,0 | −21,9 | Modellen: −21,947. −22,0 kom fra å summere avrundede delsummer (−8,8 + −13,2) |
-| 2 | pitch/PITCH.md:464 (slide 14) | −22,0 | −21,9 | Samme |
-| 3 | pitch/TEASER.md:46 | −22,0 | −21,9 | Samme |
-| 4 | finans/README.md:41 og pitch/PITCH.md:475 | Capex 2031 −27,2 | −27,3 | Modellen: −27,25. Rundes opp på samme måte som 2027 (−25,15 til −25,2) |
-| 5 | pitch/INVESTOR-FAQ.md:200 (spørsmål 9) | 20 legeminutter gir +1,7 MNOK | +1,6 MNOK | Sensitivitet tabell 2: 4,3505 − 2,7378 = 1,61. Det samme tallet står i FORRETNINGSPLAN kap. 14.7 |
-| 6 | pitch/PITCH.md:509 og 527 (slide 15) | Oslo 2 og garantier 5,1, sum 84,7 | 5,0, sum 84,6 | Restposten er 5,046 MNOK. Radene summerer nå til 84,6 |
-| 7 | pitch/TEASER.md:64 | Pop-up, Oslo 2 og garantier 10,1, sum 84,7 | 10,0, sum 84,6 | 5,0 + 5,046 = 10,05 |
-| 8 | FORRETNINGSPLAN.md:13, 1073, 1075, 1077 og 1149 | «Vi ber om 81 MNOK», mens decket sier 75 | «75 MNOK (45 + 30, BESLUTNINGER §9), anbefalt ramme inntil 81 MNOK, modelltall med 81» | BESLUTNINGER avgjør beslutningen. Modellen (runway ≥ 3 mnd.) begrunner rammen. Investoren ser nå samme beløp i alle dokumentene |
-| 9 | drift/TIDSPLAN-2027.md:91 | Seed tranche 2 (30 MNOK) | 30 MNOK, ramme inntil 36 MNOK | Samme som punkt 8 |
-| 10 | pitch/PITCH.md:16 | Åpent punkt om seed | Lagt til at FORRETNINGSPLAN, TEASER, FAQ og TIDSPLAN nå har samme linje | Sporbarhet |
-| 11 | FORRETNINGSPLAN.md:738 | «22,5 FTE i år 1 … totalen er den samme» | 22,5 ved åpning og i jan.–feb. 2028. 31,9 ved utgangen av 2028 (pop-up 4,7 fra aug., Oslo 16,7 fra nov., HK 10,5) | Modellen, Månedlig |
-| 12 | FORRETNINGSPLAN.md:739 | «År 3 … 69,1 FTE i 2029» | 69,1 ved utgangen av 2029 og 121,9 ved utgangen av 2030 (år 3 regnet fra 2028) | BESLUTNINGER §6 definerer år 1 som 2028 |
-| 13 | FORRETNINGSPLAN.md:1211 | RFQ sendes 22.12.2026 | 18.12.2026 | drift/LEVERANDORER.md:11 (fre. 18.12.2026, uke 51) og FORRETNINGSPLAN kap. 16.1 (uke 51) |
+1. **Grunnleggerprisen.** Modellen gir ca. 1 150 målinger i Oslo fra nov. 2027 til jan. 2028. Med kundemiksen for 2027–28 (ca. 69 % privat når Bedrift er 8 %) er ca. 800 av dem private kunder. Tilbudet gjelder «de 2 000 første» med fast sluttdato 31.01.2028 (B §3). Taket på 2 000 nås altså ikke innen sluttdatoen i Base.
+2. **P90-åpning.** Ved åpning i feb. 2028 forskyves Series A-, pop-up- og Vika-portene ca. 3 måneder (Oslo ca. 52 % i sep.–okt. 2028). Standby-fasiliteten på 30 MNOK dekker gapet (sensitivitet 4: 3,8 og 27,0 MNOK).
+3. **Notat 02 §2.3 er feil om varslingsplikten.** Notatet sier 5 virkedager og Statsforvalteren. Loven (spesialisthelsetjenesteloven § 3-3 a) krever varsel **straks** til Helsetilsynet og Ukom. Driftsdokumentene følger loven. Research endres ikke, så notatet bør merkes av founder.
+4. **Ledende sykepleier.** Lønnsbåndet er 790 000 kr, mens modellen budsjetterer 720 000 kr. Merkostnaden er ca. 0,1 MNOK per år (70 000 × 1,07 × 1,28 = 0,096 MNOK).
+5. **Vikarpoolen på stasjonen** bruker ca. 0,35 av bufferen på 0,44 MNOK per år fram til stasjonen får +0,5 FTE i apr. 2029.
+6. **CAC i Series A-porten er ikke definert.** BESLUTNINGER sier ikke om kravet ≤ 800 kr gjelder løpende CAC i 2028 (700 kr i modellen) eller blandet CAC med lanseringsbudsjettet (ca. 980 kr).
+7. **Gavekort ved prissteget.** Vilkåret for gavekort kjøpt før 1.1.2029 og innløst etter prissteget står som åpen plassholder (COMPLIANCE-SJEKKLISTE I4).
+8. **Brreg.** «Krino Group» og «Krino Tech» er ikke søkt opp før stiftelsen (brandplattform §11.3).
+9. **København og Helsinki bryter tilbakebetalingsregelen (a)** (44,8 og 46,9 mnd. mot ≤ 36), men ligger i Base fordi tidsplanen i B §8 har dem med (finans/README, risiko 8).
 
-### 5.2 Påstander uten kilde eller i strid med notatene
+**Fra denne revisjonen:**
 
-| # | Fil:linje | Før | Etter | Grunnlag |
-|---|---|---|---|---|
-| 14 | pitch/TEASER.md:14 | Neko «over 100 000 medlemmer» | 80 858 medlemmer per 30.06.2026 (selskapet oppgir selv over 100 000), med kilde | notat 01 §9: 100 000+ er markedsføringstall |
-| 15 | pitch/PITCH.md:103 og 117 | «Neko har over 100 000 medlemmer» | «Neko oppgir selv …», og det offisielle tallet står i punktlisten | notat 01 §9 |
-| 16 | pitch/PITCH.md:359 (slide 11) | Neko: 8 klinikker og New York | Miami (09.12.2026) er lagt til | notat 10 §1 og notat 12 |
-| 17 | pitch/TEASER.md:49 | «Hovedkontoret bæres først av 3–4 modne klinikker» | I Base bærer klinikkene ikke HK innen 2031. Det trengs over 20 klinikker med 2,7 MNOK hver, eller 6–7 ved 4 990 kr | Modellen. FORRETNINGSPLAN kap. 14.7. INVESTOR-FAQ:329 hadde allerede flagget dette internt |
-| 18 | pitch/PITCH.md:486 (taletekst, slide 14) | «hovedkontoret bæres først når vi har tre til fire modne klinikker» | Erstattet med modelltallene, som i punkt 17 | Samme |
-| 19 | pitch/INVESTOR-FAQ.md:329 | Intern merknad | Lagt til at TEASER og PITCH er justert, og at BESLUTNINGER må oppdateres | Sporbarhet |
-
-### 5.3 Regulatoriske formuleringer
-
-| # | Fil:linje | Før | Etter | Grunnlag |
-|---|---|---|---|---|
-| 20 | nettside/index.html:799, 890, 925 og 1058 | «Helsetjenester er **fritatt** for merverdiavgift» | «**unntatt** fra» | Mval. § 3-2 (notat 02, notat 08). «Fritatt» betyr nullsats med fradragsrett, og det er feil. Unntaket er grunnen til at mva er en kostnad for oss |
-| 21 | nettside/index.html:737, 765, 794, 824, 904, 919, 970, 1015, 1024, 1026, 1049 og 1052, med engelske motstykker på 1218–1533 | Fastlegebrev «bare med ditt samtykke» / «bare hvis du sier ja» | Fastlegebrev som standard. Kunden kan reservere seg (hpl. §§ 26 og 29) | notat 02: epikriseplikt etter hpl. § 26 (fra 1.7.2026), med mindre pasienten motsetter seg det (§ 29). Det samme står i drift/KLINISK-STYRING.md:226 og i appen |
-
-### 5.4 Lanseringsmekanikk på nettsiden
-
-| # | Fil:linje | Før | Etter | Grunnlag |
-|---|---|---|---|---|
-| 22 | nettside/index.html:1092 og 1103 (engelsk: 1573 og 1584) | «400 kr i kreditt til deg og den du inviterer», også før åpning | Prioritet før åpning. 400 kr på neste måling etter åpning, maks 5 per person | drift/LANSERINGSPLAN.md §3.2 og fase 6: «Belønningen er tidligere invitasjon, ikke penger eller rabatt» før åpning |
-| 23 | nettside/index.html:1100, 1581 og 2439 | «Plass i køen» med et tilfeldig tall fra 1 200 til 8 600 | «Invitasjonsbølge (vi viser ingen køplass)» med tallet 1–3 | LANSERINGSPLAN §3.2: «Vi viser ingen køplass … Du får bare beskjed om hvilken bølge du er i» |
-
-JavaScript-koden på nettsiden ble syntakskontrollert med Node etter hver endring (1/1 skript parses).
-
-### 5.5 Kontroller uten funn
-
-- **Oppdiktede navn, kundeuttalelser og kontrakter:** Ingen funnet. Personer står som plassholdere ([navn], [tidspunkt fastsettes]). FORRETNINGSPLAN og FAQ sier at ingen avtaler er inngått, og LOI-er beskrives som mål.
-- **Legestilling 20–60 % på PITCH slide 13:** Ikke et avvik. Notat 06 bruker 20–60 % om målgruppen og 20–100 % om rammen.
-- **Lønn, pensjon og G** i STILLINGSANNONSER og BEMANNING stemmer med BESLUTNINGER §4 og notat 06.
-- **Utstyrsbudsjettet** i LEVERANDORER stemmer med BESLUTNINGER §5.
-- **Kontantbehov til åpning:** 44,6 MNOK i modellen mot 43,6 MNOK i notat 08 §2.6. README viser begge tallene side om side.
+10. **Klasse 35 for varemerket.** B §1 nevner fire klasser (44, 9, 42 og 10). Brandbook og nå brandplattformen sier at klasse 35 vurderes av fullmektigen. Founder bør avgjøre om klasse 35 skal med i søknaden.
+11. **Markedsføring for alle klinikker i 2028.** LANSERINGSPLAN kap. 7 oppgir ca. 6,6 MNOK. Tallet kan ikke kontrolleres fra CSV-eksporten, fordi markedsføring ikke er en egen linje per klinikk. Modellagenten kan legge den inn.
+12. **Måleringen i logofilene.** B §10 og brandplattform §7.3 sier «60 målestreker og én signalstrek». Filene i `brand/assets` har 60 posisjoner: 59 målestreker og signalstreken klokka 12 (assets README). Det har vært slik siden v1.0. Founder bør bekrefte hvilken formulering som gjelder.
+13. **Versjonsmerking.** Brandbook står fortsatt som v1.0 (12.12.2026), selv om innholdet ble oppdatert 13.12.2026. Plantegningen står som «Klinikkonsept · versjon 1.0», mens KONSEPTBOK er v1.1. Teksten ellers stemmer. Versjonsnumrene er ikke endret, fordi det er founders valg.
 
 ---
 
-## 6. Åpne punkter som gründer må avgjøre
+## 5. HTML-filer endret i denne arbeidsflyten
 
-Disse er ikke rettet, fordi de krever en endring i BESLUTNINGER.md eller et valg om produkt eller kapital.
+| Fil | Endret av skribentene | Endret i denne revisjonen | Røyktest |
+|---|---|---|---|
+| `venture/nettside/index.html` | Ja: tidslinjen for 2031, «Trondheim og Dublin» ble «Trondheim og Stavanger» (nb og en) | Ja: 25 ble 22 legeminutter (nb linje 1082 og en linje 1563) | 1280 og 390 px: ingen konsollfeil, ingen overflyt. Siden «karriere» viser ny tekst både på nb og en |
+| `venture/brand/brandbook.html` | Ja: produktraden (Trondheim og Stavanger), «British spelling in all English copy», og Krino Ireland Ltd er fjernet | Ja: «Bygger på» viser nå brandplattform v1.1 og founder-beslutninger v1.2 (linje 642 og 1705) | 1280 og 390 px: ingen konsollfeil, ingen overflyt |
+| `venture/app/index.html` | Nei | Nei | – |
+| `venture/klinikk/plantegning.html` | Nei | Nei | – |
 
-1. **Seed 75 eller 81 MNOK.**
-   - BESLUTNINGER §9 sier 75 (45 + 30).
-   - Modellen og alle tall i dokumentene bruker 81 (T2 = 36), fordi kravet om ≥ 3 måneders runway før Series A ellers brytes. Med 75 er kassen 6,7 MNOK i nov. 2028, som er 1,7 måneder.
-   - Gründer må enten oppdatere §9 til 81 eller godta 1,7 måneders buffer. Velger gründer 75, må modellen bygges på nytt med T2 = 30, og eiertabell, kontantkurve og multipler i alle dokumentene må oppdateres.
-2. **Antall klinikker i BESLUTNINGER.** §0 sier «åtte i fem land», og teksten i §8 sier «8 faste i 4 land». Tabellen i §8 og modellen har 7 faste klinikker og en pop-up-krets.
-3. **Variabel kostnad.** BESLUTNINGER oppgir 1 350 kr, men komponentene summerer til 1 349 kr, som er tallet modellen bruker. Effekten er uvesentlig.
-4. **FTE i BESLUTNINGER §6.** «År 1 (2028) ca. 22,5» og «år 3 ca. 37» gjelder bare én klinikk. Modellen har 31,9 FTE ved utgangen av 2028 og 121,9 ved utgangen av 2030.
-5. **Leasing og gjeld.** BESLUTNINGER har leasing 5,2 MNOK netto og venturelån ca. 90 MNOK. Modellen har leasing 13,2 MNOK og en ramme på 80 MNOK som ikke trekkes. Avviket er dokumentert i FORRETNINGSPLAN kap. 15.1.
-6. **Portene nås ikke i Base.**
-   - pop-up: 40,5 %
-   - Series A: 55 % utnyttelse mot kravet på 65 %, og Oslo-EBITDA −0,88 MNOK
-   - Series B: 1 av 3 klinikker
-
-   Dokumentene sier dette åpent, men portene og planen må enten justeres mot hverandre eller begrunnes.
-7. **Tilbakebetaling.** Modellen gir 110 måneder for Oslo, mot målet i BESLUTNINGER §8 om ≤ 36 måneder.
-8. **«HK bæres av 3–4 modne klinikker»** (BESLUTNINGER, risikotabellen) stemmer ikke med modellen. Pitch-dokumentene er rettet, men BESLUTNINGER må oppdateres.
-9. **Fastlegebrev.** BESLUTNINGER §2 sier «med samtykke», mens loven (hpl. §§ 26 og 29, notat 02) sier at brevet sendes som standard og at kunden kan reservere seg. Nettsiden er rettet etter loven. BESLUTNINGER §2 og formuleringene i app/APP-SPEC.md:34 og drift/KLINISK-STYRING.md:216 («med samtykke») bør presiseres. Juridisk grunnlag for deling i personvernerklæringen bør kontrolleres av personvernombud og jurist.
-10. **Frist etter pasientjournalloven § 3-3 a.** KLINISK-STYRING bruker «straks», mens notat 02 bruker «5 virkedager». Dette er flagget i KLINISK-STYRING og må avklares av jurist.
-11. **Ansettelsesdatoer.** BEMANNING har kundeservice i sep. 2027, utviklere 2 i feb. og 3 i mars, og designer i mars. Modellen har kundeservice i jul. 2027, 3 utviklere i feb. og designer i feb. Modellen er altså litt mer konservativ på kostnad. Gründer bør velge én plan.
-12. **Appdemoen** viser medlemspris 3 790 kr i 2030, mens modellen indeksholder prisene med +3 % fra 2029. Demoen er illustrativ, men bør merkes eller indeksreguleres.
-13. **Selskapsnavn.** Brandplattformen sier Krino Holding AS, mens BESLUTNINGER §1 sier Krino Group AS. Dette er også flagget i PITCH.
-14. **Pop-up Stavanger** går inn i jan. 2029, selv om planen sier «2028 H2». Det bør presiseres i BESLUTNINGER §8 eller i modellen.
-15. **Nettsidens ventelistekort** er en prototype med et eksempeltall. Selve bølgelogikken (depositum, verving, påmeldingsrekkefølge) er ikke implementert.
+Bare tekst er endret i HTML-filene. Markup, stil og skript er uendret (kontrollert med diff mot kopien fra før rettelsen).

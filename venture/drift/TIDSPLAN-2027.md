@@ -1,6 +1,6 @@
 # Tidsplan 2027 – fra stiftelse til åpning 1.11.2027
 
-*Versjon 1.0, 12.12.2026. Eier: founder & CEO. Klinikksjef eier byggeprosjektet fra juni 2027. Grunnlag: BESLUTNINGER §§ 5–7 og 9, notat 04 §§ 7 og 10, notat 09 §§ 2.5 og 3.2–3.4, og notat 05 §8.*
+*Versjon 1.1, 13.12.2026 (oppdatert til BESLUTNINGER v1.2 og finansmodell v1.2). Eier: founder & CEO. Klinikksjef eier byggeprosjektet fra juni 2027. Grunnlag: BESLUTNINGER §§ 5–7 og 9, notat 04 §§ 7 og 10, notat 09 §§ 2.5 og 3.2–3.4, og notat 05 §8.*
 
 **Datoer:** P50 = åpning **1.11.2027** og P90 = **februar 2028** (BESLUTNINGER §7). Kapitalen er dimensjonert for P90. Simuleringen i notat 09 §3.4 ga P50 24.10.2027 og P90 1.12.2027 for det raske løpet (godkjent legekontor i bygget), og P50 21.12.2027 og P90 25.02.2028 for det tregere løpet. Oscars gate 20 er valgt fordi bygget har godkjent bruk som legekontor (BESLUTNINGER §5). Det gjør det raske løpet mulig.
 
@@ -22,7 +22,7 @@
 | 8 | Avklaringsbrev til Helsedirektoratet om laboratorium ◆, svar | | ◆ | ▓ | ▓ | ▓ | | | | | | | | CEO | notat 08 §3.5 |
 | 9 | Due diligence og forhandling: Oscars gate 20 | █ | █ | █ | | | | | | | | | | CEO | notat 09 §3.2 |
 | 10 | **Leieavtale signert 15.02** ◆ | | | ◆ | | | | | | | | | | CEO | BESLUTNINGER §5 |
-| 11 | **Seed tranche 1: 45 MNOK** ◆ | | | ◆ | | | | | | | | | | CEO | BESLUTNINGER §9 |
+| 11 | **Seed tranche 1: 45 MNOK** ◆ og standby-fasilitet ≥ 30 MNOK avtalt ◆ | | | ◆ | | | | | | | | | | CEO | BESLUTNINGER §9 |
 | 12 | BFU om mva og om skatt for B2B sendt ◆, svar (ca. 3 mnd.) | | | ◆ | ▓ | ▓ | ▓ | | | | | | | CEO | notat 08 §4.5 |
 | 13 | Minikonkurranse mellom 3 arkitektkontorer (40 000 kr per skisse) | | | █ | █ | | | | | | | | | CEO | BESLUTNINGER §5 |
 | 14 | Konsept, forprosjekt og konseptbok | | | | █ | █ | | | | | | | | Arkitekt | notat 04 §10 |
@@ -31,14 +31,14 @@
 | 17 | PBE-behandling (2,5–5,5 uker i faktiske saker) | | | | | █ | █ | | | | | | | PBE | notat 09 §3.2 |
 | 18 | Detaljprosjekt og totalentreprise (NS 8407 med målpris) | | | | | ▓ | ▓ | | | | | | | CEO, arkitekt | BESLUTNINGER §5 |
 | 19 | Bestilling av utstyr og lyddører ved søknad ◆, levering (8–16 uker) | | | | | ◆ | ▓ | ▓ | ▓ | ▓ | | | | Klinikksjef, CTO | notat 04 §10, notat 09 §3.3 |
-| 20 | **Seed tranche 2: 30 MNOK** ◆ (port, kap. 3) | | | | | | ◆ | | | | | | | CEO | BESLUTNINGER §7 |
+| 20 | **Seed tranche 2: 36 MNOK** ◆ (port, kap. 3) | | | | | | ◆ | | | | | | | CEO | BESLUTNINGER §7 |
 | 21 | Bygging, med betalt sommerarbeid i fellesferien (uke 28–30) | | | | | | █ | █ | █ | █ | | | | Totalentreprenør | BESLUTNINGER §7, notat 04 §10 |
 | 22 | Betalingsvilje-studie ▓, depositum-test ▓, **prisport 1.6** ◆ | | | ▓ | ▓ | ▓ | ▓ | ◆ | | | | | | Markedssjef | BESLUTNINGER §3 |
 | 23 | App, dashboard og integrasjoner | | ▓ | ▓ | ▓ | ▓ | ▓ | ▓ | ▓ | ▓ | ▓ | ▓ | | CTO | BESLUTNINGER §7 |
 | 24 | Valg av EPJ ◆, søknad til NHN ◆, HelseID og BankID | | | | ◆ | | | ◆ | ▓ | ▓ | ▓ | | | CTO | notat 09 §3.3 |
 | 25 | DPIA og Normen ▓, pen-test ◆ | | | ▓ | ▓ | ▓ | ▓ | ▓ | ▓ | ▓ | ◆ | | | CTO | notat 02 §3 |
 | 26 | Avtale med Fürst ◆, Noklus | | | | | ◆ | ▓ | ▓ | ▓ | ▓ | | | | Medisinsk direktør | notat 02 §3 |
-| 27 | Rekruttering av HK (CTO, utviklere, designer og markedssjef) | ▓ | ▓ | ▓ | ▓ | | | | | | | | | CEO | `BEMANNING.md` §10 |
+| 27 | Rekruttering av HK (CTO fra jan., utviklere og designer fra feb., markedssjef fra mars, kundeservice fra juli) | ▓ | ▓ | ▓ | ▓ | | | | | | | | | CEO | `BEMANNING.md` §10 |
 | 28 | Rekruttering av klinikere (≥ 4 leger signert innen mai ◆) | | | | | ▓ | ◆ | ▓ | ▓ | | | | | Medisinsk direktør, klinikksjef | notat 09 §2.5 |
 | 29 | Medisinsk faglig råd ◆. Protokoll og terskler signert 1.8 ◆ | | | | | | ◆ | ▓ | ▓ | ◆ | | | | Medisinsk direktør | `KLINISK-STYRING.md` |
 | 30 | Installasjon og innregulering av utstyr | | | | | | | | | █ | █ | | | Klinikksjef | notat 04 §10 |
@@ -62,12 +62,12 @@ Ukenumrene er ISO-uker. Varighetene følger notat 04 §10, med leieavtalen som u
 | 50–53 (2026) | 7.12–3.1 | Due diligence på Oscars gate 20: saksinnsyn, påbyggsaken 202518426, tekniske data og LOI | Stiftelse av Group og Tech. Bro. RFQ sendes (uke 51). Signering av medisinsk direktør | ◆ Selskaper stiftet. ◆ Medisinsk direktør signert |
 | 1–4 | 4.1–31.1 | Forhandling om leie: TI ≥ 2 000 kr/m², 5 mnd. leiefritt, forbehold om tiltak | Stiftelse av Helse AS. Varemerke. Hdir-brev. Anbud på EPJ. Venteliste 15.1 (uke 2). SkatteFUNN | ◆ **Tilbud fra leverandører innen 31.1** (uke 4) |
 | 5–6 | 1.2–14.2 | Arkitekter inviteres (med forbehold om leie). Kontrakten ferdigforhandles | Evaluering av tilbud. Forberedelse til seed T1 | – |
-| **7** | **15.2–21.2** | **Leieavtale signert 15.02** | BFU sendes. Depositum-test starter | ◆ **Leie.** ◆ **Seed T1** (feb.) |
+| **7** | **15.2–21.2** | **Leieavtale signert 15.02** | BFU sendes. Depositum-test starter | ◆ **Leie.** ◆ **Seed T1** (feb.) og standby ≥ 30 MNOK avtalt |
 | 7–10 | 15.2–14.3 | Minikonkurranse: 3 skisser | Demoer av utstyr. Venteliste: 4 000 innen 12.3 (8 uker) | ◆ Vinner valgt (uke 10) |
 | 11–14 | 15.3–11.4 | Konsept og forprosjekt. Konseptboka. RIBr, RIV, RIE og RIAku | Forhåndskonferanse PBE (uke 11–12). Betalingsvilje-studie. Valg av EPJ | – |
 | **15** | **12.4–18.4** | **Byggesøknad og søknad til Arbeidstilsynet (aml. § 18-9)** | Bestilling av utstyr og lyddører (8–14 uker) | ◆ Søknad |
 | 15–19 | 12.4–16.5 | PBE-behandling. Forbildet er Oscars gate 20, 2. etasje: 4,4 uker (notat 09 §3.2) | Detaljprosjekt og tilbud på totalentreprise. Rekruttering av leger | – |
-| 19–20 | 10.5–23.5 | Tillatelse ◆. Kontrakt etter NS 8407 med målpris innenfor styringsrammen på 13,9 MNOK eks. mva | ≥ 10 000 på ventelisten. ≥ 4 leger signert | ◆ **Seed T2** (port, kap. 3) |
+| 19–20 | 10.5–23.5 | Tillatelse ◆. Kontrakt etter NS 8407 med målpris innenfor styringsrammen på 13,9 MNOK eks. mva | ≥ 10 000 på ventelisten. ≥ 4 leger signert | ◆ **Seed T2, 36 MNOK** (port, kap. 3) |
 | 21–27 | 24.5–11.7 | Bygging: riving, tekniske anlegg og vegger | **Prisport 1.6** (uke 22). Rekruttering av sykepleiere, bioingeniører og verter | ◆ Prisport. ◆ **Sjekkpunkt for kliniske ansettelser (uke 26)** |
 | 28–30 | 12.7–1.8 | Bygging i fellesferien (betalt sommerarbeid) | Utstyr leveres | ◆ Protokoll signert 1.8 |
 | 31–34 | 2.8–29.8 | Bygging: overflater, lyd og lys | Ledende sykepleier starter (aug.). NHN og HelseID | – |
@@ -86,9 +86,9 @@ Ukenumrene er ISO-uker. Varighetene følger notat 04 §10, med leieavtalen som u
 
 | Port | Når | Kriterier (alle må være oppfylt) | Hvis ikke | Kilde |
 |---|---|---|---|---|
-| **Seed tranche 1 (45 MNOK)** | Feb.–mar. 2027 | Leieavtale signert i bygg med godkjent legekontor. Medisinsk direktør signert. ≥ 5 000 på ventelisten. 3 LOI med bedrifter. Leverandørtilbud innenfor budsjett (utstyr for 4 suiter 7,4 MNOK inkl. mva) | Broen (10 MNOK) og kostnadsstopp: ingen nye HK-ansettelser og ingen bestilling av utstyr | notat 09 §2.5, BESLUTNINGER §§ 5 og 9 |
-| **Prisport** | **1.6.2027** | Betalingsvilje-studie (n ≈ 1 000) og depositum-test er ferdige. 4 490 kr beholdes hvis konverteringen er minst 80 % av konverteringen ved 3 990 kr | Tilbake til 3 990 kr og strammere drift. Finansmodellen oppdateres innen 15.6 | BESLUTNINGER §3 |
-| **Seed tranche 2 (30 MNOK, ramme inntil 36 MNOK, se FORRETNINGSPLAN kap. 15.2)** | Mai 2027 | Tillatelse fra PBE. ≥ 10 000 på ventelisten. ≥ 4 leger signert. Utstyr bestilt innenfor ± 10 % av budsjett | Byggestart utsettes. Hver måned med forsinkelse koster ca. 1,75 MNOK når den er kjent tidlig | BESLUTNINGER §7, notat 09 §§ 2.5 og 3.4 |
+| **Seed tranche 1 (45 MNOK)** | Feb.–mar. 2027 | Leieavtale signert i bygg med godkjent legekontor. Medisinsk direktør signert. ≥ 5 000 på ventelisten. 3 LOI med bedrifter. Leverandørtilbud innenfor budsjett (utstyr for 4 suiter 7,4 MNOK inkl. mva). Standby-fasilitet på ≥ 30 MNOK avtales sammen med seed (BESLUTNINGER §9) | Broen (10 MNOK) og kostnadsstopp: ingen nye HK-ansettelser og ingen bestilling av utstyr | notat 09 §2.5, BESLUTNINGER §§ 5 og 9 |
+| **Prisport** | **1.6.2027** | Betalingsvilje-studie (n ≈ 1 000) og depositum-test med tre armer (3 990 / 4 490 / 4 990 kr) er ferdige. 4 490 kr beholdes hvis konverteringen er minst 80 % av konverteringen ved 3 990 kr. Resultatet for 4 990-armen lagres. Det er en del av porten for prissteget 1.1.2029, som måles i nov. 2028: 4 990-armen ≥ 85 % av 4 490-armen, Oslo ≥ 60 % i okt.–nov. 2028 og NPS ≥ 70 | Tilbake til 3 990 kr og strammere drift. Finansmodellen oppdateres innen 15.6 | BESLUTNINGER §3 |
+| **Seed tranche 2 (36 MNOK)** | Mai 2027 | Utløses av tillatelse fra PBE og ≥ 10 000 på ventelisten (BESLUTNINGER §7). Styringsmål i tillegg (notat 09 §2.5): ≥ 4 leger signert og utstyr bestilt innenfor ± 10 % av budsjett. T2 er hevet fra 30 til 36 MNOK, slik at kassen før Series A aldri er under 3 måneders brenning (BESLUTNINGER §9) | Byggestart utsettes. Hver måned med forsinkelse koster ca. 1,75 MNOK når den er kjent tidlig | BESLUTNINGER §7, notat 09 §§ 2.5 og 3.4 |
 | **Byggestart** | Uke 20–21 | NS 8407-kontrakt med målpris innenfor styringsrammen (13,9 MNOK eks. mva, 16,5 MNOK inkl. mva netto etter TI) | Prosjektet forenkles før signering. Rammen økes ikke uten styrevedtak | BESLUTNINGER §5 |
 | **Kliniske ansettelser** | Uke 26 | Bygging i rute (≤ 2 uker etter plan). Utstyr bekreftet levert innen uke 33 | Startdatoen i kliniske kontrakter skyves. Kontraktene signeres med *betinget startdato*. Forsinkelse kjent sent koster ca. 3,0 MNOK per måned | notat 09 §3.4 |
 | **Kundepilot** | Uke 39 | Midlertidig brukstillatelse. NPE meldt. DPIA og pen-test ferdige. Kritiske funn i ekstern revisjon lukket. Opplæring dokumentert (håndteringsforskriften § 8) | Pilot på ansatte forlenges. Ingen kunder før porten er passert | `KLINISK-STYRING.md` §§ 7 og 14 |
@@ -114,12 +114,22 @@ P90-kolonnen er regnet **bakover fra P90-åpningen 25.02.2028** (notat 09 §3.4)
 | Kundepilot | Uke 40–43 | Uke 2–6 i 2028 | Midlertidig brukstillatelse og revisjon |
 | **Åpning** | **1.11.2027** | **25.02.2028** | Summen av risikoene over |
 
-**Hva forsinkelse koster:** ca. 1,75 MNOK per måned når den er kjent tidlig og ca. 3,0 MNOK når den er kjent sent (notat 09 §3.4). Fra P50 til P90 er det ca. 4 måneder, som gir ca. 7–12 MNOK. Det dekkes av kapitalen, som er dimensjonert for P90 (BESLUTNINGER §7).
+**Hva forsinkelse koster:** ca. 1,75 MNOK per måned når den er kjent tidlig og ca. 3,0 MNOK når den er kjent sent (notat 09 §3.4). Fra P50 til P90 er det ca. 4 måneder, som gir ca. 7–12 MNOK. Det dekkes av kapitalen, som er dimensjonert for P90 (BESLUTNINGER §7). I finansmodellen er kontantbehovet 44,6 MNOK til åpning og 54,7 MNOK til P90 (Base).
 
 **Følger hvis åpningen blir senere enn 1.12.2027:**
 - **Grunnleggerprisen** har fast sluttdato 31.01.2028 (BESLUTNINGER §3). Den kan ikke flyttes uten at tilbudet blir villedende (markedsføringsloven § 7). **Sluttdatoen kommuniseres derfor først når midlertidig brukstillatelse er sannsynlig (uke 35).** Skjer forsinkelsen før det, vedtar styret en ny sluttdato før tilbudet lanseres.
 - **Julegavekort** til full pris og gyldige i 3 år kan selges uansett. Kjøperen får vite den planlagte åpningsdatoen.
-- **Series A (des. 2028)** krever 9–12 måneder med data fra Oslo (BESLUTNINGER §9). Med P90 får vi ca. 10 måneder.
+- **Series A** har term sheet i okt. 2028 og lukking i des. 2028. Porten måles i oktober 2028 (BESLUTNINGER §9):
+  - Oslo ≥ 60 % utnyttelse i sep.–okt.
+  - Klinikk-EBITDA ≥ −0,1 MNOK per måned i sep.–okt.
+  - NPS ≥ 70
+  - ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time
+  - CAC ≤ 800 kr
+  - ≥ 10 B2B-avtaler
+
+  Med åpning 1.11.2027 er Oslo på 61,4 % og 65,0 % i september og oktober 2028, med snitt 63,2 % (finansmodellen). Ved P90-åpning i februar 2028 er september–oktober bare driftsmåned 8–9, med ca. 50 % og 54 % (snitt ca. 52 %). Da nås ikke porten på datoen. Med samme opptrapping nås den i driftsmåned 11–12, altså ca. 3 måneder senere. Pop-up-porten (juni 2028) og Vika-porten (aug. 2028) flyttes på samme måte. Datoene flyttes, ikke tersklene (BESLUTNINGER §8).
+
+  Tre måneders forsinkelse av Series A gir et kassegap på 3,8 MNOK, og seks måneder gir 27,0 MNOK. Standby-fasiliteten på 30 MNOK, som avtales sammen med seed, dekker begge (finansmodellen, sensitivitet 4).
 
 ---
 

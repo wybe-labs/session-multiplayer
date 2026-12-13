@@ -1,6 +1,6 @@
 # Klinisk styring – Krino Helse AS
 
-*Versjon 1.0, 12.12.2026. Eier: medisinsk direktør. Ansvarlig for at systemet finnes og virker: daglig leder i Krino Helse AS og styret (forskrift om ledelse og kvalitetsforbedring § 3). Grunnlag: BESLUTNINGER §§ 2, 10 og 11, notat 02 §§ 2.3–2.4, 2.8–2.9 og 3–4, og Helsetilsynets vedtak i Austad-saken 24.09.2026 (notat 02 §2.4), som er kravspesifikasjonen vår (BESLUTNINGER §2).*
+*Versjon 1.1, 13.12.2026 (oppdatert til BESLUTNINGER v1.2: Fastlegebrev som standard med reservasjonsrett, 22 legeminutter og varslingsplikt etter spesialisthelsetjenesteloven § 3-3 a). Eier: medisinsk direktør. Ansvarlig for at systemet finnes og virker: daglig leder i Krino Helse AS og styret (forskrift om ledelse og kvalitetsforbedring § 3). Grunnlag: BESLUTNINGER §§ 2, 10 og 11, notat 02 §§ 2.3–2.4, 2.8–2.9 og 3–4, og Helsetilsynets vedtak i Austad-saken 24.09.2026 (notat 02 §2.4), som er kravspesifikasjonen vår (BESLUTNINGER §2).*
 
 ---
 
@@ -10,8 +10,8 @@ Helsetilsynet fant fem brudd hos Austad (notat 02 §2.4). Før åpning skal vi k
 
 | Regel og funn hos Austad | Vår kontroll | Dokumentasjon vi kan legge fram | Eier |
 |---|---|---|---|
-| **Shtjl. § 2-2, forsvarlige tjenester.** Tjenesten fungerte som generell screening | Aldersgrense 30 år. Modulene styres av anamnese, med skriftlig indikasjon per test. Ingen ultralyd, stråling, genetikk eller tumormarkører (`MALEPROTOKOLL.md` §1) | Signert protokoll. Indikasjonstekster. Journalutdrag som viser indikasjon per kunde | Medisinsk direktør |
-| **Hpl. §§ 4 og 16, faglig forsvarlighet og organisering** | Medisinsk direktør med skriftlig delegert faglig ansvar. Dobbel linje (drift og fag). 25 legeminutter per kunde. Minimumsbemanning i booking | Delegeringsvedtak. Organisasjonskart. Vaktplan og bemanningsregler (`BEMANNING.md`). HPR-logg | Styret, CEO |
+| **Spesialisthelsetjenesteloven § 2-2, forsvarlige tjenester.** Tjenesten fungerte som generell screening | Aldersgrense 30 år. Modulene styres av anamnese, med skriftlig indikasjon per test. Ingen ultralyd, stråling, genetikk eller tumormarkører (`MALEPROTOKOLL.md` §1) | Signert protokoll. Indikasjonstekster. Journalutdrag som viser indikasjon per kunde | Medisinsk direktør |
+| **Hpl. §§ 4 og 16, faglig forsvarlighet og organisering** | Medisinsk direktør med skriftlig delegert faglig ansvar. Dobbel linje (drift og fag). 22 legeminutter per kunde (20 samtale + 2 forberedelse og godkjenning av den ferdigstrukturerte signalrapporten, BESLUTNINGER §4). Minimumsbemanning i booking | Delegeringsvedtak. Organisasjonskart. Vaktplan og bemanningsregler (`BEMANNING.md`). HPR-logg | Styret, CEO |
 | **Hpl. § 6, unødvendig ressursbruk**, også for «andre», det vil si det offentlige | Bare tester med handlingskonsekvens. Vi følger opp egne funn i 12 måneder. Fastlegebrev med konkret spørsmål eller «ingen tiltak». Indikatoren fastlegebelastning per 1 000 publiseres | Terskelregister med kilder. Fastlegebrevmal. Indikatorrapport | Medisinsk direktør |
 | **Hpl. § 10, utilstrekkelig og ubalansert informasjon** | Obligatorisk «Før du kjøper» med ulemper, tilfeldige funn og falske positive. Kunden bekrefter før betaling | Tekst med versjon og godkjenning. Logg over bekreftelser per kunde | Medisinsk direktør, CTO |
 | **Hpl. § 13, misvisende markedsføring** | Godkjenningsprosess der medisinsk direktør signerer all ekstern tekst. Liste over forbudte påstander (kap. 9) | Godkjenningslogg med versjon, dato og signatur. Arkiv over publisert materiell | Markedssjef, medisinsk direktør |
@@ -65,7 +65,7 @@ Helsetilsynet fant fem brudd hos Austad (notat 02 §2.4). Før åpning skal vi k
 
 | Hendelse | Meldes til | Frist | Ansvar | Kilde |
 |---|---|---|---|---|
-| Dødsfall eller svært alvorlig skade på pasient (uventet) | Ukom og Helsetilsynet | **Straks.** Notat 02 §2.3 oppgir 5 virkedager. Det verifiseres, og vi bruker *samme dag* som intern frist | Medisinsk direktør | Shtjl. § 3-3 a |
+| Dødsfall eller svært alvorlig skade på pasient (uventet) | Ukom og Helsetilsynet | **Straks** (lovens krav). Det gjelder når utfallet er uventet ut fra påregnelig risiko, og varselet går til både Helsetilsynet og Ukom. Intern frist: *samme dag* som hendelsen er kjent. Merk: notat 02 §2.3 oppgir feilaktig 5 virkedager og Statsforvalteren. Lovteksten gjelder | Medisinsk direktør | Spesialisthelsetjenesteloven § 3-3 a |
 | Hendelse med medisinsk utstyr som førte til eller kunne ført til død eller alvorlig helseforringelse | DMP. Utstyret tas vare på | Uten unødig opphold | Klinikksjef og medisinsk direktør | Håndteringsforskriften § 16 |
 | Brudd på personopplysningssikkerheten | Datatilsynet, og den registrerte ved høy risiko | 72 timer | Personvernombud og CTO | Personvernforordningen art. 33–34 |
 | Pasientskade | Pasienten informeres om NPE. Krino bistår | Løpende | Lege | Hpl. § 10, pasientskadeloven |
@@ -101,6 +101,8 @@ Vi publiserer indikatorene hvert år på krino.no. Første rapport kommer etter 
 - panelsvar godkjent innen 48 t
 - avvik per 1 000 målinger
 - andel Fastlegebrev sendt samme dag
+- andel kunder som har reservert seg mot Fastlegebrevet (hpl. § 29). En høy eller økende andel gjennomgås av medisinsk direktør
+- legetid per kunde (mål P50 ≤ 22 min) og vertstid per kunde (mål P50 ≤ 12 min)
 - andel prøvefeil (Fürst)
 - resultater fra Noklus
 
@@ -138,7 +140,7 @@ BESLUTNINGER §11 krever ekstern faglig revisjon før åpning.
 | **Tidspunkt** | Uke 37–39 i 2027, etter at protokollen er signert (1.8.2027) og før kundepiloten (oktober) |
 | **Port** | **Kundepiloten starter ikke før kritiske funn er lukket.** Andre funn får tiltaksplan med frist før åpning 1.11.2027 |
 | **Oppfølging** | Ny revisjon etter 6 måneder i drift (mai 2028), med fokus på PPV, oppfølging av funn og journal |
-| **Budsjett** | Inngår i compliance-etableringen (1,2 MNOK eks. mva, notat 08 §2.1). Spesifiseres i `COMPLIANCE-SJEKKLISTE.md` |
+| **Budsjett** | Inngår i compliance-etableringen (1,2 MNOK eks. mva, 1,5 MNOK inkl. mva i finansmodellen, notat 08 §2.1). Spesifiseres i `COMPLIANCE-SJEKKLISTE.md` |
 
 ---
 
@@ -213,17 +215,17 @@ Innholdet godkjennes av medisinsk direktør og medisinsk faglig råd.
 3. **Hva forskningen sier:** generelle helsekontroller av friske har ikke vist effekt på sykelighet eller dødelighet (Cochrane 2019, 251 891 deltakere, notat 02 §2.9). Vi lover ikke at du lever lenger (brandplattform §6).
 4. **Ulemper:** falske positive, tilfeldige funn og falsk trygghet. Når vi har egne tall, viser vi andelen henviste og PPV fra indikatorrapporten. Før det viser vi Neko-tall med kilde.
 5. **Hvis vi finner noe:** hva som er inkludert i 12 måneder, hva som går til fastlegen eller spesialist, og hva det koster hvis du velger en privat vei (1 490 / 1 690 kr hos hudlege).
-6. **Data:** lagres i Norge eller EØS. Fastlegebrev sendes med samtykke, og du kan reservere deg. Forskning skjer bare med eget samtykke.
+6. **Data:** lagres i Norge eller EØS. Fastlegebrevet sendes til fastlegen din som standard (epikrise, hpl. § 26), og du kan reservere deg (hpl. § 29). Forskning skjer bare med eget samtykke.
 7. **Angrerett:** 14 dager. Er timen innen 14 dager, ber vi om uttrykkelig samtykke (angrerettloven §§ 21 og 22 c).
 
 Kunden krysser av for at siden er lest. Avkrysningen logges med versjonen av teksten.
 
-### 10.2 Samtykker vi henter
+### 10.2 Samtykker og reservasjoner
 
-| Samtykke | Når | Kan trekkes | Merknad |
+| Samtykke eller reservasjon | Når | Kan trekkes | Merknad |
 |---|---|---|---|
-| Helsehjelp (målingene) | Booking, bekreftes ved ankomst | Ja, når som helst. Kunden kan avstå fra enkeltmoduler | Pbrl. § 4-1 |
-| Fastlegebrev via Norsk helsenett | Booking, bekreftes i Signalrommet | Reservasjon etter hpl. § 29 | Standard er at brev sendes |
+| Helsehjelp (målingene) | Booking, bekreftes ved digital innsjekk med BankID | Ja, når som helst. Kunden kan avstå fra enkeltmoduler | Pbrl. § 4-1 |
+| Fastlegebrev via Norsk helsenett. Dette er ikke et samtykke: brevet er epikrise og sendes som standard | Informasjon ved booking og digital innsjekk. Legen gjentar det i Signalrommet | Kunden kan reservere seg fram til brevet sendes (hpl. § 29). Reservasjonen registreres i journalen | Standard er at brev sendes (hpl. § 26, BESLUTNINGER §2) |
 | PSA | I samtalen, etter informasjon | Ja | Dokumenteres i journalen |
 | Forskning på anonymiserte eller pseudonymiserte data | Eget samtykke i appen | Ja | Aldri en betingelse for tjenesten |
 | Markedsføring på e-post og SMS | Eget samtykke | Ja | Markedsføringsloven § 15 |

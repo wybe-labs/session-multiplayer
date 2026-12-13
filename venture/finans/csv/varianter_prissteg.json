@@ -104,28 +104,28 @@
     "scans": 41222.9155,
     "revenue_mnok": 186.144007948056,
     "clinic_ebitda_mnok": -24.0991239281691,
-    "hq_mnok": -47.2514780847528,
+    "hq_mnok": -46.3851585194611,
     "rnd_mnok": -3,
-    "hq_and_rnd_mnok": -50.2514780847528,
-    "group_ebitda_mnok": -74.3506020129218,
+    "hq_and_rnd_mnok": -49.3851585194611,
+    "group_ebitda_mnok": -73.4842824476302,
     "capex_mnok": -57.126,
-    "equity_raised_mnok": 320,
-    "cash_eoy_mnok": 379.672122171071,
-    "fte_eoy": 118.136856666667,
+    "equity_raised_mnok": 215,
+    "cash_eoy_mnok": 275.272612867872,
+    "fte_eoy": 117.136856666667,
     "fte_kl_eoy": 93.3368566666667,
-    "fte_hk_eoy": 24.8,
+    "fte_hk_eoy": 23.8,
     "util": 0.610443615406851,
     "rps": 4515.54689158402,
     "repsh": 0.22934596171394,
-    "cf_pre": -133.775564200422,
-    "net": -83.6532691117891,
+    "cf_pre": -131.94682401013,
+    "net": -84.0151990399884,
     "kmargin": -0.129464945951384,
     "vd": 0,
     "sb": 0,
     "cashmin": 145.505839991286,
     "lease": 2.74962676748514,
     "cf_in": -0.5,
-    "fin": 5.64754718684698,
+    "fin": 4.4192976933561,
     "tax": 0,
     "da": -15.3502142857143
    },
@@ -134,96 +134,96 @@
     "clinics_open_eoy": 7,
     "popup_months": 6,
     "scans": 70418.7355,
-    "revenue_mnok": 321.664815425394,
-    "clinic_ebitda_mnok": -14.350521723697,
-    "hq_mnok": -55.3916765300024,
+    "revenue_mnok": 322.130269761322,
+    "clinic_ebitda_mnok": -10.4143775488134,
+    "hq_mnok": -53.2413018447279,
     "rnd_mnok": -3,
-    "hq_and_rnd_mnok": -58.3916765300024,
-    "group_ebitda_mnok": -72.7421982536994,
-    "capex_mnok": -27.25,
+    "hq_and_rnd_mnok": -56.2413018447279,
+    "group_ebitda_mnok": -66.6556793935414,
+    "capex_mnok": -24.25,
     "equity_raised_mnok": 0,
-    "cash_eoy_mnok": 285.441352340429,
-    "fte_eoy": 142.699993333333,
+    "cash_eoy_mnok": 187.90978335386,
+    "fte_eoy": 141.699993333333,
     "fte_kl_eoy": 116.199993333333,
-    "fte_hk_eoy": 26.5,
+    "fte_hk_eoy": 25.5,
     "util": 0.653299019829772,
-    "rps": 4567.88684348634,
+    "rps": 4574.49665169466,
     "repsh": 0.30249501703989,
-    "cf_pre": -99.5921982536994,
-    "net": -90.8225797370935,
-    "kmargin": -0.0446132776589778,
+    "cf_pre": -90.5056793935414,
+    "net": -86.554661256614,
+    "kmargin": -0.0323297079673073,
     "vd": 0,
     "sb": 0,
-    "cashmin": 285.441352340429,
-    "lease": 0.287678954070834,
+    "cashmin": 187.90978335386,
+    "lease": 0.0877007902217403,
     "cf_in": -0.666666666666667,
-    "fin": 5.74041613565347,
+    "fin": 3.721815755975,
     "tax": 0,
-    "da": -24.2207976190476
+    "da": -24.0207976190476
    },
    {
     "year": 2032,
     "clinics_open_eoy": 7,
     "popup_months": 6,
     "scans": 91021.4855,
-    "revenue_mnok": 423.824551113209,
-    "clinic_ebitda_mnok": 18.3080363743242,
-    "hq_mnok": -59.3208784427158,
+    "revenue_mnok": 425.936863360076,
+    "clinic_ebitda_mnok": 23.6137168972929,
+    "hq_mnok": -57.1197829236447,
     "rnd_mnok": -3,
-    "hq_and_rnd_mnok": -62.3208784427158,
-    "group_ebitda_mnok": -44.0128420683917,
-    "capex_mnok": 0,
+    "hq_and_rnd_mnok": -60.1197829236447,
+    "group_ebitda_mnok": -36.5060660263518,
+    "capex_mnok": -7.4,
     "equity_raised_mnok": 0,
-    "cash_eoy_mnok": 243.208877694625,
-    "fte_eoy": 152.47515,
+    "cash_eoy_mnok": 145.666612562343,
+    "fte_eoy": 151.47515,
     "fte_kl_eoy": 125.97515,
-    "fte_hk_eoy": 26.5,
+    "fte_hk_eoy": 25.5,
     "util": 0.767948935688406,
-    "rps": 4656.31327356451,
+    "rps": 4679.52001684346,
     "repsh": 0.423920659735333,
-    "cf_pre": -43.6128420683917,
-    "net": -65.2447508023972,
-    "kmargin": 0.0431972058396255,
+    "cf_pre": -43.5060660263518,
+    "net": -59.4118890195926,
+    "kmargin": 0.0554394769004309,
     "vd": 0,
     "sb": 0,
-    "cashmin": 243.208877694625,
-    "lease": -2.56239051007388,
+    "cashmin": 145.666612562343,
+    "lease": -0.772615105257861,
     "cf_in": -0.666666666666667,
-    "fin": 4.60942459932779,
+    "fin": 2.70217700675915,
     "tax": 0,
-    "da": -26.2413333333333
+    "da": -26.008
    },
    {
     "year": 2033,
     "clinics_open_eoy": 7,
     "popup_months": 6,
     "scans": 97487.4855,
-    "revenue_mnok": 461.889955871373,
-    "clinic_ebitda_mnok": 29.9352093541364,
-    "hq_mnok": -62.0414641844975,
+    "revenue_mnok": 464.845813930599,
+    "clinic_ebitda_mnok": 36.3610932419141,
+    "hq_mnok": -59.7703171507434,
     "rnd_mnok": -3,
-    "hq_and_rnd_mnok": -65.0414641844975,
-    "group_ebitda_mnok": -35.1062548303611,
-    "capex_mnok": 0,
+    "hq_and_rnd_mnok": -62.7703171507434,
+    "group_ebitda_mnok": -26.4092239088293,
+    "capex_mnok": -5,
     "equity_raised_mnok": 0,
-    "cash_eoy_mnok": 210.17541315435,
-    "fte_eoy": 154.843576666667,
+    "cash_eoy_mnok": 115.123258922252,
+    "fte_eoy": 153.843576666667,
     "fte_kl_eoy": 128.343576666667,
-    "fte_hk_eoy": 26.5,
+    "fte_hk_eoy": 25.5,
     "util": 0.822502624752964,
-    "rps": 4737.94101368399,
+    "rps": 4768.26139833712,
     "repsh": 0.552960469363399,
-    "cf_pre": -34.7062548303611,
-    "net": -55.1631264094792,
-    "kmargin": 0.0648102626472196,
+    "cf_pre": -31.0092239088293,
+    "net": -49.9694228841825,
+    "kmargin": 0.0782218364718731,
     "vd": 0,
     "sb": 0,
-    "cashmin": 210.17541315435,
-    "lease": -2.29500479746243,
+    "cashmin": 115.123258922252,
+    "lease": -1.4152640892417,
     "cf_in": -0.166666666666667,
-    "fin": 4.13446175421523,
+    "fin": 2.04780102464681,
     "tax": 0,
-    "da": -24.5913333333333
+    "da": -26.008
    }
   ],
   "per_clinic": {
@@ -430,15 +430,15 @@
      65.4104910233883
     ]
    },
-   "DUB": {
+   "STV": {
     "keb": [
      0,
      0,
      0,
      0,
-     -13.6418578432408,
-     -6.26830521254899,
-     -0.865607089249218
+     -9.70571366835729,
+     -0.96262468958022,
+     5.56027679852849
     ],
     "tot": [
      0,
@@ -454,9 +454,9 @@
      0,
      0,
      0,
-     9.54695388672564,
-     43.3257272703739,
-     60.6277316783508
+     10.0124082226531,
+     45.4380395172411,
+     63.5835897375768
     ]
    }
   },
@@ -469,18 +469,18 @@
   "runway_burn": -3.7004155401883,
   "min_cash_pre_a": 9.27758333333333,
   "min_cash_pre_a_date": "2027-01-01T00:00:00",
-  "eq_total": 681,
-  "cash_2031": 285.441352340429,
-  "cash_2033": 210.17541315435,
+  "eq_total": 576,
+  "cash_2031": 187.90978335386,
+  "cash_2033": 115.123258922252,
   "vd": 0,
   "sb": 0,
   "sb_draws": [],
   "vd_draws": [],
-  "lease_total": 13.2096,
-  "trough": -500.039315856934,
+  "lease_total": 15.9696,
+  "trough": -485.320249842912,
   "trough_date": "2033-12-01T00:00:00",
-  "cumpre_end": -500.039315856934,
-  "cumpre_2031": -421.720218958181,
+  "cumpre_end": -485.320249842912,
+  "cumpre_2031": -410.804959907731,
   "need_open": 44.5636207595833,
   "need_p90": 54.7490571157083,
   "etablering": [
@@ -490,7 +490,7 @@
     -16.5,
     -16.5,
     -16.5,
-    "BESLUTNINGER v1.1 §5"
+    "BESLUTNINGER v1.2 §5"
    ],
    [
     "Medisinsk utstyr og IT (4 suiter)",
@@ -498,7 +498,7 @@
     -7.4,
     -7.4,
     -7.4,
-    "BESLUTNINGER v1.1 §5"
+    "BESLUTNINGER v1.2 §5"
    ],
    [
     "App og plattform (eksternt kjøp)",
@@ -506,7 +506,7 @@
     -1.25,
     -1.25,
     -1.25,
-    "BESLUTNINGER v1.1 §5"
+    "BESLUTNINGER v1.2 §5"
    ],
    [
     "Bankgaranti (6 mnd husleie, bundet)",
@@ -514,7 +514,7 @@
     -1.2,
     -1.2,
     -1.2,
-    "BESLUTNINGER v1.1 §8"
+    "BESLUTNINGER v1.2 §8"
    ],
    [
     "Lønn hovedkontor før åpning",
@@ -554,7 +554,7 @@
     -2.33333333333333,
     -3.533518351,
     -2.8,
-    "BESLUTNINGER v1.1 §7 (2,8 for hele 2027)"
+    "BESLUTNINGER v1.2 §7 (2,8 for hele 2027)"
    ],
    [
     "Compliance-etablering (juridisk, DPIA, Normen, pen-test)",
@@ -602,7 +602,7 @@
     0.996,
     7.3798391,
     1,
-    "BESLUTNINGER v1.1 §3 (400 x 2 490 kr)"
+    "BESLUTNINGER v1.2 §3 (400 x 2 490 kr)"
    ],
    [
     "Variable kostnader",
@@ -747,6 +747,10 @@
    "capex": 25.15,
    "pb_simple": 62.8032486285881,
    "pb_simple_ok": "IKKE OK",
+   "capex_m": 26.65,
+   "da3_ebitda": 8.4566286797803,
+   "pb_da3": 37.8164883560086,
+   "pb_da3_ok": "IKKE OK",
    "pb_model": 74,
    "pb_month": "2033-12-01T00:00:00",
    "pb_model_ok": "IKKE OK"
@@ -808,9 +812,9 @@
    "Trangeste punkt: færrest måneder brenning i kassen": 3.38148316441419,
    "Trangeste punkt: måned": "2028-11-01T00:00:00",
    "Trangeste punkt: kontanter": 12.5128928504834,
-   "Største finansieringsbehov: dypeste akkumulerte kontantstrøm før finansiering": -500.039315856934,
+   "Største finansieringsbehov: dypeste akkumulerte kontantstrøm før finansiering": -485.320249842912,
    "Største finansieringsbehov: måned": "2033-12-01T00:00:00",
-   "Kontanter des. 2033": 210.17541315435,
+   "Kontanter des. 2033": 115.123258922252,
    "Venturelån trukket totalt": 0,
    "Standby-fasilitet trukket totalt": 0,
    "Første måned med positiv konsern-EBITDA": "ikke innen 2033",
@@ -821,9 +825,13 @@
    "Oslo: klinikk-EBITDA-margin moden drift": 0.0801136583718149,
    "Oslo: break-even for klinikken (målinger per år)": 9620.40348030203,
    "Oslo: break-even som andel av teoretisk kapasitet": 0.59739216842412,
-   "Oslo: enkel tilbakebetaling ved moden EBITDA (mål ≤ 36 mnd)": 62.8032486285881,
-   "Oslo: tilbakebetaling fra åpning (modell)": 74,
+   "Oslo: enkel tilbakebetaling, enhetsanalyse 4 suiter (moden EBITDA)": 62.8032486285881,
+   "Oslo: (a) enkel tilbakebetaling på driftsår 3 i modellen (mål ≤ 36 mnd)": 37.8164883560086,
+   "Oslo: (b) akkumulert tilbakebetaling fra åpning (mål ≤ 60 mnd)": 74,
    "Oslo: tilbakebetalt i måned (modell)": "2033-12-01T00:00:00",
+   "Faste klinikker som oppfyller tilbakebetalingsregel (a) ≤ 36 mnd": 0,
+   "Faste klinikker som oppfyller tilbakebetalingsregel (b) ≤ 60 mnd": 0,
+   "Faste klinikker som oppfyller begge reglene (av inkluderte)": 0,
    "Porter: modellerte deler som ikke er oppfylt (se Klinikker)": 2
   },
   "gates": [
@@ -932,10 +940,16 @@
     "operasjonelt": "-"
    },
    {
-    "port": "Dublin (§8)",
+    "port": "Stavanger fast (§8, leien signeres)",
     "dato": "2030-12-01T00:00:00",
     "status": "OK",
     "deler": [
+     {
+      "del_": "Pop-up Stavanger belegg ≥ 65 % (opphold før beslutningsdato)",
+      "verdi": 0.7,
+      "krav": 0.65,
+      "status": "OK"
+     },
      {
       "del_": "Series B lukket innen beslutningsdatoen (1 = ja)",
       "verdi": 1,
@@ -943,7 +957,7 @@
       "status": "OK"
      }
     ],
-    "operasjonelt": "Operasjonell – ikke modellert: ingen Neko-klinikk annonsert i Dublin, eller bedre B2B-avtaler enn Neko"
+    "operasjonelt": "Begge deler er modellert (BESLUTNINGER v1.2 §8 og §12 #14)"
    },
    {
     "port": "Series A, term sheet okt. 2028 (§9)",
@@ -1011,70 +1025,127 @@
    }
   ],
   "gates_fail": 2,
+  "pb_inkl": 7,
   "payback": {
    "OSL1": {
     "aapning": "2027-11-01T00:00:00",
     "capex": 26.65,
+    "da3_mnd": 12,
+    "da3_ebitda": 8.4566286797803,
+    "enkel_mnd": 37.8164883560086,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 74,
     "akk_2033": 0.867090220676796,
     "mnd": 74,
     "maaned": "2033-12-01T00:00:00",
-    "status": "IKKE OK"
+    "status": "IKKE OK",
+    "anslag": 74,
+    "merknad": "Capex inkl. suite nr. 5 (Base og Oppside); samme tall som Oslo_enhet. "
    },
    "POP": {
     "aapning": "2028-08-01T00:00:00",
     "capex": 5,
+    "da3_mnd": 12,
+    "da3_ebitda": -1.69735256728902,
+    "enkel_mnd": "ingen (EBITDA ≤ 0)",
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 65,
     "akk_2033": -15.5768767818362,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "IKKE OK",
+    "anslag": "ingen (EBITDA ≤ 0)",
+    "merknad": "Pop-up-kretsen er et markedsverktøy og taper penger hvert år. "
    },
    "OSL2": {
     "aapning": "2029-05-01T00:00:00",
     "capex": 21,
+    "da3_mnd": 12,
+    "da3_ebitda": 4.98624223894252,
+    "enkel_mnd": 50.5390608646892,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 56,
     "akk_2033": -17.4545212658701,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (56 av 60 mnd)",
+    "anslag": 94,
+    "merknad": "-"
    },
    "BGO": {
     "aapning": "2029-11-01T00:00:00",
     "capex": 21,
+    "da3_mnd": 12,
+    "da3_ebitda": 6.74644444879588,
+    "enkel_mnd": 37.3530089682985,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 50,
     "akk_2033": -12.6476768472449,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (50 av 60 mnd)",
+    "anslag": 71,
+    "merknad": "-"
    },
    "CPH": {
     "aapning": "2030-05-01T00:00:00",
     "capex": 24,
+    "da3_mnd": 12,
+    "da3_ebitda": 1.40096264237121,
+    "enkel_mnd": 205.572933417084,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 44,
     "akk_2033": -40.0771708468409,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (44 av 60 mnd)",
+    "anslag": 335,
+    "merknad": "Capex etter fradrag for inngående moms (30 MNOK inkl. moms). "
    },
    "HEL": {
     "aapning": "2030-11-01T00:00:00",
     "capex": 22,
+    "da3_mnd": 12,
+    "da3_ebitda": 1.30526540341881,
+    "enkel_mnd": 202.257716559804,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 38,
     "akk_2033": -35.7751247926035,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (38 av 60 mnd)",
+    "anslag": 335,
+    "merknad": "-"
    },
    "TRD": {
     "aapning": "2031-02-01T00:00:00",
     "capex": 21,
+    "da3_mnd": 11,
+    "da3_ebitda": 6.72593608134477,
+    "enkel_mnd": 37.4669037814608,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 35,
     "akk_2033": -22.2926469130776,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (35 av 60 mnd)",
+    "anslag": 75,
+    "merknad": "Driftsår 3 annualisert fra 11 mnd"
    },
-   "DUB": {
+   "STV": {
     "aapning": "2031-08-01T00:00:00",
-    "capex": 24,
-    "akk_2033": -44.775770145039,
+    "capex": 21,
+    "da3_mnd": 5,
+    "da3_ebitda": 6.92048107798778,
+    "enkel_mnd": 36.4136534960764,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 29,
+    "akk_2033": -26.108061559409,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (29 av 60 mnd)",
+    "anslag": 86,
+    "merknad": "Driftsår 3 annualisert fra 5 mnd"
    }
   },
   "kontroller": [
@@ -1149,6 +1220,13 @@
     null
    ],
    [
+    "Reinvestering: capex i Månedlig = sum per klinikk i Klinikker (kjøpt innen des. 2033)",
+    0,
+    1e-06,
+    "OK",
+    "BESLUTNINGER v1.2 §5: utstyr byttes etter 5 år (driftsmåned 61)"
+   ],
+   [
     "Laveste kontantbeholdning ≥ 0 (MNOK)",
     9.27758333333333,
     0,
@@ -1160,7 +1238,7 @@
     3.38148316441419,
     3,
     "OK",
-    "BESLUTNINGER v1.1 §9 (kassen før Series A aldri under 3 mnd brenning); sjekkes over hele perioden"
+    "BESLUTNINGER v1.2 §9 (kassen før Series A aldri under 3 mnd brenning); sjekkes over hele perioden"
    ],
    [
     "  Måned med færrest måneder brenning",
@@ -1201,7 +1279,7 @@
     null,
     null,
     null,
-    "BESLUTNINGER v1.1 §9; rabatt inp_BroRabatt"
+    "BESLUTNINGER v1.2 §9; rabatt inp_BroRabatt"
    ],
    [
     "Seed (transje 1 + 2)",
@@ -1210,7 +1288,7 @@
     130,
     223.5,
     0.41834451901566,
-    "BESLUTNINGER v1.1 §9 (45 + 36 = 81); post-money inkl. konvertert bro"
+    "BESLUTNINGER v1.2 §9 (45 + 36 = 81); post-money inkl. konvertert bro"
    ],
    [
     "Series A",
@@ -1219,21 +1297,21 @@
     700,
     970,
     0.278350515463918,
-    "BESLUTNINGER v1.1 §9 (EUR 25 m, des. 2028). Nedside: 100 MNOK fra eksisterende investorer juni 2029, pre-money 250"
+    "BESLUTNINGER v1.2 §9 (EUR 25 m, des. 2028). Nedside: 100 MNOK fra eksisterende investorer juni 2029, pre-money 250"
    ],
    [
     "Series B",
     "2030-05-01T00:00:00",
-    320,
+    215,
     2250,
-    2570,
-    0.124513618677043,
-    "BESLUTNINGER v1.1 §9 (EUR 30 m, mai 2030). Nedside: ingen Series B"
+    2465,
+    0.0872210953346856,
+    "BESLUTNINGER v1.2 §9 og §12 #16 (EUR 20 m ≈ 215 MNOK, mai 2030). Nedside: ingen Series B"
    ],
    [
     "Sum egenkapital",
     null,
-    681,
+    576,
     null,
     null,
     null,
@@ -1251,11 +1329,11 @@
    [
     "Leasing (IT og felles utstyr, trukket 2027-33)",
     null,
-    13.2096,
+    15.9696,
     null,
     null,
     null,
-    "BESLUTNINGER v1.1 §5; Månedlig"
+    "BESLUTNINGER v1.2 §5; Månedlig"
    ],
    [
     "Venturelån (trukket ved behov 2029-33)",
@@ -1264,7 +1342,7 @@
     null,
     null,
     null,
-    "BESLUTNINGER v1.1 §9 (ramme 80 MNOK fra 2029, trekkes bare når kassen ellers < 20 MNOK)"
+    "BESLUTNINGER v1.2 §9 (ramme 80 MNOK fra 2029, trekkes bare når kassen ellers < 20 MNOK)"
    ],
    [
     "Standby-fasilitet (siste skanse, trukket 2027-33)",
@@ -1273,7 +1351,7 @@
     null,
     null,
     null,
-    "BESLUTNINGER v1.1 §9 (≥ 30 MNOK med seed); trekkes bare når kassen etter venturelån ellers < inp_SBBuffer"
+    "BESLUTNINGER v1.2 §9 (≥ 30 MNOK med seed); trekkes bare når kassen etter venturelån ellers < inp_SBBuffer"
    ],
    [
     "Eiertabell (fullt utvannet, indikativ)",
@@ -1298,7 +1376,7 @@
     1,
     0.48165548098434,
     0.321986413175786,
-    0.281894719706427,
+    0.293902405535707,
     724.469429645518,
     null
    ],
@@ -1307,7 +1385,7 @@
     0,
     0.1,
     0.12,
-    0.105058365758755,
+    0.109533468559838,
     270,
     "10 % etter seed, fylles opp til 12 % i Series A (oppdrag)"
    ],
@@ -1316,7 +1394,7 @@
     0,
     0.0559284116331096,
     0.0373881111444247,
-    0.0327327821303329,
+    0.034127079137913,
     84.1232500749556,
     "Konverterer til seed-pris minus rabatt"
    ],
@@ -1325,7 +1403,7 @@
     0,
     0.36241610738255,
     0.242274960215872,
-    0.212108428204557,
+    0.221143472813676,
     545.118660485712,
     null
    ],
@@ -1334,7 +1412,7 @@
     0,
     0,
     0.278350515463918,
-    0.243692085522885,
+    0.25407247861818,
     626.288659793815,
     null
    ],
@@ -1343,8 +1421,8 @@
     0,
     0,
     0,
-    0.124513618677043,
-    320,
+    0.0872210953346856,
+    215,
     null
    ],
    [
@@ -1353,7 +1431,7 @@
     1,
     1,
     1,
-    2570,
+    2465,
     null
    ],
    [
@@ -1386,7 +1464,7 @@
    [
     "Kontanter ved utgangen av 2033 (MNOK)",
     null,
-    210.17541315435,
+    115.123258922252,
     null,
     null,
     null,
@@ -1395,7 +1473,7 @@
    [
     "Største akkumulerte kontantbehov før finansiering, 2027-33 (MNOK)",
     null,
-    -500.039315856934,
+    -485.320249842912,
     null,
     null,
     null,
@@ -1431,7 +1509,7 @@
    [
     "Gjeld ved utgangen av 2033: leasing + IN-lån + venturelån + standby (MNOK)",
     null,
-    3.39986763273112,
+    5.86940558191878,
     null,
     null,
     null,
@@ -1474,7 +1552,7 @@
      8.27357415551322,
      9.45402934291986,
      10.6344845303265,
-     "Med prissteg (Base, BESLUTNINGER v1.1 §3)"
+     "Med prissteg (Base, BESLUTNINGER v1.2 §3)"
     ],
     [
      5290,
@@ -1766,28 +1844,28 @@
     "scans": 45899.572,
     "revenue_mnok": 205.058629850915,
     "clinic_ebitda_mnok": -13.1562198929549,
-    "hq_mnok": -47.62977052281,
+    "hq_mnok": -46.7634509575183,
     "rnd_mnok": -3,
-    "hq_and_rnd_mnok": -50.62977052281,
-    "group_ebitda_mnok": -63.7859904157649,
+    "hq_and_rnd_mnok": -49.7634509575183,
+    "group_ebitda_mnok": -62.9196708504732,
     "capex_mnok": -57.126,
-    "equity_raised_mnok": 320,
-    "cash_eoy_mnok": 400.932546038047,
-    "fte_eoy": 121.0756,
+    "equity_raised_mnok": 215,
+    "cash_eoy_mnok": 296.533036734848,
+    "fte_eoy": 120.0756,
     "fte_kl_eoy": 96.2756,
-    "fte_hk_eoy": 24.8,
+    "fte_hk_eoy": 23.8,
     "util": 0.679697210579564,
     "rps": 4467.54993381889,
     "repsh": 0.232938314217832,
-    "cf_pre": -123.210952603265,
-    "net": -72.7878069592962,
+    "cf_pre": -121.382212412973,
+    "net": -73.1497368874954,
     "kmargin": -0.0641583331680306,
     "vd": 0,
     "sb": 0,
     "cashmin": 158.820354387729,
     "lease": 2.74962676748514,
     "cf_in": -0.5,
-    "fin": 5.94839774218297,
+    "fin": 4.72014824869208,
     "tax": 0,
     "da": -15.3502142857143
    },
@@ -1796,96 +1874,96 @@
     "clinics_open_eoy": 7,
     "popup_months": 6,
     "scans": 77071.792,
-    "revenue_mnok": 348.241843690031,
-    "clinic_ebitda_mnok": 0.205848543642864,
-    "hq_mnok": -55.9232170952951,
+    "revenue_mnok": 348.872280366766,
+    "clinic_ebitda_mnok": 4.30697505933453,
+    "hq_mnok": -53.7761420568368,
     "rnd_mnok": -3,
-    "hq_and_rnd_mnok": -58.9232170952951,
-    "group_ebitda_mnok": -58.7173685516523,
-    "capex_mnok": -27.25,
+    "hq_and_rnd_mnok": -56.7761420568368,
+    "group_ebitda_mnok": -52.4691669975023,
+    "capex_mnok": -24.25,
     "equity_raised_mnok": 0,
-    "cash_eoy_mnok": 321.285247686426,
-    "fte_eoy": 147.131776,
+    "cash_eoy_mnok": 223.91592855039,
+    "fte_eoy": 146.131776,
     "fte_kl_eoy": 120.631776,
-    "fte_hk_eoy": 26.5,
+    "fte_hk_eoy": 25.5,
     "util": 0.715021731256791,
-    "rps": 4518.4085468005,
+    "rps": 4526.58840950222,
     "repsh": 0.30827372125654,
-    "cf_pre": -85.5673685516523,
-    "net": -76.2391082580735,
-    "kmargin": 0.00059110801120755,
+    "cf_pre": -76.3191669975023,
+    "net": -71.8089399270609,
+    "kmargin": 0.0123454206645671,
     "vd": 0,
     "sb": 0,
-    "cashmin": 321.285247686426,
-    "lease": 0.287678954070834,
+    "cashmin": 223.91592855039,
+    "lease": 0.0877007902217403,
     "cf_in": -0.666666666666667,
-    "fin": 6.29905791262643,
+    "fin": 4.28102468948899,
     "tax": 0,
-    "da": -24.2207976190476
+    "da": -24.0207976190476
    },
    {
     "year": 2032,
     "clinics_open_eoy": 7,
     "popup_months": 6,
     "scans": 95958.124,
-    "revenue_mnok": 443.066173239111,
-    "clinic_ebitda_mnok": 28.5943662948563,
-    "hq_mnok": -59.7057108852339,
+    "revenue_mnok": 445.419259036787,
+    "clinic_ebitda_mnok": 34.1901400549604,
+    "hq_mnok": -57.5094308371789,
     "rnd_mnok": -3,
-    "hq_and_rnd_mnok": -62.7057108852339,
-    "group_ebitda_mnok": -34.1113445903776,
-    "capex_mnok": 0,
+    "hq_and_rnd_mnok": -60.5094308371789,
+    "group_ebitda_mnok": -26.3192907822185,
+    "capex_mnok": -7.4,
     "equity_raised_mnok": 0,
-    "cash_eoy_mnok": 289.776275326711,
-    "fte_eoy": 156.490373333333,
+    "cash_eoy_mnok": 192.687650299514,
+    "fte_eoy": 155.490373333333,
     "fte_kl_eoy": 129.990373333333,
-    "fte_hk_eoy": 26.5,
+    "fte_hk_eoy": 25.5,
     "util": 0.809599390645586,
-    "rps": 4617.28673685942,
+    "rps": 4641.80874395572,
     "repsh": 0.441445800287972,
-    "cf_pre": -33.7113445903776,
-    "net": -54.5212485163079,
-    "kmargin": 0.0645374619457231,
+    "cf_pre": -33.3192907822185,
+    "net": -48.3969964789509,
+    "kmargin": 0.0767594560883966,
     "vd": 0,
     "sb": 0,
-    "cashmin": 289.776275326711,
-    "lease": -2.56239051007388,
+    "cashmin": 192.687650299514,
+    "lease": -0.772615105257861,
     "cf_in": -0.666666666666667,
-    "fin": 5.43142940740302,
+    "fin": 3.53029430326763,
     "tax": 0,
-    "da": -26.2413333333333
+    "da": -26.008
    },
    {
     "year": 2033,
     "clinics_open_eoy": 7,
     "popup_months": 6,
     "scans": 101182.164,
-    "revenue_mnok": 476.480914957264,
-    "clinic_ebitda_mnok": 37.8782097414813,
-    "hq_mnok": -62.3332833662153,
+    "revenue_mnok": 479.538075723377,
+    "clinic_ebitda_mnok": 44.4468926016899,
+    "hq_mnok": -60.064162386599,
     "rnd_mnok": -3,
-    "hq_and_rnd_mnok": -65.3332833662153,
-    "group_ebitda_mnok": -27.455073624734,
-    "capex_mnok": 0,
+    "hq_and_rnd_mnok": -63.064162386599,
+    "group_ebitda_mnok": -18.617269784909,
+    "capex_mnok": -5,
     "equity_raised_mnok": 0,
-    "cash_eoy_mnok": 265.406174675613,
-    "fte_eoy": 158.385114666667,
+    "cash_eoy_mnok": 170.959089311087,
+    "fte_eoy": 157.385114666667,
     "fte_kl_eoy": 131.885114666667,
-    "fte_hk_eoy": 26.5,
+    "fte_hk_eoy": 25.5,
     "util": 0.853674654150198,
-    "rps": 4709.13939888916,
+    "rps": 4739.35382251142,
     "repsh": 0.566992678622285,
-    "cf_pre": -27.055073624734,
-    "net": -46.4997625203021,
-    "kmargin": 0.0794957542945421,
+    "cf_pre": -23.217269784909,
+    "net": -41.1546302325187,
+    "kmargin": 0.092686889429254,
     "vd": 0,
     "sb": 0,
-    "cashmin": 265.406174675613,
-    "lease": -2.29500479746243,
+    "cashmin": 170.959089311087,
+    "lease": -1.4152640892417,
     "cf_in": -0.166666666666667,
-    "fin": 5.14664443776528,
+    "fin": 3.07063955239036,
     "tax": 0,
-    "da": -24.5913333333333
+    "da": -26.008
    }
   ],
   "per_clinic": {
@@ -2092,15 +2170,15 @@
      67.150667225559
     ]
    },
-   "DUB": {
+   "STV": {
     "keb": [
      0,
      0,
      0,
      0,
-     -11.5724482436304,
-     -3.86391167669599,
-     0.396513680728709
+     -7.4713217279387,
+     1.73186208340809,
+     6.96519654093735
     ],
     "tot": [
      0,
@@ -2116,9 +2194,9 @@
      0,
      0,
      0,
-     12.9309137690216,
-     48.2642439180499,
-     62.7055558527232
+     13.5613504457572,
+     50.6173297157255,
+     65.7627166188367
     ]
    }
   },
@@ -2131,18 +2209,18 @@
   "runway_burn": -3.43154654788054,
   "min_cash_pre_a": 9.27758333333333,
   "min_cash_pre_a_date": "2027-01-01T00:00:00",
-  "eq_total": 681,
-  "cash_2031": 321.285247686426,
-  "cash_2033": 265.406174675613,
+  "eq_total": 576,
+  "cash_2031": 223.91592855039,
+  "cash_2033": 170.959089311087,
   "vd": 0,
   "sb": 0,
   "sb_draws": [],
   "vd_draws": [],
-  "lease_total": 13.2096,
-  "trough": -447.686157665509,
+  "lease_total": 15.9696,
+  "trough": -432.379358273084,
   "trough_date": "2033-12-01T00:00:00",
-  "cumpre_end": -447.686157665509,
-  "cumpre_2031": -386.919739450398,
+  "cumpre_end": -432.379358273084,
+  "cumpre_2031": -375.842797705956,
   "need_open": 44.5636207595833,
   "need_p90": 53.2031861365083,
   "etablering": [
@@ -2152,7 +2230,7 @@
     -16.5,
     -16.5,
     -16.5,
-    "BESLUTNINGER v1.1 §5"
+    "BESLUTNINGER v1.2 §5"
    ],
    [
     "Medisinsk utstyr og IT (4 suiter)",
@@ -2160,7 +2238,7 @@
     -7.4,
     -7.4,
     -7.4,
-    "BESLUTNINGER v1.1 §5"
+    "BESLUTNINGER v1.2 §5"
    ],
    [
     "App og plattform (eksternt kjøp)",
@@ -2168,7 +2246,7 @@
     -1.25,
     -1.25,
     -1.25,
-    "BESLUTNINGER v1.1 §5"
+    "BESLUTNINGER v1.2 §5"
    ],
    [
     "Bankgaranti (6 mnd husleie, bundet)",
@@ -2176,7 +2254,7 @@
     -1.2,
     -1.2,
     -1.2,
-    "BESLUTNINGER v1.1 §8"
+    "BESLUTNINGER v1.2 §8"
    ],
    [
     "Lønn hovedkontor før åpning",
@@ -2216,7 +2294,7 @@
     -2.33333333333333,
     -3.6573463014,
     -2.8,
-    "BESLUTNINGER v1.1 §7 (2,8 for hele 2027)"
+    "BESLUTNINGER v1.2 §7 (2,8 for hele 2027)"
    ],
    [
     "Compliance-etablering (juridisk, DPIA, Normen, pen-test)",
@@ -2264,7 +2342,7 @@
     0.996,
     9.91115122,
     1,
-    "BESLUTNINGER v1.1 §3 (400 x 2 490 kr)"
+    "BESLUTNINGER v1.2 §3 (400 x 2 490 kr)"
    ],
    [
     "Variable kostnader",
@@ -2409,6 +2487,10 @@
    "capex": 25.15,
    "pb_simple": 51.3026074541657,
    "pb_simple_ok": "IKKE OK",
+   "capex_m": 26.65,
+   "da3_ebitda": 9.84967412801773,
+   "pb_da3": 32.4680792322173,
+   "pb_da3_ok": "OK",
    "pb_model": 62,
    "pb_month": "2032-12-01T00:00:00",
    "pb_model_ok": "IKKE OK"
@@ -2470,9 +2552,9 @@
    "Trangeste punkt: færrest måneder brenning i kassen": 4.89838964446827,
    "Trangeste punkt: måned": "2028-11-01T00:00:00",
    "Trangeste punkt: kontanter": 16.8090520746489,
-   "Største finansieringsbehov: dypeste akkumulerte kontantstrøm før finansiering": -447.686157665509,
+   "Største finansieringsbehov: dypeste akkumulerte kontantstrøm før finansiering": -432.379358273084,
    "Største finansieringsbehov: måned": "2033-12-01T00:00:00",
-   "Kontanter des. 2033": 265.406174675613,
+   "Kontanter des. 2033": 170.959089311087,
    "Venturelån trukket totalt": 0,
    "Standby-fasilitet trukket totalt": 0,
    "Første måned med positiv konsern-EBITDA": "ikke innen 2033",
@@ -2483,9 +2565,13 @@
    "Oslo: klinikk-EBITDA-margin moden drift": 0.0954557950792652,
    "Oslo: break-even for klinikken (målinger per år)": 9429.5408213641,
    "Oslo: break-even som andel av teoretisk kapasitet": 0.585540289453807,
-   "Oslo: enkel tilbakebetaling ved moden EBITDA (mål ≤ 36 mnd)": 51.3026074541657,
-   "Oslo: tilbakebetaling fra åpning (modell)": 62,
+   "Oslo: enkel tilbakebetaling, enhetsanalyse 4 suiter (moden EBITDA)": 51.3026074541657,
+   "Oslo: (a) enkel tilbakebetaling på driftsår 3 i modellen (mål ≤ 36 mnd)": 32.4680792322173,
+   "Oslo: (b) akkumulert tilbakebetaling fra åpning (mål ≤ 60 mnd)": 62,
    "Oslo: tilbakebetalt i måned (modell)": "2032-12-01T00:00:00",
+   "Faste klinikker som oppfyller tilbakebetalingsregel (a) ≤ 36 mnd": 4,
+   "Faste klinikker som oppfyller tilbakebetalingsregel (b) ≤ 60 mnd": 0,
+   "Faste klinikker som oppfyller begge reglene (av inkluderte)": 0,
    "Porter: modellerte deler som ikke er oppfylt (se Klinikker)": 1
   },
   "gates": [
@@ -2594,10 +2680,16 @@
     "operasjonelt": "-"
    },
    {
-    "port": "Dublin (§8)",
+    "port": "Stavanger fast (§8, leien signeres)",
     "dato": "2030-12-01T00:00:00",
     "status": "OK",
     "deler": [
+     {
+      "del_": "Pop-up Stavanger belegg ≥ 65 % (opphold før beslutningsdato)",
+      "verdi": 0.8,
+      "krav": 0.65,
+      "status": "OK"
+     },
      {
       "del_": "Series B lukket innen beslutningsdatoen (1 = ja)",
       "verdi": 1,
@@ -2605,7 +2697,7 @@
       "status": "OK"
      }
     ],
-    "operasjonelt": "Operasjonell – ikke modellert: ingen Neko-klinikk annonsert i Dublin, eller bedre B2B-avtaler enn Neko"
+    "operasjonelt": "Begge deler er modellert (BESLUTNINGER v1.2 §8 og §12 #14)"
    },
    {
     "port": "Series A, term sheet okt. 2028 (§9)",
@@ -2673,70 +2765,127 @@
    }
   ],
   "gates_fail": 1,
+  "pb_inkl": 7,
   "payback": {
    "OSL1": {
     "aapning": "2027-11-01T00:00:00",
     "capex": 26.65,
+    "da3_mnd": 12,
+    "da3_ebitda": 9.84967412801773,
+    "enkel_mnd": 32.4680792322173,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 74,
     "akk_2033": 11.4622613866614,
     "mnd": 62,
     "maaned": "2032-12-01T00:00:00",
-    "status": "IKKE OK"
+    "status": "IKKE OK",
+    "anslag": 62,
+    "merknad": "Capex inkl. suite nr. 5 (Base og Oppside); samme tall som Oslo_enhet. "
    },
    "POP": {
     "aapning": "2028-08-01T00:00:00",
     "capex": 5,
+    "da3_mnd": 12,
+    "da3_ebitda": -1.2676475850646,
+    "enkel_mnd": "ingen (EBITDA ≤ 0)",
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 65,
     "akk_2033": -12.9702327990258,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "IKKE OK",
+    "anslag": "ingen (EBITDA ≤ 0)",
+    "merknad": "Pop-up-kretsen er et markedsverktøy og taper penger hvert år. "
    },
    "OSL2": {
     "aapning": "2029-05-01T00:00:00",
     "capex": 21,
+    "da3_mnd": 12,
+    "da3_ebitda": 6.11939561243623,
+    "enkel_mnd": 41.1805374190662,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 56,
     "akk_2033": -9.34655777419494,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (56 av 60 mnd)",
+    "anslag": 74,
+    "merknad": "-"
    },
    "BGO": {
     "aapning": "2029-11-01T00:00:00",
     "capex": 21,
+    "da3_mnd": 12,
+    "da3_ebitda": 7.89728229394972,
+    "enkel_mnd": 31.9097115463458,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 50,
     "akk_2033": -4.85115706035858,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (50 av 60 mnd)",
+    "anslag": 57,
+    "merknad": "-"
    },
    "CPH": {
     "aapning": "2030-05-01T00:00:00",
     "capex": 24,
+    "da3_mnd": 12,
+    "da3_ebitda": 2.43588662455136,
+    "enkel_mnd": 118.232103701889,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 44,
     "akk_2033": -33.001180134929,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (44 av 60 mnd)",
+    "anslag": 198,
+    "merknad": "Capex etter fradrag for inngående moms (30 MNOK inkl. moms). "
    },
    "HEL": {
     "aapning": "2030-11-01T00:00:00",
     "capex": 22,
+    "da3_mnd": 12,
+    "da3_ebitda": 2.34861695236298,
+    "enkel_mnd": 112.406580278826,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 38,
     "akk_2033": -30.1219698390686,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (38 av 60 mnd)",
+    "anslag": 186,
+    "merknad": "-"
    },
    "TRD": {
     "aapning": "2031-02-01T00:00:00",
     "capex": 21,
+    "da3_mnd": 11,
+    "da3_ebitda": 7.91986686795484,
+    "enkel_mnd": 31.8187166781345,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 35,
     "akk_2033": -15.6008043405092,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (35 av 60 mnd)",
+    "anslag": 59,
+    "merknad": "Driftsår 3 annualisert fra 11 mnd"
    },
-   "DUB": {
+   "STV": {
     "aapning": "2031-08-01T00:00:00",
-    "capex": 24,
-    "akk_2033": -39.0398462395977,
+    "capex": 21,
+    "da3_mnd": 5,
+    "da3_ebitda": 8.19738183648894,
+    "enkel_mnd": 30.741522723545,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 29,
+    "akk_2033": -19.7742631035933,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (29 av 60 mnd)",
+    "anslag": 64,
+    "merknad": "Driftsår 3 annualisert fra 5 mnd"
    }
   },
   "kontroller": [
@@ -2811,6 +2960,13 @@
     null
    ],
    [
+    "Reinvestering: capex i Månedlig = sum per klinikk i Klinikker (kjøpt innen des. 2033)",
+    0,
+    1e-06,
+    "OK",
+    "BESLUTNINGER v1.2 §5: utstyr byttes etter 5 år (driftsmåned 61)"
+   ],
+   [
     "Laveste kontantbeholdning ≥ 0 (MNOK)",
     9.27758333333333,
     0,
@@ -2822,7 +2978,7 @@
     4.89838964446827,
     3,
     "OK",
-    "BESLUTNINGER v1.1 §9 (kassen før Series A aldri under 3 mnd brenning); sjekkes over hele perioden"
+    "BESLUTNINGER v1.2 §9 (kassen før Series A aldri under 3 mnd brenning); sjekkes over hele perioden"
    ],
    [
     "  Måned med færrest måneder brenning",
@@ -2863,7 +3019,7 @@
     null,
     null,
     null,
-    "BESLUTNINGER v1.1 §9; rabatt inp_BroRabatt"
+    "BESLUTNINGER v1.2 §9; rabatt inp_BroRabatt"
    ],
    [
     "Seed (transje 1 + 2)",
@@ -2872,7 +3028,7 @@
     130,
     223.5,
     0.41834451901566,
-    "BESLUTNINGER v1.1 §9 (45 + 36 = 81); post-money inkl. konvertert bro"
+    "BESLUTNINGER v1.2 §9 (45 + 36 = 81); post-money inkl. konvertert bro"
    ],
    [
     "Series A",
@@ -2881,21 +3037,21 @@
     700,
     970,
     0.278350515463918,
-    "BESLUTNINGER v1.1 §9 (EUR 25 m, des. 2028). Nedside: 100 MNOK fra eksisterende investorer juni 2029, pre-money 250"
+    "BESLUTNINGER v1.2 §9 (EUR 25 m, des. 2028). Nedside: 100 MNOK fra eksisterende investorer juni 2029, pre-money 250"
    ],
    [
     "Series B",
     "2030-05-01T00:00:00",
-    320,
+    215,
     2250,
-    2570,
-    0.124513618677043,
-    "BESLUTNINGER v1.1 §9 (EUR 30 m, mai 2030). Nedside: ingen Series B"
+    2465,
+    0.0872210953346856,
+    "BESLUTNINGER v1.2 §9 og §12 #16 (EUR 20 m ≈ 215 MNOK, mai 2030). Nedside: ingen Series B"
    ],
    [
     "Sum egenkapital",
     null,
-    681,
+    576,
     null,
     null,
     null,
@@ -2913,11 +3069,11 @@
    [
     "Leasing (IT og felles utstyr, trukket 2027-33)",
     null,
-    13.2096,
+    15.9696,
     null,
     null,
     null,
-    "BESLUTNINGER v1.1 §5; Månedlig"
+    "BESLUTNINGER v1.2 §5; Månedlig"
    ],
    [
     "Venturelån (trukket ved behov 2029-33)",
@@ -2926,7 +3082,7 @@
     null,
     null,
     null,
-    "BESLUTNINGER v1.1 §9 (ramme 80 MNOK fra 2029, trekkes bare når kassen ellers < 20 MNOK)"
+    "BESLUTNINGER v1.2 §9 (ramme 80 MNOK fra 2029, trekkes bare når kassen ellers < 20 MNOK)"
    ],
    [
     "Standby-fasilitet (siste skanse, trukket 2027-33)",
@@ -2935,7 +3091,7 @@
     null,
     null,
     null,
-    "BESLUTNINGER v1.1 §9 (≥ 30 MNOK med seed); trekkes bare når kassen etter venturelån ellers < inp_SBBuffer"
+    "BESLUTNINGER v1.2 §9 (≥ 30 MNOK med seed); trekkes bare når kassen etter venturelån ellers < inp_SBBuffer"
    ],
    [
     "Eiertabell (fullt utvannet, indikativ)",
@@ -2960,7 +3116,7 @@
     1,
     0.48165548098434,
     0.321986413175786,
-    0.281894719706427,
+    0.293902405535707,
     724.469429645518,
     null
    ],
@@ -2969,7 +3125,7 @@
     0,
     0.1,
     0.12,
-    0.105058365758755,
+    0.109533468559838,
     270,
     "10 % etter seed, fylles opp til 12 % i Series A (oppdrag)"
    ],
@@ -2978,7 +3134,7 @@
     0,
     0.0559284116331096,
     0.0373881111444247,
-    0.0327327821303329,
+    0.034127079137913,
     84.1232500749556,
     "Konverterer til seed-pris minus rabatt"
    ],
@@ -2987,7 +3143,7 @@
     0,
     0.36241610738255,
     0.242274960215872,
-    0.212108428204557,
+    0.221143472813676,
     545.118660485712,
     null
    ],
@@ -2996,7 +3152,7 @@
     0,
     0,
     0.278350515463918,
-    0.243692085522885,
+    0.25407247861818,
     626.288659793815,
     null
    ],
@@ -3005,8 +3161,8 @@
     0,
     0,
     0,
-    0.124513618677043,
-    320,
+    0.0872210953346856,
+    215,
     null
    ],
    [
@@ -3015,7 +3171,7 @@
     1,
     1,
     1,
-    2570,
+    2465,
     null
    ],
    [
@@ -3048,7 +3204,7 @@
    [
     "Kontanter ved utgangen av 2033 (MNOK)",
     null,
-    265.406174675613,
+    170.959089311087,
     null,
     null,
     null,
@@ -3057,7 +3213,7 @@
    [
     "Største akkumulerte kontantbehov før finansiering, 2027-33 (MNOK)",
     null,
-    -447.686157665509,
+    -432.379358273084,
     null,
     null,
     null,
@@ -3093,7 +3249,7 @@
    [
     "Gjeld ved utgangen av 2033: leasing + IN-lån + venturelån + standby (MNOK)",
     null,
-    3.39986763273112,
+    5.86940558191878,
     null,
     null,
     null,
@@ -3136,7 +3292,7 @@
      8.72423907624124,
      9.93286082119339,
      11.1414825661456,
-     "Med prissteg (Base, BESLUTNINGER v1.1 §3)"
+     "Med prissteg (Base, BESLUTNINGER v1.2 §3)"
     ],
     [
      5290,
@@ -3428,28 +3584,28 @@
     "scans": 41222.9155,
     "revenue_mnok": 198.414686828233,
     "clinic_ebitda_mnok": -12.0099679125798,
-    "hq_mnok": -47.4968916623563,
+    "hq_mnok": -46.6305720970647,
     "rnd_mnok": -3,
-    "hq_and_rnd_mnok": -50.4968916623563,
-    "group_ebitda_mnok": -62.5068595749361,
+    "hq_and_rnd_mnok": -49.6305720970647,
+    "group_ebitda_mnok": -61.6405400096445,
     "capex_mnok": -57.126,
-    "equity_raised_mnok": 320,
-    "cash_eoy_mnok": 398.378447334045,
-    "fte_eoy": 118.136856666667,
+    "equity_raised_mnok": 215,
+    "cash_eoy_mnok": 293.978938030846,
+    "fte_eoy": 117.136856666667,
     "fte_kl_eoy": 93.3368566666667,
-    "fte_hk_eoy": 24.8,
+    "fte_hk_eoy": 23.8,
     "util": 0.610443615406851,
     "rps": 4813.2133407263,
     "repsh": 0.22934596171394,
-    "cf_pre": -121.931821762436,
-    "net": -71.5699295185932,
+    "cf_pre": -120.103081572144,
+    "net": -71.9318594467924,
     "kmargin": -0.0605296316747801,
     "vd": 0,
     "sb": 0,
     "cashmin": 156.107753592113,
     "lease": 2.74962676748514,
     "cf_in": -0.5,
-    "fin": 5.88714434205718,
+    "fin": 4.65889484856629,
     "tax": 0,
     "da": -15.3502142857143
    },
@@ -3458,96 +3614,96 @@
     "clinics_open_eoy": 7,
     "popup_months": 6,
     "scans": 70418.7355,
-    "revenue_mnok": 340.204396198102,
-    "clinic_ebitda_mnok": 3.91650917650949,
-    "hq_mnok": -55.7624681454566,
+    "revenue_mnok": 340.706616263464,
+    "clinic_ebitda_mnok": 7.88941908082721,
+    "hq_mnok": -53.6128287747708,
     "rnd_mnok": -3,
-    "hq_and_rnd_mnok": -58.7624681454566,
-    "group_ebitda_mnok": -54.8459589689471,
-    "capex_mnok": -27.25,
+    "hq_and_rnd_mnok": -56.6128287747708,
+    "group_ebitda_mnok": -48.7234096939436,
+    "capex_mnok": -24.25,
     "equity_raised_mnok": 0,
-    "cash_eoy_mnok": 322.573196428086,
-    "fte_eoy": 142.699993333333,
+    "cash_eoy_mnok": 225.077764591666,
+    "fte_eoy": 141.699993333333,
     "fte_kl_eoy": 116.199993333333,
-    "fte_hk_eoy": 26.5,
+    "fte_hk_eoy": 25.5,
     "util": 0.653299019829772,
-    "rps": 4831.16309576593,
+    "rps": 4838.29500550268,
     "repsh": 0.30249501703989,
-    "cf_pre": -81.6959589689471,
-    "net": -72.3970608124108,
-    "kmargin": 0.0115122238873976,
+    "cf_pre": -72.5734096939436,
+    "net": -68.0930051817825,
+    "kmargin": 0.0231560489413168,
     "vd": 0,
     "sb": 0,
-    "cashmin": 322.573196428086,
-    "lease": 0.287678954070834,
+    "cashmin": 225.077764591666,
+    "lease": 0.0877007902217403,
     "cf_in": -0.666666666666667,
-    "fin": 6.2696957755839,
+    "fin": 4.25120213120869,
     "tax": 0,
-    "da": -24.2207976190476
+    "da": -24.0207976190476
    },
    {
     "year": 2032,
     "clinics_open_eoy": 7,
     "popup_months": 6,
     "scans": 91021.4855,
-    "revenue_mnok": 448.571345193566,
-    "clinic_ebitda_mnok": 42.6248929503263,
-    "hq_mnok": -59.815814324323,
+    "revenue_mnok": 450.850506676877,
+    "clinic_ebitda_mnok": 48.0958999888302,
+    "hq_mnok": -57.6180557899807,
     "rnd_mnok": -3,
-    "hq_and_rnd_mnok": -62.815814324323,
-    "group_ebitda_mnok": -20.1909213739967,
-    "capex_mnok": 0,
+    "hq_and_rnd_mnok": -60.6180557899807,
+    "group_ebitda_mnok": -12.5221558011505,
+    "capex_mnok": -7.4,
     "equity_raised_mnok": 0,
-    "cash_eoy_mnok": 305.125811416359,
-    "fte_eoy": 152.47515,
+    "cash_eoy_mnok": 207.783752277865,
+    "fte_eoy": 151.47515,
     "fte_kl_eoy": 125.97515,
-    "fte_hk_eoy": 26.5,
+    "fte_hk_eoy": 25.5,
     "util": 0.767948935688406,
-    "rps": 4928.19187392373,
+    "rps": 4953.23169249833,
     "repsh": 0.423920659735333,
-    "cf_pre": -19.7909213739967,
-    "net": -40.4596611683199,
-    "kmargin": 0.0950236643669981,
+    "cf_pre": -19.5221558011505,
+    "net": -34.4627305418765,
+    "kmargin": 0.106678154458192,
     "vd": 0,
     "sb": 0,
-    "cashmin": 305.125811416359,
-    "lease": -2.56239051007388,
+    "cashmin": 207.545358490246,
+    "lease": -0.772615105257861,
     "cf_in": -0.666666666666667,
-    "fin": 5.57259353901015,
+    "fin": 3.6674252592741,
     "tax": 0,
-    "da": -26.2413333333333
+    "da": -26.008
    },
    {
     "year": 2033,
     "clinics_open_eoy": 7,
     "popup_months": 6,
     "scans": 97487.4855,
-    "revenue_mnok": 489.450387151573,
-    "clinic_ebitda_mnok": 56.9695256603877,
-    "hq_mnok": -62.5926728101015,
+    "revenue_mnok": 492.639725209293,
+    "clinic_ebitda_mnok": 63.6245190008384,
+    "hq_mnok": -60.3261953763173,
     "rnd_mnok": -3,
-    "hq_and_rnd_mnok": -65.5926728101015,
-    "group_ebitda_mnok": -8.62314714971381,
-    "capex_mnok": 0,
+    "hq_and_rnd_mnok": -63.3261953763173,
+    "group_ebitda_mnok": 0.298323624521157,
+    "capex_mnok": -5,
     "equity_raised_mnok": 0,
-    "cash_eoy_mnok": 300.068859431938,
-    "fte_eoy": 154.843576666667,
+    "cash_eoy_mnok": 205.447417010608,
+    "fte_eoy": 153.843576666667,
     "fte_kl_eoy": 128.343576666667,
-    "fte_hk_eoy": 26.5,
+    "fte_hk_eoy": 25.5,
     "util": 0.822502624752964,
-    "rps": 5020.64839031645,
+    "rps": 5053.36374902492,
     "repsh": 0.552960469363399,
-    "cf_pre": -8.22314714971381,
-    "net": -27.1866138536251,
-    "kmargin": 0.116394893447587,
+    "cf_pre": -4.30167637547884,
+    "net": -21.7624045113484,
+    "kmargin": 0.129150199923094,
     "vd": 0,
     "sb": 0,
-    "cashmin": 299.717195336724,
-    "lease": -2.29500479746243,
+    "cashmin": 203.053811512392,
+    "lease": -1.4152640892417,
     "cf_in": -0.166666666666667,
-    "fin": 5.62786662942207,
+    "fin": 3.54727186413048,
     "tax": 0,
-    "da": -24.5913333333333
+    "da": -26.008
    }
   ],
   "per_clinic": {
@@ -3754,15 +3910,15 @@
      70.5771942410767
     ]
    },
-   "DUB": {
+   "STV": {
     "keb": [
      0,
      0,
      0,
      0,
-     -12.8877543868391,
-     -2.87728594763689,
-     3.83366674031738
+     -8.91484448252141,
+     2.59372109086701,
+     10.4886600807681
     ],
     "tot": [
      0,
@@ -3778,9 +3934,9 @@
      0,
      0,
      0,
-     10.3010573431273,
-     46.7479791292767,
-     65.4166499610722
+     10.803277408489,
+     49.0271406125875,
+     68.6059880187922
     ]
    }
   },
@@ -3793,18 +3949,18 @@
   "runway_burn": -3.7004155401883,
   "min_cash_pre_a": 9.27758333333333,
   "min_cash_pre_a_date": "2027-01-01T00:00:00",
-  "eq_total": 681,
-  "cash_2031": 322.573196428086,
-  "cash_2033": 300.068859431938,
+  "eq_total": 576,
+  "cash_2031": 225.077764591666,
+  "cash_2033": 205.447417010608,
   "vd": 0,
   "sb": 0,
   "sb_draws": [],
   "vd_draws": [],
-  "lease_total": 13.2096,
-  "trough": -413.420255793409,
-  "trough_date": "2033-12-01T00:00:00",
-  "cumpre_end": -413.420255793409,
-  "cumpre_2031": -385.406187269698,
+  "lease_total": 15.9696,
+  "trough": -400.392033556961,
+  "trough_date": "2033-08-01T00:00:00",
+  "cumpre_end": -398.278729981032,
+  "cumpre_2031": -374.454897804403,
   "need_open": 44.5636207595833,
   "need_p90": 54.7490571157083,
   "etablering": [
@@ -3814,7 +3970,7 @@
     -16.5,
     -16.5,
     -16.5,
-    "BESLUTNINGER v1.1 §5"
+    "BESLUTNINGER v1.2 §5"
    ],
    [
     "Medisinsk utstyr og IT (4 suiter)",
@@ -3822,7 +3978,7 @@
     -7.4,
     -7.4,
     -7.4,
-    "BESLUTNINGER v1.1 §5"
+    "BESLUTNINGER v1.2 §5"
    ],
    [
     "App og plattform (eksternt kjøp)",
@@ -3830,7 +3986,7 @@
     -1.25,
     -1.25,
     -1.25,
-    "BESLUTNINGER v1.1 §5"
+    "BESLUTNINGER v1.2 §5"
    ],
    [
     "Bankgaranti (6 mnd husleie, bundet)",
@@ -3838,7 +3994,7 @@
     -1.2,
     -1.2,
     -1.2,
-    "BESLUTNINGER v1.1 §8"
+    "BESLUTNINGER v1.2 §8"
    ],
    [
     "Lønn hovedkontor før åpning",
@@ -3878,7 +4034,7 @@
     -2.33333333333333,
     -3.533518351,
     -2.8,
-    "BESLUTNINGER v1.1 §7 (2,8 for hele 2027)"
+    "BESLUTNINGER v1.2 §7 (2,8 for hele 2027)"
    ],
    [
     "Compliance-etablering (juridisk, DPIA, Normen, pen-test)",
@@ -3926,7 +4082,7 @@
     0.996,
     7.3798391,
     1,
-    "BESLUTNINGER v1.1 §3 (400 x 2 490 kr)"
+    "BESLUTNINGER v1.2 §3 (400 x 2 490 kr)"
    ],
    [
     "Variable kostnader",
@@ -4071,9 +4227,13 @@
    "capex": 25.15,
    "pb_simple": 31.9228964765187,
    "pb_simple_ok": "OK",
+   "capex_m": 26.65,
+   "da3_ebitda": 14.2635971727553,
+   "pb_da3": 22.4207116989287,
+   "pb_da3_ok": "OK",
    "pb_model": 52,
    "pb_month": "2032-02-01T00:00:00",
-   "pb_model_ok": "IKKE OK"
+   "pb_model_ok": "OK"
   },
   "oe_util_table": {
    "util": [
@@ -4132,22 +4292,26 @@
    "Trangeste punkt: færrest måneder brenning i kassen": 3.38148316441419,
    "Trangeste punkt: måned": "2028-11-01T00:00:00",
    "Trangeste punkt: kontanter": 12.5128928504834,
-   "Største finansieringsbehov: dypeste akkumulerte kontantstrøm før finansiering": -413.420255793409,
-   "Største finansieringsbehov: måned": "2033-12-01T00:00:00",
-   "Kontanter des. 2033": 300.068859431938,
+   "Største finansieringsbehov: dypeste akkumulerte kontantstrøm før finansiering": -400.392033556961,
+   "Største finansieringsbehov: måned": "2033-08-01T00:00:00",
+   "Kontanter des. 2033": 205.447417010608,
    "Venturelån trukket totalt": 0,
    "Standby-fasilitet trukket totalt": 0,
-   "Første måned med positiv konsern-EBITDA": "ikke innen 2033",
-   "Konsern-EBITDA positiv i alle måneder fra og med": "ikke innen 2033",
-   "Første år med positiv konsern-EBITDA": "ikke innen 2033",
+   "Første måned med positiv konsern-EBITDA": "2032-12-01T00:00:00",
+   "Konsern-EBITDA positiv i alle måneder fra og med": "2033-08-01T00:00:00",
+   "Første år med positiv konsern-EBITDA": 2033,
    "Første år med positiv klinikk-EBITDA (sum klinikker)": 2031,
    "Oslo: klinikk-EBITDA moden drift (analyseår i Oslo_enhet)": 9.45402934291984,
    "Oslo: klinikk-EBITDA-margin moden drift": 0.146072816708121,
    "Oslo: break-even for klinikken (målinger per år)": 8260.72064303395,
    "Oslo: break-even som andel av teoretisk kapasitet": 0.512960795021979,
-   "Oslo: enkel tilbakebetaling ved moden EBITDA (mål ≤ 36 mnd)": 31.9228964765187,
-   "Oslo: tilbakebetaling fra åpning (modell)": 52,
+   "Oslo: enkel tilbakebetaling, enhetsanalyse 4 suiter (moden EBITDA)": 31.9228964765187,
+   "Oslo: (a) enkel tilbakebetaling på driftsår 3 i modellen (mål ≤ 36 mnd)": 22.4207116989287,
+   "Oslo: (b) akkumulert tilbakebetaling fra åpning (mål ≤ 60 mnd)": 52,
    "Oslo: tilbakebetalt i måned (modell)": "2032-02-01T00:00:00",
+   "Faste klinikker som oppfyller tilbakebetalingsregel (a) ≤ 36 mnd": 5,
+   "Faste klinikker som oppfyller tilbakebetalingsregel (b) ≤ 60 mnd": 3,
+   "Faste klinikker som oppfyller begge reglene (av inkluderte)": 3,
    "Porter: modellerte deler som ikke er oppfylt (se Klinikker)": 0
   },
   "gates": [
@@ -4256,10 +4420,16 @@
     "operasjonelt": "-"
    },
    {
-    "port": "Dublin (§8)",
+    "port": "Stavanger fast (§8, leien signeres)",
     "dato": "2030-12-01T00:00:00",
     "status": "OK",
     "deler": [
+     {
+      "del_": "Pop-up Stavanger belegg ≥ 65 % (opphold før beslutningsdato)",
+      "verdi": 0.7,
+      "krav": 0.65,
+      "status": "OK"
+     },
      {
       "del_": "Series B lukket innen beslutningsdatoen (1 = ja)",
       "verdi": 1,
@@ -4267,7 +4437,7 @@
       "status": "OK"
      }
     ],
-    "operasjonelt": "Operasjonell – ikke modellert: ingen Neko-klinikk annonsert i Dublin, eller bedre B2B-avtaler enn Neko"
+    "operasjonelt": "Begge deler er modellert (BESLUTNINGER v1.2 §8 og §12 #14)"
    },
    {
     "port": "Series A, term sheet okt. 2028 (§9)",
@@ -4335,70 +4505,127 @@
    }
   ],
   "gates_fail": 0,
+  "pb_inkl": 7,
   "payback": {
    "OSL1": {
     "aapning": "2027-11-01T00:00:00",
     "capex": 26.65,
+    "da3_mnd": 12,
+    "da3_ebitda": 14.2635971727553,
+    "enkel_mnd": 22.4207116989287,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 74,
     "akk_2033": 29.3760662450043,
     "mnd": 52,
     "maaned": "2032-02-01T00:00:00",
-    "status": "IKKE OK"
+    "status": "OK",
+    "anslag": 52,
+    "merknad": "Capex inkl. suite nr. 5 (Base og Oppside); samme tall som Oslo_enhet. "
    },
    "POP": {
     "aapning": "2028-08-01T00:00:00",
     "capex": 5,
+    "da3_mnd": 12,
+    "da3_ebitda": -1.23842396924867,
+    "enkel_mnd": "ingen (EBITDA ≤ 0)",
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 65,
     "akk_2033": -13.1811957715523,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "IKKE OK",
+    "anslag": "ingen (EBITDA ≤ 0)",
+    "merknad": "Pop-up-kretsen er et markedsverktøy og taper penger hvert år. "
    },
    "OSL2": {
     "aapning": "2029-05-01T00:00:00",
     "capex": 21,
+    "da3_mnd": 12,
+    "da3_ebitda": 9.80229063492751,
+    "enkel_mnd": 25.7082767064745,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 56,
     "akk_2033": 2.22906452882789,
     "mnd": 54,
     "maaned": "2033-10-01T00:00:00",
-    "status": "IKKE OK"
+    "status": "OK",
+    "anslag": 54,
+    "merknad": "-"
    },
    "BGO": {
     "aapning": "2029-11-01T00:00:00",
     "capex": 21,
+    "da3_mnd": 12,
+    "da3_ebitda": 11.6336059714382,
+    "enkel_mnd": 21.66138346259,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 50,
     "akk_2033": 4.80894978063125,
     "mnd": 46,
     "maaned": "2033-08-01T00:00:00",
-    "status": "IKKE OK"
+    "status": "OK",
+    "anslag": 46,
+    "merknad": "-"
    },
    "CPH": {
     "aapning": "2030-05-01T00:00:00",
     "capex": 24,
+    "da3_mnd": 12,
+    "da3_ebitda": -2.25252832183462,
+    "enkel_mnd": "ingen (EBITDA ≤ 0)",
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 44,
     "akk_2033": -51.2432528223034,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (44 av 60 mnd)",
+    "anslag": "ingen (EBITDA ≤ 0)",
+    "merknad": "Capex etter fradrag for inngående moms (30 MNOK inkl. moms). "
    },
    "HEL": {
     "aapning": "2030-11-01T00:00:00",
     "capex": 22,
+    "da3_mnd": 12,
+    "da3_ebitda": 5.62385313952586,
+    "enkel_mnd": 46.942904348718,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 38,
     "akk_2033": -24.7486124538064,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (38 av 60 mnd)",
+    "anslag": 90,
+    "merknad": "-"
    },
    "TRD": {
     "aapning": "2031-02-01T00:00:00",
     "capex": 21,
+    "da3_mnd": 11,
+    "da3_ebitda": 11.7771626655098,
+    "enkel_mnd": 21.3973439237618,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 35,
     "akk_2033": -10.6249063230248,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (35 av 60 mnd)",
+    "anslag": 46,
+    "merknad": "Driftsår 3 annualisert fra 11 mnd"
    },
-   "DUB": {
+   "STV": {
     "aapning": "2031-08-01T00:00:00",
-    "capex": 24,
-    "akk_2033": -35.9313735941586,
+    "capex": 21,
+    "da3_mnd": 5,
+    "da3_ebitda": 12.1404821425556,
+    "enkel_mnd": 20.757001002182,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 29,
+    "akk_2033": -16.8324633108863,
     "mnd": "ikke innen des. 2033",
-    "maaned": "ikke innen des. 2033",
-    "status": "IKKE OK"
+    "maaned": "-",
+    "status": "åpen (29 av 60 mnd)",
+    "anslag": 49,
+    "merknad": "Driftsår 3 annualisert fra 5 mnd"
    }
   },
   "kontroller": [
@@ -4473,6 +4700,13 @@
     null
    ],
    [
+    "Reinvestering: capex i Månedlig = sum per klinikk i Klinikker (kjøpt innen des. 2033)",
+    0,
+    1e-06,
+    "OK",
+    "BESLUTNINGER v1.2 §5: utstyr byttes etter 5 år (driftsmåned 61)"
+   ],
+   [
     "Laveste kontantbeholdning ≥ 0 (MNOK)",
     9.27758333333333,
     0,
@@ -4484,7 +4718,7 @@
     3.38148316441419,
     3,
     "OK",
-    "BESLUTNINGER v1.1 §9 (kassen før Series A aldri under 3 mnd brenning); sjekkes over hele perioden"
+    "BESLUTNINGER v1.2 §9 (kassen før Series A aldri under 3 mnd brenning); sjekkes over hele perioden"
    ],
    [
     "  Måned med færrest måneder brenning",
@@ -4525,7 +4759,7 @@
     null,
     null,
     null,
-    "BESLUTNINGER v1.1 §9; rabatt inp_BroRabatt"
+    "BESLUTNINGER v1.2 §9; rabatt inp_BroRabatt"
    ],
    [
     "Seed (transje 1 + 2)",
@@ -4534,7 +4768,7 @@
     130,
     223.5,
     0.41834451901566,
-    "BESLUTNINGER v1.1 §9 (45 + 36 = 81); post-money inkl. konvertert bro"
+    "BESLUTNINGER v1.2 §9 (45 + 36 = 81); post-money inkl. konvertert bro"
    ],
    [
     "Series A",
@@ -4543,21 +4777,21 @@
     700,
     970,
     0.278350515463918,
-    "BESLUTNINGER v1.1 §9 (EUR 25 m, des. 2028). Nedside: 100 MNOK fra eksisterende investorer juni 2029, pre-money 250"
+    "BESLUTNINGER v1.2 §9 (EUR 25 m, des. 2028). Nedside: 100 MNOK fra eksisterende investorer juni 2029, pre-money 250"
    ],
    [
     "Series B",
     "2030-05-01T00:00:00",
-    320,
+    215,
     2250,
-    2570,
-    0.124513618677043,
-    "BESLUTNINGER v1.1 §9 (EUR 30 m, mai 2030). Nedside: ingen Series B"
+    2465,
+    0.0872210953346856,
+    "BESLUTNINGER v1.2 §9 og §12 #16 (EUR 20 m ≈ 215 MNOK, mai 2030). Nedside: ingen Series B"
    ],
    [
     "Sum egenkapital",
     null,
-    681,
+    576,
     null,
     null,
     null,
@@ -4575,11 +4809,11 @@
    [
     "Leasing (IT og felles utstyr, trukket 2027-33)",
     null,
-    13.2096,
+    15.9696,
     null,
     null,
     null,
-    "BESLUTNINGER v1.1 §5; Månedlig"
+    "BESLUTNINGER v1.2 §5; Månedlig"
    ],
    [
     "Venturelån (trukket ved behov 2029-33)",
@@ -4588,7 +4822,7 @@
     null,
     null,
     null,
-    "BESLUTNINGER v1.1 §9 (ramme 80 MNOK fra 2029, trekkes bare når kassen ellers < 20 MNOK)"
+    "BESLUTNINGER v1.2 §9 (ramme 80 MNOK fra 2029, trekkes bare når kassen ellers < 20 MNOK)"
    ],
    [
     "Standby-fasilitet (siste skanse, trukket 2027-33)",
@@ -4597,7 +4831,7 @@
     null,
     null,
     null,
-    "BESLUTNINGER v1.1 §9 (≥ 30 MNOK med seed); trekkes bare når kassen etter venturelån ellers < inp_SBBuffer"
+    "BESLUTNINGER v1.2 §9 (≥ 30 MNOK med seed); trekkes bare når kassen etter venturelån ellers < inp_SBBuffer"
    ],
    [
     "Eiertabell (fullt utvannet, indikativ)",
@@ -4622,7 +4856,7 @@
     1,
     0.48165548098434,
     0.321986413175786,
-    0.281894719706427,
+    0.293902405535707,
     724.469429645518,
     null
    ],
@@ -4631,7 +4865,7 @@
     0,
     0.1,
     0.12,
-    0.105058365758755,
+    0.109533468559838,
     270,
     "10 % etter seed, fylles opp til 12 % i Series A (oppdrag)"
    ],
@@ -4640,7 +4874,7 @@
     0,
     0.0559284116331096,
     0.0373881111444247,
-    0.0327327821303329,
+    0.034127079137913,
     84.1232500749556,
     "Konverterer til seed-pris minus rabatt"
    ],
@@ -4649,7 +4883,7 @@
     0,
     0.36241610738255,
     0.242274960215872,
-    0.212108428204557,
+    0.221143472813676,
     545.118660485712,
     null
    ],
@@ -4658,7 +4892,7 @@
     0,
     0,
     0.278350515463918,
-    0.243692085522885,
+    0.25407247861818,
     626.288659793815,
     null
    ],
@@ -4667,8 +4901,8 @@
     0,
     0,
     0,
-    0.124513618677043,
-    320,
+    0.0872210953346856,
+    215,
     null
    ],
    [
@@ -4677,7 +4911,7 @@
     1,
     1,
     1,
-    2570,
+    2465,
     null
    ],
    [
@@ -4710,7 +4944,7 @@
    [
     "Kontanter ved utgangen av 2033 (MNOK)",
     null,
-    300.068859431938,
+    205.447417010608,
     null,
     null,
     null,
@@ -4719,7 +4953,7 @@
    [
     "Største akkumulerte kontantbehov før finansiering, 2027-33 (MNOK)",
     null,
-    -413.420255793409,
+    -400.392033556961,
     null,
     null,
     null,
@@ -4728,7 +4962,7 @@
    [
     "Måned for største akkumulerte kontantbehov",
     null,
-    "2033-12-01T00:00:00",
+    "2033-08-01T00:00:00",
     null,
     null,
     null,
@@ -4755,7 +4989,7 @@
    [
     "Gjeld ved utgangen av 2033: leasing + IN-lån + venturelån + standby (MNOK)",
     null,
-    3.39986763273112,
+    5.86940558191878,
     null,
     null,
     null,
@@ -4798,7 +5032,3548 @@
      8.27357415551319,
      9.45402934291984,
      10.6344845303265,
-     "Med prissteg (Base, BESLUTNINGER v1.1 §3)"
+     "Med prissteg (Base, BESLUTNINGER v1.2 §3)"
+    ],
+    [
+     5290,
+     5.59572851095594,
+     9.05655693386226,
+     11.8665949019845,
+     13.2716138860456,
+     14.6766328701067,
+     "Oppside"
+    ]
+   ],
+   "t2": [
+    [
+     450,
+     10.8282838454314,
+     10.1832164509263,
+     9.21561535916869,
+     7.60294687290594,
+     5.9902783866432,
+     null
+    ],
+    [
+     500,
+     10.0990967374249,
+     9.45402934291984,
+     8.48642825116219,
+     6.87375976489945,
+     5.2610912786367,
+     null
+    ],
+    [
+     650,
+     7.91153541340543,
+     7.26646801890034,
+     6.29886692714269,
+     4.68619844087994,
+     3.0735299546172,
+     null
+    ],
+    [
+     700,
+     7.18234830539894,
+     6.53728091089384,
+     5.5696798191362,
+     3.95701133287345,
+     2.3443428466107,
+     null
+    ],
+    [
+     900,
+     4.26559987337294,
+     3.62053247886785,
+     2.6529313871102,
+     1.04026290084745,
+     -0.572405585415294,
+     null
+    ]
+   ],
+   "t3": [
+    [
+     450,
+     5.53467100558023,
+     10.1832164509263,
+     4.64854544534611,
+     0.0922701545967754,
+     0.157339379451924,
+     null
+    ],
+    [
+     500,
+     4.80548389757372,
+     9.45402934291984,
+     4.64854544534612,
+     0.0801136583718146,
+     0.146072816708121,
+     null
+    ],
+    [
+     650,
+     2.61792257355423,
+     7.26646801890034,
+     4.64854544534611,
+     0.0436441696969327,
+     0.112273128476713,
+     null
+    ],
+    [
+     700,
+     1.88873546554773,
+     6.53728091089384,
+     4.64854544534611,
+     0.0314876734719721,
+     0.10100656573291,
+     null
+    ]
+   ],
+   "t4": [
+    [
+     0,
+     9.27758333333333,
+     "2027-01-01T00:00:00",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     3,
+     -3.83445382636654,
+     "2029-02-01T00:00:00",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     6,
+     -27.0441621736717,
+     "2029-05-01T00:00:00",
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "t5": [
+    [
+     "Listepris 2029 (uten prissteg / Oppside)",
+     4624.7,
+     5290,
+     4.80548389757372,
+     13.2716138860456,
+     9.45402934291984,
+     null
+    ],
+    [
+     "Labkost per panel (kr)",
+     450,
+     900,
+     10.1832164509263,
+     3.62053247886785,
+     9.45402934291984,
+     null
+    ],
+    [
+     "Legeminutter per måling",
+     20,
+     30,
+     10.0990967374249,
+     6.87375976489945,
+     9.45402934291984,
+     null
+    ],
+    [
+     "CAC per ny kunde (kr)",
+     400,
+     1200,
+     11.8973362661129,
+     5.381851137598,
+     9.45402934291984,
+     null
+    ],
+    [
+     "Utnyttelse moden drift",
+     0.7,
+     0.9,
+     5.91266378069988,
+     10.6344845303265,
+     9.45402934291984,
+     null
+    ]
+   ]
+  },
+  "errors": {
+   "Forside": 0,
+   "Forutsetninger": 0,
+   "Klinikker": 0,
+   "Månedlig": 0,
+   "Årlig": 0,
+   "Oslo_enhet": 0,
+   "Etablering_Oslo": 0,
+   "Kapital": 0,
+   "Sensitivitet": 0,
+   "Kontroller": 0
+  }
+ },
+ "base_ureinv": {
+  "annual": [
+   {
+    "year": 2027,
+    "clinics_open_eoy": 1,
+    "popup_months": 0,
+    "scans": 1119.8,
+    "revenue_mnok": 3.68967155,
+    "clinic_ebitda_mnok": -9.90691414708333,
+    "hq_mnok": -13.1519666666667,
+    "rnd_mnok": 0,
+    "hq_and_rnd_mnok": -13.1519666666667,
+    "group_ebitda_mnok": -23.05888081375,
+    "capex_mnok": -25.15,
+    "equity_raised_mnok": 91,
+    "cash_eoy_mnok": 46.3025348798723,
+    "fte_eoy": 22.5,
+    "fte_kl_eoy": 13.5,
+    "fte_hk_eoy": 9,
+    "util": 0.268181818181818,
+    "rps": 3294.93797999643,
+    "repsh": 0,
+    "cf_pre": -49.40888081375,
+    "net": -22.7558513009417,
+    "kmargin": -2.6850395794941,
+    "vd": 0,
+    "sb": 0,
+    "cashmin": 9.27758333333333,
+    "lease": 1.71677903795692,
+    "cf_in": 2,
+    "fin": 0.99463665566542,
+    "tax": 0,
+    "da": -0.691607142857143
+   },
+   {
+    "year": 2028,
+    "clinics_open_eoy": 1,
+    "popup_months": 5,
+    "scans": 9111.57,
+    "revenue_mnok": 38.987991655,
+    "clinic_ebitda_mnok": -6.21001981185147,
+    "hq_mnok": -18.5076054997667,
+    "rnd_mnok": -3.5,
+    "hq_and_rnd_mnok": -22.0076054997667,
+    "group_ebitda_mnok": -28.2176253116181,
+    "capex_mnok": -10.8,
+    "equity_raised_mnok": 270,
+    "cash_eoy_mnok": 277.568309969655,
+    "fte_eoy": 29.9861861333333,
+    "fte_kl_eoy": 19.4861861333333,
+    "fte_hk_eoy": 10.5,
+    "util": 0.518285912560722,
+    "rps": 4278.95430260647,
+    "repsh": 0.0553044096681472,
+    "cf_pre": -39.9638053491181,
+    "net": -31.9652747402318,
+    "kmargin": -0.159280320638293,
+    "vd": 0,
+    "sb": 0,
+    "cashmin": 12.5128928504834,
+    "lease": 0.810920343704701,
+    "cf_in": 0,
+    "fin": 0.418660095195861,
+    "tax": 0,
+    "da": -4.56630952380952
+   },
+   {
+    "year": 2029,
+    "clinics_open_eoy": 3,
+    "popup_months": 7,
+    "scans": 19491.696,
+    "revenue_mnok": 92.9066132386303,
+    "clinic_ebitda_mnok": -10.049286326091,
+    "hq_mnok": -32.8148570181059,
+    "rnd_mnok": -4,
+    "hq_and_rnd_mnok": -36.8148570181059,
+    "group_ebitda_mnok": -46.8641433441969,
+    "capex_mnok": -44.324,
+    "equity_raised_mnok": 0,
+    "cash_eoy_mnok": 192.173497986939,
+    "fte_eoy": 67.2006166666667,
+    "fte_kl_eoy": 48.3006166666667,
+    "fte_hk_eoy": 18.9,
+    "util": 0.591864858857524,
+    "rps": 4766.47148809577,
+    "repsh": 0.195548504347698,
+    "cf_pre": -92.4057203754469,
+    "net": -50.2046594551826,
+    "kmargin": -0.108165457503864,
+    "vd": 0,
+    "sb": 0,
+    "cashmin": 192.173497986939,
+    "lease": 2.69225783704985,
+    "cf_in": 0,
+    "fin": 4.31865055568094,
+    "tax": 0,
+    "da": -8.05916666666667
+   },
+   {
+    "year": 2030,
+    "clinics_open_eoy": 5,
+    "popup_months": 6,
+    "scans": 41222.9155,
+    "revenue_mnok": 200.847319752805,
+    "clinic_ebitda_mnok": -9.57733498800784,
+    "hq_mnok": -46.6792247555561,
+    "rnd_mnok": -3,
+    "hq_and_rnd_mnok": -49.6792247555561,
+    "group_ebitda_mnok": -59.2565597435639,
+    "capex_mnok": -57.126,
+    "equity_raised_mnok": 215,
+    "cash_eoy_mnok": 296.374585488613,
+    "fte_eoy": 117.136856666667,
+    "fte_kl_eoy": 93.3368566666667,
+    "fte_hk_eoy": 23.8,
+    "util": 0.610443615406851,
+    "rps": 4872.22500681217,
+    "repsh": 0.22934596171394,
+    "cf_pre": -117.719101306064,
+    "net": -69.5362119890255,
+    "kmargin": -0.0476846541930221,
+    "vd": 0,
+    "sb": 0,
+    "cashmin": 156.107753592113,
+    "lease": 2.74962676748514,
+    "cf_in": -0.5,
+    "fin": 4.67056204025273,
+    "tax": 0,
+    "da": -15.3502142857143
+   },
+   {
+    "year": 2031,
+    "clinics_open_eoy": 7,
+    "popup_months": 6,
+    "scans": 70418.7355,
+    "revenue_mnok": 347.574987806559,
+    "clinic_ebitda_mnok": 14.6685498457602,
+    "hq_mnok": -53.7501962056327,
+    "rnd_mnok": -3,
+    "hq_and_rnd_mnok": -56.7501962056327,
+    "group_ebitda_mnok": -42.0816463598725,
+    "capex_mnok": -24.25,
+    "equity_raised_mnok": 0,
+    "cash_eoy_mnok": 234.220913401659,
+    "fte_eoy": 141.699993333333,
+    "fte_kl_eoy": 116.199993333333,
+    "fte_hk_eoy": 25.5,
+    "util": 0.653299019829772,
+    "rps": 4935.83114406477,
+    "repsh": 0.30249501703989,
+    "cf_pre": -65.9316463598725,
+    "net": -61.3455038295562,
+    "kmargin": 0.0422025472498149,
+    "vd": 0,
+    "sb": 0,
+    "cashmin": 234.220913401659,
+    "lease": 0.0877007902217403,
+    "cf_in": -0.666666666666667,
+    "fin": 4.35694014936395,
+    "tax": 0,
+    "da": -24.0207976190476
+   },
+   {
+    "year": 2032,
+    "clinics_open_eoy": 7,
+    "popup_months": 6,
+    "scans": 91021.4855,
+    "revenue_mnok": 459.581150813411,
+    "clinic_ebitda_mnok": 56.6622578748794,
+    "hq_mnok": -57.7926686727114,
+    "rnd_mnok": -3,
+    "hq_and_rnd_mnok": -60.7926686727114,
+    "group_ebitda_mnok": -4.130410797832,
+    "capex_mnok": 0,
+    "equity_raised_mnok": 0,
+    "cash_eoy_mnok": 231.250558422352,
+    "fte_eoy": 151.47515,
+    "fte_kl_eoy": 125.97515,
+    "fte_hk_eoy": 25.5,
+    "util": 0.767948935688406,
+    "rps": 5049.15019007694,
+    "repsh": 0.423920659735333,
+    "cf_pre": -3.730410797832,
+    "net": -25.5399533795977,
+    "kmargin": 0.123291083140797,
+    "vd": 0,
+    "sb": 0,
+    "cashmin": 227.587919887722,
+    "lease": -2.52506826637586,
+    "cf_in": -0.666666666666667,
+    "fin": 3.95179075156768,
+    "tax": 0,
+    "da": -25.7613333333333
+   },
+   {
+    "year": 2033,
+    "clinics_open_eoy": 7,
+    "popup_months": 6,
+    "scans": 97487.4855,
+    "revenue_mnok": 501.563476877136,
+    "clinic_ebitda_mnok": 72.37717905444,
+    "hq_mnok": -60.5046704096741,
+    "rnd_mnok": -3,
+    "hq_and_rnd_mnok": -63.5046704096741,
+    "group_ebitda_mnok": 8.87250864476586,
+    "capex_mnok": 0,
+    "equity_raised_mnok": 0,
+    "cash_eoy_mnok": 242.413232032261,
+    "fte_eoy": 153.843576666667,
+    "fte_kl_eoy": 128.343576666667,
+    "fte_hk_eoy": 25.5,
+    "util": 0.822502624752964,
+    "rps": 5144.90115633494,
+    "repsh": 0.552960469363399,
+    "cf_pre": 9.27250864476586,
+    "net": -10.5278115868889,
+    "kmargin": 0.144303128898218,
+    "vd": 0,
+    "sb": 0,
+    "cashmin": 232.230939508891,
+    "lease": -2.25418146986897,
+    "cf_in": -0.166666666666667,
+    "fin": 4.31101310167855,
+    "tax": 0,
+    "da": -24.1113333333333
+   }
+  ],
+  "per_clinic": {
+   "OSL1": {
+    "keb": [
+     -9.90691414708333,
+     -4.64167385761066,
+     8.86387984001314,
+     14.4709638893981,
+     15.3611749372329,
+     15.8018816966181,
+     16.076753886436
+    ],
+    "tot": [
+     1119.8,
+     8078.23,
+     13404.75,
+     16682.7375,
+     16682.7375,
+     16682.7375,
+     16682.7375
+    ],
+    "rev": [
+     3.68967155,
+     34.55057136,
+     64.1453300756292,
+     80.9016827700618,
+     81.9140601372839,
+     83.8614922831278,
+     86.1934857798136
+    ]
+   },
+   "POP": {
+    "keb": [
+     0,
+     -1.56834595424081,
+     -1.48610602216837,
+     -1.21797587620669,
+     -1.25887206229065,
+     -1.30210541034904,
+     -1.34779044629676
+    ],
+    "tot": [
+     0,
+     1033.34,
+     1446.676,
+     1240.008,
+     1240.008,
+     1240.008,
+     1240.008
+    ],
+    "rev": [
+     0,
+     4.437420295,
+     6.94071060996659,
+     6.28987723326615,
+     6.47857355026413,
+     6.67293075677205,
+     6.87311867947522
+    ]
+   },
+   "OSL2": {
+    "keb": [
+     0,
+     0,
+     -10.6838803334754,
+     3.86478262850073,
+     9.28703744883417,
+     10.2183979924184,
+     10.5427267925501
+    ],
+    "tot": [
+     0,
+     0,
+     3920.47,
+     10581.67,
+     13199.79,
+     13346.19,
+     13346.19
+    ],
+    "rev": [
+     0,
+     0,
+     18.4357591426782,
+     52.0520963898449,
+     66.1653679171061,
+     67.6288373538236,
+     69.1493301154503
+    ]
+   },
+   "BGO": {
+    "keb": [
+     0,
+     0,
+     -6.7431798104603,
+     -0.814912831897438,
+     9.26769252554755,
+     11.7729332420885,
+     12.3264166553529
+    ],
+    "tot": [
+     0,
+     0,
+     719.8,
+     8078.23,
+     12270.15,
+     13346.19,
+     13346.19
+    ],
+    "rev": [
+     0,
+     0,
+     3.38481341035635,
+     39.368368238392,
+     62.1566999698469,
+     68.1588377475,
+     69.3403952573706
+    ]
+   },
+   "CPH": {
+    "keb": [
+     0,
+     0,
+     0,
+     -14.6148596126323,
+     1.17018680611132,
+     6.00680427146187,
+     6.72539734191134
+    ],
+    "tot": [
+     0,
+     0,
+     0,
+     3920.47,
+     10581.67,
+     13199.79,
+     13346.19
+    ],
+    "rev": [
+     0,
+     0,
+     0,
+     19.2442718830575,
+     54.3348764353498,
+     69.0670950724052,
+     70.5947459553863
+    ]
+   },
+   "HEL": {
+    "keb": [
+     0,
+     0,
+     0,
+     -8.09766728202607,
+     -4.12210587272143,
+     3.69631229756422,
+     5.7748484033769
+    ],
+    "tot": [
+     0,
+     0,
+     0,
+     719.8,
+     8078.23,
+     12270.15,
+     13346.19
+    ],
+    "rev": [
+     0,
+     0,
+     0,
+     2.9910232381827,
+     34.7882408791235,
+     54.925371498983,
+     60.2292188297712
+    ]
+   },
+   "TRD": {
+    "keb": [
+     0,
+     0,
+     0,
+     -3.16766590314426,
+     -6.1217194544323,
+     7.87431269421032,
+     11.7901663403415
+    ],
+    "tot": [
+     0,
+     0,
+     0,
+     0,
+     6200.65,
+     11511.31,
+     13346.19
+    ],
+    "rev": [
+     0,
+     0,
+     0,
+     0,
+     30.933891509096,
+     60.2394454882115,
+     70.5771942410767
+    ]
+   },
+   "STV": {
+    "keb": [
+     0,
+     0,
+     0,
+     0,
+     -8.91484448252141,
+     2.59372109086701,
+     10.4886600807681
+    ],
+    "tot": [
+     0,
+     0,
+     0,
+     0,
+     2165.5,
+     9425.11,
+     12833.79
+    ],
+    "rev": [
+     0,
+     0,
+     0,
+     0,
+     10.803277408489,
+     49.0271406125875,
+     68.6059880187922
+    ]
+   }
+  },
+  "min_cash": 9.27758333333333,
+  "min_cash_date": "2027-01-01T00:00:00",
+  "burn6_at_min": -0.722416666666667,
+  "runway_min": 3.38148316441419,
+  "runway_date": "2028-11-01T00:00:00",
+  "runway_cash": 12.5128928504834,
+  "runway_burn": -3.7004155401883,
+  "min_cash_pre_a": 9.27758333333333,
+  "min_cash_pre_a_date": "2027-01-01T00:00:00",
+  "eq_total": 576,
+  "cash_2031": 234.220913401659,
+  "cash_2033": 242.413232032261,
+  "vd": 0,
+  "sb": 0,
+  "sb_draws": [],
+  "vd_draws": [],
+  "lease_total": 12.9936,
+  "trough": -372.461135535344,
+  "trough_date": "2032-07-01T00:00:00",
+  "cumpre_end": -359.887056357318,
+  "cumpre_2031": -365.429154204252,
+  "need_open": 44.5636207595833,
+  "need_p90": 54.7490571157083,
+  "etablering": [
+   [
+    "Ombygging netto etter TI",
+    "Capex",
+    -16.5,
+    -16.5,
+    -16.5,
+    "BESLUTNINGER v1.2 §5"
+   ],
+   [
+    "Medisinsk utstyr og IT (4 suiter)",
+    "Capex",
+    -7.4,
+    -7.4,
+    -7.4,
+    "BESLUTNINGER v1.2 §5"
+   ],
+   [
+    "App og plattform (eksternt kjøp)",
+    "Capex",
+    -1.25,
+    -1.25,
+    -1.25,
+    "BESLUTNINGER v1.2 §5"
+   ],
+   [
+    "Bankgaranti (6 mnd husleie, bundet)",
+    "Garanti",
+    -1.2,
+    -1.2,
+    -1.2,
+    "BESLUTNINGER v1.2 §8"
+   ],
+   [
+    "Lønn hovedkontor før åpning",
+    "HK",
+    -9.11253333333333,
+    -13.6601173333333,
+    null,
+    null
+   ],
+   [
+    "Lønn klinikk før åpning (inkl. pilotmåneden)",
+    "Klinikk",
+    -2.38031352,
+    -7.568092272,
+    null,
+    null
+   ],
+   [
+    "  Sum lønn før åpning (HK + klinikk)",
+    null,
+    -11.4928468533333,
+    -21.2282096053333,
+    -12.1,
+    "notat 08 §2.1 (jan.-okt.: 12,1)"
+   ],
+   [
+    "Andre personalkostnader (rekruttering, kurs)",
+    "Klinikk",
+    -1.209375,
+    -1.23475,
+    -1.2,
+    "notat 06 §10.5 (rekruttering 1,2)"
+   ],
+   [
+    "Markedsføring (venteliste, forhåndslansering, lansering)",
+    "Klinikk/HK",
+    -2.33333333333333,
+    -3.533518351,
+    -2.8,
+    "BESLUTNINGER v1.2 §7 (2,8 for hele 2027)"
+   ],
+   [
+    "Compliance-etablering (juridisk, DPIA, Normen, pen-test)",
+    "Klinikk",
+    -1.5,
+    -1.5,
+    -1.5,
+    "notat 08 §2.1"
+   ],
+   [
+    "Husleie (etter 5 mnd leiefritt)",
+    "Klinikk",
+    -0.65904890625,
+    -1.550961759375,
+    null,
+    null
+   ],
+   [
+    "Annen klinikkdrift (service, renhold, compliance)",
+    "Klinikk",
+    0,
+    -1.21461666666667,
+    null,
+    null
+   ],
+   [
+    "HK annen drift (revisjon, verktøy, juridisk, reiser)",
+    "HK",
+    -1.49541666666667,
+    -2.25464375,
+    null,
+    null
+   ],
+   [
+    "FoU og regulatorisk program",
+    "FoU",
+    0,
+    -0.583333333333333,
+    null,
+    null
+   ],
+   [
+    "Omsetning (pilot og første driftsmåneder)",
+    "Klinikk",
+    0.996,
+    7.3798391,
+    1,
+    "BESLUTNINGER v1.2 §3 (400 x 2 490 kr)"
+   ],
+   [
+    "Variable kostnader",
+    "Klinikk",
+    -0.5196,
+    -2.67886275,
+    null,
+    null
+   ],
+   [
+    "Skatt og SkatteFUNN",
+    "Konsern",
+    0,
+    0,
+    null,
+    null
+   ],
+   [
+    "A. Kontantbehov før finansiering (sum poster)",
+    null,
+    -44.5636207595833,
+    -54.7490571157083,
+    null,
+    null
+   ],
+   [
+    "Kontroll: kumulativ kontantstrøm før finansiering fra Månedlig",
+    null,
+    -44.5636207595833,
+    -54.7490571157083,
+    0,
+    "Avvik (skal være 0)"
+   ],
+   [
+    "Leasing (ny finansiering minus avdrag) og renter",
+    null,
+    2.61902140229657,
+    2.78735817508391,
+    null,
+    null
+   ],
+   [
+    "B. Netto kontantbehov etter leasing (finansieres med egenkapital og lån)",
+    null,
+    -41.9445993572868,
+    -51.9616989406244,
+    null,
+    null
+   ],
+   [
+    "Finansiering hentet i perioden (bro, seed, IN-lån)",
+    null,
+    93,
+    93,
+    null,
+    null
+   ],
+   [
+    "Kontantbeholdning ved periodens slutt (= finansiering + netto behov)",
+    null,
+    51.0554006427132,
+    41.0383010593756,
+    null,
+    null
+   ],
+   [
+    "Kontroll mot Månedlig (kontanter siste måned i perioden)",
+    null,
+    51.0554006427132,
+    41.0383010593756,
+    null,
+    null
+   ],
+   [
+    "Lesing: Kontantbehov A er det founder må finansiere før første krone fra driften. Referansen (kolonne E) viser tallene i BESLUTNINGER og notat 08 for sammenligning.",
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  ],
+  "oe": {
+   "aar": 2030,
+   "suiter": 4,
+   "cap": 16104,
+   "util": 0.85,
+   "seas": 0.975,
+   "S": 13346.19,
+   "repsh": 0.441545501749938,
+   "newsh": 0.558454498250062,
+   "plev": 1.14469933184855,
+   "plev29": 1.11135857461025,
+   "liste29": 4990,
+   "wlev": 1.124864,
+   "klev": 1.092727,
+   "rlev": 1.092727,
+   "b2bsh": 0.15,
+   "pnew": 4843.50904788419,
+   "pmem": 4338.41046770601,
+   "preal": 4620.48504186623,
+   "folg": 137.363919821826,
+   "var": -1419.452373,
+   "db": 3338.39658868806,
+   "cac": -427.166815956507,
+   "dbc": 2911.22977273155,
+   "staffps": -1685.07392959229,
+   "rentps": -215.840036498759,
+   "opexps": -293.933319546627,
+   "ebps": 708.369155760546,
+   "k_Lege": 0.000244444444444444,
+   "m_Lege": 2.5,
+   "c_Lege": 2142223.3976832,
+   "f_Lege": 3.262402,
+   "k_Spl": 0.000575,
+   "m_Spl": 5,
+   "c_Spl": 1142519.14543104,
+   "f_Spl": 7.67405925,
+   "k_Bio": 0.000191666666666667,
+   "m_Bio": 2,
+   "c_Bio": 1142519.14543104,
+   "f_Bio": 2.55801975,
+   "k_Vert": 0.000153333333333333,
+   "m_Vert": 3,
+   "c_Vert": 825152.71614464,
+   "f_Vert": 3,
+   "k_Sjef": 0,
+   "m_Sjef": 1,
+   "c_Sjef": 1334718.62784,
+   "f_Sjef": 1,
+   "fte": 17.494481,
+   "rev": 64.7213462160495,
+   "varm": -20.1664710480668,
+   "cacm": -5.70104948745057,
+   "staff": -22.4893168283853,
+   "kurs": -0.10694744250762,
+   "rent": -2.88064213671938,
+   "opex": -3.92288993,
+   "ebitda": 9.45402934291984,
+   "margin": 0.146072816708121,
+   "model": 14.4709638893981,
+   "capex": 25.15,
+   "pb_simple": 31.9228964765187,
+   "pb_simple_ok": "OK",
+   "capex_m": 26.65,
+   "da3_ebitda": 14.2635971727553,
+   "pb_da3": 22.4207116989287,
+   "pb_da3_ok": "OK",
+   "pb_model": 52,
+   "pb_month": "2032-02-01T00:00:00",
+   "pb_model_ok": "OK"
+  },
+  "oe_util_table": {
+   "util": [
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.85
+   ],
+   "scans": [
+    9420.84,
+    10990.98,
+    12561.12,
+    14131.26,
+    13346.19
+   ],
+   "ebitda": [
+    2.90096295110247,
+    5.91266378069988,
+    8.27357415551319,
+    10.6344845303265,
+    9.45402934291984
+   ],
+   "margin": [
+    0.0634983317612561,
+    0.110931919405873,
+    0.135823388328299,
+    0.155183419712408,
+    0.146072816708121
+   ],
+   "fte": [
+    13.916983,
+    15.113102,
+    16.700688,
+    18.288274,
+    17.494481
+   ],
+   "ebitda_s5": [
+    6.64783271560653,
+    9.59897068412316,
+    12.5501086526398,
+    15.5012466211564,
+    14.0256776368981
+   ]
+  },
+  "oslo_open": "2027-11-01T00:00:00",
+  "status": "ALT OK",
+  "oe_be": 8260.72064303395,
+  "oe_be_pct": 0.512960795021979,
+  "oe_be_month": 688.393386919496,
+  "forside": {
+   "Kontantbehov før finansiering til åpning Oslo": 44.5636207595833,
+   "Kontantbehov før finansiering til P90 (feb. 2028)": 54.7490571157083,
+   "Laveste kontantbeholdning 2027-33": 9.27758333333333,
+   "Måned for laveste kontantbeholdning": "2027-01-01T00:00:00",
+   "Trangeste punkt: færrest måneder brenning i kassen": 3.38148316441419,
+   "Trangeste punkt: måned": "2028-11-01T00:00:00",
+   "Trangeste punkt: kontanter": 12.5128928504834,
+   "Største finansieringsbehov: dypeste akkumulerte kontantstrøm før finansiering": -372.461135535344,
+   "Største finansieringsbehov: måned": "2032-07-01T00:00:00",
+   "Kontanter des. 2033": 242.413232032261,
+   "Venturelån trukket totalt": 0,
+   "Standby-fasilitet trukket totalt": 0,
+   "Første måned med positiv konsern-EBITDA": "2032-06-01T00:00:00",
+   "Konsern-EBITDA positiv i alle måneder fra og med": "2033-08-01T00:00:00",
+   "Første år med positiv konsern-EBITDA": 2033,
+   "Første år med positiv klinikk-EBITDA (sum klinikker)": 2031,
+   "Oslo: klinikk-EBITDA moden drift (analyseår i Oslo_enhet)": 9.45402934291984,
+   "Oslo: klinikk-EBITDA-margin moden drift": 0.146072816708121,
+   "Oslo: break-even for klinikken (målinger per år)": 8260.72064303395,
+   "Oslo: break-even som andel av teoretisk kapasitet": 0.512960795021979,
+   "Oslo: enkel tilbakebetaling, enhetsanalyse 4 suiter (moden EBITDA)": 31.9228964765187,
+   "Oslo: (a) enkel tilbakebetaling på driftsår 3 i modellen (mål ≤ 36 mnd)": 22.4207116989287,
+   "Oslo: (b) akkumulert tilbakebetaling fra åpning (mål ≤ 60 mnd)": 52,
+   "Oslo: tilbakebetalt i måned (modell)": "2032-02-01T00:00:00",
+   "Faste klinikker som oppfyller tilbakebetalingsregel (a) ≤ 36 mnd": 5,
+   "Faste klinikker som oppfyller tilbakebetalingsregel (b) ≤ 60 mnd": 3,
+   "Faste klinikker som oppfyller begge reglene (av inkluderte)": 3,
+   "Porter: modellerte deler som ikke er oppfylt (se Klinikker)": 0
+  },
+  "gates": [
+   {
+    "port": "Prisport før prislås (§3)",
+    "dato": "2027-06-01T00:00:00",
+    "status": "ikke modellert",
+    "deler": [],
+    "operasjonelt": "Operasjonell – ikke modellert: betalingsvilje-studie (n ≈ 1 000) og A/B-test 3 990 / 4 490 / 4 990; konvertering 4 490 ≥ 80 % av 3 990, ellers 3 990 kr (Nedside)"
+   },
+   {
+    "port": "Prissteg 4 990 kr fra 1.1.2029 (§3)",
+    "dato": "2028-11-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Oslo utnyttelse ≥ 60 %, snitt okt.-nov. 2028",
+      "verdi": 0.65,
+      "krav": 0.6,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: konvertering i 4 990-armen ≥ 85 % av 4 490-armen (2027-testen); NPS ≥ 70"
+   },
+   {
+    "port": "Pop-up-krets 2028 H2 (§8)",
+    "dato": "2028-06-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Oslo utnyttelse ≥ 45 %, snitt apr.-juni 2028",
+      "verdi": 0.468181818181818,
+      "krav": 0.45,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: ≥ 1 500 på venteliste i Bergen"
+   },
+   {
+    "port": "Oslo Vika (§8, leien signeres)",
+    "dato": "2028-08-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Oslo utnyttelse ≥ 55 %, aug. 2028",
+      "verdi": 0.577272727272727,
+      "krav": 0.55,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: ≥ 5 signerte B2B-avtaler; leien signeres med forbehold om Series A"
+   },
+   {
+    "port": "Bergen fast (§8)",
+    "dato": "2029-03-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Pop-up Bergen belegg ≥ 65 % (opphold før beslutningsdato)",
+      "verdi": 0.7,
+      "krav": 0.65,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: ventelisteforhold ≥ 3:1"
+   },
+   {
+    "port": "København (§8)",
+    "dato": "2029-09-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Oslo utnyttelse ≥ 80 %, sep. 2029 (beslutningsmåneden; §8 angir ikke snittperiode)",
+      "verdi": 0.831818181818182,
+      "krav": 0.8,
+      "status": "OK"
+     },
+     {
+      "del_": "Vika utnyttelse ≥ 35 %, sep. 2029 (beslutningsmåneden)",
+      "verdi": 0.395454545454546,
+      "krav": 0.35,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: Series B-prosess startet; bindende momsafgørelse (prisen holdes på DKK 3 950 også ved 25 % moms)"
+   },
+   {
+    "port": "Helsinki (§8)",
+    "dato": "2030-03-01T00:00:00",
+    "status": "ikke modellert",
+    "deler": [],
+    "operasjonelt": "Operasjonell – ikke modellert: lisens fra LVV/Valvira og pilotavtale med forsikringsselskap"
+   },
+   {
+    "port": "Trondheim fast (§8)",
+    "dato": "2030-06-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Pop-up Trondheim belegg ≥ 65 % (opphold før beslutningsdato)",
+      "verdi": 0.7,
+      "krav": 0.65,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "-"
+   },
+   {
+    "port": "Stavanger fast (§8, leien signeres)",
+    "dato": "2030-12-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Pop-up Stavanger belegg ≥ 65 % (opphold før beslutningsdato)",
+      "verdi": 0.7,
+      "krav": 0.65,
+      "status": "OK"
+     },
+     {
+      "del_": "Series B lukket innen beslutningsdatoen (1 = ja)",
+      "verdi": 1,
+      "krav": 1,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Begge deler er modellert (BESLUTNINGER v1.2 §8 og §12 #14)"
+   },
+   {
+    "port": "Series A, term sheet okt. 2028 (§9)",
+    "dato": "2028-10-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Oslo utnyttelse ≥ 60 %, snitt sep.-okt. 2028",
+      "verdi": 0.631818181818182,
+      "krav": 0.6,
+      "status": "OK"
+     },
+     {
+      "del_": "Oslo klinikk-EBITDA ≥ -0,1 MNOK, sep. 2028",
+      "verdi": -0.0825220915972464,
+      "krav": -0.1,
+      "status": "OK"
+     },
+     {
+      "del_": "Oslo klinikk-EBITDA ≥ -0,1 MNOK, okt. 2028",
+      "verdi": 0.0255330155934951,
+      "krav": -0.1,
+      "status": "OK"
+     },
+     {
+      "del_": "CAC ≤ 800 kr (input i modellen)",
+      "verdi": 700,
+      "krav": 800,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: NPS ≥ 70; ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time; ≥ 10 B2B-avtaler"
+   },
+   {
+    "port": "Series B, term sheet mars 2030 (§9)",
+    "dato": "2030-03-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Oslo klinikk-EBITDA > 0, feb. 2030",
+      "verdi": 1.22620195024877,
+      "krav": 0,
+      "status": "OK"
+     },
+     {
+      "del_": "Oslo klinikk-EBITDA > 0, mars 2030",
+      "verdi": 1.23105156967857,
+      "krav": 0,
+      "status": "OK"
+     },
+     {
+      "del_": "Vika klinikk-EBITDA > 0, feb. 2030",
+      "verdi": 0.0364368023194975,
+      "krav": 0,
+      "status": "OK"
+     },
+     {
+      "del_": "Vika klinikk-EBITDA > 0, mars 2030",
+      "verdi": 0.134144126513052,
+      "krav": 0,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: Bergen åpnet på plan (følger av tidsplanen) og København-lokalet signert"
+   }
+  ],
+  "gates_fail": 0,
+  "pb_inkl": 7,
+  "payback": {
+   "OSL1": {
+    "aapning": "2027-11-01T00:00:00",
+    "capex": 26.65,
+    "da3_mnd": 12,
+    "da3_ebitda": 14.2635971727553,
+    "enkel_mnd": 22.4207116989287,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 74,
+    "akk_2033": 29.3760662450043,
+    "mnd": 52,
+    "maaned": "2032-02-01T00:00:00",
+    "status": "OK",
+    "anslag": 52,
+    "merknad": "Capex inkl. suite nr. 5 (Base og Oppside); samme tall som Oslo_enhet. "
+   },
+   "POP": {
+    "aapning": "2028-08-01T00:00:00",
+    "capex": 5,
+    "da3_mnd": 12,
+    "da3_ebitda": -1.23842396924867,
+    "enkel_mnd": "ingen (EBITDA ≤ 0)",
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 65,
+    "akk_2033": -13.1811957715523,
+    "mnd": "ikke innen des. 2033",
+    "maaned": "-",
+    "status": "IKKE OK",
+    "anslag": "ingen (EBITDA ≤ 0)",
+    "merknad": "Pop-up-kretsen er et markedsverktøy og taper penger hvert år. "
+   },
+   "OSL2": {
+    "aapning": "2029-05-01T00:00:00",
+    "capex": 21,
+    "da3_mnd": 12,
+    "da3_ebitda": 9.80229063492751,
+    "enkel_mnd": 25.7082767064745,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 56,
+    "akk_2033": 2.22906452882789,
+    "mnd": 54,
+    "maaned": "2033-10-01T00:00:00",
+    "status": "OK",
+    "anslag": 54,
+    "merknad": "-"
+   },
+   "BGO": {
+    "aapning": "2029-11-01T00:00:00",
+    "capex": 21,
+    "da3_mnd": 12,
+    "da3_ebitda": 11.6336059714382,
+    "enkel_mnd": 21.66138346259,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 50,
+    "akk_2033": 4.80894978063125,
+    "mnd": 46,
+    "maaned": "2033-08-01T00:00:00",
+    "status": "OK",
+    "anslag": 46,
+    "merknad": "-"
+   },
+   "CPH": {
+    "aapning": "2030-05-01T00:00:00",
+    "capex": 24,
+    "da3_mnd": 12,
+    "da3_ebitda": 6.42822211224267,
+    "enkel_mnd": 44.8024344789672,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 44,
+    "akk_2033": -24.7124711931477,
+    "mnd": "ikke innen des. 2033",
+    "maaned": "-",
+    "status": "åpen (44 av 60 mnd)",
+    "anslag": 89,
+    "merknad": "Capex etter fradrag for inngående moms (30 MNOK inkl. moms). "
+   },
+   "HEL": {
+    "aapning": "2030-11-01T00:00:00",
+    "capex": 22,
+    "da3_mnd": 12,
+    "da3_ebitda": 5.62385313952586,
+    "enkel_mnd": 46.942904348718,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 38,
+    "akk_2033": -24.7486124538064,
+    "mnd": "ikke innen des. 2033",
+    "maaned": "-",
+    "status": "åpen (38 av 60 mnd)",
+    "anslag": 90,
+    "merknad": "-"
+   },
+   "TRD": {
+    "aapning": "2031-02-01T00:00:00",
+    "capex": 21,
+    "da3_mnd": 11,
+    "da3_ebitda": 11.7771626655098,
+    "enkel_mnd": 21.3973439237618,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 35,
+    "akk_2033": -10.6249063230248,
+    "mnd": "ikke innen des. 2033",
+    "maaned": "-",
+    "status": "åpen (35 av 60 mnd)",
+    "anslag": 46,
+    "merknad": "Driftsår 3 annualisert fra 11 mnd"
+   },
+   "STV": {
+    "aapning": "2031-08-01T00:00:00",
+    "capex": 21,
+    "da3_mnd": 5,
+    "da3_ebitda": 12.1404821425556,
+    "enkel_mnd": 20.757001002182,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 29,
+    "akk_2033": -16.8324633108863,
+    "mnd": "ikke innen des. 2033",
+    "maaned": "-",
+    "status": "åpen (29 av 60 mnd)",
+    "anslag": 49,
+    "merknad": "Driftsår 3 annualisert fra 5 mnd"
+   }
+  },
+  "kontroller": [
+   [
+    "Antall feilverdier (REF, VALUE, DIV/0, NAME m.fl.) i modellarkene",
+    0,
+    0,
+    "OK",
+    "Teller ISERROR i alle modellark"
+   ],
+   [
+    "Kontantavstemming: sum |kontanter - sum av kontantstrømmer| over 84 mnd",
+    0,
+    1e-06,
+    "OK",
+    "Inngående + strømmer = utgående, uavhengig beregnet"
+   ],
+   [
+    "Balanse: sum |eiendeler - gjeld - egenkapital| over 84 mnd",
+    0,
+    1e-06,
+    "OK",
+    "Kontanter + driftsmidler + garantier"
+   ],
+   [
+    "Årlig = Månedlig: omsetning",
+    0,
+    1e-06,
+    "OK",
+    "SUMIFS-kontroll"
+   ],
+   [
+    "Årlig = Månedlig: konsern-EBITDA",
+    0,
+    1e-06,
+    "OK",
+    null
+   ],
+   [
+    "Årlig = Månedlig: netto kontantstrøm",
+    0,
+    1e-06,
+    "OK",
+    null
+   ],
+   [
+    "Årlig = Månedlig: målinger",
+    0,
+    1e-06,
+    "OK",
+    null
+   ],
+   [
+    "Kapasitet: minste ledige kapasitet i noen klinikk/måned (≥ 0)",
+    88.572,
+    0,
+    "OK",
+    "Målinger overstiger aldri teoretisk kapasitet"
+   ],
+   [
+    "Etablering: sum poster = kumulativ kontantstrøm fra Månedlig",
+    0,
+    1e-06,
+    "OK",
+    null
+   ],
+   [
+    "Eiertabell summerer til 100 % etter Series B",
+    0,
+    1e-06,
+    "OK",
+    null
+   ],
+   [
+    "Reinvestering: capex i Månedlig = sum per klinikk i Klinikker (kjøpt innen des. 2033)",
+    0,
+    1e-06,
+    "OK",
+    "BESLUTNINGER v1.2 §5: utstyr byttes etter 5 år (driftsmåned 61)"
+   ],
+   [
+    "Laveste kontantbeholdning ≥ 0 (MNOK)",
+    9.27758333333333,
+    0,
+    "OK",
+    "Ingen måned med negative kontanter"
+   ],
+   [
+    "Laveste kontantbeholdning i måneder brenning (minste verdi over 84 mnd av kontanter / snitt brenning siste 6 mnd)",
+    3.38148316441419,
+    3,
+    "OK",
+    "BESLUTNINGER v1.2 §9 (kassen før Series A aldri under 3 mnd brenning); sjekkes over hele perioden"
+   ],
+   [
+    "  Måned med færrest måneder brenning",
+    "2028-11-01T00:00:00",
+    null,
+    null,
+    null
+   ],
+   [
+    "  Kontanter i den måneden (MNOK)",
+    12.5128928504834,
+    null,
+    null,
+    null
+   ],
+   [
+    "Samlet status",
+    null,
+    null,
+    "ALT OK",
+    null
+   ]
+  ],
+  "kapital": [
+   [
+    "Runde",
+    "Dato",
+    "Beløp (MNOK)",
+    "Pre-money (MNOK)",
+    "Post-money (MNOK)",
+    "Andel til nye investorer",
+    "Kilde / grunnlag"
+   ],
+   [
+    "Bro (konvertibel, konverterer i seed)",
+    "2027-01-01T00:00:00",
+    10,
+    null,
+    null,
+    null,
+    "BESLUTNINGER v1.2 §9; rabatt inp_BroRabatt"
+   ],
+   [
+    "Seed (transje 1 + 2)",
+    "2027-02-01T00:00:00",
+    81,
+    130,
+    223.5,
+    0.41834451901566,
+    "BESLUTNINGER v1.2 §9 (45 + 36 = 81); post-money inkl. konvertert bro"
+   ],
+   [
+    "Series A",
+    "2028-12-01T00:00:00",
+    270,
+    700,
+    970,
+    0.278350515463918,
+    "BESLUTNINGER v1.2 §9 (EUR 25 m, des. 2028). Nedside: 100 MNOK fra eksisterende investorer juni 2029, pre-money 250"
+   ],
+   [
+    "Series B",
+    "2030-05-01T00:00:00",
+    215,
+    2250,
+    2465,
+    0.0872210953346856,
+    "BESLUTNINGER v1.2 §9 og §12 #16 (EUR 20 m ≈ 215 MNOK, mai 2030). Nedside: ingen Series B"
+   ],
+   [
+    "Sum egenkapital",
+    null,
+    576,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Innovasjon Norge oppstartslån",
+    "2027-04-01T00:00:00",
+    2,
+    null,
+    null,
+    null,
+    "notat 09 §2.1"
+   ],
+   [
+    "Leasing (IT og felles utstyr, trukket 2027-33)",
+    null,
+    12.9936,
+    null,
+    null,
+    null,
+    "BESLUTNINGER v1.2 §5; Månedlig"
+   ],
+   [
+    "Venturelån (trukket ved behov 2029-33)",
+    "2029-01-01T00:00:00",
+    0,
+    null,
+    null,
+    null,
+    "BESLUTNINGER v1.2 §9 (ramme 80 MNOK fra 2029, trekkes bare når kassen ellers < 20 MNOK)"
+   ],
+   [
+    "Standby-fasilitet (siste skanse, trukket 2027-33)",
+    "2027-02-01T00:00:00",
+    0,
+    null,
+    null,
+    null,
+    "BESLUTNINGER v1.2 §9 (≥ 30 MNOK med seed); trekkes bare når kassen etter venturelån ellers < inp_SBBuffer"
+   ],
+   [
+    "Eiertabell (fullt utvannet, indikativ)",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Eier",
+    "Før bro",
+    "Etter seed",
+    "Etter Series A (Nedside: forlengelse)",
+    "Etter Series B",
+    "Verdi etter siste runde (MNOK)",
+    "Merknad"
+   ],
+   [
+    "Gründere",
+    1,
+    0.48165548098434,
+    0.321986413175786,
+    0.293902405535707,
+    724.469429645518,
+    null
+   ],
+   [
+    "Opsjonsprogram (ESOP)",
+    0,
+    0.1,
+    0.12,
+    0.109533468559838,
+    270,
+    "10 % etter seed, fylles opp til 12 % i Series A (oppdrag)"
+   ],
+   [
+    "Bro-investorer",
+    0,
+    0.0559284116331096,
+    0.0373881111444247,
+    0.034127079137913,
+    84.1232500749556,
+    "Konverterer til seed-pris minus rabatt"
+   ],
+   [
+    "Seed-investorer",
+    0,
+    0.36241610738255,
+    0.242274960215872,
+    0.221143472813676,
+    545.118660485712,
+    null
+   ],
+   [
+    "Series A-investorer",
+    0,
+    0,
+    0.278350515463918,
+    0.25407247861818,
+    626.288659793815,
+    null
+   ],
+   [
+    "Series B-investorer",
+    0,
+    0,
+    0,
+    0.0872210953346856,
+    215,
+    null
+   ],
+   [
+    "Sum (skal være 100 %)",
+    1,
+    1,
+    1,
+    1,
+    2465,
+    null
+   ],
+   [
+    "Nøkkeltall kapital",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Laveste kontantbeholdning 2027-33 (MNOK)",
+    null,
+    9.27758333333333,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Måned for laveste kontantbeholdning",
+    null,
+    "2027-01-01T00:00:00",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Kontanter ved utgangen av 2033 (MNOK)",
+    null,
+    242.413232032261,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Største akkumulerte kontantbehov før finansiering, 2027-33 (MNOK)",
+    null,
+    -372.461135535344,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Måned for største akkumulerte kontantbehov",
+    null,
+    "2032-07-01T00:00:00",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Venturelån trukket totalt (MNOK)",
+    null,
+    0,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Standby-fasilitet trukket totalt (MNOK)",
+    null,
+    0,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Gjeld ved utgangen av 2033: leasing + IN-lån + venturelån + standby (MNOK)",
+    null,
+    3.27803504017351,
+    null,
+    null,
+    null,
+    null
+   ]
+  ],
+  "sens": {
+   "t1": [
+    [
+     3990,
+     -6.08158891507575,
+     -4.56698006317472,
+     -3.70316166605777,
+     -3.27125246749931,
+     -2.83934326894083,
+     "Prisport-fallback (Nedside-pris)"
+    ],
+    [
+     4490,
+     -1.59031298198664,
+     0.672841858762583,
+     2.28520624472771,
+     3.09138843771027,
+     3.89757063069284,
+     "Uten prissteg og uten KPI i 2029 (KPI fra 2030)"
+    ],
+    [
+     4624.7,
+     -0.380363245612434,
+     2.08444988453249,
+     3.89847255989332,
+     4.80548389757372,
+     5.71249523525415,
+     "Uten prissteg (4 490 + KPI fra 2029, som inp_NyListe2029 = 0)"
+    ],
+    [
+     4990,
+     2.90096295110247,
+     5.91266378069988,
+     8.27357415551319,
+     9.45402934291984,
+     10.6344845303265,
+     "Med prissteg (Base, BESLUTNINGER v1.2 §3)"
+    ],
+    [
+     5290,
+     5.59572851095594,
+     9.05655693386226,
+     11.8665949019845,
+     13.2716138860456,
+     14.6766328701067,
+     "Oppside"
+    ]
+   ],
+   "t2": [
+    [
+     450,
+     10.8282838454314,
+     10.1832164509263,
+     9.21561535916869,
+     7.60294687290594,
+     5.9902783866432,
+     null
+    ],
+    [
+     500,
+     10.0990967374249,
+     9.45402934291984,
+     8.48642825116219,
+     6.87375976489945,
+     5.2610912786367,
+     null
+    ],
+    [
+     650,
+     7.91153541340543,
+     7.26646801890034,
+     6.29886692714269,
+     4.68619844087994,
+     3.0735299546172,
+     null
+    ],
+    [
+     700,
+     7.18234830539894,
+     6.53728091089384,
+     5.5696798191362,
+     3.95701133287345,
+     2.3443428466107,
+     null
+    ],
+    [
+     900,
+     4.26559987337294,
+     3.62053247886785,
+     2.6529313871102,
+     1.04026290084745,
+     -0.572405585415294,
+     null
+    ]
+   ],
+   "t3": [
+    [
+     450,
+     5.53467100558023,
+     10.1832164509263,
+     4.64854544534611,
+     0.0922701545967754,
+     0.157339379451924,
+     null
+    ],
+    [
+     500,
+     4.80548389757372,
+     9.45402934291984,
+     4.64854544534612,
+     0.0801136583718146,
+     0.146072816708121,
+     null
+    ],
+    [
+     650,
+     2.61792257355423,
+     7.26646801890034,
+     4.64854544534611,
+     0.0436441696969327,
+     0.112273128476713,
+     null
+    ],
+    [
+     700,
+     1.88873546554773,
+     6.53728091089384,
+     4.64854544534611,
+     0.0314876734719721,
+     0.10100656573291,
+     null
+    ]
+   ],
+   "t4": [
+    [
+     0,
+     9.27758333333333,
+     "2027-01-01T00:00:00",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     3,
+     -3.83445382636654,
+     "2029-02-01T00:00:00",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     6,
+     -27.0441621736717,
+     "2029-05-01T00:00:00",
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "t5": [
+    [
+     "Listepris 2029 (uten prissteg / Oppside)",
+     4624.7,
+     5290,
+     4.80548389757372,
+     13.2716138860456,
+     9.45402934291984,
+     null
+    ],
+    [
+     "Labkost per panel (kr)",
+     450,
+     900,
+     10.1832164509263,
+     3.62053247886785,
+     9.45402934291984,
+     null
+    ],
+    [
+     "Legeminutter per måling",
+     20,
+     30,
+     10.0990967374249,
+     6.87375976489945,
+     9.45402934291984,
+     null
+    ],
+    [
+     "CAC per ny kunde (kr)",
+     400,
+     1200,
+     11.8973362661129,
+     5.381851137598,
+     9.45402934291984,
+     null
+    ],
+    [
+     "Utnyttelse moden drift",
+     0.7,
+     0.9,
+     5.91266378069988,
+     10.6344845303265,
+     9.45402934291984,
+     null
+    ]
+   ]
+  },
+  "errors": {
+   "Forside": 0,
+   "Forutsetninger": 0,
+   "Klinikker": 0,
+   "Månedlig": 0,
+   "Årlig": 0,
+   "Oslo_enhet": 0,
+   "Etablering_Oslo": 0,
+   "Kapital": 0,
+   "Sensitivitet": 0,
+   "Kontroller": 0
+  }
+ },
+ "base_utenB": {
+  "annual": [
+   {
+    "year": 2027,
+    "clinics_open_eoy": 1,
+    "popup_months": 0,
+    "scans": 1119.8,
+    "revenue_mnok": 3.68967155,
+    "clinic_ebitda_mnok": -9.90691414708333,
+    "hq_mnok": -13.1519666666667,
+    "rnd_mnok": 0,
+    "hq_and_rnd_mnok": -13.1519666666667,
+    "group_ebitda_mnok": -23.05888081375,
+    "capex_mnok": -25.15,
+    "equity_raised_mnok": 91,
+    "cash_eoy_mnok": 46.3025348798723,
+    "fte_eoy": 22.5,
+    "fte_kl_eoy": 13.5,
+    "fte_hk_eoy": 9,
+    "util": 0.268181818181818,
+    "rps": 3294.93797999643,
+    "repsh": 0,
+    "cf_pre": -49.40888081375,
+    "net": -22.7558513009417,
+    "kmargin": -2.6850395794941,
+    "vd": 0,
+    "sb": 0,
+    "cashmin": 9.27758333333333,
+    "lease": 1.71677903795692,
+    "cf_in": 2,
+    "fin": 0.99463665566542,
+    "tax": 0,
+    "da": -0.691607142857143
+   },
+   {
+    "year": 2028,
+    "clinics_open_eoy": 1,
+    "popup_months": 5,
+    "scans": 9111.57,
+    "revenue_mnok": 38.987991655,
+    "clinic_ebitda_mnok": -6.21001981185147,
+    "hq_mnok": -18.5076054997667,
+    "rnd_mnok": -3.5,
+    "hq_and_rnd_mnok": -22.0076054997667,
+    "group_ebitda_mnok": -28.2176253116181,
+    "capex_mnok": -10.8,
+    "equity_raised_mnok": 270,
+    "cash_eoy_mnok": 277.568309969655,
+    "fte_eoy": 29.9861861333333,
+    "fte_kl_eoy": 19.4861861333333,
+    "fte_hk_eoy": 10.5,
+    "util": 0.518285912560722,
+    "rps": 4278.95430260647,
+    "repsh": 0.0553044096681472,
+    "cf_pre": -39.9638053491181,
+    "net": -31.9652747402318,
+    "kmargin": -0.159280320638293,
+    "vd": 0,
+    "sb": 0,
+    "cashmin": 12.5128928504834,
+    "lease": 0.810920343704701,
+    "cf_in": 0,
+    "fin": 0.418660095195861,
+    "tax": 0,
+    "da": -4.56630952380952
+   },
+   {
+    "year": 2029,
+    "clinics_open_eoy": 3,
+    "popup_months": 7,
+    "scans": 19491.696,
+    "revenue_mnok": 92.9066132386303,
+    "clinic_ebitda_mnok": -10.049286326091,
+    "hq_mnok": -32.8148570181059,
+    "rnd_mnok": -4,
+    "hq_and_rnd_mnok": -36.8148570181059,
+    "group_ebitda_mnok": -46.8641433441969,
+    "capex_mnok": -44.324,
+    "equity_raised_mnok": 0,
+    "cash_eoy_mnok": 192.173497986939,
+    "fte_eoy": 67.2006166666667,
+    "fte_kl_eoy": 48.3006166666667,
+    "fte_hk_eoy": 18.9,
+    "util": 0.591864858857524,
+    "rps": 4766.47148809577,
+    "repsh": 0.195548504347698,
+    "cf_pre": -92.4057203754469,
+    "net": -50.2046594551826,
+    "kmargin": -0.108165457503864,
+    "vd": 0,
+    "sb": 0,
+    "cashmin": 192.173497986939,
+    "lease": 2.69225783704985,
+    "cf_in": 0,
+    "fin": 4.31865055568094,
+    "tax": 0,
+    "da": -8.05916666666667
+   },
+   {
+    "year": 2030,
+    "clinics_open_eoy": 5,
+    "popup_months": 6,
+    "scans": 41222.9155,
+    "revenue_mnok": 200.847319752805,
+    "clinic_ebitda_mnok": -9.57733498800784,
+    "hq_mnok": -46.6792247555561,
+    "rnd_mnok": -3,
+    "hq_and_rnd_mnok": -49.6792247555561,
+    "group_ebitda_mnok": -59.2565597435639,
+    "capex_mnok": -57.126,
+    "equity_raised_mnok": 0,
+    "cash_eoy_mnok": 78.8536755925282,
+    "fte_eoy": 117.136856666667,
+    "fte_kl_eoy": 93.3368566666667,
+    "fte_hk_eoy": 23.8,
+    "util": 0.610443615406851,
+    "rps": 4872.22500681217,
+    "repsh": 0.22934596171394,
+    "cf_pre": -117.719101306064,
+    "net": -72.0571218851098,
+    "kmargin": -0.0476846541930221,
+    "vd": 0,
+    "sb": 0,
+    "cashmin": 78.8536755925282,
+    "lease": 2.74962676748514,
+    "cf_in": -0.5,
+    "fin": 2.1496521441684,
+    "tax": 0,
+    "da": -15.3502142857143
+   },
+   {
+    "year": 2031,
+    "clinics_open_eoy": 7,
+    "popup_months": 6,
+    "scans": 70418.7355,
+    "revenue_mnok": 347.574987806559,
+    "clinic_ebitda_mnok": 14.6685498457602,
+    "hq_mnok": -53.7501962056327,
+    "rnd_mnok": -3,
+    "hq_and_rnd_mnok": -56.7501962056327,
+    "group_ebitda_mnok": -42.0816463598725,
+    "capex_mnok": -24.25,
+    "equity_raised_mnok": 0,
+    "cash_eoy_mnok": 20,
+    "fte_eoy": 141.699993333333,
+    "fte_kl_eoy": 116.199993333333,
+    "fte_hk_eoy": 25.5,
+    "util": 0.653299019829772,
+    "rps": 4935.83114406477,
+    "repsh": 0.30249501703989,
+    "cf_pre": -65.9316463598725,
+    "net": -65.8380758802413,
+    "kmargin": 0.0422025472498149,
+    "vd": 7.79256854511037,
+    "sb": 0,
+    "cashmin": 20,
+    "lease": 0.0877007902217403,
+    "cf_in": -0.666666666666667,
+    "fin": -0.135631901321152,
+    "tax": 0,
+    "da": -24.0207976190476
+   },
+   {
+    "year": 2032,
+    "clinics_open_eoy": 7,
+    "popup_months": 6,
+    "scans": 91021.4855,
+    "revenue_mnok": 459.581150813411,
+    "clinic_ebitda_mnok": 56.6622578748794,
+    "hq_mnok": -57.7926686727114,
+    "rnd_mnok": -3,
+    "hq_and_rnd_mnok": -60.7926686727114,
+    "group_ebitda_mnok": -4.130410797832,
+    "capex_mnok": -7.4,
+    "equity_raised_mnok": 0,
+    "cash_eoy_mnok": 20.415742347823,
+    "fte_eoy": 151.47515,
+    "fte_kl_eoy": 125.97515,
+    "fte_hk_eoy": 25.5,
+    "util": 0.767948935688406,
+    "rps": 5049.15019007694,
+    "repsh": 0.423920659735333,
+    "cf_pre": -11.130410797832,
+    "net": -31.7398688121385,
+    "kmargin": 0.123291083140797,
+    "vd": 14.986892931886,
+    "sb": 0,
+    "cashmin": 20,
+    "lease": -0.772615105257861,
+    "cf_in": -0.666666666666667,
+    "fin": -2.00145801430648,
+    "tax": 0,
+    "da": -26.008
+   },
+   {
+    "year": 2033,
+    "clinics_open_eoy": 7,
+    "popup_months": 6,
+    "scans": 97487.4855,
+    "revenue_mnok": 501.563476877136,
+    "clinic_ebitda_mnok": 72.37717905444,
+    "hq_mnok": -60.5046704096741,
+    "rnd_mnok": -3,
+    "hq_and_rnd_mnok": -63.5046704096741,
+    "group_ebitda_mnok": 8.87250864476586,
+    "capex_mnok": -5,
+    "equity_raised_mnok": 0,
+    "cash_eoy_mnok": 23.0660427143563,
+    "fte_eoy": 153.843576666667,
+    "fte_kl_eoy": 128.343576666667,
+    "fte_hk_eoy": 25.5,
+    "util": 0.822502624752964,
+    "rps": 5144.90115633494,
+    "repsh": 0.552960469363399,
+    "cf_pre": 4.27250864476586,
+    "net": -19.7489925996107,
+    "kmargin": 0.144303128898218,
+    "vd": 2.97322372205241,
+    "sb": 0,
+    "cashmin": 20,
+    "lease": -1.4152640892417,
+    "cf_in": -0.166666666666667,
+    "fin": -3.01350124437659,
+    "tax": 0,
+    "da": -26.008
+   }
+  ],
+  "per_clinic": {
+   "OSL1": {
+    "keb": [
+     -9.90691414708333,
+     -4.64167385761066,
+     8.86387984001314,
+     14.4709638893981,
+     15.3611749372329,
+     15.8018816966181,
+     16.076753886436
+    ],
+    "tot": [
+     1119.8,
+     8078.23,
+     13404.75,
+     16682.7375,
+     16682.7375,
+     16682.7375,
+     16682.7375
+    ],
+    "rev": [
+     3.68967155,
+     34.55057136,
+     64.1453300756292,
+     80.9016827700618,
+     81.9140601372839,
+     83.8614922831278,
+     86.1934857798136
+    ]
+   },
+   "POP": {
+    "keb": [
+     0,
+     -1.56834595424081,
+     -1.48610602216837,
+     -1.21797587620669,
+     -1.25887206229065,
+     -1.30210541034904,
+     -1.34779044629676
+    ],
+    "tot": [
+     0,
+     1033.34,
+     1446.676,
+     1240.008,
+     1240.008,
+     1240.008,
+     1240.008
+    ],
+    "rev": [
+     0,
+     4.437420295,
+     6.94071060996659,
+     6.28987723326615,
+     6.47857355026413,
+     6.67293075677205,
+     6.87311867947522
+    ]
+   },
+   "OSL2": {
+    "keb": [
+     0,
+     0,
+     -10.6838803334754,
+     3.86478262850073,
+     9.28703744883417,
+     10.2183979924184,
+     10.5427267925501
+    ],
+    "tot": [
+     0,
+     0,
+     3920.47,
+     10581.67,
+     13199.79,
+     13346.19,
+     13346.19
+    ],
+    "rev": [
+     0,
+     0,
+     18.4357591426782,
+     52.0520963898449,
+     66.1653679171061,
+     67.6288373538236,
+     69.1493301154503
+    ]
+   },
+   "BGO": {
+    "keb": [
+     0,
+     0,
+     -6.7431798104603,
+     -0.814912831897438,
+     9.26769252554755,
+     11.7729332420885,
+     12.3264166553529
+    ],
+    "tot": [
+     0,
+     0,
+     719.8,
+     8078.23,
+     12270.15,
+     13346.19,
+     13346.19
+    ],
+    "rev": [
+     0,
+     0,
+     3.38481341035635,
+     39.368368238392,
+     62.1566999698469,
+     68.1588377475,
+     69.3403952573706
+    ]
+   },
+   "CPH": {
+    "keb": [
+     0,
+     0,
+     0,
+     -14.6148596126323,
+     1.17018680611132,
+     6.00680427146187,
+     6.72539734191134
+    ],
+    "tot": [
+     0,
+     0,
+     0,
+     3920.47,
+     10581.67,
+     13199.79,
+     13346.19
+    ],
+    "rev": [
+     0,
+     0,
+     0,
+     19.2442718830575,
+     54.3348764353498,
+     69.0670950724052,
+     70.5947459553863
+    ]
+   },
+   "HEL": {
+    "keb": [
+     0,
+     0,
+     0,
+     -8.09766728202607,
+     -4.12210587272143,
+     3.69631229756422,
+     5.7748484033769
+    ],
+    "tot": [
+     0,
+     0,
+     0,
+     719.8,
+     8078.23,
+     12270.15,
+     13346.19
+    ],
+    "rev": [
+     0,
+     0,
+     0,
+     2.9910232381827,
+     34.7882408791235,
+     54.925371498983,
+     60.2292188297712
+    ]
+   },
+   "TRD": {
+    "keb": [
+     0,
+     0,
+     0,
+     -3.16766590314426,
+     -6.1217194544323,
+     7.87431269421032,
+     11.7901663403415
+    ],
+    "tot": [
+     0,
+     0,
+     0,
+     0,
+     6200.65,
+     11511.31,
+     13346.19
+    ],
+    "rev": [
+     0,
+     0,
+     0,
+     0,
+     30.933891509096,
+     60.2394454882115,
+     70.5771942410767
+    ]
+   },
+   "STV": {
+    "keb": [
+     0,
+     0,
+     0,
+     0,
+     -8.91484448252141,
+     2.59372109086701,
+     10.4886600807681
+    ],
+    "tot": [
+     0,
+     0,
+     0,
+     0,
+     2165.5,
+     9425.11,
+     12833.79
+    ],
+    "rev": [
+     0,
+     0,
+     0,
+     0,
+     10.803277408489,
+     49.0271406125875,
+     68.6059880187922
+    ]
+   }
+  },
+  "min_cash": 9.27758333333333,
+  "min_cash_date": "2027-01-01T00:00:00",
+  "burn6_at_min": -0.722416666666667,
+  "runway_min": 2.88913293899678,
+  "runway_date": "2031-08-01T00:00:00",
+  "runway_cash": 20.9258976559261,
+  "runway_burn": -7.24296807996395,
+  "min_cash_pre_a": 9.27758333333333,
+  "min_cash_pre_a_date": "2027-01-01T00:00:00",
+  "eq_total": 361,
+  "cash_2031": 20,
+  "cash_2033": 23.0660427143563,
+  "vd": 25.752685199048752,
+  "sb": 0,
+  "sb_draws": [],
+  "vd_draws": [
+   [
+    "2031-09-01T00:00:00",
+    1.96225611701884
+   ],
+   [
+    "2031-10-01T00:00:00",
+    2.1188239178359
+   ],
+   [
+    "2031-11-01T00:00:00",
+    2.10855217022721
+   ],
+   [
+    "2031-12-01T00:00:00",
+    1.60293634002842
+   ],
+   [
+    "2032-01-01T00:00:00",
+    1.52329746197974
+   ],
+   [
+    "2032-02-01T00:00:00",
+    1.16735073492212
+   ],
+   [
+    "2032-03-01T00:00:00",
+    1.1743107419856
+   ],
+   [
+    "2032-04-01T00:00:00",
+    0.942976625809326
+   ],
+   [
+    "2032-05-01T00:00:00",
+    0.760943969986073
+   ],
+   [
+    "2032-06-01T00:00:00",
+    0.350800103030547
+   ],
+   [
+    "2032-07-01T00:00:00",
+    3.97706028061344
+   ],
+   [
+    "2032-09-01T00:00:00",
+    0.0776405065252916
+   ],
+   [
+    "2032-11-01T00:00:00",
+    5.01251250703384
+   ],
+   [
+    "2033-07-01T00:00:00",
+    0.0211916747667154
+   ],
+   [
+    "2033-08-01T00:00:00",
+    2.95203204728569
+   ]
+  ],
+  "lease_total": 15.9696,
+  "trough": -377.496568469886,
+  "trough_date": "2032-11-01T00:00:00",
+  "cumpre_end": -372.287056357318,
+  "cumpre_2031": -365.429154204252,
+  "need_open": 44.5636207595833,
+  "need_p90": 54.7490571157083,
+  "etablering": [
+   [
+    "Ombygging netto etter TI",
+    "Capex",
+    -16.5,
+    -16.5,
+    -16.5,
+    "BESLUTNINGER v1.2 §5"
+   ],
+   [
+    "Medisinsk utstyr og IT (4 suiter)",
+    "Capex",
+    -7.4,
+    -7.4,
+    -7.4,
+    "BESLUTNINGER v1.2 §5"
+   ],
+   [
+    "App og plattform (eksternt kjøp)",
+    "Capex",
+    -1.25,
+    -1.25,
+    -1.25,
+    "BESLUTNINGER v1.2 §5"
+   ],
+   [
+    "Bankgaranti (6 mnd husleie, bundet)",
+    "Garanti",
+    -1.2,
+    -1.2,
+    -1.2,
+    "BESLUTNINGER v1.2 §8"
+   ],
+   [
+    "Lønn hovedkontor før åpning",
+    "HK",
+    -9.11253333333333,
+    -13.6601173333333,
+    null,
+    null
+   ],
+   [
+    "Lønn klinikk før åpning (inkl. pilotmåneden)",
+    "Klinikk",
+    -2.38031352,
+    -7.568092272,
+    null,
+    null
+   ],
+   [
+    "  Sum lønn før åpning (HK + klinikk)",
+    null,
+    -11.4928468533333,
+    -21.2282096053333,
+    -12.1,
+    "notat 08 §2.1 (jan.-okt.: 12,1)"
+   ],
+   [
+    "Andre personalkostnader (rekruttering, kurs)",
+    "Klinikk",
+    -1.209375,
+    -1.23475,
+    -1.2,
+    "notat 06 §10.5 (rekruttering 1,2)"
+   ],
+   [
+    "Markedsføring (venteliste, forhåndslansering, lansering)",
+    "Klinikk/HK",
+    -2.33333333333333,
+    -3.533518351,
+    -2.8,
+    "BESLUTNINGER v1.2 §7 (2,8 for hele 2027)"
+   ],
+   [
+    "Compliance-etablering (juridisk, DPIA, Normen, pen-test)",
+    "Klinikk",
+    -1.5,
+    -1.5,
+    -1.5,
+    "notat 08 §2.1"
+   ],
+   [
+    "Husleie (etter 5 mnd leiefritt)",
+    "Klinikk",
+    -0.65904890625,
+    -1.550961759375,
+    null,
+    null
+   ],
+   [
+    "Annen klinikkdrift (service, renhold, compliance)",
+    "Klinikk",
+    0,
+    -1.21461666666667,
+    null,
+    null
+   ],
+   [
+    "HK annen drift (revisjon, verktøy, juridisk, reiser)",
+    "HK",
+    -1.49541666666667,
+    -2.25464375,
+    null,
+    null
+   ],
+   [
+    "FoU og regulatorisk program",
+    "FoU",
+    0,
+    -0.583333333333333,
+    null,
+    null
+   ],
+   [
+    "Omsetning (pilot og første driftsmåneder)",
+    "Klinikk",
+    0.996,
+    7.3798391,
+    1,
+    "BESLUTNINGER v1.2 §3 (400 x 2 490 kr)"
+   ],
+   [
+    "Variable kostnader",
+    "Klinikk",
+    -0.5196,
+    -2.67886275,
+    null,
+    null
+   ],
+   [
+    "Skatt og SkatteFUNN",
+    "Konsern",
+    0,
+    0,
+    null,
+    null
+   ],
+   [
+    "A. Kontantbehov før finansiering (sum poster)",
+    null,
+    -44.5636207595833,
+    -54.7490571157083,
+    null,
+    null
+   ],
+   [
+    "Kontroll: kumulativ kontantstrøm før finansiering fra Månedlig",
+    null,
+    -44.5636207595833,
+    -54.7490571157083,
+    0,
+    "Avvik (skal være 0)"
+   ],
+   [
+    "Leasing (ny finansiering minus avdrag) og renter",
+    null,
+    2.61902140229657,
+    2.78735817508391,
+    null,
+    null
+   ],
+   [
+    "B. Netto kontantbehov etter leasing (finansieres med egenkapital og lån)",
+    null,
+    -41.9445993572868,
+    -51.9616989406244,
+    null,
+    null
+   ],
+   [
+    "Finansiering hentet i perioden (bro, seed, IN-lån)",
+    null,
+    93,
+    93,
+    null,
+    null
+   ],
+   [
+    "Kontantbeholdning ved periodens slutt (= finansiering + netto behov)",
+    null,
+    51.0554006427132,
+    41.0383010593756,
+    null,
+    null
+   ],
+   [
+    "Kontroll mot Månedlig (kontanter siste måned i perioden)",
+    null,
+    51.0554006427132,
+    41.0383010593756,
+    null,
+    null
+   ],
+   [
+    "Lesing: Kontantbehov A er det founder må finansiere før første krone fra driften. Referansen (kolonne E) viser tallene i BESLUTNINGER og notat 08 for sammenligning.",
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  ],
+  "oe": {
+   "aar": 2030,
+   "suiter": 4,
+   "cap": 16104,
+   "util": 0.85,
+   "seas": 0.975,
+   "S": 13346.19,
+   "repsh": 0.441545501749938,
+   "newsh": 0.558454498250062,
+   "plev": 1.14469933184855,
+   "plev29": 1.11135857461025,
+   "liste29": 4990,
+   "wlev": 1.124864,
+   "klev": 1.092727,
+   "rlev": 1.092727,
+   "b2bsh": 0.15,
+   "pnew": 4843.50904788419,
+   "pmem": 4338.41046770601,
+   "preal": 4620.48504186623,
+   "folg": 137.363919821826,
+   "var": -1419.452373,
+   "db": 3338.39658868806,
+   "cac": -427.166815956507,
+   "dbc": 2911.22977273155,
+   "staffps": -1685.07392959229,
+   "rentps": -215.840036498759,
+   "opexps": -293.933319546627,
+   "ebps": 708.369155760546,
+   "k_Lege": 0.000244444444444444,
+   "m_Lege": 2.5,
+   "c_Lege": 2142223.3976832,
+   "f_Lege": 3.262402,
+   "k_Spl": 0.000575,
+   "m_Spl": 5,
+   "c_Spl": 1142519.14543104,
+   "f_Spl": 7.67405925,
+   "k_Bio": 0.000191666666666667,
+   "m_Bio": 2,
+   "c_Bio": 1142519.14543104,
+   "f_Bio": 2.55801975,
+   "k_Vert": 0.000153333333333333,
+   "m_Vert": 3,
+   "c_Vert": 825152.71614464,
+   "f_Vert": 3,
+   "k_Sjef": 0,
+   "m_Sjef": 1,
+   "c_Sjef": 1334718.62784,
+   "f_Sjef": 1,
+   "fte": 17.494481,
+   "rev": 64.7213462160495,
+   "varm": -20.1664710480668,
+   "cacm": -5.70104948745057,
+   "staff": -22.4893168283853,
+   "kurs": -0.10694744250762,
+   "rent": -2.88064213671938,
+   "opex": -3.92288993,
+   "ebitda": 9.45402934291984,
+   "margin": 0.146072816708121,
+   "model": 14.4709638893981,
+   "capex": 25.15,
+   "pb_simple": 31.9228964765187,
+   "pb_simple_ok": "OK",
+   "capex_m": 26.65,
+   "da3_ebitda": 14.2635971727553,
+   "pb_da3": 22.4207116989287,
+   "pb_da3_ok": "OK",
+   "pb_model": 52,
+   "pb_month": "2032-02-01T00:00:00",
+   "pb_model_ok": "OK"
+  },
+  "oe_util_table": {
+   "util": [
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.85
+   ],
+   "scans": [
+    9420.84,
+    10990.98,
+    12561.12,
+    14131.26,
+    13346.19
+   ],
+   "ebitda": [
+    2.90096295110247,
+    5.91266378069988,
+    8.27357415551319,
+    10.6344845303265,
+    9.45402934291984
+   ],
+   "margin": [
+    0.0634983317612561,
+    0.110931919405873,
+    0.135823388328299,
+    0.155183419712408,
+    0.146072816708121
+   ],
+   "fte": [
+    13.916983,
+    15.113102,
+    16.700688,
+    18.288274,
+    17.494481
+   ],
+   "ebitda_s5": [
+    6.64783271560653,
+    9.59897068412316,
+    12.5501086526398,
+    15.5012466211564,
+    14.0256776368981
+   ]
+  },
+  "oslo_open": "2027-11-01T00:00:00",
+  "status": "SJEKK",
+  "oe_be": 8260.72064303395,
+  "oe_be_pct": 0.512960795021979,
+  "oe_be_month": 688.393386919496,
+  "forside": {
+   "Kontantbehov før finansiering til åpning Oslo": 44.5636207595833,
+   "Kontantbehov før finansiering til P90 (feb. 2028)": 54.7490571157083,
+   "Laveste kontantbeholdning 2027-33": 9.27758333333333,
+   "Måned for laveste kontantbeholdning": "2027-01-01T00:00:00",
+   "Trangeste punkt: færrest måneder brenning i kassen": 2.88913293899678,
+   "Trangeste punkt: måned": "2031-08-01T00:00:00",
+   "Trangeste punkt: kontanter": 20.9258976559261,
+   "Største finansieringsbehov: dypeste akkumulerte kontantstrøm før finansiering": -377.496568469886,
+   "Største finansieringsbehov: måned": "2032-11-01T00:00:00",
+   "Kontanter des. 2033": 23.0660427143563,
+   "Venturelån trukket totalt": 25.7526851990488,
+   "Standby-fasilitet trukket totalt": 0,
+   "Første måned med positiv konsern-EBITDA": "2032-06-01T00:00:00",
+   "Konsern-EBITDA positiv i alle måneder fra og med": "2033-08-01T00:00:00",
+   "Første år med positiv konsern-EBITDA": 2033,
+   "Første år med positiv klinikk-EBITDA (sum klinikker)": 2031,
+   "Oslo: klinikk-EBITDA moden drift (analyseår i Oslo_enhet)": 9.45402934291984,
+   "Oslo: klinikk-EBITDA-margin moden drift": 0.146072816708121,
+   "Oslo: break-even for klinikken (målinger per år)": 8260.72064303395,
+   "Oslo: break-even som andel av teoretisk kapasitet": 0.512960795021979,
+   "Oslo: enkel tilbakebetaling, enhetsanalyse 4 suiter (moden EBITDA)": 31.9228964765187,
+   "Oslo: (a) enkel tilbakebetaling på driftsår 3 i modellen (mål ≤ 36 mnd)": 22.4207116989287,
+   "Oslo: (b) akkumulert tilbakebetaling fra åpning (mål ≤ 60 mnd)": 52,
+   "Oslo: tilbakebetalt i måned (modell)": "2032-02-01T00:00:00",
+   "Faste klinikker som oppfyller tilbakebetalingsregel (a) ≤ 36 mnd": 5,
+   "Faste klinikker som oppfyller tilbakebetalingsregel (b) ≤ 60 mnd": 3,
+   "Faste klinikker som oppfyller begge reglene (av inkluderte)": 3,
+   "Porter: modellerte deler som ikke er oppfylt (se Klinikker)": 1
+  },
+  "gates": [
+   {
+    "port": "Prisport før prislås (§3)",
+    "dato": "2027-06-01T00:00:00",
+    "status": "ikke modellert",
+    "deler": [],
+    "operasjonelt": "Operasjonell – ikke modellert: betalingsvilje-studie (n ≈ 1 000) og A/B-test 3 990 / 4 490 / 4 990; konvertering 4 490 ≥ 80 % av 3 990, ellers 3 990 kr (Nedside)"
+   },
+   {
+    "port": "Prissteg 4 990 kr fra 1.1.2029 (§3)",
+    "dato": "2028-11-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Oslo utnyttelse ≥ 60 %, snitt okt.-nov. 2028",
+      "verdi": 0.65,
+      "krav": 0.6,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: konvertering i 4 990-armen ≥ 85 % av 4 490-armen (2027-testen); NPS ≥ 70"
+   },
+   {
+    "port": "Pop-up-krets 2028 H2 (§8)",
+    "dato": "2028-06-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Oslo utnyttelse ≥ 45 %, snitt apr.-juni 2028",
+      "verdi": 0.468181818181818,
+      "krav": 0.45,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: ≥ 1 500 på venteliste i Bergen"
+   },
+   {
+    "port": "Oslo Vika (§8, leien signeres)",
+    "dato": "2028-08-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Oslo utnyttelse ≥ 55 %, aug. 2028",
+      "verdi": 0.577272727272727,
+      "krav": 0.55,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: ≥ 5 signerte B2B-avtaler; leien signeres med forbehold om Series A"
+   },
+   {
+    "port": "Bergen fast (§8)",
+    "dato": "2029-03-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Pop-up Bergen belegg ≥ 65 % (opphold før beslutningsdato)",
+      "verdi": 0.7,
+      "krav": 0.65,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: ventelisteforhold ≥ 3:1"
+   },
+   {
+    "port": "København (§8)",
+    "dato": "2029-09-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Oslo utnyttelse ≥ 80 %, sep. 2029 (beslutningsmåneden; §8 angir ikke snittperiode)",
+      "verdi": 0.831818181818182,
+      "krav": 0.8,
+      "status": "OK"
+     },
+     {
+      "del_": "Vika utnyttelse ≥ 35 %, sep. 2029 (beslutningsmåneden)",
+      "verdi": 0.395454545454546,
+      "krav": 0.35,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: Series B-prosess startet; bindende momsafgørelse (prisen holdes på DKK 3 950 også ved 25 % moms)"
+   },
+   {
+    "port": "Helsinki (§8)",
+    "dato": "2030-03-01T00:00:00",
+    "status": "ikke modellert",
+    "deler": [],
+    "operasjonelt": "Operasjonell – ikke modellert: lisens fra LVV/Valvira og pilotavtale med forsikringsselskap"
+   },
+   {
+    "port": "Trondheim fast (§8)",
+    "dato": "2030-06-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Pop-up Trondheim belegg ≥ 65 % (opphold før beslutningsdato)",
+      "verdi": 0.7,
+      "krav": 0.65,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "-"
+   },
+   {
+    "port": "Stavanger fast (§8, leien signeres)",
+    "dato": "2030-12-01T00:00:00",
+    "status": "IKKE OK",
+    "deler": [
+     {
+      "del_": "Pop-up Stavanger belegg ≥ 65 % (opphold før beslutningsdato)",
+      "verdi": 0.7,
+      "krav": 0.65,
+      "status": "OK"
+     },
+     {
+      "del_": "Series B lukket innen beslutningsdatoen (1 = ja)",
+      "verdi": 0,
+      "krav": 1,
+      "status": "IKKE OK"
+     }
+    ],
+    "operasjonelt": "Begge deler er modellert (BESLUTNINGER v1.2 §8 og §12 #14)"
+   },
+   {
+    "port": "Series A, term sheet okt. 2028 (§9)",
+    "dato": "2028-10-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Oslo utnyttelse ≥ 60 %, snitt sep.-okt. 2028",
+      "verdi": 0.631818181818182,
+      "krav": 0.6,
+      "status": "OK"
+     },
+     {
+      "del_": "Oslo klinikk-EBITDA ≥ -0,1 MNOK, sep. 2028",
+      "verdi": -0.0825220915972464,
+      "krav": -0.1,
+      "status": "OK"
+     },
+     {
+      "del_": "Oslo klinikk-EBITDA ≥ -0,1 MNOK, okt. 2028",
+      "verdi": 0.0255330155934951,
+      "krav": -0.1,
+      "status": "OK"
+     },
+     {
+      "del_": "CAC ≤ 800 kr (input i modellen)",
+      "verdi": 700,
+      "krav": 800,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: NPS ≥ 70; ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time; ≥ 10 B2B-avtaler"
+   },
+   {
+    "port": "Series B, term sheet mars 2030 (§9)",
+    "dato": "2030-03-01T00:00:00",
+    "status": "OK",
+    "deler": [
+     {
+      "del_": "Oslo klinikk-EBITDA > 0, feb. 2030",
+      "verdi": 1.22620195024877,
+      "krav": 0,
+      "status": "OK"
+     },
+     {
+      "del_": "Oslo klinikk-EBITDA > 0, mars 2030",
+      "verdi": 1.23105156967857,
+      "krav": 0,
+      "status": "OK"
+     },
+     {
+      "del_": "Vika klinikk-EBITDA > 0, feb. 2030",
+      "verdi": 0.0364368023194975,
+      "krav": 0,
+      "status": "OK"
+     },
+     {
+      "del_": "Vika klinikk-EBITDA > 0, mars 2030",
+      "verdi": 0.134144126513052,
+      "krav": 0,
+      "status": "OK"
+     }
+    ],
+    "operasjonelt": "Operasjonell – ikke modellert: Bergen åpnet på plan (følger av tidsplanen) og København-lokalet signert"
+   }
+  ],
+  "gates_fail": 1,
+  "pb_inkl": 7,
+  "payback": {
+   "OSL1": {
+    "aapning": "2027-11-01T00:00:00",
+    "capex": 26.65,
+    "da3_mnd": 12,
+    "da3_ebitda": 14.2635971727553,
+    "enkel_mnd": 22.4207116989287,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 74,
+    "akk_2033": 29.3760662450043,
+    "mnd": 52,
+    "maaned": "2032-02-01T00:00:00",
+    "status": "OK",
+    "anslag": 52,
+    "merknad": "Capex inkl. suite nr. 5 (Base og Oppside); samme tall som Oslo_enhet. "
+   },
+   "POP": {
+    "aapning": "2028-08-01T00:00:00",
+    "capex": 5,
+    "da3_mnd": 12,
+    "da3_ebitda": -1.23842396924867,
+    "enkel_mnd": "ingen (EBITDA ≤ 0)",
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 65,
+    "akk_2033": -13.1811957715523,
+    "mnd": "ikke innen des. 2033",
+    "maaned": "-",
+    "status": "IKKE OK",
+    "anslag": "ingen (EBITDA ≤ 0)",
+    "merknad": "Pop-up-kretsen er et markedsverktøy og taper penger hvert år. "
+   },
+   "OSL2": {
+    "aapning": "2029-05-01T00:00:00",
+    "capex": 21,
+    "da3_mnd": 12,
+    "da3_ebitda": 9.80229063492751,
+    "enkel_mnd": 25.7082767064745,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 56,
+    "akk_2033": 2.22906452882789,
+    "mnd": 54,
+    "maaned": "2033-10-01T00:00:00",
+    "status": "OK",
+    "anslag": 54,
+    "merknad": "-"
+   },
+   "BGO": {
+    "aapning": "2029-11-01T00:00:00",
+    "capex": 21,
+    "da3_mnd": 12,
+    "da3_ebitda": 11.6336059714382,
+    "enkel_mnd": 21.66138346259,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 50,
+    "akk_2033": 4.80894978063125,
+    "mnd": 46,
+    "maaned": "2033-08-01T00:00:00",
+    "status": "OK",
+    "anslag": 46,
+    "merknad": "-"
+   },
+   "CPH": {
+    "aapning": "2030-05-01T00:00:00",
+    "capex": 24,
+    "da3_mnd": 12,
+    "da3_ebitda": 6.42822211224267,
+    "enkel_mnd": 44.8024344789672,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 44,
+    "akk_2033": -24.7124711931477,
+    "mnd": "ikke innen des. 2033",
+    "maaned": "-",
+    "status": "åpen (44 av 60 mnd)",
+    "anslag": 89,
+    "merknad": "Capex etter fradrag for inngående moms (30 MNOK inkl. moms). "
+   },
+   "HEL": {
+    "aapning": "2030-11-01T00:00:00",
+    "capex": 22,
+    "da3_mnd": 12,
+    "da3_ebitda": 5.62385313952586,
+    "enkel_mnd": 46.942904348718,
+    "enkel_status": "IKKE OK",
+    "mnd_tilgjengelig": 38,
+    "akk_2033": -24.7486124538064,
+    "mnd": "ikke innen des. 2033",
+    "maaned": "-",
+    "status": "åpen (38 av 60 mnd)",
+    "anslag": 90,
+    "merknad": "-"
+   },
+   "TRD": {
+    "aapning": "2031-02-01T00:00:00",
+    "capex": 21,
+    "da3_mnd": 11,
+    "da3_ebitda": 11.7771626655098,
+    "enkel_mnd": 21.3973439237618,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 35,
+    "akk_2033": -10.6249063230248,
+    "mnd": "ikke innen des. 2033",
+    "maaned": "-",
+    "status": "åpen (35 av 60 mnd)",
+    "anslag": 46,
+    "merknad": "Driftsår 3 annualisert fra 11 mnd"
+   },
+   "STV": {
+    "aapning": "2031-08-01T00:00:00",
+    "capex": 21,
+    "da3_mnd": 5,
+    "da3_ebitda": 12.1404821425556,
+    "enkel_mnd": 20.757001002182,
+    "enkel_status": "OK",
+    "mnd_tilgjengelig": 29,
+    "akk_2033": -16.8324633108863,
+    "mnd": "ikke innen des. 2033",
+    "maaned": "-",
+    "status": "åpen (29 av 60 mnd)",
+    "anslag": 49,
+    "merknad": "Driftsår 3 annualisert fra 5 mnd"
+   }
+  },
+  "kontroller": [
+   [
+    "Antall feilverdier (REF, VALUE, DIV/0, NAME m.fl.) i modellarkene",
+    0,
+    0,
+    "OK",
+    "Teller ISERROR i alle modellark"
+   ],
+   [
+    "Kontantavstemming: sum |kontanter - sum av kontantstrømmer| over 84 mnd",
+    0,
+    1e-06,
+    "OK",
+    "Inngående + strømmer = utgående, uavhengig beregnet"
+   ],
+   [
+    "Balanse: sum |eiendeler - gjeld - egenkapital| over 84 mnd",
+    0,
+    1e-06,
+    "OK",
+    "Kontanter + driftsmidler + garantier"
+   ],
+   [
+    "Årlig = Månedlig: omsetning",
+    0,
+    1e-06,
+    "OK",
+    "SUMIFS-kontroll"
+   ],
+   [
+    "Årlig = Månedlig: konsern-EBITDA",
+    0,
+    1e-06,
+    "OK",
+    null
+   ],
+   [
+    "Årlig = Månedlig: netto kontantstrøm",
+    0,
+    1e-06,
+    "OK",
+    null
+   ],
+   [
+    "Årlig = Månedlig: målinger",
+    0,
+    1e-06,
+    "OK",
+    null
+   ],
+   [
+    "Kapasitet: minste ledige kapasitet i noen klinikk/måned (≥ 0)",
+    88.572,
+    0,
+    "OK",
+    "Målinger overstiger aldri teoretisk kapasitet"
+   ],
+   [
+    "Etablering: sum poster = kumulativ kontantstrøm fra Månedlig",
+    0,
+    1e-06,
+    "OK",
+    null
+   ],
+   [
+    "Eiertabell summerer til 100 % etter Series B",
+    0,
+    1e-06,
+    "OK",
+    null
+   ],
+   [
+    "Reinvestering: capex i Månedlig = sum per klinikk i Klinikker (kjøpt innen des. 2033)",
+    0,
+    1e-06,
+    "OK",
+    "BESLUTNINGER v1.2 §5: utstyr byttes etter 5 år (driftsmåned 61)"
+   ],
+   [
+    "Laveste kontantbeholdning ≥ 0 (MNOK)",
+    9.27758333333333,
+    0,
+    "OK",
+    "Ingen måned med negative kontanter"
+   ],
+   [
+    "Laveste kontantbeholdning i måneder brenning (minste verdi over 84 mnd av kontanter / snitt brenning siste 6 mnd)",
+    2.88913293899678,
+    3,
+    "FEIL",
+    "BESLUTNINGER v1.2 §9 (kassen før Series A aldri under 3 mnd brenning); sjekkes over hele perioden"
+   ],
+   [
+    "  Måned med færrest måneder brenning",
+    "2031-08-01T00:00:00",
+    null,
+    null,
+    null
+   ],
+   [
+    "  Kontanter i den måneden (MNOK)",
+    20.9258976559261,
+    null,
+    null,
+    null
+   ],
+   [
+    "Samlet status",
+    null,
+    null,
+    "SJEKK",
+    null
+   ]
+  ],
+  "kapital": [
+   [
+    "Runde",
+    "Dato",
+    "Beløp (MNOK)",
+    "Pre-money (MNOK)",
+    "Post-money (MNOK)",
+    "Andel til nye investorer",
+    "Kilde / grunnlag"
+   ],
+   [
+    "Bro (konvertibel, konverterer i seed)",
+    "2027-01-01T00:00:00",
+    10,
+    null,
+    null,
+    null,
+    "BESLUTNINGER v1.2 §9; rabatt inp_BroRabatt"
+   ],
+   [
+    "Seed (transje 1 + 2)",
+    "2027-02-01T00:00:00",
+    81,
+    130,
+    223.5,
+    0.41834451901566,
+    "BESLUTNINGER v1.2 §9 (45 + 36 = 81); post-money inkl. konvertert bro"
+   ],
+   [
+    "Series A",
+    "2028-12-01T00:00:00",
+    270,
+    700,
+    970,
+    0.278350515463918,
+    "BESLUTNINGER v1.2 §9 (EUR 25 m, des. 2028). Nedside: 100 MNOK fra eksisterende investorer juni 2029, pre-money 250"
+   ],
+   [
+    "Series B",
+    "2030-05-01T00:00:00",
+    0,
+    2250,
+    2250,
+    0,
+    "BESLUTNINGER v1.2 §9 og §12 #16 (EUR 20 m ≈ 215 MNOK, mai 2030). Nedside: ingen Series B"
+   ],
+   [
+    "Sum egenkapital",
+    null,
+    361,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Innovasjon Norge oppstartslån",
+    "2027-04-01T00:00:00",
+    2,
+    null,
+    null,
+    null,
+    "notat 09 §2.1"
+   ],
+   [
+    "Leasing (IT og felles utstyr, trukket 2027-33)",
+    null,
+    15.9696,
+    null,
+    null,
+    null,
+    "BESLUTNINGER v1.2 §5; Månedlig"
+   ],
+   [
+    "Venturelån (trukket ved behov 2029-33)",
+    "2029-01-01T00:00:00",
+    25.7526851990488,
+    null,
+    null,
+    null,
+    "BESLUTNINGER v1.2 §9 (ramme 80 MNOK fra 2029, trekkes bare når kassen ellers < 20 MNOK)"
+   ],
+   [
+    "Standby-fasilitet (siste skanse, trukket 2027-33)",
+    "2027-02-01T00:00:00",
+    0,
+    null,
+    null,
+    null,
+    "BESLUTNINGER v1.2 §9 (≥ 30 MNOK med seed); trekkes bare når kassen etter venturelån ellers < inp_SBBuffer"
+   ],
+   [
+    "Eiertabell (fullt utvannet, indikativ)",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Eier",
+    "Før bro",
+    "Etter seed",
+    "Etter Series A (Nedside: forlengelse)",
+    "Etter Series B",
+    "Verdi etter siste runde (MNOK)",
+    "Merknad"
+   ],
+   [
+    "Gründere",
+    1,
+    0.48165548098434,
+    0.321986413175786,
+    0.321986413175786,
+    312.326820780512,
+    null
+   ],
+   [
+    "Opsjonsprogram (ESOP)",
+    0,
+    0.1,
+    0.12,
+    0.12,
+    116.4,
+    "10 % etter seed, fylles opp til 12 % i Series A (oppdrag)"
+   ],
+   [
+    "Bro-investorer",
+    0,
+    0.0559284116331096,
+    0.0373881111444247,
+    0.0373881111444247,
+    36.266467810092,
+    "Konverterer til seed-pris minus rabatt"
+   ],
+   [
+    "Seed-investorer",
+    0,
+    0.36241610738255,
+    0.242274960215872,
+    0.242274960215872,
+    235.006711409396,
+    null
+   ],
+   [
+    "Series A-investorer",
+    0,
+    0,
+    0.278350515463918,
+    0.278350515463918,
+    270,
+    null
+   ],
+   [
+    "Series B-investorer",
+    0,
+    0,
+    0,
+    0,
+    0,
+    null
+   ],
+   [
+    "Sum (skal være 100 %)",
+    1,
+    1,
+    1,
+    1,
+    970,
+    null
+   ],
+   [
+    "Nøkkeltall kapital",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Laveste kontantbeholdning 2027-33 (MNOK)",
+    null,
+    9.27758333333333,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Måned for laveste kontantbeholdning",
+    null,
+    "2027-01-01T00:00:00",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Kontanter ved utgangen av 2033 (MNOK)",
+    null,
+    23.0660427143563,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Største akkumulerte kontantbehov før finansiering, 2027-33 (MNOK)",
+    null,
+    -377.496568469886,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Måned for største akkumulerte kontantbehov",
+    null,
+    "2032-11-01T00:00:00",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Venturelån trukket totalt (MNOK)",
+    null,
+    25.7526851990488,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Standby-fasilitet trukket totalt (MNOK)",
+    null,
+    0,
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "Gjeld ved utgangen av 2033: leasing + IN-lån + venturelån + standby (MNOK)",
+    null,
+    31.6220907809675,
+    null,
+    null,
+    null,
+    null
+   ]
+  ],
+  "sens": {
+   "t1": [
+    [
+     3990,
+     -6.08158891507575,
+     -4.56698006317472,
+     -3.70316166605777,
+     -3.27125246749931,
+     -2.83934326894083,
+     "Prisport-fallback (Nedside-pris)"
+    ],
+    [
+     4490,
+     -1.59031298198664,
+     0.672841858762583,
+     2.28520624472771,
+     3.09138843771027,
+     3.89757063069284,
+     "Uten prissteg og uten KPI i 2029 (KPI fra 2030)"
+    ],
+    [
+     4624.7,
+     -0.380363245612434,
+     2.08444988453249,
+     3.89847255989332,
+     4.80548389757372,
+     5.71249523525415,
+     "Uten prissteg (4 490 + KPI fra 2029, som inp_NyListe2029 = 0)"
+    ],
+    [
+     4990,
+     2.90096295110247,
+     5.91266378069988,
+     8.27357415551319,
+     9.45402934291984,
+     10.6344845303265,
+     "Med prissteg (Base, BESLUTNINGER v1.2 §3)"
     ],
     [
      5290,

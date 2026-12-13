@@ -1,6 +1,6 @@
 # Stillingsannonser – Krino
 
-*Versjon 1.0, 12.12.2026. Klare til publisering etter at feltene i [klammer] er fylt ut. Lønn og vilkår følger båndene i `BEMANNING.md` §8.1, som bygger på BESLUTNINGER §4. **Ingen annonse lover mer enn båndet.** Klinisk tekst godkjennes av medisinsk direktør før publisering (hpl. § 13 gjelder også rekrutteringsmateriell som omtaler tjenesten). Ordlisten fra brandplattform §6 gjelder: kroppsmåling, ikke «skanning». Vert, ikke «ekspert». Ingen superlativer.*
+*Versjon 1.1, 13.12.2026 (oppdatert til BESLUTNINGER v1.2). Klare til publisering etter at feltene i [klammer] er fylt ut. Lønn og vilkår følger båndene i `BEMANNING.md` §8.1, som bygger på BESLUTNINGER §4. **Ingen annonse lover mer enn båndet.** Klinisk tekst godkjennes av medisinsk direktør før publisering (hpl. § 13 gjelder også rekrutteringsmateriell som omtaler tjenesten). Ordlisten fra brandplattform §6 gjelder: kroppsmåling, ikke «skanning». Vert, ikke «ekspert». Ingen superlativer.*
 
 **Publiseringsplan (se `BEMANNING.md` §10.1):**
 
@@ -17,7 +17,7 @@
 
 **Felles avsnitt «Om Krino»** (brukes i alle annonser):
 
-> Krino er en ny norsk helsevirksomhet. Vi tilbyr Krino Kroppsmåling: omtrent 45 minutter med målinger av hud, hjerte og blodårer, kropp, øyne og blod, og 20 minutter med en lege samme dag. Legen forteller hva som betyr noe, og hva som ikke gjør det. Kunden får maks tre signaler å følge opp og ett hovedråd for året. Oppfølging i 12 måneder er inkludert, og med samtykke får fastlegen et ryddig brev.
+> Krino er en ny norsk helsevirksomhet. Vi tilbyr Krino Kroppsmåling: omtrent 45 minutter med målinger av hud, hjerte og blodårer, kropp, øyne og blod, og 20 minutter med en lege samme dag. Legen forteller hva som betyr noe, og hva som ikke gjør det. Kunden får maks tre signaler å følge opp og ett hovedråd for året. Oppfølging i 12 måneder er inkludert, og fastlegen får et ryddig brev, med mindre kunden har reservert seg.
 >
 > Vi måler bare det som kan endre en beslutning. Vi selger ingen tilleggstester i rommet, og ingen i klinikken har salgsbonus. Vi publiserer hvert år hvor mange vi henviser, og hvor ofte vi tar feil.
 >
@@ -82,9 +82,9 @@ Omtrent halve stillingen er konsultasjoner i Signalrommet. Resten er faglig lede
 
 **Om rollen**
 
-Du møter kunden i Signalrommet etter at målingene er gjort. Du har 5 minutter til å forberede deg på et ferdig dashboard med hudkart, EKG, blodtrykk, karstivhet, kroppssammensetning, netthinnefoto og hurtigsvar på blodprøver. Så har du 20 minutter til samtalen. Du velger maks tre signaler, gir ett hovedråd og forteller hva målingene ikke kan si. Ved alvorlige funn snakker du med kunden ansikt til ansikt og ringer igjen innen 48 timer.
+Du ser de flaggede verdiene fortløpende mens sykepleieren og stasjonen tar målingene. Før samtalen har du 2 minutter til å gå gjennom og godkjenne signalrapporten. Den er ferdigstrukturert av plattformen, med hudkart, EKG, blodtrykk, karstivhet, kroppssammensetning, netthinnefoto og hurtigsvar på blodprøver. Du godkjenner alt før noe går til kunden eller fastlegen. Så møter du kunden i Signalrommet og har 20 minutter til samtalen. Du velger maks tre signaler, gir ett hovedråd og forteller hva målingene ikke kan si. Ved alvorlige funn snakker du med kunden ansikt til ansikt og ringer igjen innen 48 timer.
 
-Vi rydder opp etter våre egne funn. Det betyr at du også har oppfølgingssamtaler på telefon eller video i 12 måneder etter målingen, og at du skriver Fastlegebrevet slik at fastlegen får informasjon, men ikke en ny jobb.
+Vi rydder opp etter våre egne funn. Det betyr at du også har oppfølgingssamtaler på telefon eller video i 12 måneder etter målingen, og at du godkjenner Fastlegebrevet slik at fastlegen får informasjon, men ikke en ny jobb. Brevet sendes som standard, med mindre kunden har reservert seg.
 
 **Du skal**
 - ha samtaler i Signalrommet etter medisinsk direktørs protokoll
@@ -209,14 +209,14 @@ Som bioingeniør har du også ansvaret for intern og ekstern kvalitetskontroll g
 
 **Om rollen**
 
-Du er den første og den siste kunden møter. Det er ingen resepsjonsdisk og ingen kølapper. Du tar imot med navn, sjekker at samtykkene er på plass, serverer kaffe og viser vei. Etter samtalen med legen tar du betalingen og foreslår neste time i uken rundt bursdagen til kunden. Fornyelse skjer bare hvis kunden selv sier ja. Når det er rolig, svarer du på telefon og chat.
+Du er den første og den siste kunden møter. Det er ingen resepsjonsdisk og ingen kølapper. Kunden har sjekket inn med BankID og betalt i appen før besøket. Du tar imot med navn, viser garderoben og de selvbetjente skapene, serverer te eller kaffe og viser vei. Har kunden ikke fått gjort alt i appen, hjelper du til på nettbrett. Etter samtalen med legen sjekker du ut kunden og foreslår neste time i uken rundt bursdagen. Du bruker omtrent 12 minutter per kunde. Fornyelse skjer bare hvis kunden selv sier ja. Når det er rolig, svarer du på telefon og chat.
 
 Du gir aldri medisinske råd. Spør noen om et resultat, henter du en lege eller sykepleier.
 
 **Du skal**
 - ta imot og følge kunden gjennom besøket
 - holde ankomst og lounge rolig, ryddig og presis
-- ta betaling og booke nye timer
+- sjekke ut kunden og booke nye timer (betalingen er tatt i appen på forhånd)
 - følge taushetsplikten (helsepersonelloven § 21 gjelder også deg)
 
 **Vi ser etter deg som**
@@ -256,7 +256,7 @@ Du starter før klinikken er ferdig. Du er med på byggeprosjektet, utstyrsinsta
 
 **Du skal**
 - lage og følge opp vaktplanen innenfor arbeidsmiljøloven
-- styre utnyttelsen. Målet er 60 % innen seks måneder etter åpning
+- styre utnyttelsen etter opptrappingsplanen: fra 25 % i første måned til 65 % etter ett år
 - følge opp leverandøravtaler for drift: renhold, tekstil, avfall og kaffe
 - være verneombudets motpart og sørge for HMS-arbeidet
 - rapportere tall for drift og kundeopplevelse hver uke
@@ -315,7 +315,7 @@ Det første året lager vi ingen egen diagnostisk programvare. Appen viser bare 
 *[Felles avsnitt.]* Vi har dårlig tid. Appen må være testet og sikker før piloten i oktober 2027.
 
 **Praktisk**
-- Oppstart: januar–februar 2027
+- Oppstart: januar 2027
 - Søknadsfrist: [dato]. Kontakt: founder & CEO, [e-post]
 
 ---
@@ -328,7 +328,7 @@ Det første året lager vi ingen egen diagnostisk programvare. Appen viser bare 
 
 **Om rollen**
 
-Du blir en av de tre første utviklerne. Du bygger kundeappen (React Native), backend og integrasjonene på Azure Norway East/West. Det handler om booking og betaling, BankID-innlogging, samtykker, resultater som legen har godkjent, og deling med fastlegen. Du jobber tett med en produktdesigner og med legene som skal bruke dashboardet.
+Du blir en av de tre første utviklerne. Du bygger kundeappen (React Native), backend og integrasjonene på Azure Norway East/West. Det handler om booking og forhåndsbetaling, BankID-innlogging og digital innsjekk, samtykker, resultater som legen har godkjent, og deling med fastlegen. Du jobber tett med en produktdesigner og med legene som skal bruke dashboardet.
 
 **Du skal**
 - utvikle funksjoner fra idé til produksjon
@@ -350,7 +350,7 @@ Du blir en av de tre første utviklerne. Du bygger kundeappen (React Native), ba
 *[Felles avsnitt.]*
 
 **Praktisk**
-- Oppstart: februar–mars 2027
+- Oppstart: februar 2027
 - Søknadsfrist: [dato]. Kontakt: CTO, [e-post]
 
 ---

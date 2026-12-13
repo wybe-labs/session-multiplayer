@@ -1,137 +1,143 @@
-Klinikker - utrullingsplan og parametre per klinikk;;;;;;;;;;;
-Rekkefølge og porter fra BESLUTNINGER v1.1 §8. Blå = input, svart = formel. Datoer skal være 1. i måneden. Inkludering og forsinkelse styres av scenario.;;;;;;;;;;;
-Parameter;Nøkkel;Enhet;OSL1;POP;OSL2;BGO;CPH;HEL;TRD;DUB;Kilde / forutsetning
-Klinikk;navn;;Oslo Majorstuen;Pop-up-krets (Bergen/Stavanger/Trondheim);Oslo Vika/Aker Brygge;Bergen (fast);København;Helsinki;Trondheim;Dublin;BESLUTNINGER v1.1 §8
-Land;land;;Norge;Norge;Norge;Norge;Danmark;Finland;Norge;Irland;BESLUTNINGER v1.1 §8
-Format;format;;Flaggskip;Pop-up (2 suiter);Standard (B2B-tung);Standard;Flaggskip DK;Standard;Standard;Standard (engelsk test);BESLUTNINGER v1.1 §8
-Tidsplan og omfang;;;;;;;;;;;
-Pop-up (1 = ja);popup;1/0;0;1;0;0;0;0;0;0;BESLUTNINGER v1.1 §8
-Nytt land: landssjef ansettes (1 = ja);nyland;1/0;0;0;0;0;1;1;0;1;BESLUTNINGER v1.1 §6 og §8
-Planlagt åpning (1. i måneden);plan_open;dato;2027-11-01;2028-08-01;2029-05-01;2029-11-01;2030-05-01;2030-11-01;2031-02-01;2031-08-01;"BESLUTNINGER v1.1 §7-8 (Q2 = mai, Q4 = nov., Q1 = feb., Q3 = aug.; pop-up = første opphold)"
-Forsinkelsesgruppe (1 = Oslo, 2 = øvrige);delaygrp;1/2;1;2;2;2;2;2;2;2;Modellvalg
-Forsinkelse i aktivt scenario;delay;mnd;0;0;0;0;0;0;0;0;Forutsetninger §6
-Faktisk åpning (aktivt scenario);open;dato;2027-11-01;2028-08-01;2029-05-01;2029-11-01;2030-05-01;2030-11-01;2031-02-01;2031-08-01;Beregnet
-Inkludert - Base (1/0);inc_b;1/0;1;1;1;1;1;1;1;1;BESLUTNINGER v1.1 §8
-Inkludert - Nedside (1/0);inc_n;1/0;1;0;0;0;0;0;0;0;BESLUTNINGER v1.1 §8 og §12 #13: portene nås ikke i Nedside, så utrullingen stopper. Bare Oslo Majorstuen
-Inkludert - Oppside (1/0);inc_o;1/0;1;1;1;1;1;1;1;1;BESLUTNINGER v1.1 §8
-Inkludert (aktivt scenario);incl;1/0;1;1;1;1;1;1;1;1;Beregnet
-Målesuiter;suites;suiter;4;2;4;4;4;4;4;4;"BESLUTNINGER v1.1 §4 og §8; notat 09 §5.3"
-Åpningstid-faktor (andel av Oslos åpningstid);dagfakt;faktor;1;0.44;1;1;1;1;1;1;Pop-up 3 dager/uke i leid legekontor: notat 09 §5.2 variant F (2 673/år ved 60-min slot = ca. 3 560 ved 45 min)
-Teoretisk kapasitet (målinger/år);kap_aar;målinger;16104;3542.88;16104;16104;16104;16104;16104;16104;BESLUTNINGER v1.1 §4 (Oslo ≈ 16 100)
-Opptrappingsfaktor (x globale opptrappingssatser);rampfakt;faktor;1;1;1;1;1;1;1;1;Modellvalg (spak per klinikk)
-Utvidelse: ekstra suiter (krever bryter i Forutsetninger);ext_in;suiter;1;0;0;0;0;0;0;0;BESLUTNINGER v1.1 §4/§5 (suite nr. 5)
-Utvidelse fra (dato);ext_date;dato;2029-09-01;;;;;;;;BESLUTNINGER v1.1 §5 (2029)
-Utvidelse: capex (MNOK inkl. mva);ext_capex_in;MNOK;1.5;0;0;0;0;0;0;0;notat 05 §4 (956 k eks. mva per suite x 1,25) + 0,3 ombygging (estimat)
-Utvidelse aktiv: ekstra suiter;ext;suiter;1;0;0;0;0;0;0;0;Beregnet
-Pris og mva;;;;;;;;;;;
-Valuta;valuta;;NOK;NOK;NOK;NOK;DKK;EUR;NOK;EUR;
-Lokal listepris (kunden betaler, inkl. ev. mva);lokalpris;lokal valuta;4490;4490;4490;4490;3950;359;4490;399;"DK: DKK 3 950 inkl. moms (BESLUTNINGER v1.1 §8 og §12 #9) ≈ NOK 5 690. FI: EUR 359. IE: EUR 399 (oppdrag). Lokalpris = prisnivå 2027-28; følger prissteg 2029 og KPI via prisindeksen"
-Valutakurs (NOK per enhet);fx;NOK;1;1;1;1;1.44;10.73;1;10.73;Forutsetninger §1
-Kundepris omregnet til NOK;kundepris;kr;4490;4490;4490;4490;5688;3852.07;4490;4281.27;Beregnet
-Prisindeks (kundepris / referanse-listepris);pidx;indeks;1;1;1;1;1.2668;0.8579;1;0.9535;"Beregnet; alle segmentpriser skaleres med indeksen"
-Mva på tjenesten (inntekt føres netto);mva;%;0;0;0;0;0.25;0;0;0;Norge/Finland/Irland: unntatt (notat 11 §6). DK: 25 % basecase (BESLUTNINGER v1.1 §8)
-Fradrag for inngående mva (1 = ja);fradrag;1/0;0;0;0;0;1;0;0;0;"DK momspliktig => fradrag (BESLUTNINGER v1.1 §8); ellers ikke fradrag (mval. § 3-2)"
-"Innkjøpsfaktor (1 = kostnad inkl. mva; DK = eks. mva)";innkjop;faktor;1;1;1;1;0.8;1;1;1;Beregnet
-Variabel kost per måling (2027-nivå);varkost;kr;1299;1299;1299;1299;1186.8;1299;1299;1299;"BESLUTNINGER v1.1 §4; DK: mva-andelen (POC, forbruk) eks. mva"
-Lønn og bemanning;;;;;;;;;;;
-Lønnsindeks (Oslo = 1,00);wageidx;indeks;1;1;1;1;1.3;0.85;1;1.05;"notat 10 §3.5: sykepleierlønn DK 94 124 / NO 72 430 USD = 1,30; FI vektet lege/sykepleier ≈ 0,85; IE sykepleier 76 263 / 72 430 = 1,05 (legelønn IE x2,6 er en risiko)"
-Minimum lege-FTE når åpent;min_Lege;FTE;2.5;0.5;2.5;2.5;2.5;2.5;2.5;2.5;"Rolletabell (Forutsetninger); pop-up: lege på video (notat 09 §5.2)"
-Minimum sykepleier-FTE;min_Spl;FTE;5;2;5;5;5;5;5;5;"Rolletabell; pop-up: notat 09 §5.2"
-Minimum bioingeniør/helsesekretær-FTE;min_Bio;FTE;2;1;2;2;2;2;2;2;"Rolletabell; pop-up: notat 09 §5.2"
-Minimum vert-FTE;min_Vert;FTE;3;1;3;3;3;3;3;3;"Rolletabell; pop-up: estimat"
-Klinikksjef-FTE;min_Sjef;FTE;1;0;1;1;1;1;1;1;"Rolletabell; pop-up styres fra Oslo"
-Minimumsbemanning totalt;min_tot;FTE;13.5;4.5;13.5;13.5;13.5;13.5;13.5;13.5;BESLUTNINGER v1.1 §4 (14,5 FTE ved åpning)
-Klinikksjef starter (mnd før åpning);kmgr;mnd;5;0;3;3;3;3;3;3;"BESLUTNINGER v1.1 §6 (juni 2027); øvrige: notat 12 §4.6"
-Ledende sykepleier starter (mnd før åpning);klead;mnd;3;0;2;2;2;2;2;2;BESLUTNINGER v1.1 §6 (aug. 2027)
-Klinisk stab starter (mnd før åpning);kclin;mnd;1.5;0;2;2;2;2;2;2;"BESLUTNINGER v1.1 §6 (15.09.2027 = 1,5 mnd); øvrige 2 mnd (oppdrag 2-3; notat 12 §4.6)"
-Rekrutteringskost (engang);rekr;MNOK;1.2;0.3;0.6;0.6;0.6;0.6;0.6;0.6;notat 06 §10.5 (1,2 år 0, deretter 0,6)
-Volum og kunder;;;;;;;;;;;
-Pilotmålinger måneden før åpning;pilot;målinger;400;0;0;0;0;0;0;0;BESLUTNINGER v1.1 §3 og §7
-Grunnleggerkvote (private kunder);quota;kunder;2000;0;0;0;0;0;0;0;BESLUTNINGER v1.1 §3
-Gjenkjøp modelleres (1 = ja);rep;1/0;1;0;1;1;1;1;1;1;Pop-up: engangsbesøk (modellvalg)
-Lokaler;;;;;;;;;;;
-Areal;areal;m²;567;0;467;450;567;450;450;450;"BESLUTNINGER v1.1 §5 (567); notat 03 §10 (Munkedamsveien 59B 467 m²); notat 09 §5.3 (standard 350-450)"
-Leieindeks per m² (Oslo Majorstuen = 1,00);leieidx;indeks;1;0;1.24;0.55;0.85;0.6;0.51;1.47;Vika: notat 03 §10 (≈ 2,5 MNOK for 467 m²). Bergen/Trondheim: notat 09 §5.1 (2 200-3 000 / 2 000-2 800 mot 4 745 kr/m²). CPH/HEL/DUB: notat 10 §3.5 (1 749 / 1 224 / 3 024 mot Oslo 2 057 EUR/m²)
-Mva-effekt på husleie;leiemva;%;0.075;0.075;0.075;0.075;0;0.075;0.075;0.075;"BESLUTNINGER v1.1 §5; DK: fradrag => 0; FI/IE: som Norge (estimat)"
-Husleie overstyrt (MNOK/år, tom = beregnet);leie_ovr;MNOK/år;;0.35;;;;;;;"Pop-up: notat 09 §5.2 variant F (leid legekontor 0,35 MNOK/år; belastes bare i aktive måneder)"
-Husleie inkl. mva-effekt (MNOK/år, 2027-nivå);leie;MNOK/år;2.6362;0.35;2.6924;1.1507;2.0844;1.2553;1.067;3.0756;BESLUTNINGER v1.1 §5 (Oslo ≈ 2,45 + 7,5 %)
-Leiestart overstyrt (dato);lstart_ovr;dato;2027-03-01;;;;;;;;"notat 08 §2.1 (leieforhold fra 1.3.2027; signering 15.02.2027, BESLUTNINGER v1.1 §5)"
-Leiestart;lstart;dato;2027-03-01;2027-12-01;2028-09-01;2029-03-01;2029-09-01;2030-03-01;2030-06-01;2030-12-01;Beregnet
-Bankgaranti overstyrt (MNOK);gar_ovr;MNOK;1.2;;;;;;;;"BESLUTNINGER v1.1 §8 (25,1 + garanti 1,2); notat 08 §2.1"
-Bankgaranti (bundne midler);garanti;MNOK;1.2;0;1.3462;0.5754;1.0422;0.6277;0.5335;1.5378;BESLUTNINGER v1.1 §5 (6 mnd)
-"Capex (MNOK; input inkl. mva, effektivt etter innkjøpsfaktor)";;;;;;;;;;;
-Ombygging netto etter TI (inkl. mva);omb_in;MNOK;16.5;0;14.5;14.5;20.7;15.2;14.5;16.6;"BESLUTNINGER v1.1 §5 (16,5); øvrige: total iht. BESLUTNINGER v1.1 §8 fordelt 69/31 som Oslo"
-Medisinsk utstyr og IT (inkl. mva);utst_in;MNOK;7.4;5;6.5;6.5;9.3;6.8;6.5;7.4;"BESLUTNINGER v1.1 §5 (7,4); pop-up-sett 5 (BESLUTNINGER v1.1 §8)"
-App og plattform, eksternt kjøp (inkl. mva);app_in;MNOK;1.25;0;0;0;0;0;0;0;BESLUTNINGER v1.1 §5
-Capex totalt iht. BESLUTNINGER v1.1 §8 (kontroll);capex_in;MNOK;25.15;5;21;21;30;22;21;24;BESLUTNINGER v1.1 §8: 25,1 / 5 / 21 / 21 / 30 / 22 / 21 / 24
-Ombygging (effektiv);omb;MNOK;16.5;0;14.5;14.5;16.56;15.2;14.5;16.6;Beregnet
-Utstyr (effektiv);utst;MNOK;7.4;5;6.5;6.5;7.44;6.8;6.5;7.4;Beregnet
-App (effektiv);app;MNOK;1.25;0;0;0;0;0;0;0;Beregnet
-Utvidelse capex (effektiv);ext_capex;MNOK;1.5;0;0;0;0;0;0;0;Beregnet
-Capex effektivt totalt (ekskl. garanti);capex;MNOK;26.65;5;21;21;24;22;21;24;Beregnet
-Drift og markedsføring;;;;;;;;;;;
-Annen drift overstyrt (MNOK/år i aktive mnd);opex_ovr;MNOK/år;;1.7;;;;;;;Pop-up: notat 09 §5.2 (service, IT og annet 1,1) + reise/opphold 0,6 (estimat)
-Annen klinikkdrift (MNOK/år, 2027-nivå);opex;MNOK/år;3.59;1.7;3.3872;3.3527;2.872;3.3527;3.3527;3.3527;notat 08 §2.1 (1,63 + 1,15 + 0,81), skalert med suiter og areal
-Compliance- og juridisk etablering (engang);compl;MNOK;1.5;0.2;0.3;0.3;0.5;0.5;0.3;0.5;Oslo: notat 08 §2.1 (1,5 inkl. mva). Nytt land: notat 11 §9 (øvre del). Øvrige: estimat
-Compliance-etablering fordeles over (mnd før åpning);complmnd;mnd;10;2;4;4;4;4;4;4;BESLUTNINGER v1.1 §7 (jan.-okt. 2027)
-Lanseringsbudsjett (MNOK inkl. mva);launch_in;MNOK;2.8;0;1.5;1.5;2.8;2.8;1.5;2.8;BESLUTNINGER v1.1 §7 (2,8 i 2027). Ny by i Norge 1,5 og nytt land 2,8 (estimat)
-Lanseringsbudsjett (effektivt);launch;MNOK;2.8;0;1.5;1.5;2.24;2.8;1.5;2.8;Beregnet
-Lanseringsvindu starter (mnd før åpning);lstartm;mnd;10;0;3;3;3;3;3;3;BESLUTNINGER v1.1 §7 (venteliste 15.01.2027)
-Lokal markedsføring per aktiv måned (pop-up);lokalmkt;MNOK/mnd;0;0.13;0;0;0;0;0;0;notat 09 §5.2 (lokal markedsføring 0,8 MNOK/år ≈ 0,4 per opphold)
-Port (go/no-go) - kontrolleres i tabellen under;;;;;;;;;;;
-Port iht. BESLUTNINGER v1.1 §8 (måles på beslutningsdatoen);port;;-;"Juni 2028: Oslo ≥ 45 % snitt apr.-juni; ≥ 1 500 på venteliste i Bergen";"Aug. 2028: Oslo ≥ 55 %; ≥ 5 B2B-avtaler";"Mars 2029: pop-up Bergen ≥ 65 % belegg; venteliste ≥ 3:1";"Sep. 2029: Oslo ≥ 80 % og Vika ≥ 35 %; Series B-prosess; bindende momsafgørelse";Mars 2030: lisens LVV/Valvira og forsikringspilot;Juni 2030: pop-up Trondheim ≥ 65 % belegg;"Des. 2030: Series B lukket; ingen Neko-klinikk i Dublin eller bedre B2B-avtaler";BESLUTNINGER v1.1 §8. Modellerte deler kontrolleres i porttabellen under
-"Pop-up-krets: opphold (BESLUTNINGER v1.1 §8: Bergen og Stavanger 2028 H2, 3 mnd hver; deretter Trondheim før fast klinikk 2031 og Stavanger to ganger i året ut 2033; fast klinikk i Stavanger ligger ikke i Base)";;;;;;;;;;;
-Opphold;By;Mnd;Planlagt start;;Faktisk start;Slutt (ekskl.);;;;;Kilde
-Opphold 1;Bergen;3;2028-08-01;;2028-08-01;2028-11-01;;;;;"BESLUTNINGER v1.1 §8; notat 09 §5.5"
-Opphold 2;Stavanger;3;2028-11-01;;2028-11-01;2029-02-01;;;;;"BESLUTNINGER v1.1 §8; notat 09 §5.5"
-Opphold 3;Trondheim;3;2029-03-01;;2029-03-01;2029-06-01;;;;;Modellvalg (to opphold per år)
-Opphold 4;Stavanger;3;2029-09-01;;2029-09-01;2029-12-01;;;;;Modellvalg (to opphold per år)
-Opphold 5;Trondheim;3;2030-03-01;;2030-03-01;2030-06-01;;;;;Modellvalg (to opphold per år)
-Opphold 6;Stavanger;3;2030-09-01;;2030-09-01;2030-12-01;;;;;Modellvalg (to opphold per år)
-Opphold 7;Stavanger;3;2031-03-01;;2031-03-01;2031-06-01;;;;;Modellvalg (to opphold per år)
-Opphold 8;Stavanger;3;2031-09-01;;2031-09-01;2031-12-01;;;;;Modellvalg (to opphold per år)
-Opphold 9;Stavanger;3;2032-03-01;;2032-03-01;2032-06-01;;;;;"Modellvalg (to opphold per år); 2032-33: BESLUTNINGER v1.1 §8 (ingen nye faste klinikker)"
-Opphold 10;Stavanger;3;2032-09-01;;2032-09-01;2032-12-01;;;;;"Modellvalg (to opphold per år); 2032-33: BESLUTNINGER v1.1 §8 (ingen nye faste klinikker)"
-Opphold 11;Stavanger;3;2033-03-01;;2033-03-01;2033-06-01;;;;;"Modellvalg (to opphold per år); 2032-33: BESLUTNINGER v1.1 §8 (ingen nye faste klinikker)"
-Opphold 12;Stavanger;3;2033-09-01;;2033-09-01;2033-12-01;;;;;"Modellvalg (to opphold per år); 2032-33: BESLUTNINGER v1.1 §8 (ingen nye faste klinikker)"
-"Portsjekk (BESLUTNINGER v1.1 §3, §8 og §9) - måles på beslutningsdatoen; informativ for aktivt scenario";;;;;;;;;;;
-Utnyttelse = målraden før sesong i Månedlig («Utnyttelse (mål, andel av teoretisk)»), som er lineær opptrapping per driftsmåned (BESLUTNINGER v1.1 §4). Pop-up-belegg = samme rad for pop-up i aktive måneder. Datoene i tabellen er beslutningsdatoene i BESLUTNINGER v1.1 og flyttes ikke med scenarioet. Portene styrer ikke modellen: datoene styrer Base og Oppside, og Nedside er portstyrt ved konstruksjon (bare Oslo Majorstuen, innsideforlengelse i stedet for Series A, ingen Series B).;;;;;;;;;;;
-Port / modellert del;Beslutnings-dato;Måling fra;Måling til;Modellverdi;Krav;Status;;;;;Operasjonelle deler (ikke modellert) / kilde
-Prisport før prislås (§3);2027-06-01;;;;;ikke modellert;;;;;"Operasjonell – ikke modellert: betalingsvilje-studie (n ≈ 1 000) og A/B-test 3 990 / 4 490 / 4 990; konvertering 4 490 ≥ 80 % av 3 990, ellers 3 990 kr (Nedside)"
-Prissteg 4 990 kr fra 1.1.2029 (§3);2028-11-01;;;;;OK;;;;;"Operasjonell – ikke modellert: konvertering i 4 990-armen ≥ 85 % av 4 490-armen (2027-testen); NPS ≥ 70"
-  Oslo utnyttelse ≥ 60 %, snitt okt.-nov. 2028;;2028-10-01;2028-11-01;0.65;0.6;OK;;;;;
-Pop-up-krets 2028 H2 (§8);2028-06-01;;;;;OK;;;;;Operasjonell – ikke modellert: ≥ 1 500 på venteliste i Bergen
-  Oslo utnyttelse ≥ 45 %, snitt apr.-juni 2028;;2028-04-01;2028-06-01;0.4682;0.45;OK;;;;;
-Oslo Vika (§8, leien signeres);2028-08-01;;;;;OK;;;;;"Operasjonell – ikke modellert: ≥ 5 signerte B2B-avtaler; leien signeres med forbehold om Series A"
-  Oslo utnyttelse ≥ 55 %, aug. 2028;;2028-08-01;2028-08-01;0.5773;0.55;OK;;;;;
-Bergen fast (§8);2029-03-01;;;;;OK;;;;;Operasjonell – ikke modellert: ventelisteforhold ≥ 3:1
-  Pop-up Bergen belegg ≥ 65 % (opphold før beslutningsdato);;pop-up;;0.7;0.65;OK;;;;;
-København (§8);2029-09-01;;;;;OK;;;;;"Operasjonell – ikke modellert: Series B-prosess startet; bindende momsafgørelse (prisen holdes på DKK 3 950 også ved 25 % moms)"
-"  Oslo utnyttelse ≥ 80 %, sep. 2029 (beslutningsmåneden; §8 angir ikke snittperiode)";;2029-09-01;2029-09-01;0.8318;0.8;OK;;;;;
-  Vika utnyttelse ≥ 35 %, sep. 2029 (beslutningsmåneden);;2029-09-01;2029-09-01;0.3955;0.35;OK;;;;;
-Helsinki (§8);2030-03-01;;;;;ikke modellert;;;;;Operasjonell – ikke modellert: lisens fra LVV/Valvira og pilotavtale med forsikringsselskap
-Trondheim fast (§8);2030-06-01;;;;;OK;;;;;-
-  Pop-up Trondheim belegg ≥ 65 % (opphold før beslutningsdato);;pop-up;;0.7;0.65;OK;;;;;
-Dublin (§8);2030-12-01;;;;;OK;;;;;Operasjonell – ikke modellert: ingen Neko-klinikk annonsert i Dublin, eller bedre B2B-avtaler enn Neko
-  Series B lukket innen beslutningsdatoen (1 = ja);;;;1;1;OK;;;;;
-Series A, term sheet okt. 2028 (§9);2028-10-01;;;;;OK;;;;;"Operasjonell – ikke modellert: NPS ≥ 70; ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time; ≥ 10 B2B-avtaler"
-  Oslo utnyttelse ≥ 60 %, snitt sep.-okt. 2028;;2028-09-01;2028-10-01;0.6318;0.6;OK;;;;;
-  Oslo klinikk-EBITDA ≥ -0,1 MNOK, sep. 2028;;2028-09-01;2028-09-01;-0.0825;-0.1;OK;;;;;
-  Oslo klinikk-EBITDA ≥ -0,1 MNOK, okt. 2028;;2028-10-01;2028-10-01;0.0255;-0.1;OK;;;;;
-  CAC ≤ 800 kr (input i modellen);;;;700;800;OK;;;;;
-Series B, term sheet mars 2030 (§9);2030-03-01;;;;;OK;;;;;Operasjonell – ikke modellert: Bergen åpnet på plan (følger av tidsplanen) og København-lokalet signert
-  Oslo klinikk-EBITDA > 0, feb. 2030;;2030-02-01;2030-02-01;1.2262;0;OK;;;;;
-  Oslo klinikk-EBITDA > 0, mars 2030;;2030-03-01;2030-03-01;1.2311;0;OK;;;;;
-  Vika klinikk-EBITDA > 0, feb. 2030;;2030-02-01;2030-02-01;0.0364;0;OK;;;;;
-  Vika klinikk-EBITDA > 0, mars 2030;;2030-03-01;2030-03-01;0.1341;0;OK;;;;;
-Antall modellerte deler som ikke er oppfylt (aktivt scenario);;;;0;;;;;;;
-"Tilbakebetaling per klinikk (BESLUTNINGER v1.1 §8: mål ≤ 36 mnd) - akkumulert klinikk-EBITDA inkl. kostnader før åpning minus capex (raden «Akkumulert klinikk-EBITDA + capex» i Månedlig); informativ, ikke en port";;;;;;;;;;;
-Klinikk;Åpning;Capex effektivt (MNOK);Akk. EBITDA minus capex des. 2033 (MNOK);Tilbakebetaling (mnd fra åpning);Tilbakebetalt i måned;Mot mål ≤ 36 mnd;;;;;Merknad
-Oslo Majorstuen;2027-11-01;26.65;29.3761;52;2032-02-01;IKKE OK;;;;;Samme tall som Oslo_enhet (inkl. suite nr. 5 i Base og Oppside)
-Pop-up-krets (Bergen/Stavanger/Trondheim);2028-08-01;5;-13.1812;ikke innen des. 2033;ikke innen des. 2033;IKKE OK;;;;;Pop-up-kretsen er et markedsverktøy uten egen tilbakebetaling (taper penger hvert år)
-Oslo Vika/Aker Brygge;2029-05-01;21;2.2291;54;2033-10-01;IKKE OK;;;;;
-Bergen (fast);2029-11-01;21;4.8089;46;2033-08-01;IKKE OK;;;;;
-København;2030-05-01;24;-24.7125;ikke innen des. 2033;ikke innen des. 2033;IKKE OK;;;;;
-Helsinki;2030-11-01;22;-24.7486;ikke innen des. 2033;ikke innen des. 2033;IKKE OK;;;;;
-Trondheim;2031-02-01;21;-10.6249;ikke innen des. 2033;ikke innen des. 2033;IKKE OK;;;;;
-Dublin;2031-08-01;24;-35.9314;ikke innen des. 2033;ikke innen des. 2033;IKKE OK;;;;;
+Klinikker - utrullingsplan og parametre per klinikk;;;;;;;;;;;;;
+Rekkefølge og porter fra BESLUTNINGER v1.2 §8. Blå = input, svart = formel. Datoer skal være 1. i måneden. Inkludering og forsinkelse styres av scenario.;;;;;;;;;;;;;
+Parameter;Nøkkel;Enhet;OSL1;POP;OSL2;BGO;CPH;HEL;TRD;STV;Kilde / forutsetning;;
+Klinikk;navn;;Oslo Majorstuen;Pop-up-krets (Bergen/Stavanger/Trondheim, fra sep. 2031 Kristiansand/Tromsø);Oslo Vika/Aker Brygge;Bergen (fast);København;Helsinki;Trondheim;Stavanger (fast);BESLUTNINGER v1.2 §8;;
+Land;land;;Norge;Norge;Norge;Norge;Danmark;Finland;Norge;Norge;BESLUTNINGER v1.2 §8;;
+Format;format;;Flaggskip;Pop-up (2 suiter);Standard (B2B-tung);Standard;Flaggskip DK;Standard;Standard;Standard;BESLUTNINGER v1.2 §8 og §12 #14;;
+Tidsplan og omfang;;;;;;;;;;;;;
+Pop-up (1 = ja);popup;1/0;0;1;0;0;0;0;0;0;BESLUTNINGER v1.2 §8;;
+Nytt land: landssjef ansettes (1 = ja);nyland;1/0;0;0;0;0;1;1;0;0;BESLUTNINGER v1.2 §6 og §8 (Stavanger er Norge: ingen landssjef);;
+Planlagt åpning (1. i måneden);plan_open;dato;2027-11-01;2028-08-01;2029-05-01;2029-11-01;2030-05-01;2030-11-01;2031-02-01;2031-08-01;"BESLUTNINGER v1.2 §7-8 (Q2 = mai, Q4 = nov., Q1 = feb., Q3 = aug.; pop-up = første opphold). Stavanger fast 2031 Q3 = aug. 2031 (§12 #14)";;
+Forsinkelsesgruppe (1 = Oslo, 2 = øvrige);delaygrp;1/2;1;2;2;2;2;2;2;2;Modellvalg;;
+Forsinkelse i aktivt scenario;delay;mnd;0;0;0;0;0;0;0;0;Forutsetninger §6;;
+Faktisk åpning (aktivt scenario);open;dato;2027-11-01;2028-08-01;2029-05-01;2029-11-01;2030-05-01;2030-11-01;2031-02-01;2031-08-01;Beregnet;;
+Inkludert - Base (1/0);inc_b;1/0;1;1;1;1;1;1;1;1;BESLUTNINGER v1.2 §8 (Stavanger fast erstatter Dublin, §12 #14);;
+Inkludert - Nedside (1/0);inc_n;1/0;1;0;0;0;0;0;0;0;BESLUTNINGER v1.2 §8 og §12 #13: portene nås ikke i Nedside, så utrullingen stopper. Bare Oslo Majorstuen;;
+Inkludert - Oppside (1/0);inc_o;1/0;1;1;1;1;1;1;1;1;BESLUTNINGER v1.2 §8;;
+Inkludert (aktivt scenario);incl;1/0;1;1;1;1;1;1;1;1;Beregnet;;
+Målesuiter;suites;suiter;4;2;4;4;4;4;4;4;"BESLUTNINGER v1.2 §4 og §8; notat 09 §5.3";;
+Åpningstid-faktor (andel av Oslos åpningstid);dagfakt;faktor;1;0.44;1;1;1;1;1;1;Pop-up 3 dager/uke i leid legekontor: notat 09 §5.2 variant F (2 673/år ved 60-min slot = ca. 3 560 ved 45 min);;
+Teoretisk kapasitet (målinger/år);kap_aar;målinger;16104;3542.88;16104;16104;16104;16104;16104;16104;BESLUTNINGER v1.2 §4 (Oslo ≈ 16 100);;
+Opptrappingsfaktor (x globale opptrappingssatser);rampfakt;faktor;1;1;1;1;1;1;1;1;Modellvalg (spak per klinikk);;
+Utvidelse: ekstra suiter (krever bryter i Forutsetninger);ext_in;suiter;1;0;0;0;0;0;0;0;BESLUTNINGER v1.2 §4/§5 (suite nr. 5);;
+Utvidelse fra (dato);ext_date;dato;2029-09-01;;;;;;;;BESLUTNINGER v1.2 §5 (2029);;
+Utvidelse: capex (MNOK inkl. mva);ext_capex_in;MNOK;1.5;0;0;0;0;0;0;0;notat 05 §4 (956 k eks. mva per suite x 1,25) + 0,3 ombygging (estimat);;
+Utvidelse aktiv: ekstra suiter;ext;suiter;1;0;0;0;0;0;0;0;Beregnet;;
+Pris og mva;;;;;;;;;;;;;
+Valuta;valuta;;NOK;NOK;NOK;NOK;DKK;EUR;NOK;NOK;;;
+Lokal listepris (kunden betaler, inkl. ev. mva);lokalpris;lokal valuta;4490;4490;4490;4490;3950;359;4490;4490;"DK: DKK 3 950 inkl. moms i 2027-prisnivå (BESLUTNINGER v1.2 §8 og §12 #19) ≈ NOK 5 690. FI: EUR 359 (oppdrag). Lokalpris = prisnivå 2027-28; følger prissteg 2029 og KPI via prisindeksen";;
+Valutakurs (NOK per enhet);fx;NOK;1;1;1;1;1.44;10.73;1;1;Forutsetninger §1;;
+Kundepris omregnet til NOK;kundepris;kr;4490;4490;4490;4490;5688;3852.07;4490;4490;Beregnet;;
+Prisindeks (kundepris / referanse-listepris);pidx;indeks;1;1;1;1;1.2668;0.8579;1;1;"Beregnet; alle segmentpriser skaleres med indeksen";;
+Mva på tjenesten (inntekt føres netto);mva;%;0;0;0;0;0.25;0;0;0;Norge/Finland: unntatt (notat 11 §6). DK: 25 % basecase (BESLUTNINGER v1.2 §8);;
+Fradrag for inngående mva (1 = ja);fradrag;1/0;0;0;0;0;1;0;0;0;"DK momspliktig => fradrag (BESLUTNINGER v1.2 §8); ellers ikke fradrag (mval. § 3-2)";;
+"Innkjøpsfaktor (1 = kostnad inkl. mva; DK = eks. mva)";innkjop;faktor;1;1;1;1;0.8;1;1;1;Beregnet;;
+Variabel kost per måling (2027-nivå);varkost;kr;1299;1299;1299;1299;1186.8;1299;1299;1299;"BESLUTNINGER v1.2 §4; DK: mva-andelen (POC, forbruk) eks. mva";;
+Lønn og bemanning;;;;;;;;;;;;;
+Lønnsindeks (Oslo = 1,00);wageidx;indeks;1;1;1;1;1.3;0.85;1;1;"notat 10 §3.5: sykepleierlønn DK 94 124 / NO 72 430 USD = 1,30; FI vektet lege/sykepleier ≈ 0,85. Norske klinikker 1,00 (BESLUTNINGER v1.2 §4)";;
+Minimum lege-FTE når åpent;min_Lege;FTE;2.5;0.5;2.5;2.5;2.5;2.5;2.5;2.5;"Rolletabell (Forutsetninger); pop-up: lege på video (notat 09 §5.2)";;
+Minimum sykepleier-FTE;min_Spl;FTE;5;2;5;5;5;5;5;5;"Rolletabell; pop-up: notat 09 §5.2";;
+Minimum bioingeniør/helsesekretær-FTE;min_Bio;FTE;2;1;2;2;2;2;2;2;"Rolletabell; pop-up: notat 09 §5.2";;
+Minimum vert-FTE;min_Vert;FTE;3;1;3;3;3;3;3;3;"Rolletabell; pop-up: estimat";;
+Klinikksjef-FTE;min_Sjef;FTE;1;0;1;1;1;1;1;1;"Rolletabell; pop-up styres fra Oslo";;
+Minimumsbemanning totalt;min_tot;FTE;13.5;4.5;13.5;13.5;13.5;13.5;13.5;13.5;BESLUTNINGER v1.2 §4 (14,5 FTE ved åpning);;
+Klinikksjef starter (mnd før åpning);kmgr;mnd;5;0;3;3;3;3;3;3;"BESLUTNINGER v1.2 §6 (juni 2027); øvrige: notat 12 §4.6";;
+Ledende sykepleier starter (mnd før åpning);klead;mnd;3;0;2;2;2;2;2;2;BESLUTNINGER v1.2 §6 (aug. 2027);;
+Klinisk stab starter (mnd før åpning);kclin;mnd;1.5;0;2;2;2;2;2;2;"BESLUTNINGER v1.2 §6 (15.09.2027 = 1,5 mnd); øvrige 2 mnd (oppdrag 2-3; notat 12 §4.6)";;
+Rekrutteringskost (engang);rekr;MNOK;1.2;0.3;0.6;0.6;0.6;0.6;0.6;0.6;notat 06 §10.5 (1,2 år 0, deretter 0,6);;
+Volum og kunder;;;;;;;;;;;;;
+Pilotmålinger måneden før åpning;pilot;målinger;400;0;0;0;0;0;0;0;BESLUTNINGER v1.2 §3 og §7;;
+Grunnleggerkvote (private kunder);quota;kunder;2000;0;0;0;0;0;0;0;BESLUTNINGER v1.2 §3;;
+Gjenkjøp modelleres (1 = ja);rep;1/0;1;0;1;1;1;1;1;1;Pop-up: engangsbesøk (modellvalg);;
+Lokaler;;;;;;;;;;;;;
+Areal;areal;m²;567;0;467;450;567;450;450;450;"BESLUTNINGER v1.2 §5 (567); notat 03 §10 (Munkedamsveien 59B 467 m²); notat 09 §5.3 (standard 350-450)";;
+Leieindeks per m² (Oslo Majorstuen = 1,00);leieidx;indeks;1;0;1.24;0.55;0.85;0.6;0.51;0.55;"Vika: notat 03 §10 (≈ 2,5 MNOK for 467 m²). Bergen/Trondheim: notat 09 §5.1 (2 200-3 000 / 2 000-2 800 mot 4 745 kr/m²). Stavanger: samme grunnlag som Bergen (notat 09 §5.1 har ikke leietall for Stavanger; estimat, må hentes fra meglere). CPH/HEL: notat 10 §3.5 (1 749 / 1 224 mot Oslo 2 057 EUR/m²)";;
+Mva-effekt på husleie;leiemva;%;0.075;0.075;0.075;0.075;0;0.075;0.075;0.075;"BESLUTNINGER v1.2 §5; DK: fradrag => 0; FI: som Norge (estimat)";;
+Husleie overstyrt (MNOK/år, tom = beregnet);leie_ovr;MNOK/år;;0.35;;;;;;;"Pop-up: notat 09 §5.2 variant F (leid legekontor 0,35 MNOK/år; belastes bare i aktive måneder)";;
+Husleie inkl. mva-effekt (MNOK/år, 2027-nivå);leie;MNOK/år;2.6362;0.35;2.6924;1.1507;2.0844;1.2553;1.067;1.1507;BESLUTNINGER v1.2 §5 (Oslo ≈ 2,45 + 7,5 %);;
+Leiestart overstyrt (dato);lstart_ovr;dato;2027-03-01;;;;;;;;"notat 08 §2.1 (leieforhold fra 1.3.2027; signering 15.02.2027, BESLUTNINGER v1.2 §5)";;
+Leiestart;lstart;dato;2027-03-01;2027-12-01;2028-09-01;2029-03-01;2029-09-01;2030-03-01;2030-06-01;2030-12-01;Beregnet;;
+Bankgaranti overstyrt (MNOK);gar_ovr;MNOK;1.2;;;;;;;;"BESLUTNINGER v1.2 §8 (25,1 + garanti 1,2); notat 08 §2.1";;
+Bankgaranti (bundne midler);garanti;MNOK;1.2;0;1.3462;0.5754;1.0422;0.6277;0.5335;0.5754;BESLUTNINGER v1.2 §5 (6 mnd);;
+"Capex (MNOK; input inkl. mva, effektivt etter innkjøpsfaktor)";;;;;;;;;;;;;
+Ombygging netto etter TI (inkl. mva);omb_in;MNOK;16.5;0;14.5;14.5;20.7;15.2;14.5;14.5;"BESLUTNINGER v1.2 §5 (16,5); øvrige: total iht. BESLUTNINGER v1.2 §8 fordelt 69/31 som Oslo";;
+Medisinsk utstyr og IT (inkl. mva);utst_in;MNOK;7.4;5;6.5;6.5;9.3;6.8;6.5;6.5;"BESLUTNINGER v1.2 §5 (7,4); pop-up-sett 5 (BESLUTNINGER v1.2 §8)";;
+App og plattform, eksternt kjøp (inkl. mva);app_in;MNOK;1.25;0;0;0;0;0;0;0;BESLUTNINGER v1.2 §5;;
+Capex totalt iht. BESLUTNINGER v1.2 §8 (kontroll);capex_in;MNOK;25.15;5;21;21;30;22;21;21;BESLUTNINGER v1.2 §8: 25,1 / 5 / 21 / 21 / 30 / 22 / 21 / 21;;
+Ombygging (effektiv);omb;MNOK;16.5;0;14.5;14.5;16.56;15.2;14.5;14.5;Beregnet;;
+Utstyr (effektiv);utst;MNOK;7.4;5;6.5;6.5;7.44;6.8;6.5;6.5;Beregnet;;
+App (effektiv);app;MNOK;1.25;0;0;0;0;0;0;0;Beregnet;;
+Utvidelse capex (effektiv);ext_capex;MNOK;1.5;0;0;0;0;0;0;0;Beregnet;;
+Capex effektivt totalt (ekskl. garanti);capex;MNOK;26.65;5;21;21;24;22;21;21;Beregnet;;
+Reinvestering utstyr etter 5 år (effektiv, = utstyr x andel);reinv;MNOK;7.4;5;6.5;6.5;7.44;6.8;6.5;6.5;"BESLUTNINGER v1.2 §5 og §12 #17 (samme kostnad som ved åpning; samme mva-behandling og leasingandel). Suite nr. 5 (2029) byttes først i 2034 og er ikke med";;
+Reinvestering kjøpes i måned (åpning + inp_ReinvMnd = driftsmåned 61);reinv_date;dato;2032-11-01;2033-08-01;2034-05-01;2034-11-01;2035-05-01;2035-11-01;2036-02-01;2036-08-01;Beregnet. Innenfor horisonten (t.o.m. des. 2033) bare Oslo Majorstuen (nov. 2032) og pop-up-settet (aug. 2033);;
+Drift og markedsføring;;;;;;;;;;;;;
+Annen drift overstyrt (MNOK/år i aktive mnd);opex_ovr;MNOK/år;;1.7;;;;;;;Pop-up: notat 09 §5.2 (service, IT og annet 1,1) + reise/opphold 0,6 (estimat);;
+Annen klinikkdrift (MNOK/år, 2027-nivå);opex;MNOK/år;3.59;1.7;3.3872;3.3527;2.872;3.3527;3.3527;3.3527;notat 08 §2.1 (1,63 + 1,15 + 0,81), skalert med suiter og areal;;
+Compliance- og juridisk etablering (engang);compl;MNOK;1.5;0.2;0.3;0.3;0.5;0.5;0.3;0.3;Oslo: notat 08 §2.1 (1,5 inkl. mva). Nytt land: notat 11 §9 (øvre del). Øvrige: estimat;;
+Compliance-etablering fordeles over (mnd før åpning);complmnd;mnd;10;2;4;4;4;4;4;4;BESLUTNINGER v1.2 §7 (jan.-okt. 2027);;
+Lanseringsbudsjett (MNOK inkl. mva);launch_in;MNOK;2.8;0;1.5;1.5;2.8;2.8;1.5;1.5;BESLUTNINGER v1.2 §7 (2,8 i 2027). Ny by i Norge 1,5 og nytt land 2,8 (estimat);;
+Lanseringsbudsjett (effektivt);launch;MNOK;2.8;0;1.5;1.5;2.24;2.8;1.5;1.5;Beregnet;;
+Lanseringsvindu starter (mnd før åpning);lstartm;mnd;10;0;3;3;3;3;3;3;BESLUTNINGER v1.2 §7 (venteliste 15.01.2027);;
+Lokal markedsføring per aktiv måned (pop-up);lokalmkt;MNOK/mnd;0;0.13;0;0;0;0;0;0;notat 09 §5.2 (lokal markedsføring 0,8 MNOK/år ≈ 0,4 per opphold);;
+Port (go/no-go) - kontrolleres i tabellen under;;;;;;;;;;;;;
+Port iht. BESLUTNINGER v1.2 §8 (måles på beslutningsdatoen);port;;-;"Juni 2028: Oslo ≥ 45 % snitt apr.-juni; ≥ 1 500 på venteliste i Bergen";"Aug. 2028: Oslo ≥ 55 %; ≥ 5 B2B-avtaler";"Mars 2029: pop-up Bergen ≥ 65 % belegg; venteliste ≥ 3:1";"Sep. 2029: Oslo ≥ 80 % og Vika ≥ 35 %; Series B-prosess; bindende momsafgørelse";Mars 2030: lisens LVV/Valvira og forsikringspilot;Juni 2030: pop-up Trondheim ≥ 65 % belegg;"Des. 2030: pop-up Stavanger ≥ 65 % belegg; Series B lukket";BESLUTNINGER v1.2 §8. Modellerte deler kontrolleres i porttabellen under;;
+"Pop-up-krets: opphold (BESLUTNINGER v1.2 §8: Bergen og Stavanger 2028 H2, 3 mnd hver; deretter Stavanger og Trondheim før de faste klinikkene i 2031, og Kristiansand og Tromsø fra sep. 2031 som test for neste bølge, §12 #22)";;;;;;;;;;;;;
+Opphold;By;Mnd;Planlagt start;;Faktisk start;Slutt (ekskl.);;;;;Kilde;;
+Opphold 1;Bergen;3;2028-08-01;;2028-08-01;2028-11-01;;;;;"BESLUTNINGER v1.2 §8; notat 09 §5.5";;
+Opphold 2;Stavanger;3;2028-11-01;;2028-11-01;2029-02-01;;;;;"BESLUTNINGER v1.2 §8; notat 09 §5.5";;
+Opphold 3;Trondheim;3;2029-03-01;;2029-03-01;2029-06-01;;;;;Modellvalg (to opphold per år);;
+Opphold 4;Stavanger;3;2029-09-01;;2029-09-01;2029-12-01;;;;;Modellvalg (to opphold per år);;
+Opphold 5;Trondheim;3;2030-03-01;;2030-03-01;2030-06-01;;;;;Modellvalg (to opphold per år);;
+Opphold 6;Stavanger;3;2030-09-01;;2030-09-01;2030-12-01;;;;;Modellvalg (to opphold per år);;
+Opphold 7;Stavanger;3;2031-03-01;;2031-03-01;2031-06-01;;;;;Modellvalg (to opphold per år);;
+Opphold 8;Kristiansand;3;2031-09-01;;2031-09-01;2031-12-01;;;;;"BESLUTNINGER v1.2 §8 og §12 #22 (Kristiansand og Tromsø etter 2031; to opphold per år, samme økonomi; ingen nye faste klinikker)";;
+Opphold 9;Tromsø;3;2032-03-01;;2032-03-01;2032-06-01;;;;;"BESLUTNINGER v1.2 §8 og §12 #22 (Kristiansand og Tromsø etter 2031; to opphold per år, samme økonomi; ingen nye faste klinikker)";;
+Opphold 10;Kristiansand;3;2032-09-01;;2032-09-01;2032-12-01;;;;;"BESLUTNINGER v1.2 §8 og §12 #22 (Kristiansand og Tromsø etter 2031; to opphold per år, samme økonomi; ingen nye faste klinikker)";;
+Opphold 11;Tromsø;3;2033-03-01;;2033-03-01;2033-06-01;;;;;"BESLUTNINGER v1.2 §8 og §12 #22 (Kristiansand og Tromsø etter 2031; to opphold per år, samme økonomi; ingen nye faste klinikker)";;
+Opphold 12;Kristiansand;3;2033-09-01;;2033-09-01;2033-12-01;;;;;"BESLUTNINGER v1.2 §8 og §12 #22 (Kristiansand og Tromsø etter 2031; to opphold per år, samme økonomi; ingen nye faste klinikker)";;
+"Portsjekk (BESLUTNINGER v1.2 §3, §8 og §9) - måles på beslutningsdatoen; informativ for aktivt scenario";;;;;;;;;;;;;
+Utnyttelse = målraden før sesong i Månedlig («Utnyttelse (mål, andel av teoretisk)»), som er lineær opptrapping per driftsmåned (BESLUTNINGER v1.2 §4). Pop-up-belegg = samme rad for pop-up i aktive måneder. Datoene i tabellen er beslutningsdatoene i BESLUTNINGER v1.2 og flyttes ikke med scenarioet. Portene styrer ikke modellen: datoene styrer Base og Oppside, og Nedside er portstyrt ved konstruksjon (bare Oslo Majorstuen, innsideforlengelse i stedet for Series A, ingen Series B).;;;;;;;;;;;;;
+Port / modellert del;Beslutnings-dato;Måling fra;Måling til;Modellverdi;Krav;Status;;;;;Operasjonelle deler (ikke modellert) / kilde;;
+Prisport før prislås (§3);2027-06-01;;;;;ikke modellert;;;;;"Operasjonell – ikke modellert: betalingsvilje-studie (n ≈ 1 000) og A/B-test 3 990 / 4 490 / 4 990; konvertering 4 490 ≥ 80 % av 3 990, ellers 3 990 kr (Nedside)";;
+Prissteg 4 990 kr fra 1.1.2029 (§3);2028-11-01;;;;;OK;;;;;"Operasjonell – ikke modellert: konvertering i 4 990-armen ≥ 85 % av 4 490-armen (2027-testen); NPS ≥ 70";;
+  Oslo utnyttelse ≥ 60 %, snitt okt.-nov. 2028;;2028-10-01;2028-11-01;0.65;0.6;OK;;;;;;;
+Pop-up-krets 2028 H2 (§8);2028-06-01;;;;;OK;;;;;Operasjonell – ikke modellert: ≥ 1 500 på venteliste i Bergen;;
+  Oslo utnyttelse ≥ 45 %, snitt apr.-juni 2028;;2028-04-01;2028-06-01;0.4682;0.45;OK;;;;;;;
+Oslo Vika (§8, leien signeres);2028-08-01;;;;;OK;;;;;"Operasjonell – ikke modellert: ≥ 5 signerte B2B-avtaler; leien signeres med forbehold om Series A";;
+  Oslo utnyttelse ≥ 55 %, aug. 2028;;2028-08-01;2028-08-01;0.5773;0.55;OK;;;;;;;
+Bergen fast (§8);2029-03-01;;;;;OK;;;;;Operasjonell – ikke modellert: ventelisteforhold ≥ 3:1;;
+  Pop-up Bergen belegg ≥ 65 % (opphold før beslutningsdato);;pop-up;;0.7;0.65;OK;;;;;;;
+København (§8);2029-09-01;;;;;OK;;;;;"Operasjonell – ikke modellert: Series B-prosess startet; bindende momsafgørelse (prisen holdes på DKK 3 950 også ved 25 % moms)";;
+"  Oslo utnyttelse ≥ 80 %, sep. 2029 (beslutningsmåneden; §8 angir ikke snittperiode)";;2029-09-01;2029-09-01;0.8318;0.8;OK;;;;;;;
+  Vika utnyttelse ≥ 35 %, sep. 2029 (beslutningsmåneden);;2029-09-01;2029-09-01;0.3955;0.35;OK;;;;;;;
+Helsinki (§8);2030-03-01;;;;;ikke modellert;;;;;Operasjonell – ikke modellert: lisens fra LVV/Valvira og pilotavtale med forsikringsselskap;;
+Trondheim fast (§8);2030-06-01;;;;;OK;;;;;-;;
+  Pop-up Trondheim belegg ≥ 65 % (opphold før beslutningsdato);;pop-up;;0.7;0.65;OK;;;;;;;
+Stavanger fast (§8, leien signeres);2030-12-01;;;;;OK;;;;;Begge deler er modellert (BESLUTNINGER v1.2 §8 og §12 #14);;
+  Pop-up Stavanger belegg ≥ 65 % (opphold før beslutningsdato);;pop-up;;0.7;0.65;OK;;;;;;;
+  Series B lukket innen beslutningsdatoen (1 = ja);;;;1;1;OK;;;;;;;
+Series A, term sheet okt. 2028 (§9);2028-10-01;;;;;OK;;;;;"Operasjonell – ikke modellert: NPS ≥ 70; ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time; ≥ 10 B2B-avtaler";;
+  Oslo utnyttelse ≥ 60 %, snitt sep.-okt. 2028;;2028-09-01;2028-10-01;0.6318;0.6;OK;;;;;;;
+  Oslo klinikk-EBITDA ≥ -0,1 MNOK, sep. 2028;;2028-09-01;2028-09-01;-0.0825;-0.1;OK;;;;;;;
+  Oslo klinikk-EBITDA ≥ -0,1 MNOK, okt. 2028;;2028-10-01;2028-10-01;0.0255;-0.1;OK;;;;;;;
+  CAC ≤ 800 kr (input i modellen);;;;700;800;OK;;;;;;;
+Series B, term sheet mars 2030 (§9);2030-03-01;;;;;OK;;;;;Operasjonell – ikke modellert: Bergen åpnet på plan (følger av tidsplanen) og København-lokalet signert;;
+  Oslo klinikk-EBITDA > 0, feb. 2030;;2030-02-01;2030-02-01;1.2262;0;OK;;;;;;;
+  Oslo klinikk-EBITDA > 0, mars 2030;;2030-03-01;2030-03-01;1.2311;0;OK;;;;;;;
+  Vika klinikk-EBITDA > 0, feb. 2030;;2030-02-01;2030-02-01;0.0364;0;OK;;;;;;;
+  Vika klinikk-EBITDA > 0, mars 2030;;2030-03-01;2030-03-01;0.1341;0;OK;;;;;;;
+Antall modellerte deler som ikke er oppfylt (aktivt scenario);;;;0;;;;;;;;;
+"Tilbakebetaling per klinikk (BESLUTNINGER v1.2 §8 og §12 #18) - (a) enkel: capex effektivt / klinikk-EBITDA i driftsår 3 (driftsmåned 25-36), mål ≤ 36 mnd; (b) akkumulert: første måned fra åpning der akkumulert klinikk-EBITDA fra jan. 2027 (inkl. kostnader før åpning) minus capex ≥ 0, mål ≤ 60 mnd. Styringsregel, ikke en port";;;;;;;;;;;;;
+"Metode: Er driftsår 3 ikke fullt innen des. 2033, annualiseres de tilgjengelige månedene fra driftsmåned 25 (sum x 12 / antall måneder); uten slike måneder står «for tidlig». Driftsmånedene telles fra åpning (pop-up: fra første opphold, også måneder uten opphold). Reinvesteringen etter 5 år er ikke med: den kjøpes i driftsmåned 61, etter 60-månedersgrensen. «åpen» = ikke tilbakebetalt innen des. 2033, men 60-månedersgrensen ligger etter horisonten (antall måneder i modellen står i parentes). Anslaget i kolonne M er indikativt: gjenstående underskudd des. 2033 delt på klinikk-EBITDA i 2033 per måned, uten reinvestering og uten videre vekst.";;;;;;;;;;;;;
+Klinikk;Åpning;Capex effektivt (MNOK);Driftsår 3: mnd i modellen (av 12);Klinikk-EBITDA driftsår 3 (MNOK/år);(a) Enkel tilbakebetaling (mnd);(a) Mot mål ≤ 36 mnd;Mnd fra åpning til des. 2033;Akk. EBITDA minus capex des. 2033 (MNOK);(b) Akkumulert tilbakebetaling (mnd fra åpning);(b) Tilbakebetalt i måned;(b) Mot mål ≤ 60 mnd;(b) Indikativt anslag ved EBITDA-nivå 2033 (mnd fra åpning);Merknad
+Oslo Majorstuen;2027-11-01;26.65;12;14.2636;22.4207;OK;74;29.3761;52;2032-02-01;OK;52;"Capex inkl. suite nr. 5 (Base og Oppside); samme tall som Oslo_enhet. "
+Pop-up-krets (Bergen/Stavanger/Trondheim, fra sep. 2031 Kristiansand/Tromsø);2028-08-01;5;12;-1.2384;ingen (EBITDA ≤ 0);IKKE OK;65;-13.1812;ikke innen des. 2033;-;IKKE OK;ingen (EBITDA ≤ 0);Pop-up-kretsen er et markedsverktøy og taper penger hvert år. 
+Oslo Vika/Aker Brygge;2029-05-01;21;12;9.8023;25.7083;OK;56;2.2291;54;2033-10-01;OK;54;-
+Bergen (fast);2029-11-01;21;12;11.6336;21.6614;OK;50;4.8089;46;2033-08-01;OK;46;-
+København;2030-05-01;24;12;6.4282;44.8024;IKKE OK;44;-24.7125;ikke innen des. 2033;-;åpen (44 av 60 mnd);89;Capex etter fradrag for inngående moms (30 MNOK inkl. moms). 
+Helsinki;2030-11-01;22;12;5.6239;46.9429;IKKE OK;38;-24.7486;ikke innen des. 2033;-;åpen (38 av 60 mnd);90;-
+Trondheim;2031-02-01;21;11;11.7772;21.3973;OK;35;-10.6249;ikke innen des. 2033;-;åpen (35 av 60 mnd);46;Driftsår 3 annualisert fra 11 mnd
+Stavanger (fast);2031-08-01;21;5;12.1405;20.757;OK;29;-16.8325;ikke innen des. 2033;-;åpen (29 av 60 mnd);49;Driftsår 3 annualisert fra 5 mnd
+Faste klinikker (ekskl. pop-up) med OK i aktivt scenario: inkludert / (a) / (b);;7;;;;5;;;;;3;;
+Faste klinikker som oppfyller begge reglene (a) og (b);;3;;;;;;;;;;;BESLUTNINGER v1.2 §8: en by som ikke kan nå begge i modellen, tas ikke inn i Base. «åpen» regnes ikke som oppfylt

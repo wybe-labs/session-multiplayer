@@ -14,8 +14,9 @@ København (§8);2029-09-01;Vika utnyttelse ≥ 35 %, sep. 2029 (beslutningsmån
 Helsinki (§8);2030-03-01;(samlet);;;;;ikke modellert;ikke modellert;ikke modellert;Operasjonell – ikke modellert: lisens fra LVV/Valvira og pilotavtale med forsikringsselskap
 Trondheim fast (§8);2030-06-01;(samlet);;;;;OK;IKKE OK;OK;-
 Trondheim fast (§8);2030-06-01;Pop-up Trondheim belegg ≥ 65 % (opphold før beslutningsdato);0.65;0.7;0;0.8;OK;IKKE OK;OK;
-Dublin (§8);2030-12-01;(samlet);;;;;OK;IKKE OK;OK;Operasjonell – ikke modellert: ingen Neko-klinikk annonsert i Dublin, eller bedre B2B-avtaler enn Neko
-Dublin (§8);2030-12-01;Series B lukket innen beslutningsdatoen (1 = ja);1;1;0;1;OK;IKKE OK;OK;
+Stavanger fast (§8, leien signeres);2030-12-01;(samlet);;;;;OK;IKKE OK;OK;Begge deler er modellert (BESLUTNINGER v1.2 §8 og §12 #14)
+Stavanger fast (§8, leien signeres);2030-12-01;Pop-up Stavanger belegg ≥ 65 % (opphold før beslutningsdato);0.65;0.7;0;0.8;OK;IKKE OK;OK;
+Stavanger fast (§8, leien signeres);2030-12-01;Series B lukket innen beslutningsdatoen (1 = ja);1;1;0;1;OK;IKKE OK;OK;
 Series A, term sheet okt. 2028 (§9);2028-10-01;(samlet);;;;;OK;IKKE OK;OK;"Operasjonell – ikke modellert: NPS ≥ 70; ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time; ≥ 10 B2B-avtaler"
 Series A, term sheet okt. 2028 (§9);2028-10-01;Oslo utnyttelse ≥ 60 %, snitt sep.-okt. 2028;0.6;0.6318;0.4705;0.7045;OK;IKKE OK;OK;
 Series A, term sheet okt. 2028 (§9);2028-10-01;Oslo klinikk-EBITDA ≥ -0,1 MNOK, sep. 2028;-0.1;-0.0825;-1.2292;0.1308;OK;IKKE OK;OK;

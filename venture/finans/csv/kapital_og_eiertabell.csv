@@ -1,30 +1,30 @@
 Kapital - runder, verdsettelse (indikativ) og eiertabell;;;;;;
-Beløp og datoer fra Forutsetninger §14 (BESLUTNINGER v1.1 §9). Pre-money er forutsetninger, ikke avtalte vilkår. Broen konverterer i seed med rabatt.;;;;;;
+Beløp og datoer fra Forutsetninger §14 (BESLUTNINGER v1.2 §9). Pre-money er forutsetninger, ikke avtalte vilkår. Broen konverterer i seed med rabatt.;;;;;;
 Runde;Dato;Beløp (MNOK);Pre-money (MNOK);Post-money (MNOK);Andel til nye investorer;Kilde / grunnlag
-Bro (konvertibel, konverterer i seed);2027-01-01;10;;;;"BESLUTNINGER v1.1 §9; rabatt inp_BroRabatt"
-Seed (transje 1 + 2);2027-02-01;81;130;223.5;0.4183;"BESLUTNINGER v1.1 §9 (45 + 36 = 81); post-money inkl. konvertert bro"
-Series A;2028-12-01;270;700;970;0.2784;BESLUTNINGER v1.1 §9 (EUR 25 m, des. 2028). Nedside: 100 MNOK fra eksisterende investorer juni 2029, pre-money 250
-Series B;2030-05-01;320;2250;2570;0.1245;BESLUTNINGER v1.1 §9 (EUR 30 m, mai 2030). Nedside: ingen Series B
-Sum egenkapital;;681;;;;
+Bro (konvertibel, konverterer i seed);2027-01-01;10;;;;"BESLUTNINGER v1.2 §9; rabatt inp_BroRabatt"
+Seed (transje 1 + 2);2027-02-01;81;130;223.5;0.4183;"BESLUTNINGER v1.2 §9 (45 + 36 = 81); post-money inkl. konvertert bro"
+Series A;2028-12-01;270;700;970;0.2784;BESLUTNINGER v1.2 §9 (EUR 25 m, des. 2028). Nedside: 100 MNOK fra eksisterende investorer juni 2029, pre-money 250
+Series B;2030-05-01;215;2250;2465;0.0872;BESLUTNINGER v1.2 §9 og §12 #16 (EUR 20 m ≈ 215 MNOK, mai 2030). Nedside: ingen Series B
+Sum egenkapital;;576;;;;
 Innovasjon Norge oppstartslån;2027-04-01;2;;;;notat 09 §2.1
-Leasing (IT og felles utstyr, trukket 2027-33);;13.2096;;;;"BESLUTNINGER v1.1 §5; Månedlig"
-Venturelån (trukket ved behov 2029-33);2029-01-01;0;;;;BESLUTNINGER v1.1 §9 (ramme 80 MNOK fra 2029, trekkes bare når kassen ellers < 20 MNOK)
-Standby-fasilitet (siste skanse, trukket 2027-33);2027-02-01;0;;;;"BESLUTNINGER v1.1 §9 (≥ 30 MNOK med seed); trekkes bare når kassen etter venturelån ellers < inp_SBBuffer"
+Leasing (IT og felles utstyr, trukket 2027-33);;15.9696;;;;"BESLUTNINGER v1.2 §5; Månedlig"
+Venturelån (trukket ved behov 2029-33);2029-01-01;0;;;;BESLUTNINGER v1.2 §9 (ramme 80 MNOK fra 2029, trekkes bare når kassen ellers < 20 MNOK)
+Standby-fasilitet (siste skanse, trukket 2027-33);2027-02-01;0;;;;"BESLUTNINGER v1.2 §9 (≥ 30 MNOK med seed); trekkes bare når kassen etter venturelån ellers < inp_SBBuffer"
 Eiertabell (fullt utvannet, indikativ);;;;;;
 Eier;Før bro;Etter seed;Etter Series A (Nedside: forlengelse);Etter Series B;Verdi etter siste runde (MNOK);Merknad
-Gründere;1;0.4817;0.322;0.2819;724.4694;
-Opsjonsprogram (ESOP);0;0.1;0.12;0.1051;270;10 % etter seed, fylles opp til 12 % i Series A (oppdrag)
-Bro-investorer;0;0.0559;0.0374;0.0327;84.1233;Konverterer til seed-pris minus rabatt
-Seed-investorer;0;0.3624;0.2423;0.2121;545.1187;
-Series A-investorer;0;0;0.2784;0.2437;626.2887;
-Series B-investorer;0;0;0;0.1245;320;
-Sum (skal være 100 %);1;1;1;1;2570;
+Gründere;1;0.4817;0.322;0.2939;724.4694;
+Opsjonsprogram (ESOP);0;0.1;0.12;0.1095;270;10 % etter seed, fylles opp til 12 % i Series A (oppdrag)
+Bro-investorer;0;0.0559;0.0374;0.0341;84.1233;Konverterer til seed-pris minus rabatt
+Seed-investorer;0;0.3624;0.2423;0.2211;545.1187;
+Series A-investorer;0;0;0.2784;0.2541;626.2887;
+Series B-investorer;0;0;0;0.0872;215;
+Sum (skal være 100 %);1;1;1;1;2465;
 Nøkkeltall kapital;;;;;;
 Laveste kontantbeholdning 2027-33 (MNOK);;9.2776;;;;
 Måned for laveste kontantbeholdning;;2027-01-01;;;;
-Kontanter ved utgangen av 2033 (MNOK);;326.8782;;;;
-Største akkumulerte kontantbehov før finansiering, 2027-33 (MNOK);;-389.9307;;;;
-Måned for største akkumulerte kontantbehov;;2033-07-01;;;;
+Kontanter ved utgangen av 2033 (MNOK);;232.2568;;;;
+Største akkumulerte kontantbehov før finansiering, 2027-33 (MNOK);;-377.4966;;;;
+Måned for største akkumulerte kontantbehov;;2032-11-01;;;;
 Venturelån trukket totalt (MNOK);;0;;;;
 Standby-fasilitet trukket totalt (MNOK);;0;;;;
-Gjeld ved utgangen av 2033: leasing + IN-lån + venturelån + standby (MNOK);;3.3999;;;;
+Gjeld ved utgangen av 2033: leasing + IN-lån + venturelån + standby (MNOK);;5.8694;;;;

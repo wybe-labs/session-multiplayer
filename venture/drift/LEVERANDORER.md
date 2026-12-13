@@ -1,6 +1,6 @@
 # Leverandører – kortliste og forespørsler (RFQ)
 
-*Versjon 1.0, 12.12.2026. Eier: founder & CEO, med CTO for IT og medisinsk direktør for klinisk utstyr og laboratorium. Grunnlag: BESLUTNINGER §§ 2, 4 og 5, notat 05 (§§ 3–9), notat 08 §§ 2.1 og 3, og notat 09 §§ 2.2 og 3.3. Prisene er eks. mva. (k) = hentet fra kilde, (e) = estimat i notat 05. **Ingen leverandør er valgt, og ingen tilbud er mottatt per 12.12.2026.***
+*Versjon 1.1, 13.12.2026 (oppdatert til BESLUTNINGER v1.2 og finansmodell v1.2). Eier: founder & CEO, med CTO for IT og medisinsk direktør for klinisk utstyr og laboratorium. Grunnlag: BESLUTNINGER §§ 2, 4 og 5, notat 05 (§§ 3–9), notat 08 §§ 2.1 og 3, og notat 09 §§ 2.2 og 3.3. Prisene er eks. mva. (k) = hentet fra kilde, (e) = estimat i notat 05. **Ingen leverandør er valgt, og ingen tilbud er mottatt per 12.12.2026.***
 
 ---
 
@@ -27,7 +27,7 @@
 
 > **Forespørsel om tilbud – [kategori] – Krino Helse AS / Krino Tech AS**
 >
-> **1. Om oss.** Krino er en ny norsk helsevirksomhet som tilbyr legeledet kroppsmåling. Første klinikk ligger på Majorstuen/Homansbyen i Oslo, med planlagt åpning 1.11.2027 og pilot i oktober 2027. Klinikken har 4 målesuiter, én felles målestasjon og 3 Signalrom. Den er forberedt for en 5. suite i 2029. Senere klinikker er planlagt i Norden og Irland, med én felles utstyrsliste (BESLUTNINGER §8). Vi er i oppstart. Bestillingen forutsetter leieavtale, tillatelse og finansiering. Vi opplyser om status ved tildeling.
+> **1. Om oss.** Krino er en ny norsk helsevirksomhet som tilbyr legeledet kroppsmåling. Første klinikk ligger på Majorstuen/Homansbyen i Oslo, med planlagt åpning 1.11.2027 og pilot i oktober 2027. Klinikken har 4 målesuiter, én felles målestasjon og 3 Signalrom. Den er forberedt for en 5. suite fra september 2029. Innen 2031 planlegger vi 7 faste klinikker i Norge, Danmark og Finland og en pop-up-krets med et gjenbrukbart sett på 2 suiter fra 2028, alle med én felles utstyrsliste (BESLUTNINGER §8). Vi er i oppstart. Bestillingen forutsetter leieavtale, tillatelse og finansiering. Vi opplyser om status ved tildeling.
 >
 > **2. Omfang.** [Antall, konfigurasjon og tilbehør, se kategorien.] Levering i uke 24–32 i 2027 og installasjon i uke 33–37 i Oslo.
 >
@@ -37,7 +37,7 @@
 >
 > **5. Opplæring og service.** Opplæringsplan med dokumentasjon per person, også for vikarer (håndteringsforskriften § 8). Vedlikeholdsplan og kalibreringsintervaller (§ 11). Serviceavtale med responstid, lånemaskin og pris per år. Garanti.
 >
-> **6. Kommersielle vilkår.** Pris per enhet i NOK, eller i EUR/USD med valutaklausul. Rundt 70 % av utstyret prises i EUR/USD (notat 05 §9). Tilbud på 60 måneders leasing. Prisen må gjelde til 30.6.2027. Rabatt ved flere klinikker. Betalingsbetingelser. Bestillingen er betinget av finansiering og tillatelse.
+> **6. Kommersielle vilkår.** Pris per enhet i NOK, eller i EUR/USD med valutaklausul. Rundt 70 % av utstyret prises i EUR/USD (notat 05 §9). Tilbud på 60 måneders leasing. Prisen må gjelde til 30.6.2027. Rabatt ved flere klinikker. Pris og vilkår for utskifting etter 5 år, fordi vi planlegger å bytte medisinsk utstyr og IT etter 5 år (BESLUTNINGER §5). Betalingsbetingelser. Bestillingen er betinget av finansiering og tillatelse.
 >
 > **7. Levedyktighet.** Siste årsregnskap. Norsk eller nordisk distributør og support. Plan for eksport av data og eventuelt escrow hvis produktet avvikles (notat 05 §9: leverandørrisiko).
 >
@@ -86,7 +86,7 @@
 | | |
 |---|---|
 | **Kortliste** | **seca mBCA Pro** og **seca 285** (valgt). Alternativ: InBody 770/570 (notat 05 §3.5) |
-| **Antall** | 1 av hver (felles stasjon). Tilbud på 1 ekstra for pop-up-settet i 2028 (BESLUTNINGER §8) |
+| **Antall** | 1 av hver (felles stasjon). Tilbud på 1 ekstra for pop-up-settet i 2028 (BESLUTNINGER §8). Opsjon på 1 ekstra hvis den ekstra plassen på felles målestasjon i fleksrommet fra sep. 2029 skal ha eget sett (BESLUTNINGER §4, avklares etter tidsstudien) |
 | **Prisgrunnlag** | mBCA Pro fra 109 160 kr (k). seca 285: 17 180 kr (k) |
 | **Spør om** | Bekreftelse på at vekten er i klasse III etter NAWI, og kontrollintervallet hos Justervesenet. Måletid. Kontraindikasjoner i bruksanvisningen (implantater og graviditet). Dataoverføring og integrasjon. Service og kalibrering |
 | **Ansvar** | Klinikksjef |
@@ -116,7 +116,7 @@
 | | |
 |---|---|
 | **Kortliste** | **Optomed Aurora IQ** (valgt). Til sammenligning: Topcon NW500 (helautomatisk) |
-| **Antall** | 1 (stasjon). Tilbud på 1 til for pop-up |
+| **Antall** | 1 (stasjon). Tilbud på 1 til for pop-up. Opsjon på 1 ekstra hvis den ekstra plassen på felles målestasjon i fleksrommet fra sep. 2029 skal ha eget sett (BESLUTNINGER §4, avklares etter tidsstudien) |
 | **Prisgrunnlag** | Fullt sett: 88 150 kr (k). Tolkning hos øyelege eller KI: ca. 50 kr per måling (e) |
 | **Spør om** | CE-status for kameraet og for AI-modulen AEYE (ikke oppgitt, notat 05 §3.6). Eksport til DICOM. Arbeidsflyt for tolkning hos ekstern øyelege, og om dere kan formidle en partner. Bildekvalitet uten pupilleutvidelse. Nordisk support |
 | **Ansvar** | Medisinsk direktør |
@@ -126,7 +126,7 @@
 | | |
 |---|---|
 | **Kortliste** | **iCare IC200** (valgt). Alternativ: iCare IC100 |
-| **Antall** | 1 (stasjon) |
+| **Antall** | 1 (stasjon). Opsjon på 1 ekstra hvis den ekstra plassen på felles målestasjon i fleksrommet fra sep. 2029 skal ha eget sett (BESLUTNINGER §4, avklares etter tidsstudien) |
 | **Prisgrunnlag** | IC200: ca. 53 650 kr (e). Probe: ca. 10 kr per kunde (e) |
 | **Spør om** | Pris via distributør. Probepris ved årsvolum. Klasse og samsvarserklæring. Dataeksport. Service |
 | **Ansvar** | Medisinsk direktør |
@@ -148,8 +148,8 @@
 | **Kortliste** | **Fürst** (eneste private leverandør av laboratoriemedisin, notat 08 §3.3). Reserve: oppdragsanalyser ved OUS, Diakonhjemmet og Lovisenberg. Unilabs Norge tilbyr ikke laboratoriemedisin (bekreftet 12.12.2026, notat 08) |
 | **Kontakt** | post@furst.no, tlf. 22 90 95 00 (notat 08 §3.3) |
 | **Omfang** | Panel med ca. 33 analyser (BESLUTNINGER §2). Prøver hentes daglig. Elektronisk rekvisisjon og svar |
-| **Prisgrunnlag** | Modell: 550 kr per panel. **Mål: fastpris ≤ 650 kr** (BESLUTNINGER §§ 4 og 11). Helfo-takst som anker: ca. 372 kr for panelet (notat 08 §3.1). +3,6 % fra 1.1.2027 |
-| **Spør om** | **Skriftlig bekreftelse** på at vi kan kjøpe oppdragsanalyser til full pris uten refusjon, siden screening av friske ikke gir stønad (FOR-2003-06-27-959 § 1, notat 08 §3.2). Fastpris per panel og per enkeltanalyse (PSA ved behov). Kort avtaleperiode med prisregulering. Daglig henting og siste hentetid. Svartid: 1–2 døgn med henteservice (notat 08 §3.3), slik at svaret er i appen innen 48 timer (BESLUTNINGER §2). Integrasjon med WebMed. Rutine for kritiske verdier (telefon til rekvirent). Preanalytiske krav (rør, sentrifugering og lagring). Referanseområder. Kapasitet for 13 000–14 000 paneler per år ved moden drift. Akkreditering |
+| **Prisgrunnlag** | Modell: 500 kr per panel i Base, 700 kr i Nedside. **Mål: fastpris ≤ 500 kr, tak 650 kr** (BESLUTNINGER §§ 4 og 11). Helfo-takst som anker: ca. 372 kr for panelet (notat 08 §3.1). +3,6 % fra 1.1.2027 |
+| **Spør om** | **Skriftlig bekreftelse** på at vi kan kjøpe oppdragsanalyser til full pris uten refusjon, siden screening av friske ikke gir stønad (FOR-2003-06-27-959 § 1, notat 08 §3.2). Fastpris per panel og per enkeltanalyse (PSA ved behov). Kort avtaleperiode med prisregulering. Daglig henting og siste hentetid. Svartid: 1–2 døgn med henteservice (notat 08 §3.3), slik at svaret er i appen innen 48 timer (BESLUTNINGER §2). Integrasjon med WebMed. Rutine for kritiske verdier (telefon til rekvirent). Preanalytiske krav (rør, sentrifugering og lagring). Referanseområder. Kapasitet for ca. 13 300 paneler per år i Oslo Majorstuen ved moden drift med 4 suiter, og ca. 16 700 med suite nr. 5 fra sep. 2029. I tillegg kommer pop-up-kretsen fra aug. 2028 og de andre norske klinikkene: Vika og Bergen i 2029, og Trondheim og Stavanger i 2031 (finansmodellen). Akkreditering |
 | **Ansvar** | Medisinsk direktør og CEO |
 
 ### 3.11 Journalsystem (EPJ): WebMed og Pridok
@@ -168,7 +168,7 @@
 |---|---|
 | **Kortliste** | **Adyen** (kort, Vipps og terminal, BESLUTNINGER §5). Reserve: Stripe (notat 05 §8). Depositum-testen i 2027 kan kjøres med Stripe eller Vipps (notat 08 §5.3) |
 | **Prisgrunnlag** | Kort: $0,13 + IC++ + 0,60 %, ca. 35–45 kr per transaksjon (e). Vipps via Adyen: ca. 15–25 kr (e). Modellen bruker 50 kr per måling (BESLUTNINGER §4) |
-| **Spør om** | Minstefaktura for helsebransjen. Forhåndsreservasjon og depositum. Refusjon ved angrerett (14 dager). Gavekort. Abonnement som bare fornyes med uttrykkelig samtykke (BESLUTNINGER §3). Terminal i klinikken. Utbetalingstid. Integrasjon med appen. Hvem som er behandlingsansvarlig for betalingsdata |
+| **Spør om** | Minstefaktura for helsebransjen. Forhåndsreservasjon og depositum. Refusjon ved angrerett (14 dager). Gavekort. Abonnement som bare fornyes med uttrykkelig samtykke (BESLUTNINGER §3). Forhåndsbetaling i appen ved booking er standard (BESLUTNINGER §4), så terminalen i klinikken brukes bare unntaksvis. Utbetalingstid. Integrasjon med appen. Hvem som er behandlingsansvarlig for betalingsdata |
 | **Ansvar** | CTO |
 
 ### 3.13 BankID-megler: Criipto eller Signicat
@@ -177,7 +177,7 @@
 |---|---|
 | **Kortliste** | **Criipto** og **Signicat** (notat 05 §3.9.4) |
 | **Prisgrunnlag** | Ca. 60 000 kr per år (e, notat 05 §6) |
-| **Spør om** | Pris per innlogging og fast pris ved 15 000–30 000 brukere. BankID og BankID på mobil. MitID (Danmark) og finsk eID for 2030 (BESLUTNINGER §8). OIDC-integrasjon. Oppetid og SLA. Hvordan fødselsnummer håndteres med dataminimering. Databehandleravtale |
+| **Spør om** | Pris per innlogging og fast pris ved 15 000–30 000 brukere. BankID brukes både ved booking og ved digital innsjekk i appen før hvert besøk (BESLUTNINGER §4). BankID og BankID på mobil. MitID (Danmark) og finsk eID for 2030 (BESLUTNINGER §8). OIDC-integrasjon. Oppetid og SLA. Hvordan fødselsnummer håndteres med dataminimering. Databehandleravtale |
 | **Ansvar** | CTO |
 
 ### 3.14 Sky: Microsoft Azure
@@ -231,7 +231,8 @@
 | Sentrifuge (Hettich EBA 200-klassen) | 1 | ca. 16 100 kr | notat 05 |
 | Medisinkjøleskap med logging (CoolMed 144 L) | 1 | 18 750 kr (k) | notat 05 §3.7 |
 | Dermatoskop til Signalrommene (Heine DELTA 30) | 3 | ca. 14 000 kr | notat 05 §3.2 |
-| iPad Air for verter og innsjekk | [antall] | 7 992 kr | notat 05 §3.9.5 |
+| iPad Air for verter (hjelp når den digitale innsjekken mangler noe) | [antall] | 7 992 kr | notat 05 §3.9.5 |
+| Selvbetjente garderobeskap med digital lås | [antall] | Tilbud innhentes | BESLUTNINGER §4 |
 | Bærbar PC, skjerm og kamera for Signalrom | 3 | ca. 35 000 kr per rom (e) | notat 05 §3.9.5 |
 | Nettverk med brannmur, VLAN for medisinsk utstyr og UPS | 1 | 120 000–300 000 kr (e) | notat 05 §3.9.5 |
 | Hjertestarter og akuttskrin | 1 + 1 | Tilbud innhentes | `MALEPROTOKOLL.md` §4 |

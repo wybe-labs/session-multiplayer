@@ -1,6 +1,6 @@
 # Lanseringsplan – Krino Majorstuen, januar 2027–desember 2028
 
-*Versjon 1.0, 12.12.2026. Eier: markedssjef (fra mars 2027). Fram til da eier founder & CEO planen. All ekstern tekst godkjennes av medisinsk direktør (hpl. § 13, BESLUTNINGER §10). Grunnlag: BESLUTNINGER §§ 3, 7, 9 og 10, notat 07 §7.5, notat 08 §5 og notat 09 §4.*
+*Versjon 1.1, 13.12.2026 (oppdatert til BESLUTNINGER v1.2 og finansmodell v1.2, Base). Eier: markedssjef (fra mars 2027). Fram til da eier founder & CEO planen. All ekstern tekst godkjennes av medisinsk direktør (hpl. § 13, BESLUTNINGER §10). Grunnlag: BESLUTNINGER §§ 3, 7, 9 og 10, notat 07 §7.5, notat 08 §5 og notat 09 §4.*
 
 **Lanseringen i én setning:** Vi bygger etterspørsel med ærlighet og leger, ikke med frykt. Ventelisten fylles gjennom verving med prioritet, legeledet PR og bedrifter. Betalt markedsføring er reserven.
 
@@ -12,7 +12,7 @@
 2. **Ærlig.** Vi sier hva vi ikke måler. Vi sier at generelle helsekontroller ikke har vist effekt på dødelighet (Cochrane 2019, notat 02 §2.9), og hva vi gjør for ikke å skade. Vi publiserer egne tall også når de er dårlige (`KLINISK-STYRING.md` §5).
 3. **Ingen frykt, ingen nedtelling.** Ingen «funnet i tide»-historier, ingen Black Friday, ingen «gratis test» og ingen før/nå-priser (BESLUTNINGER §§ 3 og 10).
 4. **Prioritet, ikke press.** Den som verver, får tidligere invitasjon. Vi viser ingen køplass og ingen nedtelling. Nekos «verv fem venner» oppleves som masete (notat 01 §9), så vi gjør det roligere.
-5. **CAC under kontroll.** CAC på 600 kr er bare realistisk hvis minst halvparten av nye kunder kommer via verving, PR, bedrifter og forsikring (notat 08 §5.2).
+5. **CAC under kontroll.** Finansmodellen bruker 700 kr i CAC per ny betalende kunde fra januar 2028 (Base). Series A-porten krever CAC ≤ 800 kr (BESLUTNINGER §9). Det er bare realistisk hvis minst halvparten av nye kunder kommer via verving, PR, bedrifter og forsikring (notat 08 §5.2).
 
 ---
 
@@ -22,15 +22,15 @@
 |---|---|---|---|---|---|
 | **0 Forberedelse** | Des. 2026–14.1.2027 | Domener. Landingsside på krino.no (nb/en). Verktøy for venteliste og CRM med samtykkestyring. Mediepriser verifiseres i Meta rekkeviddeprognose og Google Keyword Planner. Juridisk og medisinsk forhåndsgodkjenning av all lanseringstekst | – | Klar 14.1 | notat 08 §5.2, BESLUTNINGER §1 |
 | **1 Venteliste** | 15.1.2027–okt. 2027 | Ventelisten åpner med «Verv for prioritet». Legeledet PR. Innhold om hva vi måler og ikke måler. Bedriftsdialog | – | 4 000 etter 8 uker (12.3). ≥ 5 000 ved seed T1. ≥ 10 000 ved seed T2 (mai). 15 000 og 2 500 depositum før åpning | notat 08 §§ 5.5 og 9, notat 09 §2.5, BESLUTNINGER §7 |
-| **1b Prisport** | Feb.–1.6.2027 | Betalingsvilje-studie (n ≈ 1 000) i mars–april. Depositum-test med tre prisarmer. Prisen låses 1.6.2027 | Test: 3 990 / 4 490 / 4 990 | Beslutningsregel i kap. 3 | BESLUTNINGER §3, notat 08 §5.3 |
-| **2 Pilot** | Okt. 2027 | 400 inviterte fra ventelisten. De forplikter seg til å gi tilbakemelding. Tidsstudie | **2 490 kr**, oppgitt som pilotpris | NPS ≥ 70, 45-min slot validert | BESLUTNINGER §§ 3 og 7, notat 07 §7.5 |
-| **3 Åpning og grunnleggerpris** | 1.11.2027–31.01.2028 | Åpning med fagpressemøte. Grunnleggerpris for de 2 000 første. Sluttdatoen står fast og oppgis tydelig, uten nedtelling | **3 690 kr** | 60 % utnyttelse i april 2028 (ambisjon) | BESLUTNINGER §3, notat 08 §5.5 |
-| **4 Bedriftspiloter** | Q4 2027 | 10 virksomheter i Oslo, på hverdager kl. 07:30–11. Aggregat bare ved 20 eller flere deltakere | 3 890 / 3 590 / 3 290 kr | 10 piloter, ≥ 10 avtaler innen des. 2028 | BESLUTNINGER §§ 3 og 9, notat 09 §4.5 |
-| **5 Gavekort** | Nov.–des. 2027 og 2028 | Julegavekort til full pris, gyldig i 3 år. Følgeperson uten ekstra kostnad. Fin innpakning | 4 490 kr | 5–10 % av volumet i Q1 2028 | BESLUTNINGER §3, notat 07 §7.5 |
+| **1b Prisport** | Feb.–1.6.2027 | Betalingsvilje-studie (n ≈ 1 000) i mars–april. Depositum-test med tre prisarmer. Prisen låses 1.6.2027 | Test: 3 990 / 4 490 / 4 990 | Beslutningsregel i kap. 3.3. 4 990-armen brukes også i porten for prissteget i 2029 | BESLUTNINGER §3, notat 08 §5.3 |
+| **2 Pilot** | Okt. 2027 | 400 inviterte fra ventelisten. De forplikter seg til å gi tilbakemelding. Tidsstudie | **2 490 kr**, oppgitt som pilotpris | NPS ≥ 70. 45-min slot, 22 legeminutter og 12 vertsminutter validert (`MALEPROTOKOLL.md` §8) | BESLUTNINGER §§ 3 og 7, notat 07 §7.5 |
+| **3 Åpning og grunnleggerpris** | 1.11.2027–31.01.2028 | Åpning med fagpressemøte. Grunnleggerpris for de 2 000 første. Sluttdatoen står fast og oppgis tydelig, uten nedtelling | **3 690 kr** | Opptrappingen i finansmodellen: 25 % i nov. 2027, 43 % i apr. 2028 og 65 % i okt. 2028. Pop-up-porten krever ≥ 45 % i snitt apr.–jun. 2028 | BESLUTNINGER §§ 3, 4 og 8 |
+| **4 Bedriftspiloter** | Q4 2027 | 10 virksomheter i Oslo, på hverdager kl. 07:30–11. Aggregat bare ved 20 eller flere deltakere | 3 890 / 3 590 / 3 290 kr | 10 piloter. ≥ 5 signerte avtaler innen aug. 2028 (Vika-porten) og ≥ 10 innen okt. 2028 (Series A-porten) | BESLUTNINGER §§ 3, 8 og 9, notat 09 §4.5 |
+| **5 Gavekort** | Nov.–des. 2027 og 2028 | Julegavekort til full pris, gyldig i 3 år. Følgeperson uten ekstra kostnad. Fin innpakning. Gavekortprisen følger listeprisen, altså 4 990 kr fra 1.1.2029 hvis prissteget utløses. For gavekort kjøpt før 1.1.2029 gjelder [vilkår fastsettes av founder, `COMPLIANCE-SJEKKLISTE.md` I4] | 4 490 kr | 5–10 % av volumet i Q1 2028 | BESLUTNINGER §3, notat 07 §7.5 |
 | **6 Verving etter åpning** | Fra 1.11.2027 | Både den som verver og den som blir vervet får 400 kr i rabatt på *neste* måling, maks 5 per person. Godkjennes av medisinsk direktør og jurist før start | – | 20 % av nye kunder via verving (notat 07). Basis i trakten: 10 % (notat 08) | notat 07 §7.5, notat 08 §5.5 |
 | **7 Forsikring** | 2027 dialog, 2028 pilot | Pilot med Oona Health (If, Vertikal m.fl., ca. 1 mill. kunder). Forsikringsselskapet betaler 1 000 kr per måling og får bare aggregerte data | 3 590 kr | 500 målinger i 2028 | BESLUTNINGER §3, notat 09 §4.3 |
-| **8 Medlemskap og Bursdagstimen** | Fra nov. 2028 | Første kohort inviteres til ny måling. Fornyelse skjer bare med uttrykkelig samtykke | 3 790 kr/år | Gjenkjøp/forhåndsbetaling ≥ 50 % (Series A-port) | BESLUTNINGER §§ 3, 4 og 9 |
-| **9 Pop-up Bergen/Stavanger** | H2 2028, hvis porten passeres | Ventelister for Bergen og Stavanger åpnes i god tid før pop-upen | Som Oslo | Port: Oslo ≥ 60 % i 3 mnd. | BESLUTNINGER §8 |
+| **8 Medlemskap og Bursdagstimen** | Fra sep. 2028 | Pilotkohorten (okt. 2027) inviteres til ny måling i okt. 2028, og åpningskohortene fra nov. 2028. Fornyelse skjer bare med uttrykkelig samtykke. Medlemmer som har betalt, beholder prisen til fornyelse, også etter prissteget | 3 790 kr/år | ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time (Series A-port, okt. 2028). Modellen bruker 45 % gjenkjøp etter 12 mnd. og 80 % for medlemmer | BESLUTNINGER §§ 3, 4 og 9 |
+| **9 Pop-up Bergen, deretter Stavanger** | Bergen aug.–okt. 2028 og Stavanger fra nov. 2028, hvis porten passeres | Ventelisten for Bergen åpnes i jan. 2028 og for Stavanger i mai 2028 | Som Oslo | Port i juni 2028: Oslo ≥ 45 % i snitt apr.–jun. og **≥ 1 500 på ventelisten i Bergen**. Bergen fast (mars 2029) krever ≥ 65 % belegg og ventelisteforhold ≥ 3:1 | BESLUTNINGER §8 |
 
 ---
 
@@ -50,6 +50,7 @@
 - Vi viser **ingen køplass**, ingen nedtelling og ingen ledertavle. Du får bare beskjed om hvilken bølge du er i.
 - **Pilotplassene (400)** trekkes blant påmeldte som har sagt ja til pilot. Trekningen stratifiseres på alder og kjønn, slik at tidsstudien blir representativ. Verving gir ikke pilotplass. Det sier vi tydelig.
 - **Invitasjonsbølger etter piloten:** (1) de som har betalt depositum, (2) de som har vervet, sortert etter antall, (3) resten i påmeldingsrekkefølge. Grunnleggerprisen gjelder de 2 000 første bookingene og tilbudet stenger 31.01.2028 (BESLUTNINGER §3). Om målingen må være gjennomført innen en bestemt dato, avklares og står uttrykkelig i vilkårene før tilbudet åpner (markedsføringsloven § 7).
+- **Merk om grunnleggerprisen og kapasiteten:** Med opptrappingen i finansmodellen tar Oslo ca. 1 150 målinger fra 1.11.2027 til 31.01.2028. Av dem er ca. 800 private førstegangskunder, og det er bare dem modellen gir grunnleggerpris. Kravet om at målingen må være gjennomført innen 31.01.2028, gir altså ca. 800 grunnleggerkunder og ikke 2 000. Gjelder prisen for bestillinger innen 31.01.2028 med måling senere, kan opptil 2 000 få den, og da blir snittprisen i 2028 lavere enn i modellen. Founder avgjør vilkåret før tilbudet åpner.
 
 ### 3.3 Depositum-test og prisport
 
@@ -59,7 +60,8 @@
 | Volum | 1 500–3 000 besøk per arm og 60 000–100 000 kr i annonser | notat 08 §5.3 |
 | Rettferdighet | Hver kunde får prisen som ble vist. Er grunnleggerprisen lavere og kunden blant de 2 000 første, får kunden den. Testen presenteres ikke som et tidsbegrenset tilbud (markedsføringsloven § 7) | notat 08 §5.3 |
 | Betalingsvilje-studie | Webpanel, n ≈ 1 000, Oslo og Akershus, 30–65 år. Van Westendorp og Gabor-Granger på 3 490–5 490 kr. Forespørres hos Norstat, YouGov, Opinion, Respons Analyse og Ipsos. 120 000–250 000 kr | notat 08 §5.3 |
-| **Beslutningsregel 1.6.2027** | 4 490 kr hvis konverteringen er minst 80 % av konverteringen ved 3 990 kr. Ellers går vi tilbake til 3 990 kr og strammer inn driften. 4 990 kr testes for 2029 | BESLUTNINGER §3 |
+| **Beslutningsregel 1.6.2027** | 4 490 kr hvis konverteringen er minst 80 % av konverteringen ved 3 990 kr. Ellers går vi tilbake til 3 990 kr og strammer inn driften | BESLUTNINGER §3 |
+| **Port for prissteget 1.1.2029 (måles i nov. 2028)** | Listeprisen løftes til 4 990 kr for nye kjøp hvis alle tre kravene er oppfylt: (1) konverteringen i 4 990-armen i 2027-testen var minst 85 % av 4 490-armen, (2) Oslo har ≥ 60 % utnyttelse i okt.–nov. 2028 (modellen: 65,0 %), og (3) NPS er ≥ 70. Alle segmentpriser følger listeprisen (+11,1 %), og deretter gjelder KPI (3 %) fra 2030. Medlemmer som har betalt, beholder prisen til fornyelse. Nås ikke porten, beholdes 4 490 kr, og utrullingen etter København settes på vent | BESLUTNINGER §3 |
 
 ---
 
@@ -118,13 +120,13 @@
 | Okt. 2027 | Piloten: hva vi lærte | Invitasjonsbølge 1 (depositum) |
 | Nov. 2027 | Åpning. Fagpressemøte. Gavekort | Bølge 2–3. Gavekort |
 | Des. 2027 | Gavekort. Hva du får med deg hjem: Nullpunktkortet | Gavekort |
-| Jan. 2028 | Grunnleggerprisen stenger 31.01 (oppgis rolig, uten nedtelling) | Påminnelse uten press |
+| Jan. 2028 | Grunnleggerprisen stenger 31.01 (oppgis rolig, uten nedtelling). Ventelisten for Bergen åpner | Påminnelse uten press |
 | Feb.–mar. 2028 | Krino Bedrift. Fastlegebrevet forklart | Bedrift |
-| Apr.–jun. 2028 | Legene forklarer. Én serie per modul | Månedlig |
-| Jul.–aug. 2028 | Rolig periode. Pop-up-ventelister hvis porten passeres | Sommerbrev |
+| Apr.–jun. 2028 | Legene forklarer. Én serie per modul. Ventelisten for Stavanger åpner i mai | Månedlig. Bergen-listen: mål ≥ 1 500 innen juni |
+| Jul.–aug. 2028 | Rolig periode. Pop-up i Bergen fra aug. hvis porten passeres | Sommerbrev |
 | Sep.–okt. 2028 | Bursdagstimen. Hva skjer når du kommer tilbake | Kohort 1 inviteres |
-| Nov. 2028 | Indikatorrapporten | Rapporten |
-| Des. 2028 | Gavekort. Ett år med Krino | Gavekort |
+| Nov. 2028 | Indikatorrapporten. Prisporten måles | Rapporten |
+| Des. 2028 | Gavekort. Ett år med Krino. Hvis prisporten er nådd: saklig informasjon om ny listepris fra 1.1.2029. Ingen nedtelling og ingen «kjøp før prisen stiger» | Gavekort. Ny prisliste |
 
 ---
 
@@ -137,8 +139,8 @@
 | Målliste | Jan. 2027 | 30 virksomheter i Oslo med 30–150+ ansatte innen advokat, rådgivning, finans og teknologi. Vi kontakter roller som HR-direktør og Head of People, ikke navngitte personer (notat 09 §4.4) | – |
 | Skatteavklaring | Feb. 2027 | BFU om delt produkt: kardiometabolsk modul skattefri i bedriftshelsetjeneste, hudmodul skattepliktig. Skatten for den ansatte faller fra ca. 1 540 til ca. 440 kr (notat 09 §4.1) | Svar innen ca. 3 måneder |
 | Intensjonsavtaler | Feb.–mar. 2027 | LOI uten bindende volum | **3 LOI før seed T1** (notat 09 §2.5) |
-| Piloter | Q4 2027 | 10 piloter på hverdager kl. 07:30–11 (BESLUTNINGER §3) | 10 piloter, ca. 450 målinger i driftsår 1 (notat 09 §4.5) |
-| Avtaler | 2028 | B2B-selger fra mars 2028. Anonymisert aggregat bare ved 20 eller flere | ≥ 10 avtaler innen des. 2028 (Series A-port) |
+| Piloter | Q4 2027 | 10 piloter på hverdager kl. 07:30–11 (BESLUTNINGER §3) | 10 piloter, ca. 450 målinger i driftsår 1 (notat 09 §4.5). Kundemiksen i modellen (8 % bedrift) gir ca. 550 |
+| Avtaler | 2028 | B2B-selger fra mars 2028. Anonymisert aggregat bare ved 20 eller flere | ≥ 5 signerte avtaler innen aug. 2028 (Vika-porten) og ≥ 10 innen okt. 2028 (Series A-porten) |
 
 **Regler:** Arbeidsgiver får aldri individdata (BESLUTNINGER §3). Påmelding og resultater går direkte mellom den ansatte og Krino. Bedriftsmateriell godkjennes som annen markedsføring.
 
@@ -161,7 +163,7 @@
 
 ## 7. Budsjett 2027: 2,8 MNOK inkl. mva
 
-Postene og midtanslaget er fra notat 08 §5.4. Fordelingen per kvartal er vårt forslag.
+Postene og midtanslaget er fra notat 08 §5.4. Fordelingen per kvartal er vårt forslag. Finansmodellen fordeler de samme 2,8 MNOK jevnt over 2027 (ca. 0,23 MNOK per måned). Totalen er den samme.
 
 | Post | Q1 | Q2 | Q3 | Q4 | **Sum 2027** |
 |---|---|---|---|---|---|
@@ -178,50 +180,67 @@ Postene og midtanslaget er fra notat 08 §5.4. Fordelingen per kvartal er vårt 
 
 - **Spenn:** 1,45 MNOK (lav) til 5,00 MNOK (høy) (notat 08 §5.4).
 - **Omfordeling:** CEO kan omfordele mellom postene innenfor totalrammen. En økning av totalrammen krever styret. Vi flytter fra betalt sosial til PR og verving når de presterer bedre per påmeldt.
-- **2028:** CAC-budsjettet er 600 kr per ny kunde (notat 08 §5.4). Det gir ca. 970 kr i blandet CAC for de første kundene fram til desember 2028. Totalbeløpet settes i finansmodellen etter faktisk trakt.
+- **2028:** Finansmodellen bruker 700 kr i CAC per ny betalende kunde fra januar 2028 (Base; Nedside 1 200 kr). For Oslo gir det ca. 5,3 MNOK i 2028 (ca. 7 570 nye betalende kunder). For alle klinikkene blir markedsføringen ca. 6,6 MNOK i 2028, når pop-up-kretsen og forberedelsene til nye klinikker regnes med. Blandet CAC for Oslo fra åpning til desember 2028 blir ca. 980 kr: (2,8 MNOK + 5,3 MNOK) / ca. 8 300 nye kunder. Series A-porten krever CAC ≤ 800 kr. BESLUTNINGER sier ikke om porten måler løpende CAC i 2028 (ca. 700 kr i modellen) eller blandet CAC med lanseringsbudsjettet (ca. 980 kr). Founder avklarer definisjonen med investorene før term sheet i oktober 2028.
 
 ---
 
 ## 8. KPI-er og trakt
 
-### 8.1 Hva som trengs for 60 % utnyttelse i måned 6 (april 2028)
+### 8.1 Hva som trengs for opptrappingen i driftsmåned 1–6 (nov. 2027–apr. 2028)
 
-Regnestykket i notat 08 §5.5 er gjort på nytt med kapasiteten i BESLUTNINGER: 16 100 / 12 ≈ 1 342 målinger per måned.
+Regnestykket i notat 08 §5.5 er gjort på nytt med finansmodellens månedlige målinger for Oslo (Base). Opptrappingen er lineær fra 25 % i driftsmåned 1 til 65 % i måned 12, regnet av 16 100 / 12 ≈ 1 342 målinger per måned (BESLUTNINGER §4).
 
 | Steg | Verdi | Grunnlag |
 |---|---|---|
-| 60 % i april 2028 | **805 målinger** i måneden | 0,60 × 1 342 |
-| Nye kunder i måned 1–6, lineært fra 30 % til 60 % | ca. **3 620** | 1 342 × (30+36+42+48+54+60) % |
-| Via bedrifter (8 %) | ca. 290 | Kundemiks 2027–28 (BESLUTNINGER §4) |
-| Via verving (10 %) | ca. 360 | notat 08 §5.5 |
-| Rest | ca. 2 970 | |
-| Fra ventelisten (75 % av resten) | ca. **2 230** | notat 08 §5.5 |
-| Via betalt markedsføring | ca. 740 × 830 kr ≈ **0,62 MNOK** | notat 08 §5.2 |
+| Opptrapping | 25 % i nov. 2027 og 43 % i apr. 2028 | BESLUTNINGER §4, finansmodellen |
+| Målinger i måned 1–6 | ca. **2 745** (336 / 384 / 433 / 482 / 531 / 580). Alle er nye kunder, fordi gjenkjøpene starter i okt. 2028 | Finansmodellen |
+| Via bedrifter (8 %) | ca. 220 | Kundemiks 2027–28 (BESLUTNINGER §4) |
+| Via forsikring (8 %) | ca. 220 | Kundemiks (BESLUTNINGER §4). Forutsetter at Oona-avtalen er signert senest i Q1 2028 |
+| Via verving (10 %) | ca. 275 | notat 08 §5.5 |
+| Rest | ca. 2 030 | |
+| Fra ventelisten (75 % av resten) | ca. **1 520** | notat 08 §5.5 |
+| Via betalt markedsføring | ca. 510 × 830 kr ≈ **0,42 MNOK** | notat 08 §5.2 |
 
-| Konvertering fra venteliste til booking innen 6 mnd. | 5 % | 10 % | **15 %** | 20 % |
+**Driftsår 1 (nov. 2027–okt. 2028)** har ca. 7 030 målinger i Oslo. Av dem er ca. 6 850 nye kunder og ca. 180 gjenkjøp fra pilotkohorten i oktober 2028 (finansmodellen).
+
+| Konvertering fra venteliste til booking innen 6 mnd. | 5 % | **10 %** | 15 % | 20 % |
 |---|---|---|---|---|
-| Nødvendig venteliste | 44 600 | 22 300 | **14 900** | 11 100 |
+| Nødvendig venteliste | ca. 30 500 | **ca. 15 200** | ca. 10 200 | ca. 7 600 |
 
-**Målet på 15 000 på ventelisten og 2 500 depositum gir ca. 2 230 bookinger.** Da må depositumskundene konvertere 50–60 % (ca. 1 375) og resten ca. 7 % (ca. 850). Depositumsmålet er derfor like viktig som størrelsen på listen.
+**Målet på 15 000 på ventelisten og 2 500 depositum dekker behovet med margin.** Depositumskundene alene gir ca. 1 375 bookinger hvis 50–60 % av dem bestiller. Resten av listen trenger da bare ca. 1–2 % konvertering (ca. 145 bookinger). Marginen trengs hvis åpningen glir mot P90 (feb. 2028), eller hvis bedrifts- og forsikringskanalene kommer senere i gang enn kundemiksen forutsetter.
 
-**Ambisjon og basis:** 60 % i april 2028 er et salgsmål. Finansmodellen bruker 45 % i snitt i driftsår 1 (BESLUTNINGER §4). Bemanningen følger basis med triggere. Hvis ambisjonen nås, kommer triggerne i `BEMANNING.md` §5.3 ca. 2 måneder tidligere.
+**Basis og ambisjon:** Planen følger nå finansmodellens opptrapping. Den tidligere ambisjonen om 60 % i april 2028 er tatt ut som mål, fordi den ikke er i modellen. Hvis bookingene ligger over opptrappingen, kommer triggerne i `BEMANNING.md` §5.3 tidligere.
+
+**Portene i 2028**
+
+Portene måles på beslutningsdatoen. Base-verdiene er fra finansmodellen, og marginene er små (BESLUTNINGER §§ 3, 8 og 9).
+
+| Port | Måles | Krav | Base |
+|---|---|---|---|
+| Pop-up Bergen | Juni 2028 | Oslo ≥ 45 % i snitt apr.–jun. og ≥ 1 500 på ventelisten i Bergen | 46,8 % |
+| Oslo Vika (leien signeres) | Aug. 2028 | Oslo ≥ 55 % og ≥ 5 signerte B2B-avtaler | 57,7 % |
+| Series A (term sheet) | Okt. 2028 | Oslo ≥ 60 % i sep.–okt., klinikk-EBITDA ≥ −0,1 MNOK per måned i sep.–okt., NPS ≥ 70, ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time, CAC ≤ 800 kr og ≥ 10 B2B-avtaler | 63,2 %. EBITDA −0,08 og +0,03 MNOK |
+| Prissteg 1.1.2029 | Nov. 2028 | 4 990-armen ≥ 85 % av 4 490-armen (2027-testen), Oslo ≥ 60 % i okt.–nov. og NPS ≥ 70 | 65,0 % |
 
 ### 8.2 KPI-tavle
 
 | KPI | Mål | Når | Kilde |
 |---|---|---|---|
-| Påmeldte på ventelisten | 4 000 / ≥ 5 000 / ≥ 10 000 / 15 000 | 12.3.2027 / seed T1 / mai 2027 / før åpning | notat 08 §9, notat 09 §2.5, BESLUTNINGER §7, notat 08 §5.5 |
+| Påmeldte på ventelisten | 4 000 / ≥ 5 000 / ≥ 10 000 / 15 000 | 12.3.2027 / seed T1 / mai 2027 (utløser seed T2) / før åpning | notat 08 §9, notat 09 §2.5, BESLUTNINGER §7, notat 08 §5.5 |
+| Venteliste Bergen | ≥ 1 500 | Juni 2028 (pop-up-porten) | BESLUTNINGER §8 |
 | Depositum | 2 500–3 000 | Før åpning | notat 08 §5.5 |
 | Kostnad per påmeldt (Meta) | ≤ ca. 67 kr | Løpende fra jan. 2027 | notat 08 §5.2 |
 | Booking fra betalt kanal | ≈ 8 %, dvs. ca. 830 kr per booking | Fra okt. 2027 | notat 08 §5.2 |
-| Konvertering fra venteliste til booking innen 6 mnd. | ≥ 15 % | Apr. 2028 | kap. 8.1 |
+| Konvertering fra venteliste til booking innen 6 mnd. | ≥ 10 % (ca. 1 520 bookinger) | Apr. 2028 | kap. 8.1 |
 | Andel nye kunder via verving, PR, bedrift og forsikring | ≥ 50 % | 2028 | notat 08 §5.2 |
 | Andel nye via verving | 20 % (ambisjon), 10 % (basis) | 2028 | notat 07 §7.5, notat 08 §5.5 |
-| Blandet CAC | ≤ ca. 970 kr til des. 2028. **≤ 800 kr** ved Series A | Des. 2028 | notat 08 §5.4, BESLUTNINGER §9 |
-| Utnyttelse | 60 % i måned 6. ≥ 60 % i 3 mnd. (pop-up-port). ≥ 65 % (Series A) | Apr. 2028 / H2 2028 / des. 2028 | notat 08 §5.5, BESLUTNINGER §§ 8–9 |
+| CAC | 700 kr per ny betalende kunde i 2028 (modell). **≤ 800 kr** i Series A-porten. Blandet CAC med lanseringsbudsjettet ca. 980 kr for nov. 2027–des. 2028 | Okt. 2028 / des. 2028 | finansmodellen, BESLUTNINGER §9 |
+| Utnyttelse | Opptrappingen i modellen: 25 % i nov. 2027, 43 % i apr. 2028 og 65 % i okt. 2028. Portene: ≥ 45 % i snitt apr.–jun. (pop-up), ≥ 55 % (Vika), ≥ 60 % i sep.–okt. (Series A) og ≥ 60 % i okt.–nov. (prissteg) | Jun. / aug. / okt. / nov. 2028 | BESLUTNINGER §§ 3, 4, 8 og 9 |
+| Klinikk-EBITDA Oslo | ≥ −0,1 MNOK per måned | Sep.–okt. 2028 | BESLUTNINGER §9 |
 | NPS | ≥ 70 | Pilot og løpende | BESLUTNINGER §9, notat 07 §7.5 |
-| Gjenkjøp/forhåndsbetaling | ≥ 50 % | Des. 2028 | BESLUTNINGER §9 |
-| B2B | 3 LOI / 10 piloter / ≥ 10 avtaler | Seed T1 / Q4 2027 / des. 2028 | notat 09 §2.5, notat 07 §7.5, BESLUTNINGER §9 |
+| Forhåndsbetalt medlemskap eller ny time | ≥ 40 % av de første kundene | Okt. 2028 | BESLUTNINGER §9 |
+| Prisport 2029 | 4 990-armen ≥ 85 % av 4 490-armen | Data fra 2027-testen, beslutning nov. 2028 | BESLUTNINGER §3 |
+| B2B | 3 LOI / 10 piloter / ≥ 5 avtaler / ≥ 10 avtaler | Seed T1 / Q4 2027 / aug. 2028 / okt. 2028 | notat 09 §2.5, notat 07 §7.5, BESLUTNINGER §§ 8 og 9 |
 | Gavekort | 5–10 % av volumet i Q1 2028 | Q1 2028 | notat 07 §7.5 |
 | Forsikring | 500 målinger | 2028 | BESLUTNINGER §3 |
 

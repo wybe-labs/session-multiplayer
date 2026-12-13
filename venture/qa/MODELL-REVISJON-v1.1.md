@@ -104,3 +104,72 @@ Endringene i `bygg_modell.py` og de nybygde filene ble tatt med i commit ee0068e
 11. **Suite nr. 5 i Oslo** kan sprenge kapasiteten i felles målestasjon og signalrom. Det er ikke modellert.
 12. **Skatt** beregnes på konsernnivå med fremførbart underskudd på tvers av land. I praksis gjelder underskudd per selskap og land, så skatten kan komme tidligere.
 13. **Founderens hurtigtest.** README sier at modellen treffer «founderens hurtigtest» eksakt. Tallene som er sitert (for eksempel omsetning 347,1 og kontanter 331,7 i 2031) stemmer med Base-kjøringen. De står ikke i BESLUTNINGER.md, så det kan ikke etterprøves at de er founderens tall.
+
+## v1.2
+
+Dato: 13.12.2026. Gjelder modellen etter BESLUTNINGER.md v1.2 (§12 #14–22 og endret tekst i §0, §1, §3, §4, §5, §8, §9 og §11). Endringene er gjort i `bygg_modell.py`, og modellen er bygget på nytt med `python3 bygg_modell.py`. xlsx-filen er ikke redigert for hånd. Tallene nedenfor er hentet fra de omregnede kopiene (LibreOffice 24.2, én kjøring per scenario og variant). Dette er modellørens egne kontroller, ikke en ny uavhengig revisjon.
+
+### Hva er endret
+
+1. **Klinikk nr. 7: Dublin → Stavanger (fast), august 2031** (§12 #14–15).
+   - Kolonnen DUB heter nå STV i alle ark.
+   - Økonomi: NOK, pris = `inp_RefListe`, valutakurs 1, ingen moms på inntekt og ikke fradrag for inngående moms, og mva på husleie som i Norge.
+   - Indekser: lønnsindeks 1,00 og leieindeks 0,55. Leieindeksen bygger på samme grunnlag som Bergen (notat 09 §5.1) og er et estimat, fordi notatet ikke har leietall for Stavanger.
+   - Lokale og kostnader: 450 m², ombygging 14,5 og utstyr 6,5 (21 MNOK), compliance 0,3, lansering 1,5 og rekruttering 0,6. Ingen landssjef, og formatet er «Standard».
+   - Scenarioer: med i Base og Oppside, ikke i Nedside.
+2. **Pop-up-opphold:** uendret til og med Stavanger mars 2031. Deretter Kristiansand sep. 2031, Tromsø mars 2032, Kristiansand sep. 2032, Tromsø mars 2033 og Kristiansand sep. 2033 (§12 #22). Navnet på kretsen er oppdatert.
+3. **Port for klinikk nr. 7** (des. 2030): pop-up Stavanger ≥ 65 % belegg og Series B lukket. Den erstatter Dublin-porten. Porttabellen har 17 modellerte deler.
+4. **Series B:** `inp_BBelop` = 215 MNOK («Series B - beløp (EUR 20 m)»), mai 2030, pre-money 2 250 (§12 #16). Nedside er uendret, uten Series B.
+5. **Reinvestering av utstyr** (§5 og §12 #17): `inp_ReinvMnd` = 60 og `inp_ReinvAndel` = 100 %.
+   - Hver klinikk og pop-up-settet kjøper effektivt utstyr på nytt i driftsmåned 61, med samme mva-behandling og leasingandel.
+   - Nye rader i hver klinikkblokk: capex, avskrivning over 60 måneder og ny leasing. Raden «herav reinvestering» finnes i konsernet, Årlig og på Forside, og det er lagt til en ny kontroll.
+   - Innen horisonten gjelder det Oslo i nov. 2032 (7,4 MNOK) og pop-up-settet i aug. 2033 (5,0 MNOK).
+6. **Tilbakebetalingsregelen** (§8 og §12 #18): (a) enkel på driftsår 3 mot ≤ 36 måneder og (b) akkumulert fra åpning mot ≤ 60 måneder.
+   - Begge vises i tabellen nederst i Klinikker, i Oslo_enhet og på Forside.
+   - Det er lagt til tre nye inputs.
+   - Den akkumulerte måneden er nå første krysning (MINIFS på datoen), ikke antall negative måneder.
+7. **Tabell 6** har to nye varianter: Base uten reinvestering, som er founderens hurtigtest, og Base uten Series B.
+
+### Egne kontroller
+
+- 50 844 formler. 0 feilverdier i alle ark for Base, Nedside, Oppside og de fem variantene, og ingen formler mangler beregnet verdi. Tre merknadsformler i Klinikker returnerte først tom tekst. De gir nå «-».
+- **Base: ALT OK.** Avstemming og balanse er 0, og Årlig = Månedlig. Minste ledige kapasitet er 88,6. Etablering og reinvestering avviker med 0, og eiertabellen summerer til 100 %. Laveste kontantbeholdning er 9,28 MNOK, og trangeste punkt er 3,38 måneder (nov. 2028).
+- **Oppside: ALT OK.** Trangeste punkt er 4,90 måneder (nov. 2028).
+- **Nedside: SJEKK bare på kravet om 3 måneders brenning:** 1,09 måneder i juli 2033, med kontanter 5,0 MNOK. Det var 1,48 i v1.1. Forskjellen er reinvesteringen i Oslo i februar 2033 (7,4 MNOK), som øker snittbrenningen. Venturelånet er brukt opp i februar 2033, og standby trekkes med 28,7 MNOK. Avstemmingsrestene er 1,8e-13 og 2,4e-13.
+- **Stavanger regnet for hånd** i mars 2032 (driftsmåned 8) og oktober 2032 (driftsmåned 15). Alle radene stemmer på ca. 1e-15.
+  - Oktober 2032: utnyttelse 68,64 %, 194,9 gjentak og 726,2 nye målinger, omsetning 4,629 + følgetjenester 0,224 MNOK, variabel kost −1,477, 15,18 FTE, lønn −1,738 og klinikk-EBITDA 0,606.
+  - Indekser: pris 1,21441, lønn 1,21665 og KPI 1,15927.
+  - Husleie: 450 × 4 325 × 0,55 × 1,075 = 1,151 MNOK i året.
+  - Mars 2032: utnyttelse 50,45 %, omsetning 3,479 og klinikk-EBITDA −0,079.
+- **Reinvestering regnet for hånd.** Oslo i november 2032: capex −7,4, ny leasing 1,776 og avskrivning 0,1233 per måned fra november 2032.
+  - Den opprinnelige utstyrsavskrivningen slutter i oktober 2032. Etter det står bare suite nr. 5 igjen, med 0,025 per måned.
+  - Leasingbetalingen øker med 1,776 × 0,0207584 = 0,0369 per måned fra desember 2032.
+  - Pop-up-settet i august 2033: −5,0 / 1,2 / 0,0833.
+  - I Nedside byttes Oslo-utstyret i februar 2033, fordi Oslo åpnet i februar 2028.
+- **Series B:** 215 i mai 2030 i Base og Oppside, ingen i Nedside. Egenkapitalen er 10 + 45 + 36 + 270 + 215 = 576.
+- **Eiertabellen:**
+  - Post-money for B er 2 465, så B tar 8,72 %. Etter B eier gründerne 29,4 %, ESOP 11,0 %, broen 3,4 %, seed 22,1 %, A 25,4 % og B 8,7 %.
+  - Gründerverdien er 724,5 MNOK, som er gründerandelen etter A × pre-money for B. Den avhenger ikke av B-beløpet.
+- **Founderens hurtigtest** (punkt 1 og 4, uten reinvestering) står i oppdraget: −42,1 / −4,1 / +8,9 og ca. 242.
+  - Varianten med `inp_ReinvAndel` = 0 gir −42,08 / −4,13 / 8,87 og 242,41, altså samme tall.
+  - Med reinvestering er kassen 232,26, som er 10,15 lavere, ikke ca. 12. Det skyldes leasing av 24 %: capex −12,40, leasing +2,98, avdrag −0,39, leasingrente −0,19 og tapt innskuddsrente −0,15.
+  - Årsresultatet er −0,27 / −2,22 lavere i 2032 / 2033. Det dypeste punktet flyttes fra −372,5 (juli 2032) til −377,5 (nov. 2032).
+
+### Status for punktene i avsnitt 3
+
+1. Tilbakebetaling: §8 har nå to regler.
+   - Oslo når begge: (a) 22,4 måneder og (b) 52 måneder.
+   - I Base når 5 av 7 faste klinikker (a), og 3 av 7 har nådd (b) innen des. 2033 (Oslo, Vika og Bergen). Trondheim og Stavanger er åpne, med anslag på ca. 46 og 49 måneder.
+   - **Nytt åpent punkt:** København (44,8) og Helsinki (46,9) når ikke (a), og anslaget for (b) er ca. 89–90 måneder. Etter §8 skulle de ikke vært i Base, men de ligger i tidsplanen. Modellen er ikke endret, og gründerne må avgjøre.
+2. Dublin er ute. Stavanger gir 10,5 MNOK i 2033. København (6,7) og Helsinki (5,8) er fortsatt lavest.
+3. Løst: Base går i pluss for et helt år i 2033 (8,9 MNOK). Første positive måned er juni 2032.
+4. Series B er redusert til 215. Kassen er aldri under 224,6 etter runden. Uten Series B blir trangeste punkt 2,9 måneder (aug. 2031), med 25,8 MNOK i venturelån. Runden er altså i hovedsak buffer, slik §9 sier.
+5. Løst: reinvesteringen er modellert. De seks andre klinikkene bytter utstyr i 2034–36 (40,2 MNOK), etter horisonten.
+6. Pop-up taper fortsatt ca. 1,3 MNOK i året. Kristiansand og Tromsø er tester og ikke faste klinikker.
+7. Gjelder også Stavanger-porten. Belegget er input, så den delen tester ikke noe i modellen.
+8. Avklart i §12 #19: prisnivå 2027. Varianten med DKK 3 950 som pris ved åpning er beholdt som sensitivitet og gir 0,3 MNOK i 2033.
+9. Løst i §12 #20.
+10. §11 krever nå styrevedtak innen 31.03.2029. Det er ikke modellert, og Nedside viser «ingen handling».
+11. §4 gir felles målestasjon en ekstra plass når suite nr. 5 åpner. Det er ikke modellert som egen kostnad.
+12. Uendret.
+13. Tallene i hurtigtesten for v1.2 står i oppdraget og ikke i BESLUTNINGER.md. Modellen treffer dem.

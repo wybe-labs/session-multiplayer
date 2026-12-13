@@ -1,6 +1,6 @@
 # Krino konseptbok: klinikk i boks
 
-*Versjon 1.0 · 13.12.2026 · Eier: klinikksjef (drift) og medisinsk direktør (klinisk innhold) · Status: grunnlag for arkitektkonkurransen i mars–april 2027.*
+*Versjon 1.1 · 13.12.2026 (oppdatert etter BESLUTNINGER v1.2) · Eier: klinikksjef (drift) og medisinsk direktør (klinisk innhold) · Status: grunnlag for arkitektkonkurransen i mars–april 2027.*
 
 Boken beskriver hvordan en Krino-klinikk ser ut, hvordan den høres ut og hvordan den fungerer. Første utgave bygger på Oslo Majorstuen: Oscars gate 20, 3. etasje, 567 m², åpning 1.11.2027. Den er skrevet for å kopieres: til en Standard-klinikk med fire suiter og til en Pop-up med to suiter som flytter mellom byer.
 
@@ -401,6 +401,8 @@ Styringsrammen er 13 934 kNOK eks. mva (BESLUTNINGER §5, research/04). Rammen b
 
 Samlet capex for Oslo er 25,1 MNOK inkl. mva pluss garanti 1,2 MNOK (BESLUTNINGER §8). Det dekker ombygging, utstyr og øvrige oppstartsposter, som styres i finansmodellen.
 
+Medisinsk utstyr og IT byttes etter 5 år til samme kostnad som ved åpning: i Oslo i november 2032 (7,4 MNOK) og for pop-up-settet i august 2033 (5,0 MNOK). Ombyggingen avskrives over leietiden og reinvesteres ikke før ny leieperiode (BESLUTNINGER §5). Utstyret bør derfor kjøpes med serviceavtale og byttevilkår som holder i 5 år.
+
 ---
 
 ## 12. Utrullingsformater
@@ -411,9 +413,10 @@ Samlet capex for Oslo er 25,1 MNOK inkl. mva pluss garanti 1,2 MNOK (BESLUTNINGE
 | Areal | 567 m² | ca. 420–480 m² | ca. 150–220 m² i leid legekontor *(e)* |
 | Signalrom | 3 + fleksrom | 3 + fleksrom | 2 (ett per suite) |
 | Kapasitet | 5,33 kunder i timen | 5,33 kunder i timen | 2,67 kunder i timen |
-| Capex inkl. mva | 25,1 MNOK + garanti 1,2 | 21 MNOK | ca. 5 MNOK, gjenbrukbart sett |
-| Brukes | Oslo 2027 | Vika 2029, Bergen 2029, Helsinki 2030, Trondheim og Dublin 2031 | Bergen, Stavanger og Trondheim fra aug. 2028, 3 måneder per opphold |
-| Kilde | BESLUTNINGER §5 og §8 | BESLUTNINGER §8 | BESLUTNINGER §8, research/09 |
+| Capex inkl. mva | 25,1 MNOK + garanti 1,2 (Oslo). København 30 MNOK | 21 MNOK (Helsinki 22 MNOK) | ca. 5 MNOK, gjenbrukbart sett |
+| Reinvestering | Utstyr og IT etter 5 år (Oslo nov. 2032, 7,4 MNOK) | Utstyr og IT etter 5 år | Settet etter 5 år (aug. 2033, 5,0 MNOK) |
+| Brukes | Oslo 2027. København 2030 Q2 som Flaggskip DK ([suiter og areal fastsettes]) | Vika 2029 Q2, Bergen 2029 Q4, Helsinki 2030 Q4, Trondheim 2031 Q1 og Stavanger 2031 Q3 | Bergen aug.–okt. 2028, deretter Stavanger og Trondheim til 2031 og så Kristiansand og Tromsø. 3 måneder per opphold |
+| Kilde | BESLUTNINGER §5 og §8 | BESLUTNINGER §5 og §8 | BESLUTNINGER §5 og §8, research/09 |
 
 ### 12.1 Standard (4 suiter, ca. 440 m²)
 
@@ -485,9 +488,9 @@ Minuttene er de samme som i `plantegning.html`. Suiten er reservert i 45 minutte
 
 | Tid | Kunde | Vert | Sykepleier | Bioingeniør eller helsesekretær | Lege | Systemer |
 |---|---|---|---|---|---|---|
-| **Før besøket** | Booker i appen med BankID, fyller ut helseskjema, gir samtykke og betaler. Får vite at én følgeperson er velkommen | – | – | – | Ser gjennom helseskjema med flagg for kontraindikasjoner dagen før | App, WebMed (booking), Adyen. Påminnelse dagen før |
+| **Før besøket** | Booker i appen med BankID, fyller ut helseskjema, gir samtykke og betaler på forhånd. Sjekker inn digitalt med BankID i appen før ankomst. Får vite at én følgeperson er velkommen | – | – | – | Ser gjennom helseskjema med flagg for kontraindikasjoner dagen før | App, WebMed (booking), Adyen. Påminnelse dagen før |
 | **07.00–07.30** | – | Lounge klar, kaffe, scene Morgen | Suite klar: renhold kontrollert, kalibrering, scene Velkommen | Intern kvalitetskontroll på Afinion etter Noklus. Kjøleskaplogg kontrollert | Dagens liste | UPS-status, temperaturlogg og nettverk grønt i driftsdashbord |
-| **00–02** | Ankommer. Blir møtt med navn. Kaffe eller te | Tar imot ved døren, viser vei | – | – | – | Ankomst registreres på vertens nettbrett. Ingen navn på skjermer |
+| **00–02** | Ankommer. Blir møtt med navn. Kaffe eller te | Tar imot ved døren, viser vei | – | – | – | Den digitale innsjekken vises på vertens nettbrett. Ingen navn på skjermer |
 | **02–05** | Blodprøve | Følger til prøvetaking | – | Venøs prøve til Fürst og kapillærprøve til Afinion. Prøven går gjennom luken | – | Elektronisk rekvisisjon til Fürst. Etiketter med strekkode |
 | **05–12** | Kropp og øye | Tilbake til loungen, neste kunde | – | Høyde, vekt, midjemål, kroppssammensetning, gripestyrke, spirometri, netthinnefoto og øyetrykk. Kollegaen kjører Afinion | – | Måleverdier til plattformen. Netthinnebilder i kø til øyelegepartner |
 | **12–17** | Skifter alene i garderoben. Telefonen i hylla | – | Tar imot ved garderoben. Går selv inn i rundrommet via personaldøren | Sentrifugerer og pakker panelprøver | – | Suiten låses for neste slot. Afinion-svar i EPJ |
@@ -546,7 +549,7 @@ Tidslinjen følger BESLUTNINGER §7: installasjon og test i september 2027, pilo
 - [ ] Normen v7.1: gap-analyse og tiltaksplan. *IT-ansvarlig*
 - [ ] Penetrasjonstest av app, plattform og nettverk i klinikken, med kritiske funn lukket. *CTO*
 - [ ] Databehandleravtaler med EPJ-, sky-, lab- og betalingsleverandør. *Personvernombud*
-- [ ] Rutiner for meldinger (shtjl. § 3-3 a), kritiske prøvesvar og telefon innen 48 timer. *Medisinsk direktør*
+- [ ] Rutiner for meldinger etter spesialisthelsetjenesteloven § 3-3 a (straks til Helsetilsynet og Ukom), kritiske prøvesvar og telefon innen 48 timer. *Medisinsk direktør*
 - [ ] Ferdigattest eller midlertidig brukstillatelse for tiltaket. *Ansvarlig søker*
 - [ ] Forsikringer: virksomhetsansvar, cyber og styreansvar. *Daglig leder*
 

@@ -1,6 +1,6 @@
 # Måleprotokoll – Krino Kroppsmåling
 
-*Versjon 0.9 – **UTKAST**, 12.12.2026. Protokollen eies av medisinsk direktør (BESLUTNINGER §2). Den er ikke gyldig før medisinsk direktør har signert den. Planen er signering innen 1.8.2027, ekstern faglig revisjon i september og validering med tidsstudie i piloten i oktober 2027. Grunnlag: BESLUTNINGER §§ 2 og 4, notat 01 §3 (Nekos kundereise), notat 02 §§ 2.3–2.4 og 2.7, notat 05 §3 og brandplattform §9.*
+*Versjon 0.9.1 – **UTKAST**, 13.12.2026. Oppdatert til BESLUTNINGER v1.2: 22 legeminutter, digital innsjekk med BankID og forhåndsbetaling, 12 vertsminutter og Fastlegebrev som standard. Protokollen eies av medisinsk direktør (BESLUTNINGER §2). Den er ikke gyldig før medisinsk direktør har signert den. Planen er signering innen 1.8.2027, ekstern faglig revisjon i september og validering med tidsstudie i piloten i oktober 2027. Grunnlag: BESLUTNINGER §§ 2 og 4, notat 01 §3 (Nekos kundereise), notat 02 §§ 2.3–2.4 og 2.7, notat 05 §3 og brandplattform §9.*
 
 **Om terskelverdiene:** Dette dokumentet beskriver **prinsipper** for terskler. Konkrete grenseverdier står som plassholdere `[T-xx]` i kapittel 5. Medisinsk direktør fastsetter dem etter nasjonale retningslinjer, og medisinsk faglig råd gjennomgår dem. **Ingen terskel i dette utkastet kan brukes klinisk.**
 
@@ -14,8 +14,8 @@
 | Hva vi ikke gjør | Ingen ioniserende stråling, ultralyd eller genetikk. Ingen tumormarkører. PSA bare etter samtale med lege | BESLUTNINGER §2 |
 | Indikasjon | Et digitalt anamneseskjema avgjør hvilke moduler hver kunde får. Hver test har en skriftlig indikasjon i journalen (hpl. § 4) | notat 02 §2.4 |
 | Informasjon før kjøp | Den obligatoriske siden «Før du kjøper» beskriver ulemper, tilfeldige funn og falske positive. Kunden bekrefter at den er lest før betaling (hpl. § 10, pbrl. § 3-2) | notat 02 §2.4 |
-| Samtykker | Helsehjelp. Fastlegebrev via Norsk helsenett (kunden kan reservere seg, hpl. § 29). Separat og frivillig samtykke til forskning og til markedsføring | notat 02 §§ 2.3 og 2.8 |
-| Identitet | BankID ved booking. Navn og fødselsdato kontrolleres muntlig ved ankomst, og to identifikatorer brukes på alle prøverør | notat 05 §3.9 |
+| Samtykker og reservasjon | Samtykke til helsehjelp, som bekreftes ved den digitale innsjekken. Fastlegebrevet (epikrise) sendes som standard via Norsk helsenett, og kunden kan reservere seg (hpl. §§ 26 og 29). Separat og frivillig samtykke til forskning og til markedsføring | BESLUTNINGER §2, notat 02 §§ 2.3 og 2.8 |
+| Identitet | BankID ved booking og ved digital innsjekk i appen. Navn og fødselsdato kontrolleres muntlig ved ankomst, og to identifikatorer brukes på alle prøverør | BESLUTNINGER §4, notat 05 §3.9 |
 
 ### 1.1 Moduler og indikasjon (UTKAST)
 
@@ -36,10 +36,10 @@
 
 | Rolle | Hvor | Ansvar i besøket |
 |---|---|---|
-| Vert | Ankomst og lounge | Velkomst, kontroll av samtykker og «Før du kjøper», kaffe, avslutning. Gir aldri medisinske råd |
+| Vert | Ankomst og lounge | Ca. 12 min per kunde: velkomst, omvisning med garderobe og selvbetjent skap, te eller kaffe og utsjekk. Kunden har sjekket inn med BankID og betalt i appen på forhånd. Verten hjelper på nettbrett hvis noe mangler. Gir aldri medisinske råd |
 | Bioingeniør/helsesekretær | Felles stasjon (2 prøvetakingsplasser + kropp og øye) | Blod, Afinion, kropp, øye og eventuelt spirometri. Prøvehåndtering og kvalitetskontroll |
 | Sykepleier | Målesuite (én per suite i drift) | Hjerte og kar, hud og datakontroll. Rengjøring av suiten |
-| Lege | Signalrommet | Forberedelse, samtale, signaler, Nullpunktkort og Fastlegebrev. Har det kliniske ansvaret for besøket |
+| Lege | Signalrommet | Forberedelse og godkjenning (2 min), samtale (20 min), signaler, Nullpunktkort og Fastlegebrev. Plattformen ferdigstrukturerer signalrapporten, og legen godkjenner alt. Har det kliniske ansvaret for besøket |
 | Hudlegepanel (eksternt) | Telemedisin | Vurdering av flaggede lesjoner innen 48 t (BESLUTNINGER §2) |
 | Øyelege-partner (ekstern) | Telemedisin | Tolkning av netthinnefoto (ca. 50 kr per måling, notat 05 §7) |
 | Medisinsk direktør | – | Eier protokollen. Faglig bakvakt på telefon i åpningstiden |
@@ -48,11 +48,12 @@
 
 ## 3. Besøket minutt for minutt (0–70)
 
-Flyten er bygd for en suite-slot på 45 minutter og 25 legeminutter (BESLUTNINGER §4). Stasjonen kommer først, slik at hurtigsvarene på blod er klare før samtalen. Afinion bruker 3–8 min per kassett (notat 05 §3.7). Suitestartene forskyves med ca. 11 minutter (`BEMANNING.md` §6.1).
+Flyten er bygd for en suite-slot på 45 minutter, 22 legeminutter (2 forberedelse og godkjenning + 20 samtale) og 12 vertsminutter (BESLUTNINGER §4). Stasjonen kommer først, slik at hurtigsvarene på blod er klare før samtalen. Afinion bruker 3–8 min per kassett (notat 05 §3.7). Suitestartene forskyves med ca. 11 minutter (`BEMANNING.md` §6.1).
 
 | Min | Steg | Sted | Hvem | Hva skjer | Kvalitetskontroll |
 |---|---|---|---|---|---|
-| **00–01** | Ankomst | Inngang | Vert | Kunden møtes med navn. Følgeperson er velkommen uten ekstra kostnad (brandplattform §8). Telefonen kan legges i boks | Booking er BankID-verifisert. «Før du kjøper» er bekreftet. Samtykker er registrert. Mangler noe, tas det før stasjonen |
+| *Før ankomst* | Digital innsjekk | Appen | Kunden | Innsjekk med BankID, anamneseskjema, «Før du kjøper» og samtykker. Betalingen er tatt på forhånd. Kunden får informasjon om at Fastlegebrevet sendes som standard, og at det er mulig å reservere seg | Innsjekk, betaling, «Før du kjøper» og samtykker er registrert før kunden kommer |
+| **00–01** | Ankomst | Inngang | Vert | Kunden møtes med navn. Verten viser garderoben og det selvbetjente skapet. Følgeperson er velkommen uten ekstra kostnad (brandplattform §8). Telefonen kan legges i skapet | Verten ser i nettbrettet at innsjekken er komplett. Mangler noe, tar verten det med kunden på nettbrett før stasjonen |
 | **01–12** | Felles stasjon | Stasjonen | Bioingeniør/helsesekretær | **01–02:** Navn og fødselsdato kontrolleres. Rør merkes. **02–05:** Venøs prøve til panelet og Afinion. Afinion startes (HbA1c og lipider). **05–07:** Høyde og vekt (seca 285) og midjemål. **07–09:** Kroppssammensetning (seca mBCA Pro), hvis det ikke er kontraindikasjon. **09–10:** Gripestyrke (Jamar). **10–12:** Netthinnefoto av begge øyne (Optomed Aurora IQ) og øyetrykk (iCare IC200) | To identifikatorer på rør. Ny engangsprobe på iCare for hver kunde. Bildekvaliteten på fundus vurderes, og bildet tas på nytt ved behov. Vekten har gyldig kontroll (NAWI klasse III, notat 05 §3.5) |
 | *(+5–10)* | *Spirometri ved indikasjon* | Stasjonen | Bioingeniør/helsesekretær | Vitalograph Micro. Bookes som utvidet stasjonsslot, og kunden møter tidligere | Akseptkriterier for blåsene etter produsentens protokoll |
 | **12–16** | Omkledning | Garderobe i suiten | Kunden | Morgenkåpe i Polarnatt, låsbar boks (brandplattform §8) | Sykepleieren har kontrollert suiten og utstyret |
@@ -61,19 +62,22 @@ Flyten er bygd for en suite-slot på 45 minutter og 25 legeminutter (BESLUTNINGE
 | **30–44** | Hud | Målesuite | Sykepleier | Helkroppsfoto i standardiserte posisjoner (FotoFinder ATBM master). Bodyscan sammenligner med fjoråret. Moleanalyzer pro gir skår per lesjon. Digital dermatoskopi (Medicam 1000s) av flaggede lesjoner og lesjoner kunden peker på | Lys 4000 K og Ra ≥ 95 (BESLUTNINGER §5). Skarphet og posisjon kontrolleres. Fargekalibrering etter produsentens intervall |
 | **44–46** | Datakontroll | Målesuite | Sykepleier | Sykepleieren kontrollerer at dashboardet er komplett for alle moduler og noterer observasjoner til legen | Ingen tomme felt uten årsak. Mangler meldes som avvik |
 | **46–50** | Påkledning | Garderobe | Kunden | Sykepleieren rengjør benk, mansjetter og flater etter kunden | Rengjøring kvitteres i sjekklisten for suiten |
-| **45–49** | *Legens forberedelse (parallelt)* | Signalrom | Lege | Gjennomgang av dashboardet med hudkart, EKG, MESI, kropp, øye og Afinion-svar. Legen velger kandidater til signaler. Måleringen genereres automatisk | Legen har sett alle moduler før samtalen |
+| *Under målingen* | *Fortløpende flagg* | Legeskjermen | Lege | Legen ser de flaggede verdiene fortløpende mens målingene tas, og kan be sykepleieren om en ny måling | – |
+| **48–50** | *Legens forberedelse og godkjenning (2 min, parallelt)* | Signalrom | Lege | Plattformen har ferdigstrukturert signalrapporten: hudkart, EKG, MESI, kropp, øye, Afinion-svar, forslag til signaler og utkast til journalnotat og Fastlegebrev. Måleringen genereres automatisk. Legen går gjennom rapporten, velger signalene og godkjenner. **Legen godkjenner alt**, og ingenting går til kunden eller fastlegen uten legens godkjenning | Legen har sett alle moduler før samtalen. Plattformens forslag er beslutningsstøtte (kap. 5.2 punkt 6) |
 | **50** | Grunnlinjen | Korridor | Kunden | Kunden følger aluminiumsstripen til Signalrommet. Legen er der allerede (brandplattform §9) | – |
 | **50–51** | Velkomst | Signalrom | Lege | Legen setter seg ved siden av kunden. Alle ser på veggen sammen | – |
 | **51–54** | Blåtimen | Signalrom | Lege | Lyset dempes, og Måleringen tegnes strek for strek. Det tar ca. 3 min (brandplattform §9) | – |
 | **54–55** | «Alt dette er stille.» | Signalrom | Lege | Nesten alle strekene legger seg i Grafitt | – |
 | **55–62** | Tre signaler | Signalrom | Lege | Maks tre signaler. Ved hud zoomer legen inn på hudkartet og viser nærbildet ved siden av fjorårets. Ved behov gjøres auskultasjon eller dermatoskopi | **Alvorlige funn tas alltid opp her, ansikt til ansikt** (kap. 6) |
 | **62–66** | Dagslys og plan | Signalrom | Lege | Ett hovedråd for året. Er alt fint, er rådet «Fortsett som du gjør». Legen sier hva Krino følger opp selv, og hva målingene *ikke* kan si | Planen dokumenteres i journalen |
-| **66–68** | Nullpunktkortet og Fastlegebrevet | Signalrom | Lege | Legen signerer Nullpunktkortet (A6: ringen, dato og tre signaler). Samtykket til Fastlegebrevet bekreftes. Legen forklarer hva som kommer: panelsvar i appen innen 48 t og hudlegevurdering innen 48 t | Signalene godkjennes i systemet før kortet skrives ut |
+| **66–68** | Nullpunktkortet og Fastlegebrevet | Signalrom | Lege | Legen signerer Nullpunktkortet (A6: ringen, dato og tre signaler). Legen forteller at Fastlegebrevet sendes til fastlegen som standard, og at kunden kan reservere seg (hpl. §§ 26 og 29). En reservasjon registreres i journalen. Legen godkjenner journalnotat og brev sammen med kunden og forklarer hva som kommer: panelsvar i appen innen 48 t og hudlegevurdering innen 48 t | Signaler, journalnotat og brev er godkjent i systemet før kortet skrives ut |
 | **68–70** | Spørsmål | Signalrom | Lege | Kunden får tid til egne spørsmål. Legen følger kunden ut | – |
-| *70–71* | *Legens godkjenning* | Signalrom | Lege | Journal og Fastlegebrev godkjennes og sendes via Norsk helsenett samme dag | Brevet er sendt, eller reservasjonen er registrert |
-| *Etter 70* | Avslutning | Lounge | Vert | Bursdagstimen foreslås. Fornyelse skjer bare med uttrykkelig samtykke. Vi selger ingen tilleggstester (BESLUTNINGER §3) | – |
+| *Etter 70* | *Utsending* | Systemet | – | Journalen lagres, og Fastlegebrevet sendes automatisk via Norsk helsenett samme dag, med mindre kunden har reservert seg | Brevet er sendt, eller reservasjonen er registrert |
+| *Etter 70* | Utsjekk | Lounge | Vert | Te eller kaffe, og kunden får med seg Nullpunktkortet. Bursdagstimen foreslås. Fornyelse skjer bare med uttrykkelig samtykke. Vi selger ingen tilleggstester (BESLUTNINGER §3) | – |
 
-**Legetid:** 4 min forberedelse + 20 min samtale + 1 min godkjenning = 25 min (BESLUTNINGER §4).
+**Legetid:** 2 min forberedelse og godkjenning + 20 min samtale = 22 min (BESLUTNINGER §4). Forberedelsen er kort fordi legen ser flaggene fortløpende under målingen, og fordi plattformen ferdigstrukturerer signalrapporten og utkastene. Legen godkjenner alt.
+
+**Vertstid:** ca. 12 min per kunde (velkomst, omvisning, te og utsjekk, BESLUTNINGER §4). Innsjekk, betaling, «Før du kjøper» og samtykker skjer digitalt med BankID i appen før besøket, og garderobeskapene er selvbetjente. Hvordan tiden fordeler seg på stegene, måles i piloten (kap. 8).
 
 **Etter besøket:**
 
@@ -215,7 +219,7 @@ Med «alvorlig funn» mener vi mistanke om kreft, alvorlig hjertesykdom, synstru
 
 ## 7. Fastlegebrevet
 
-**Formål:** Fastlegen skal få informasjon, men ikke en ny jobb (BESLUTNINGER §0). Brevet er epikrise etter hpl. § 26, og kunden kan reservere seg (hpl. § 29). Det sendes via Norsk helsenett samme dag. Etter at panelsvar og hudlegevurdering er godkjent, sendes et tillegg.
+**Formål:** Fastlegen skal få informasjon, men ikke en ny jobb (BESLUTNINGER §0). Brevet er epikrise etter hpl. § 26 og **sendes som standard**. Kunden kan reservere seg (hpl. § 29, BESLUTNINGER §2). Det sendes via Norsk helsenett samme dag. Etter at panelsvar og hudlegevurdering er godkjent, sendes et tillegg.
 
 **Innhold (mal):**
 
@@ -228,7 +232,7 @@ Med «alvorlig funn» mener vi mistanke om kreft, alvorlig hjertesykdom, synstru
 | 5. Hva Krino følger opp selv | For eksempel ny dermatoskopi eller ny prøve, med tidspunkt |
 | 6. Henvisninger sendt | Til hvem, hvorfor, og om det er bedt om hastevurdering |
 | 7. Måleverdier | Tabell med enhet og referanseområde. Vedlegg: EKG, labsvar og fundus på forespørsel |
-| 8. Samtykke | Kunden har samtykket til brevet. Kopi i Krino-appen |
+| 8. Grunnlag | Epikrise etter hpl. § 26. Kunden har ikke reservert seg (hpl. § 29). Kopi i Krino-appen |
 
 **Krav til brevet:**
 - Det er kort, med det viktigste først.
@@ -246,7 +250,9 @@ Piloten med 400 målinger à 2 490 kr er tidsstudien som validerer slot-lengden 
 |---|---|---|
 | Tid i suiten (fra omkledning til påkledning) | P90 ≤ 38 min (4 + 30 + 4) | Flyten justeres. Hudmodulen forenkles, eller sloten forlenges til 50 min. Kapasiteten i finansmodellen oppdateres |
 | Tid med kunden på stasjonen | P50 ≤ 11 min | Det trengs en ekstra helsesekretær i topptimene fra ca. 70 % utnyttelse (`BEMANNING.md` §6.3) |
-| Legetid per kunde | P50 ≤ 25 min | Dashboardet forbedres (ferdig utkast til epikrise, notat 06 §9.3), eller legekapasiteten økes |
+| Legetid per kunde | P50 ≤ 22 min (2 forberedelse og godkjenning + 20 samtale) | Den ferdigstrukturerte signalrapporten og brevutkastet forbedres (notat 06 §9.3), eller legekapasiteten økes. Med 30 min faller klinikk-EBITDA for Oslo i moden drift fra 9,5 til 6,9 MNOK (finansmodellen, sensitivitet 2) |
+| Vertstid per kunde | P50 ≤ 12 min | 3,0 vert-FTE dekker ca. 17 min per kunde med 4 suiter og ca. 14 min med 5 suiter (`BEMANNING.md` §5.3). Ellers forbedres innsjekken i appen, eller vertsbemanningen økes |
+| Andel med fullført digital innsjekk og forhåndsbetaling før ankomst | ≥ [mål fastsettes] % | Innsjekkflyten i appen forbedres. Verten hjelper på nettbrett |
 | Datakomplettering | ≥ [mål fastsettes] % uten mangler | Opplæring og sjekkliste |
 | Andel flaggede lesjoner til hudlegepanelet | Sammenlignes med antatt 25 % (notat 06 §7) | Kostnaden per måling (88 kr) oppdateres |
 | Opplevd ro og forståelse | NPS ≥ 70 (notat 07 §7.5) | Signalrommet og kommunikasjonen justeres |
@@ -265,5 +271,5 @@ Piloten med 400 målinger à 2 490 kr er tidsstudien som validerer slot-lengden 
 8. Vi sier aldri at et funn er «funnet i tide», og vi bruker aldri en kundehistorie som reklame.
 9. Vi starter aldri langvarig medikamentell behandling. Det hører hjemme hos fastlegen (notat 02 §2.8).
 10. Vi gir aldri arbeidsgiver individdata. Arbeidsgiver får bare anonymisert aggregat ved 20 deltakere eller flere (BESLUTNINGER §3).
-11. Vi sender aldri Fastlegebrev mot kundens vilje, og vi skriver aldri brev uten et konkret spørsmål eller tydelig «ingen tiltak».
+11. Vi sender aldri Fastlegebrev når kunden har reservert seg, og vi skriver aldri brev uten et konkret spørsmål eller tydelig «ingen tiltak».
 12. Vi bruker aldri rødfarge, alarmord eller nedtelling (brandplattform §§ 6–7).
