@@ -134,8 +134,8 @@ button{ font: inherit; color: inherit; }
 .nav-main a{ display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink); text-decoration: none; font-weight: 500; font-size: 16px; border-radius: 6px; }
 .nav-main a:hover{ background: var(--surface); }
 .nav-main a[aria-current="page"]{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
-.lang{ display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 2px; }
-.lang button{ min-width: 44px; min-height: 38px; border: 0; background: transparent; border-radius: 6px; cursor: pointer; font: 500 14px/1 var(--mono); color: var(--muted); }
+.lang{ display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 0; gap: 2px; }
+.lang button{ min-width: 44px; min-height: 44px; border: 0; background: transparent; border-radius: 6px; cursor: pointer; font: 500 14px/1 var(--mono); color: var(--muted); }
 .lang button[aria-pressed="true"]{ background: var(--ink); color: var(--bg); }
 .hdr .lang{ display: none; }
 .hdr .btn{ display: none; }
@@ -570,7 +570,7 @@ fieldset{ border: 0; padding: 0; margin: 0; min-width: 0; }
 .foot-cols{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 32px; }
 .foot-cols h2{ font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-bottom: 12px; }
 .foot-cols ul{ list-style: none; }
-.foot-cols a{ display: inline-flex; align-items: center; min-height: 40px; color: var(--ink); text-decoration: none; font-size: 16px; }
+.foot-cols a{ display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; font-size: 16px; }
 .foot-cols a:hover{ text-decoration: underline; }
 .foot-legal{ display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; padding-top: 32px; font-size: 14px; color: var(--muted); }
 .foot-legal p{ margin: 0; max-width: 80ch; }
@@ -993,7 +993,7 @@ const NB = {
     placeH: 'Krino Majorstuen',
     place: 'Majorstuen/Homansbyen, Oslo',
     placeText: 'Vår første klinikk ligger i et helsehus i Homansbyen, kort vei fra Majorstuen T-banestasjon. Trinnfri adkomst og teleslynge. Adressen publiseres når leieavtalen er signert.',
-    placeOpen: 'Åpner november 2027',
+    placeOpen: 'Åpner 1. november 2027',
     placeCaption: 'Illustrasjon: Måleringen i børstet aluminium på fasaden, med én bakbelyst signalstrek.',
     euH: 'Planene videre',
     euLead: 'Vi starter i Oslo. Hver ny by må først oppfylle tydelige krav til kvalitet og drift i klinikkene vi allerede har.',
@@ -1474,7 +1474,7 @@ const EN = {
     placeH: 'Krino Majorstuen',
     place: 'Majorstuen/Homansbyen, Oslo',
     placeText: 'Our first clinic is in a health building in Homansbyen, a short walk from Majorstuen metro station. Step-free access and a hearing loop. The street address will be published once the lease is signed.',
-    placeOpen: 'Opening November 2027',
+    placeOpen: 'Opening 1 November 2027',
     placeCaption: 'Illustration: the Measuring Ring in brushed aluminium on the facade, with one backlit signal tick.',
     euH: 'The plans ahead',
     euLead: 'We start in Oslo. Every new city must first meet clear requirements for quality and operations in the clinics we already run.',

@@ -321,8 +321,9 @@ select{font:400 16px var(--sans);min-height:48px;padding:0 40px 0 14px;border-ra
 .seg input:focus-visible + label{outline:2px solid #19B3A1;outline-offset:2px}
 .check{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
 .check input{width:20px;height:20px;accent-color:#19B3A1;margin:0}
-.steps{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:#6A7278}
-.steps li[aria-current="step"]{color:#F4F6F5}
+.steps{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:#A6ABAE}
+.steps li{padding-bottom:4px;border-bottom:2px solid transparent}
+.steps li[aria-current="step"]{color:#F4F6F5;border-bottom-color:#F4F6F5}
 .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:15px;color:#D7DDE0}
 .legend i{display:inline-block;width:3px;height:14px;margin-right:8px;vertical-align:-2px}
 .siglist{list-style:none;border-top:1px solid #37424A}
@@ -638,7 +639,7 @@ footer{padding-block:clamp(56px,8vw,96px) 40px}
       <p class="hero-lead">Slik ser, høres og oppfører Krino seg – fra skiltet på fasaden til én setning i appen. Boka er skrevet for designere, trykkerier og byråer som skal lage noe med navnet vårt på.</p>
       <dl class="hero-meta">
         <div><dt>Versjon</dt><dd class="mono">1.0 · 12.12.2026</dd></div>
-        <div><dt>Bygger på</dt><dd>Brandplattform v1.0 og founder-beslutninger v1.0</dd></div>
+        <div><dt>Bygger på</dt><dd>Brandplattform v1.0 og founder-beslutninger v1.1</dd></div>
         <div><dt>Trykk</dt><dd>Venter på formell varemerkeklarering</dd></div>
       </dl>
     </div>
@@ -1493,7 +1494,7 @@ footer{padding-block:clamp(56px,8vw,96px) 40px}
           </div>
           <h4>Sammendrag fra Krino Kroppsmåling</h4>
           <p class="meta">19.11.2027 · Kari Nordmann, f. 1983 · Fastlege: fra Fastlegeregisteret</p>
-          <p>Kari har samtykket til at du får dette sammendraget. Vi ber ikke om noe fra deg: oppfølgingen under gjør vi selv, og den er inkludert i hennes kroppsmåling.</p>
+          <p>Du får dette sammendraget som epikrise etter helsepersonelloven § 26. Kari kunne reservere seg, og har ikke gjort det. Vi ber ikke om noe fra deg: oppfølgingen under gjør vi selv, og den er inkludert i hennes kroppsmåling.</p>
           <div class="tw"><table>
             <thead><tr><th scope="col">Signal</th><th scope="col">Funn</th><th scope="col">Vår oppfølging</th></tr></thead>
             <tbody>
@@ -1508,7 +1509,7 @@ footer{padding-block:clamp(56px,8vw,96px) 40px}
       </div>
       <div>
         <h3>Fastlegebrevet</h3>
-        <p>Med kundens samtykke får fastlegen et ryddig, strukturert sammendrag via Norsk helsenett samme dag. Fastlegen får informasjon – men ingen jobb.</p>
+        <p>Fastlegen får som standard et ryddig, strukturert sammendrag via Norsk helsenett samme dag. Kunden kan reservere seg (helsepersonelloven §§ 26 og 29). Fastlegen får informasjon – men ingen jobb.</p>
         <dl>
           <dt>Kanal</dt><dd>Norsk helsenett, elektronisk</dd>
           <dt>Skrift</dt><dd>Newsreader i løpende tekst, Instrument Sans i titler og tabell, Plex Mono i verdier</dd>
@@ -1552,7 +1553,7 @@ footer{padding-block:clamp(56px,8vw,96px) 40px}
               </tbody>
             </table>
             <ul>
-              <li>Pris per ansatt. Helsetjenester er fritatt for mva, så prisen er sluttpris.</li>
+              <li>Pris per ansatt. Helsetjenester er unntatt fra merverdiavgift, så prisen er sluttpris.</li>
               <li>Arbeidsgiver får bare et anonymisert sammendrag, og først ved 20 deltakere eller flere.</li>
               <li>Timer helst på hverdager kl. <span class="mono">07.30–11.00</span>.</li>
             </ul>
@@ -1701,7 +1702,7 @@ footer{padding-block:clamp(56px,8vw,96px) 40px}
       <p class="tl">Mer signal. Mindre støy.</p>
     </div>
     <div>
-      <p>Krino merkevarebok <span class="mono">v1.0 · 12.12.2026</span>. Bygger på brandplattform v1.0 og founder-beslutninger v1.0, som er styrende ved uenighet.</p>
+      <p>Krino merkevarebok <span class="mono">v1.0 · 12.12.2026</span>. Bygger på brandplattform v1.0 og founder-beslutninger v1.1, som er styrende ved uenighet.</p>
       <p>Logofiler og designtokens: <span class="mono">brand/assets/</span>. Fargene for trykk (CMYK, Pantone, RAL) fastsettes etter varemerkeklareringen.</p>
       <p style="margin:0">Denne siden henter fontene fra Google Fonts som forhåndsvisning. I produksjon selvhostes de.</p>
     </div>

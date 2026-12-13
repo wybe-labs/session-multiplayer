@@ -195,7 +195,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 fieldset{border:0;margin:0;padding:0}
 legend{padding:0;font-size:19px;font-weight:600;margin-bottom:4px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--a-surface);margin-top:14px}
-.seg button{min-height:40px;border:0;border-radius:9px;background:none;font-size:16px;font-weight:500;color:var(--a-muted);cursor:pointer}
+.seg button{min-height:44px;border:0;border-radius:9px;background:none;font-size:16px;font-weight:500;color:var(--a-muted);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--a-text);color:var(--a-bg)}
 .seg button[aria-pressed=true] .muted{color:inherit;opacity:.8}
 
@@ -1126,7 +1126,7 @@ legend{padding:0;font-size:19px;font-weight:600;margin-bottom:4px}
 
   R.profil = () => `${navbar()}${h1('profil', x('Profil og personvern', 'Profile and privacy'), 's')}
     <div class="card"><fieldset><legend>${x('Utseende', 'Appearance')}</legend>
-      ${[['kveld', ['Mørk om kvelden', 'Dark in the evening'], ['Standard. Mørk fra kl. 19 til 07, lys resten av dagen.', 'Default. Dark from 19:00 to 07:00, light the rest of the day.']], ['lys', ['Alltid lys', 'Always light'], null], ['mork', ['Alltid mørk', 'Always dark'], null]].map(o => `<label class="choice"><input type="radio" name="appearance" id="ap-${o[0]}" value="${o[0]}" data-act="appearance" ${state.appearance === o[0] ? 'checked' : ''}><span class="choice-text"><span class="choice-title">${L(o[1])}</span>${o[2] ? `<span class="small muted">${L(o[2])}</span>` : ''}</span></label>`).join('')}
+      ${[['kveld', ['Mørk om kvelden', 'Dark in the evening'], ['Standard. Følger lys eller mørk modus på telefonen. Har du ikke valgt noe der, er appen mørk fra kl. 19 til 07.', 'Default. Follows the light or dark mode on your phone. If you have not chosen one there, the app is dark from 19:00 to 07:00.']], ['lys', ['Alltid lys', 'Always light'], null], ['mork', ['Alltid mørk', 'Always dark'], null]].map(o => `<label class="choice"><input type="radio" name="appearance" id="ap-${o[0]}" value="${o[0]}" data-act="appearance" ${state.appearance === o[0] ? 'checked' : ''}><span class="choice-text"><span class="choice-title">${L(o[1])}</span>${o[2] ? `<span class="small muted">${L(o[2])}</span>` : ''}</span></label>`).join('')}
     </fieldset></div>
     <div class="card"><fieldset><legend>${x('Språk', 'Language')}</legend>
       <label class="choice"><input type="radio" name="lang" id="lang-nb" value="nb" data-act="lang" ${state.lang === 'nb' ? 'checked' : ''}><span class="choice-text"><span class="choice-title" lang="nb">Norsk (bokmål)</span></span></label>
@@ -1338,9 +1338,15 @@ legend{padding:0;font-size:19px;font-weight:600;margin-bottom:4px}
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheetLayer.hidden) closeSheet(); });
 
   /* ================= Theme, clock, notes ================= */
+  const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
   function applyMode() {
     let m = state.appearance;
-    if (m === 'kveld') { const h = new Date().getHours(); m = (h >= 19 || h < 7) ? 'dark' : 'light'; } else m = m === 'mork' ? 'dark' : 'light';
+    if (m === 'kveld') {
+      /* Default: follow the phone (in this prototype: the page theme). With no explicit choice, dark from 19 to 07. */
+      const t = document.documentElement.getAttribute('data-theme');
+      if (t === 'light' || t === 'dark') m = t;
+      else { const h = new Date().getHours(); m = (darkMQ.matches || h >= 19 || h < 7) ? 'dark' : 'light'; }
+    } else m = m === 'mork' ? 'dark' : 'light';
     app.dataset.mode = m;
     app.dataset.force = (SCREENS[current] && SCREENS[current].dark) ? 'dark' : '';
     const dark = m === 'dark' || app.dataset.force === 'dark';
@@ -1381,6 +1387,8 @@ legend{padding:0;font-size:19px;font-weight:600;margin-bottom:4px}
   document.documentElement.lang = state.lang;
   staticTexts(); applyMode(); clock(); fit();
   setInterval(() => { clock(); applyMode(); }, 30000);
+  new MutationObserver(applyMode).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (darkMQ.addEventListener) darkMQ.addEventListener('change', applyMode);
   window.addEventListener('resize', fit);
   window.addEventListener('hashchange', route);
   if (!location.hash) { try { history.replaceState(null, '', '#velkommen'); } catch (e) { /* sandbox */ } }

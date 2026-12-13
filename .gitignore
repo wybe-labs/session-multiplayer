@@ -6,3 +6,5 @@ video/out/
 video/node_modules/
 # QA-skjermbilder fra Krino-leveransene (genereres på nytt ved behov)
 venture/**/screens/
+venture/qa/shots/
+__pycache__/
