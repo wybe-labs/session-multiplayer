@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="nb">
+<meta charset="utf-8">
+<title>Krino – Måleringen tegnes</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--color-bg); }
+  .krino-ring { width: 240px; height: 240px; }
+  .krino-ring .ticks { stroke: var(--color-logo); }
+  /* Avsløringsmasken går med klokka fra kl. 12 – én gang, aldri i loop. */
+  .krino-ring .reveal { stroke-dasharray: 1 1; stroke-dashoffset: 1;
+    animation: krino-draw var(--duration-ring-draw) var(--ease-out) forwards; }
+  /* Nullpunktstreken kommer sist: vokser fra ytterkanten inn mot sentrum. */
+  .krino-ring .signal { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0);
+    animation: krino-signal 200ms var(--ease-out) var(--duration-ring-draw) forwards; }
+  @keyframes krino-draw   { to { stroke-dashoffset: 0; } }
+  @keyframes krino-signal { to { transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .krino-ring .reveal, .krino-ring .signal { animation: none; stroke-dashoffset: 0; transform: none; }
+  }
+</style>
+<svg class="krino-ring" viewBox="0 0 120 120" role="img" aria-label="Krino">
+  <mask id="krino-ring-draw">
+    <!-- Hel sirkel fra kl. 12 med klokka; pathLength 1 gjør dash-animasjonen enkel -->
+    <path class="reveal" d="M60 12A48 48 0 1 1 59.999 12" fill="none" stroke="#fff" stroke-width="12" pathLength="1"/>
+  </mask>
+  <path class="ticks" mask="url(#krino-ring-draw)" d="M62.5121 12.0658A48 48 0 1 1 57.4879 12.0658" fill="none"
+        stroke-width="8" stroke-dasharray="1.6 3.42655" stroke-dashoffset="3.31327"/>
+  <rect class="signal" x="58.25" y="8" width="3.5" height="26" fill="#19B3A1"/>
+</svg>
+</html>

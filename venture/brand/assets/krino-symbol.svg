@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>Krino</title>
+  <!-- Måleringen (brandplattform 7.3). Brukes fra 48 px; under 48 px: krino-symbol-small.svg.
+       60 posisjoner, én per 6°: 59 radielle målestreker fra r 44 til r 52 (1,6 enheter brede, rette ender)
+       + nullpunktstreken klokka 12.
+       Strekene er et dash-mønster på r 48: periode 2π · 48 / 60 = 5,02655 (1,6 strek + 3,42655 luft).
+       Teknisk: i stedet for en lukket sirkel går buen fra 3° til 357°, slik at det ikke ligger en skjult
+       målestrek under nullpunktstreken (gir ren kant ved antialiasing, skjæring og graving).
+       dashoffset 3,31327 legger første strek nøyaktig på 6°. Visuelt identisk med sirkel-oppskriften i 7.3. -->
+  <path d="M62.5121 12.0658A48 48 0 1 1 57.4879 12.0658" fill="none" stroke="#0E1A24" stroke-width="8"
+        stroke-dasharray="1.6 3.42655" stroke-dashoffset="3.31327"/>
+  <!-- Nullpunktstreken: Krino Signal, fra r 52 inn til r 26 (tre ganger så lang som målestrekene).
+       Sentrum er tomt – plassen til mennesket. -->
+  <rect x="58.25" y="8" width="3.5" height="26" fill="#19B3A1"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 685.5 223" width="685.5" height="223">
+  <title>Krino</title>
+  <!-- Ordmerket «krino» – Instrument Sans SemiBold 600, sporing +1 %, gjort om til kurver.
+       Tilpasset: «o» er en geometrisk sirkel som gjentar Måleringen, armene i «k» er kuttet vinkelrett.
+       Mål (enheter): grunnlinje y=220, x-høyde y=67 (153), topp av k y=2 (høyde 218), stammebredde 38.
+       Farge: Polarnatt #0E1A24. På mørk bunn: Isbre #F4F6F5. Aldri Krino Signal. -->
+  <g fill="#0E1A24">
+    <!-- k – armene kuttet vinkelrett -->
+    <path d="M0 220V2H38V130.32L107.83 65.2L130.95 89.99L76.85 140.44L131.66 197.21L106.2 221.8L38 151.18V220Z"/>
+    <!-- r -->
+    <path d="M153 220H191V140.2Q191 119.3 201.75 109.65Q212.5 100 234.5 100Q238.4 100 241.1 100.15Q243.8 100.3 245.3 100.9V65.2Q242.6 64 236.3 64Q218.1 64 205.3 74.2Q195.38 82.11 189.9 95.61V67H153Z"/>
+    <!-- i – kvadratisk prikk -->
+    <path d="M270 220H308V67H270ZM268.4 41.8H309.6V0H268.4Z"/>
+    <!-- n -->
+    <path d="M351 220H389V137.6Q389 124.8 394.25 115.3Q399.5 105.8 408.85 100.4Q418.2 95 430.2 95Q444.1 95 451.3 102.1Q458.5 109.2 458.5 123.4V220H496.5V115.5Q496.5 92.1 482.65 78.05Q468.8 64 443.8 64Q422.8 64 407.75 74Q395.26 82.3 387.9 95.35V67H351Z"/>
+    <!-- o – geometrisk sirkel (ytre r 79,5 / indre r 44,7) -->
+    <path d="M606 64A79.5 79.5 0 1 1 606 223A79.5 79.5 0 1 1 606 64ZM606 98.8A44.7 44.7 0 1 0 606 188.2A44.7 44.7 0 1 0 606 98.8Z"/>
+  </g>
+</svg>

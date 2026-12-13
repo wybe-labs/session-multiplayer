@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="48" height="48">
+  <title>Krino</title>
+  <!-- Måleringen, liten versjon for visning under 48 px (brandplattform 7.3).
+       12 posisjoner, én per 30°: 11 målestreker fra r 41 til r 53 (stroke-width 12 rundt r 47, 7 enheter brede)
+       + nullpunktstreken klokka 12.
+       Dash-periode = 2π · 47 / 12 = 24,60914 (7 strek + 17,60914 luft). Buen går fra 15° til 345°
+       (ingen skjult strek under nullpunktstreken); dashoffset 15,80457 legger første strek på 30°.
+       Polarnatt #0E1A24. På mørk bunn: bytt stroke til Isbre #F4F6F5. -->
+  <path d="M72.1645 14.6015A47 47 0 1 1 47.8355 14.6015" fill="none" stroke="#0E1A24" stroke-width="12"
+        stroke-dasharray="7 17.60914" stroke-dashoffset="15.80457"/>
+  <!-- Nullpunktstreken 9 × 32 i Krino Signal, fra ytterkanten (r 53) og inn mot sentrum. -->
+  <rect x="55.5" y="7" width="9" height="32" fill="#19B3A1"/>
+</svg>

@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krino-appen – klikkbar prototype</title>
+<meta name="claude:search" content="Klikkbar prototype av Krino-appen for kroppsmåling: en telefonramme med en iOS-app i Krino-stil, med Ringen din, Tre signaler, Grunnlinjen, Hudkartet, Blodsvar, Hva vi ikke vet, deling med fastlegen, bestilling, meldinger og personvern. Mørk Polarnatt og lys Isbre med én turkis signalfarge, store titler og måleverdier i monospace. På brede skjermer står et notatfelt ved siden av telefonen som forklarer skjermen du ser.">
+<meta name="theme-color" content="#F4F6F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1A24" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --polarnatt:#0E1A24;--isbre:#F4F6F5;--signal:#19B3A1;--signal-dyp:#0A7A6E;--grafitt:#56626C;--harlinje:#D7DDE0;--sand:#E9E1D8;--rav:#8A5E17;
+  --font-sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --font-serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --pg-bg:light-dark(#F4F6F5,#0E1A24);
+  --pg-text:light-dark(#0E1A24,#F4F6F5);
+  --pg-muted:light-dark(#56626C,#A6ABAE);
+  --pg-line:light-dark(#D7DDE0,#37424A);
+  --pg-field:light-dark(#E9E1D8,#1C2731);
+  --pg-link:light-dark(#0A7A6E,#19B3A1);
+  --pg-frame-line:light-dark(#0E1A24,#37424A);
+  --pg-logo:light-dark(#0E1A24,#F4F6F5);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#000,#fff)){
+  :root{--pg-bg:#F4F6F5;--pg-text:#0E1A24;--pg-muted:#56626C;--pg-line:#D7DDE0;--pg-field:#E9E1D8;--pg-link:#0A7A6E;--pg-frame-line:#0E1A24;--pg-logo:#0E1A24}
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pg-bg:#0E1A24;--pg-text:#F4F6F5;--pg-muted:#A6ABAE;--pg-line:#37424A;--pg-field:#1C2731;--pg-link:#19B3A1;--pg-frame-line:#37424A;--pg-logo:#F4F6F5}}
+  :root[data-theme=dark]{--pg-bg:#0E1A24;--pg-text:#F4F6F5;--pg-muted:#A6ABAE;--pg-line:#37424A;--pg-field:#1C2731;--pg-link:#19B3A1;--pg-frame-line:#37424A;--pg-logo:#F4F6F5}
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--pg-bg);color:var(--pg-text);font-family:var(--font-sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.nw{white-space:nowrap}
+
+/* ---------- Page layout ---------- */
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;min-height:100vh}
+.notes-head{grid-column:1;grid-row:1;padding:48px 48px 0 56px}
+.notes-nav{grid-column:1;grid-row:2;padding:40px 48px 48px 56px}
+.stage{grid-column:2;grid-row:1 / span 2;background:var(--pg-field);position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+.page-logo{display:flex;align-items:center;gap:18px;color:var(--pg-logo);margin-bottom:56px}
+.page-logo svg{display:block}
+.notes-h1{font-size:56px;line-height:1.04;font-weight:600;letter-spacing:-0.01em;margin:0 0 16px}
+.notes-lead{font-size:19px;line-height:1.5;color:var(--pg-muted);margin:0;max-width:30em}
+.now{margin-top:44px;padding-top:28px;border-top:1px solid var(--pg-line);max-width:34em}
+.now-label{font-size:15px;color:var(--pg-muted);margin:0 0 6px}
+.now-name{font-size:34px;line-height:1.08;font-weight:600;letter-spacing:-0.01em;margin:0 0 10px}
+.now-purpose{margin:0;font-size:17px;line-height:1.55}
+.nav-title{font-size:15px;color:var(--pg-muted);margin:0 0 10px;font-weight:400}
+.screen-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;max-width:34em}
+.screen-links a{display:flex;align-items:center;min-height:44px;color:var(--pg-text);text-decoration:none;border-bottom:1px solid var(--pg-line);font-size:16px}
+.screen-links a:hover{color:var(--pg-link)}
+.screen-links a[aria-current=page]{color:var(--pg-link);font-weight:600}
+.screen-links a:focus-visible,.page a:focus-visible{outline:2px solid var(--pg-link);outline-offset:2px}
+.notes-foot{margin:32px 0 0;font-size:15px;color:var(--pg-muted);max-width:34em}
+.phone-wrap{position:relative}
+.phone{width:412px;height:866px;padding:11px;border-radius:62px;background:#0E1A24;box-shadow:0 0 0 1.5px var(--pg-frame-line);transform-origin:0 0;position:absolute;left:0;top:0}
+
+@media (max-width:1039px){
+  .page{display:block}
+  .notes-head{padding:32px 24px 28px}
+  .page-logo{margin-bottom:32px}
+  .notes-h1{font-size:44px}
+  .now{margin-top:28px;padding-top:20px}
+  .now-name{font-size:30px}
+  .stage{position:relative;height:auto;padding:32px 16px}
+  .notes-nav{padding:32px 24px 48px}
+}
+@media (max-width:599px){
+  body{background:var(--a-bg,#0E1A24)}
+  .notes-head,.notes-nav{display:none}
+  .stage{padding:0;background:none;display:block}
+  .phone-wrap{width:100%!important;height:auto!important}
+  .phone{position:relative;width:100%;height:100vh;height:100dvh;padding:0;border-radius:0;box-shadow:none;transform:none!important;background:none}
+}
+
+/* ---------- App tokens ---------- */
+.app{
+  --a-bg:#F4F6F5;--a-surface:#FFFFFF;--a-surface-2:#E9E1D8;--a-text:#0E1A24;--a-muted:#56626C;--a-line:#D7DDE0;
+  --a-band:#D7DDE0;--a-band-2:#B9C2C7;--a-band-3:#8E989F;--a-accent:#0A7A6E;--a-on-accent:#FFFFFF;--a-signal:#19B3A1;
+  --a-watch:#8A5E17;--a-watch-on-dark:#B49B70;--a-tick:#56626C;--a-sil:#0E1A24;--a-mole:#F4F6F5;--a-scrim:rgba(14,26,36,.45);--a-paper:#E9E1D8;--a-border:#56626C;
+  color-scheme:light;
+}
+.app[data-mode=dark],.app[data-force=dark]{
+  --a-bg:#0E1A24;--a-surface:#1C2731;--a-surface-2:#253039;--a-text:#F4F6F5;--a-muted:#A6ABAE;--a-line:#37424A;
+  --a-band:#37424A;--a-band-2:#4C575F;--a-band-3:#6A7278;--a-accent:#19B3A1;--a-on-accent:#0E1A24;--a-signal:#19B3A1;
+  --a-watch:#B49B70;--a-tick:#6A7278;--a-sil:#253039;--a-scrim:rgba(0,0,0,.55);--a-paper:#1C2731;--a-border:#6A7278;
+  color-scheme:dark;
+}
+.app{position:relative;width:390px;height:844px;border-radius:51px;overflow:hidden;background:var(--a-bg);color:var(--a-text);display:grid;grid-template-rows:54px minmax(0,1fr) auto;font-size:17px;line-height:1.45;isolation:isolate}
+.app :focus-visible{outline:2px solid var(--a-accent);outline-offset:2px}
+.app [tabindex="-1"]:focus{outline:none}
+@media (max-width:599px){
+  .app{width:100%;height:100%;border-radius:0;grid-template-rows:env(safe-area-inset-top,0px) minmax(0,1fr) auto}
+  .statusbar,.island,.home-ind{display:none!important}
+  .tabbar{padding-bottom:max(6px,env(safe-area-inset-bottom,0px))!important}
+}
+
+/* status bar */
+.statusbar{display:flex;align-items:center;justify-content:space-between;padding:14px 30px 0 46px;font-size:16px;font-weight:600;position:relative;z-index:5;background:var(--a-bg)}
+.sb-icons{display:flex;gap:6px;align-items:center}
+.sb-icons svg{display:block;fill:currentColor}
+.island{position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#05090D;z-index:6}
+.home-ind{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--a-text);z-index:30;pointer-events:none}
+
+/* screens */
+.screens{position:relative;overflow:hidden;grid-row:2}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 20px 40px;background:var(--a-bg)}
+.screen::-webkit-scrollbar{width:0}
+.navbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;min-height:48px;margin:0 -20px;padding:0 10px;background:var(--a-bg);border-bottom:1px solid transparent;transition:border-color .2s}
+.navbar.scrolled{border-bottom-color:var(--a-line)}
+.back{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 8px 0 2px;border:0;background:none;color:var(--a-accent);font-size:17px;cursor:pointer}
+.back svg{width:22px;height:22px}
+.root-head{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding-top:4px}
+.greet{font-size:16px;color:var(--a-muted)}
+.icon-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--a-text);cursor:pointer;margin-right:-8px}
+.icon-btn svg{width:24px;height:24px}
+.badge{position:absolute;top:4px;right:2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--a-accent);color:var(--a-on-accent);font-size:13px;line-height:20px;font-weight:600;text-align:center}
+.ltitle{font-size:34px;line-height:1.06;font-weight:600;letter-spacing:-0.01em;margin:6px 0 8px}
+.ltitle.s{font-size:32px}
+.lead{margin:0 0 4px;color:var(--a-muted);font-size:17px}
+.demo-note{margin:0 0 4px;font-size:13px;color:var(--a-muted)}
+.sec-title{font-size:20px;line-height:1.25;font-weight:600;margin:32px 0 10px;letter-spacing:-0.005em}
+.card{background:var(--a-surface);border-radius:16px;padding:18px;margin-top:14px}
+.card.warm{background:var(--a-surface-2)}
+.card h2{font-size:19px;line-height:1.3;font-weight:600;margin:0 0 6px}
+.card p{margin:0 0 10px}
+.card p:last-child{margin-bottom:0}
+.muted{color:var(--a-muted)}
+.small{font-size:15px;line-height:1.45}
+.xs{font-size:13px;line-height:1.4}
+.serif{font-family:var(--font-serif);font-weight:400}
+.quote{font-family:var(--font-serif);font-size:20px;line-height:1.4;font-weight:300;margin:4px 0 12px}
+.advice{font-family:var(--font-serif);font-size:27px;line-height:1.18;font-weight:400;margin:6px 0 12px;letter-spacing:-0.005em}
+.sig-line{font-size:15px;color:var(--a-muted);margin:0}
+
+/* rows */
+.list{background:var(--a-surface);border-radius:16px;margin-top:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 16px;border:0;background:none;text-align:left;cursor:pointer;color:var(--a-text);text-decoration:none;font-size:17px}
+.row + .row{border-top:1px solid var(--a-line)}
+.row-main{flex:1;display:flex;flex-direction:column;gap:2px}
+.row-title{font-weight:500;line-height:1.3}
+.row-sub{font-size:15px;color:var(--a-muted);line-height:1.35}
+.row .chev{width:20px;height:20px;color:var(--a-muted);flex:none}
+.row-right{font-size:15px;color:var(--a-muted);flex:none}
+.dot-unread{width:10px;height:10px;border-radius:5px;background:var(--a-accent);flex:none}
+.dot-read{width:10px;height:10px;flex:none}
+
+/* status */
+.st{display:inline-flex;align-items:center;gap:6px;font-size:15px;line-height:1.3}
+.st svg{width:16px;height:16px;flex:none}
+.st-quiet{color:var(--a-muted)}
+.st-watch{color:var(--a-watch)}
+.st-signal{color:var(--a-text)}
+.tickglyph{display:inline-block;width:3px;height:16px;background:var(--a-signal);flex:none}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:0 20px;border:0;border-radius:12px;background:var(--a-accent);color:var(--a-on-accent);font-size:17px;font-weight:600;cursor:pointer;text-decoration:none;margin-top:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--a-accent);box-shadow:inset 0 0 0 1.5px var(--a-accent)}
+.btn.plain{background:transparent;color:var(--a-accent);min-height:44px}
+.btn.inline{width:auto;display:inline-flex}
+.link-btn{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0;color:var(--a-accent);font-size:17px;font-weight:500;cursor:pointer;text-decoration:none}
+
+/* switch */
+.sw-row{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.sw-row label,.sw-row .sw-text{flex:1}
+.switch{flex:none;position:relative;width:51px;height:31px;border-radius:16px;border:0;padding:0;background:var(--a-band-2);cursor:pointer;margin-top:2px;transition:background .2s}
+.switch::before{content:"";position:absolute;inset:-7px -2px}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:14px;background:#FFFFFF;transition:transform .2s}
+.switch[aria-checked=true]{background:var(--a-accent)}
+.switch[aria-checked=true]::after{transform:translateX(20px)}
+.app[data-mode=dark] .switch[aria-checked=true]::after,.app[data-force=dark] .switch[aria-checked=true]::after{background:#0E1A24}
+
+/* radios / segmented */
+.choice{display:flex;gap:12px;align-items:flex-start;padding:12px 0;min-height:48px;cursor:pointer}
+.choice + .choice{border-top:1px solid var(--a-line)}
+.choice input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:2px 0 0;border-radius:11px;border:1.5px solid var(--a-border);background:transparent;display:grid;place-items:center;cursor:pointer}
+.choice input::after{content:"";width:10px;height:10px;border-radius:5px;background:var(--a-accent);transform:scale(0);transition:transform .15s}
+.choice input:checked{border-color:var(--a-accent)}
+.choice input:checked::after{transform:scale(1)}
+.choice input[type=checkbox]{border-radius:6px}
+.choice input[type=checkbox]::after{width:12px;height:7px;border-radius:0;background:none;border-left:2px solid var(--a-accent);border-bottom:2px solid var(--a-accent);transform:rotate(-45deg) scale(0);margin-top:-3px}
+.choice input[type=checkbox]:checked::after{transform:rotate(-45deg) scale(1)}
+.choice-text{display:flex;flex-direction:column;gap:2px}
+.choice-title{font-weight:500}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;font-size:19px;font-weight:600;margin-bottom:4px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--a-surface);margin-top:14px}
+.seg button{min-height:40px;border:0;border-radius:9px;background:none;font-size:16px;font-weight:500;color:var(--a-muted);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--a-text);color:var(--a-bg)}
+.seg button[aria-pressed=true] .muted{color:inherit;opacity:.8}
+
+/* tab bar */
+.tabbar{grid-row:3;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--a-bg);border-top:1px solid var(--a-line);padding:2px 4px 34px;position:relative;z-index:6}
+.tabbar[hidden]{display:none}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;border:0;background:none;color:var(--a-muted);font-size:13px;font-weight:500;cursor:pointer;position:relative;letter-spacing:-0.005em}
+.tab svg{width:26px;height:26px}
+.tab[aria-current=page]{color:var(--a-accent)}
+.tab .badge{top:2px;right:calc(50% - 26px)}
+
+/* ring */
+.ring-fig{margin:8px auto 0;max-width:310px}
+.ring{display:block;width:100%;height:auto;overflow:visible}
+.ring .tk{stroke:var(--a-tick);stroke-width:3}
+.ring .tk-lit{stroke-width:3.4}
+.ring .tk-lit.signal{stroke:var(--a-signal)}
+.ring .tk-lit.watch{stroke:var(--a-watch)}
+.ring .ring-norm{fill:none;stroke:var(--a-line);stroke-width:1}
+.ring .tk-prev{fill:var(--a-text);opacity:.55}
+.ring.draw .tk{opacity:0;animation:fadein 90ms linear forwards;animation-delay:calc(var(--i) * 10ms)}
+.ring.draw .ring-norm{opacity:0;animation:fadein 300ms ease-out 600ms forwards}
+.ring.draw .tk-lit{opacity:0;animation:fadein 320ms ease-out 760ms forwards}
+@keyframes fadein{to{opacity:1}}
+.ring-meta{display:flex;justify-content:center;gap:6px;margin:6px 0 0;font-size:15px;color:var(--a-muted)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;list-style:none;margin:14px 0 0;padding:0;font-size:15px}
+.legend li{display:inline-flex;align-items:center;gap:8px}
+.lg{display:inline-block;width:3px;height:16px}
+.lg.q{background:var(--a-tick)}.lg.s{background:var(--a-signal)}.lg.w{background:var(--a-watch)}
+.ring-expl{font-size:15px;color:var(--a-muted);text-align:center;margin:12px auto 0;max-width:30em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--a-line);border-radius:16px;overflow:hidden;margin-top:20px}
+.facts div{background:var(--a-surface);padding:12px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.facts .k{font-size:13px;color:var(--a-muted)}
+.facts .v{font-size:15px;white-space:nowrap}
+.centered{display:flex;justify-content:center}
+
+/* signal cards */
+.sigcard h2{display:flex;gap:10px;align-items:flex-start}
+.sigcard h2 .tickglyph{margin-top:5px;height:18px}
+.sigcard .st{margin:2px 0 4px 13px}
+.sigcard p{margin-left:13px}
+.sigcard .link-btn{margin-left:13px}
+.allquiet{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:16px;color:var(--a-muted)}
+.steps{list-style:none;margin:6px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:10px 0}
+.steps li + li{border-top:1px solid var(--a-line)}
+.steps .ico{width:22px;height:22px;margin-top:1px}
+.steps .t{font-weight:500;line-height:1.35}
+.steps .d{font-size:15px;color:var(--a-muted)}
+
+/* detail */
+.big-val{display:flex;align-items:baseline;gap:10px;margin:10px 0 6px;flex-wrap:wrap}
+.big-val .n{font-family:var(--font-mono);font-size:48px;line-height:1.05;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.big-val .u{font-family:var(--font-mono);font-size:17px;color:var(--a-muted)}
+.rbar{margin:44px 0 4px}
+.rbar-track{position:relative;height:12px;border-radius:6px;overflow:visible;display:flex;gap:2px}
+.rbar-seg{height:12px;flex:none}
+.rbar-seg:first-child{border-radius:6px 0 0 6px}
+.rbar-seg:last-child{border-radius:0 6px 6px 0}
+.rbar-mark{position:absolute;top:-8px;width:4px;height:28px;margin-left:-2px;background:var(--a-signal);border-radius:1px}
+.rbar-mark.watch{background:var(--a-watch)}
+.rbar-prev{position:absolute;top:1px;width:10px;height:10px;margin-left:-5px;border-radius:5px;border:2px solid var(--a-text);background:var(--a-surface)}
+.rbar-val{position:absolute;top:-34px;transform:translateX(-50%);font-family:var(--font-mono);font-size:13px;white-space:nowrap}
+.rbar-scale{position:relative;height:20px;margin-top:10px;font-family:var(--font-mono);font-size:13px;color:var(--a-muted)}
+.rbar-scale span{position:absolute;transform:translateX(-50%)}
+.rbar-scale span:first-child{transform:none}
+.rbar-scale span:last-child{transform:translateX(-100%)}
+.rbar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--a-muted)}
+.rbar-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.bullets{margin:0;padding:0 0 0 18px}
+.bullets li{margin:0 0 8px}
+.bullets li::marker{color:var(--a-muted)}
+.sources{margin:0;padding:0;list-style:none;font-size:15px;color:var(--a-muted)}
+.sources li{padding:8px 0}
+.sources li + li{border-top:1px solid var(--a-line)}
+.minitab{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.minitab th,.minitab td{padding:8px 0;text-align:left;border-top:1px solid var(--a-line);font-weight:400}
+.minitab td{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right}
+.minitab th{color:var(--a-muted)}
+
+/* chart */
+.chart{width:100%;margin-top:6px}
+.chart svg{display:block;overflow:visible}
+.chart .band{fill:var(--a-band)}
+.chart .base{stroke:var(--a-muted);stroke-width:1;stroke-dasharray:2 3}
+.chart .thr{stroke:var(--a-band-3);stroke-width:1;stroke-dasharray:5 4}
+.chart .ln{fill:none;stroke:var(--a-text);stroke-width:2}
+.chart .pt{fill:var(--a-surface);stroke:var(--a-text);stroke-width:2}
+.chart .pt.now{fill:var(--a-signal);stroke:var(--a-signal)}
+.chart text{font-family:var(--font-mono);font-size:13px;fill:var(--a-text);paint-order:stroke;stroke:var(--a-surface);stroke-width:4px;stroke-linejoin:round}
+.chart text.ax{fill:var(--a-muted)}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.chart-head h2{margin:0}
+.chart-head .mono{font-size:17px;white-space:nowrap}
+.chart-cap{font-size:13px;color:var(--a-muted);margin:4px 0 0}
+
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px -6px 0}
+.tl::before{content:"";position:absolute;left:12.5%;right:37.5%;top:21px;height:1px;background:var(--a-text)}
+.tl::after{content:"";position:absolute;left:62.5%;right:12.5%;top:21px;height:0;border-top:1px dashed var(--a-muted)}
+.tl button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:72px;border:0;background:none;cursor:pointer;color:var(--a-text);padding:10px 2px}
+.tl .p{width:14px;height:14px;border-radius:7px;background:var(--a-bg);border:2px solid var(--a-text);margin-top:4px}
+.tl button[aria-pressed=true] .p{width:22px;height:22px;border-radius:11px;margin-top:0;background:var(--a-signal);border-color:var(--a-signal)}
+.tl button.future .p{border-style:dashed;border-color:var(--a-muted)}
+.tl .y{font-family:var(--font-mono);font-size:15px}
+.tl .l{font-size:13px;color:var(--a-muted);text-align:center;line-height:1.25}
+.tl button[aria-pressed=true] .y{font-weight:500}
+
+/* skin map */
+.map-wrap{position:relative;margin-top:16px;display:flex;justify-content:center}
+.map{display:block;width:100%;max-width:220px;height:auto;touch-action:manipulation;cursor:pointer}
+.map .sil{fill:var(--a-sil)}
+.map .mole{fill:var(--a-mole)}
+.map .mole-ring{fill:none;stroke:var(--a-watch-on-dark);stroke-width:1.6}
+.map .sel-ring{fill:none;stroke:var(--a-mole);stroke-width:1.4}
+.map .hit{fill:transparent}
+.map .hit:focus{outline:none}
+.map .hit:focus-visible + .focus-ring{stroke:var(--a-accent);stroke-width:2;fill:none}
+.map-sides{display:flex;justify-content:space-between;max-width:220px;margin:6px auto 0;font-size:13px;color:var(--a-muted)}
+.map-legend{display:flex;justify-content:center;gap:18px;margin-top:12px;font-size:15px;color:var(--a-muted)}
+.map-legend span{display:inline-flex;align-items:center;gap:8px}
+.lgm{width:14px;height:14px}
+
+.derm-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.derm-pair.one{grid-template-columns:minmax(0,1fr);max-width:200px;margin-left:auto;margin-right:auto}
+.derm-pair figure{margin:0}
+.derm-pair svg{display:block;width:100%;height:auto}
+.derm-pair figcaption{margin-top:6px;font-size:13px;color:var(--a-muted);text-align:center}
+.illu-note{font-size:13px;color:var(--a-muted);margin:10px 0 0;text-align:center}
+
+/* blood */
+.sum-chips{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
+.bgroup h2{font-size:17px;font-weight:600;margin:26px 0 8px}
+.brow{display:block;width:100%;border:0;background:none;text-align:left;padding:12px 16px;cursor:pointer;color:var(--a-text);font-size:17px}
+.brow + .brow,.bdetail + .brow{border-top:1px solid var(--a-line)}
+.brow-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.brow-name{font-weight:500}
+.brow-val{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:17px}
+.brow-val small{font-size:13px;color:var(--a-muted);margin-left:4px}
+.brow-mid{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:4px}
+.brow-ref{font-family:var(--font-mono);font-size:13px;color:var(--a-muted);white-space:nowrap}
+.mb{display:block;position:relative;height:10px;margin-top:10px}
+.mb::before{content:"";position:absolute;left:0;right:0;top:4.5px;height:1px;background:var(--a-line)}
+.mb .rg{position:absolute;top:2px;height:6px;border-radius:3px;background:var(--a-band)}
+.mb .vd{position:absolute;top:0;width:10px;height:10px;margin-left:-5px;border-radius:5px;background:var(--a-text)}
+.mb .vd.watch{background:var(--a-watch)}
+.bdetail{padding:0 16px 14px;font-size:15px;color:var(--a-muted)}
+.bdetail p{margin:0 0 6px}
+.bdetail .note{color:var(--a-text)}
+.legend-rows{list-style:none;margin:0;padding:0}
+.legend-rows li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;padding:8px 0;font-size:15px}
+.legend-rows li + li{border-top:1px solid var(--a-line)}
+
+/* letter */
+.letter{background:var(--a-paper);border-radius:6px;padding:22px 20px;margin-top:14px;font-family:var(--font-serif);font-size:16px;line-height:1.5}
+.letter h3{font-family:var(--font-sans);font-size:15px;font-weight:600;margin:16px 0 4px}
+.letter h3:first-of-type{margin-top:14px}
+.letter p{margin:0 0 8px}
+.letter .lh{display:flex;justify-content:space-between;gap:10px;font-family:var(--font-sans);font-size:15px}
+.letter .mono{font-size:14px}
+
+/* booking */
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:14px}
+.day{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;padding:8px 0;border-radius:12px;border:1.5px solid var(--a-line);background:none;cursor:pointer;color:var(--a-text)}
+.day .dn{font-size:13px;color:var(--a-muted)}
+.day .dd{font-family:var(--font-mono);font-size:18px}
+.day[aria-pressed=true]{border-color:var(--a-accent);background:var(--a-accent);color:var(--a-on-accent)}
+.day[aria-pressed=true] .dn{color:var(--a-on-accent)}
+.day .bd{width:5px;height:5px;border-radius:3px;background:var(--a-signal)}
+.day[aria-pressed=true] .bd{background:var(--a-on-accent)}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.time{min-height:44px;min-width:76px;padding:0 14px;border-radius:10px;border:1.5px solid var(--a-line);background:none;cursor:pointer;font-family:var(--font-mono);font-size:16px;color:var(--a-text)}
+.time[aria-pressed=true]{border-color:var(--a-accent);box-shadow:inset 0 0 0 1px var(--a-accent);color:var(--a-accent)}
+.summary{margin-top:14px;padding-top:14px;border-top:1px solid var(--a-line)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:16px}
+.kv span:first-child{color:var(--a-muted)}
+.paybox{margin-top:12px;padding:14px;border-radius:12px;border:1.5px dashed var(--a-border);font-size:15px;color:var(--a-muted)}
+.ok{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:14px;border-radius:12px;background:var(--a-surface-2)}
+.ok svg{width:22px;height:22px;flex:none;color:var(--a-accent)}
+.ok p{margin:0}
+
+/* messages */
+.thread{margin-top:10px}
+.bubble{background:var(--a-surface);border-radius:18px 18px 18px 6px;padding:14px 16px;margin-top:10px;max-width:92%}
+.bubble p{margin:0 0 8px}
+.bubble p:last-child{margin:0}
+.bubble.me{background:var(--a-accent);color:var(--a-on-accent);border-radius:18px 18px 6px 18px;margin-left:auto;max-width:82%;white-space:pre-wrap}
+.bmeta{font-size:13px;color:var(--a-muted);margin-top:14px}
+.bmeta.me{text-align:right}
+.composer{margin-top:22px}
+.composer label{display:block;font-size:15px;color:var(--a-muted);margin-bottom:6px}
+.composer textarea{display:block;width:100%;min-height:88px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--a-border);background:var(--a-surface);font-size:16px;line-height:1.4;resize:vertical}
+.composer textarea:focus-visible{outline:2px solid var(--a-accent);outline-offset:1px}
+.urgent{font-size:15px;color:var(--a-muted);margin-top:16px}
+.urgent a{color:var(--a-accent)}
+
+/* profile */
+.me-head{display:flex;align-items:center;gap:16px;margin-top:10px}
+.avatar{width:64px;height:64px;border-radius:32px;background:var(--a-surface-2);display:grid;place-items:center;font-size:26px;font-weight:600;flex:none}
+.textin{display:block;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--a-border);background:var(--a-surface);font-size:16px;margin-top:6px}
+.log{list-style:none;margin:6px 0 0;padding:0}
+.log li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:15px}
+.log li + li{border-top:1px solid var(--a-line)}
+.log .mono{color:var(--a-muted);white-space:nowrap}
+
+/* onboarding */
+.screen[data-id=velkommen]{padding-bottom:0}
+.welcome{min-height:100%;display:flex;flex-direction:column;padding:8px 8px 28px}
+.welcome .wm{color:var(--isbre);display:flex;justify-content:center;padding-top:10px}
+.welcome-ring{flex:1;display:grid;place-items:center;padding:18px 0}
+.logo-ring{width:212px;height:212px;display:block}
+.logo-ring.draw .reveal{stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw 600ms cubic-bezier(.33,1,.68,1) forwards}
+.logo-ring.draw .sig{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:sigin 200ms cubic-bezier(.33,1,.68,1) 600ms forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes sigin{to{transform:scaleY(1)}}
+.w-title{font-size:44px;line-height:1.04;font-weight:600;letter-spacing:-0.015em;margin:0 0 14px}
+.w-lead{font-size:18px;color:var(--a-muted);margin:0 0 6px}
+.w-small{font-size:15px;color:var(--a-muted);text-align:center;margin:14px 0 0}
+.notif-prev{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:20px;background:var(--a-surface);margin-top:18px}
+.notif-prev .ic{width:38px;height:38px;border-radius:9px;background:#0E1A24;display:grid;place-items:center;flex:none}
+.notif-prev .nt{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.notif-prev .nt span:last-child{font-weight:400;color:var(--a-muted)}
+.notif-prev p{margin:2px 0 0;font-size:15px}
+.info-ico{width:24px;height:24px;flex:none;color:var(--a-accent)}
+.info{display:flex;gap:14px;align-items:flex-start}
+.info h2{margin-bottom:4px}
+
+/* sheet */
+.sheet-layer{position:absolute;inset:0;z-index:20}
+.sheet-layer[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:var(--a-scrim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;overscroll-behavior:contain;background:var(--a-bg);border-radius:24px 24px 0 0;padding:10px 20px 44px}
+.grabber{width:40px;height:5px;border-radius:3px;background:var(--a-band-2);margin:0 auto 8px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sheet-head h2{font-size:24px;line-height:1.15;font-weight:600;margin:6px 0}
+.close-btn{width:44px;height:44px;border-radius:22px;border:0;background:var(--a-surface);display:grid;place-items:center;cursor:pointer;color:var(--a-text);flex:none}
+.close-btn svg{width:18px;height:18px}
+.wait{display:flex;align-items:center;gap:12px;padding:16px;border-radius:14px;background:var(--a-surface);margin-top:14px}
+.wait .bars{display:flex;gap:4px}
+.wait .bars i{width:3px;height:16px;background:var(--a-tick);opacity:.5}
+.wait .bars i:nth-child(2){opacity:.75}
+.wait .bars i:nth-child(3){opacity:1;background:var(--a-signal)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .ring.draw .tk,.ring.draw .tk-lit,.ring.draw .ring-norm{opacity:1}
+  .logo-ring.draw .reveal{stroke-dashoffset:0}
+  .logo-ring.draw .sig{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="notes-head">
+    <div class="page-logo" aria-label="Krino">
+      <svg width="56" height="56" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.6 3.42655" stroke-dashoffset="0.8" transform="rotate(-90 60 60)"/><rect x="58.25" y="8" width="3.5" height="26" fill="#19B3A1"/></svg>
+      <svg width="113" height="37" viewBox="0 0 685.5 223" aria-hidden="true"><g fill="currentColor"><path d="M0 220V2H38V130.32L107.83 65.2L130.95 89.99L76.85 140.44L131.66 197.21L106.2 221.8L38 151.18V220Z"/><path d="M153 220H191V140.2Q191 119.3 201.75 109.65Q212.5 100 234.5 100Q238.4 100 241.1 100.15Q243.8 100.3 245.3 100.9V65.2Q242.6 64 236.3 64Q218.1 64 205.3 74.2Q195.38 82.11 189.9 95.61V67H153Z"/><path d="M270 220H308V67H270ZM268.4 41.8H309.6V0H268.4Z"/><path d="M351 220H389V137.6Q389 124.8 394.25 115.3Q399.5 105.8 408.85 100.4Q418.2 95 430.2 95Q444.1 95 451.3 102.1Q458.5 109.2 458.5 123.4V220H496.5V115.5Q496.5 92.1 482.65 78.05Q468.8 64 443.8 64Q422.8 64 407.75 74Q395.26 82.3 387.9 95.35V67H351Z"/><path d="M606 64A79.5 79.5 0 1 1 606 223A79.5 79.5 0 1 1 606 64ZM606 98.8A44.7 44.7 0 1 0 606 188.2A44.7 44.7 0 1 0 606 98.8Z"/></g></svg>
+    </div>
+    <h1 class="notes-h1" id="notesTitle">Krino-appen</h1>
+    <p class="notes-lead" id="notesLead">Klikkbar prototype av appen som følger kroppsmålingen. Den viser bare det legen har godkjent.</p>
+    <div class="now">
+      <p class="now-label" id="nowLabel">Skjermen du ser nå</p>
+      <h2 class="now-name" id="nowName">Velkommen</h2>
+      <p class="now-purpose" id="nowPurpose"></p>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="phone-wrap" id="phoneWrap">
+      <div class="phone" id="phone">
+        <div class="app" id="app" data-mode="dark">
+          <div class="statusbar" aria-hidden="true">
+            <span class="mono" id="sbTime" style="font-family:var(--font-sans)">21:00</span>
+            <span class="sb-icons">
+              <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.5 8.5 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4a6.6 6.6 0 0 0-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.6c-.5 0-.9.2-1.2.5L8 11.2l1.2-1.3A1.7 1.7 0 0 0 8 9.4Z"/></svg>
+              <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2Z" opacity=".5"/></svg>
+            </span>
+          </div>
+          <div class="island" aria-hidden="true"></div>
+          <div class="screens" id="screens"></div>
+          <nav class="tabbar" id="tabbar" aria-label="Hovedmeny" hidden></nav>
+          <div class="home-ind" aria-hidden="true"></div>
+          <div class="sheet-layer" id="sheetLayer" hidden></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="notes-nav" aria-labelledby="navTitle">
+    <h2 class="nav-title" id="navTitle">Alle skjermer</h2>
+    <ul class="screen-links" id="screenLinks"></ul>
+    <p class="notes-foot" id="notesFoot">Prototype, versjon 12.12.2026. Ingen ekte helsedata, ingen innlogging og ingen betaling. Hash-lenkene åpner hver skjerm direkte.</p>
+  </nav>
+</div>
+<noscript><p style="padding:24px">Prototypen trenger JavaScript.</p></noscript>
+
+<script>
+{
+  /* ================= Helpers ================= */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('krino-app-' + k); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('krino-app-' + k, v); } catch (e) { /* ignore */ } }
+  };
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  const state = {
+    lang: store.get('lang', 'nb') === 'en' ? 'en' : 'nb',
+    appearance: ['kveld', 'lys', 'mork'].includes(store.get('appearance', 'kveld')) ? store.get('appearance', 'kveld') : 'kveld',
+    shareGP: true, research: false, notif: 'praktisk',
+    prevRing: false, ringDrawn: false, welcomeDrawn: false,
+    visit: 2, mapView: 'back', selMole: null, bloodFilter: 'alle', openBlood: {},
+    booking: { day: null, time: null, done: false },
+    hud: { time: null, done: false },
+    renew: { checked: false, done: false },
+    exportFmt: 'pdf', exportDone: false, deleteText: '', deleteDone: false,
+    replies: {}, read: {}
+  };
+  const x = (nb, en) => state.lang === 'en' ? en : nb;
+  const L = pair => Array.isArray(pair) ? (state.lang === 'en' ? pair[1] : pair[0]) : pair;
+  const num = (v, d) => { const s = Number(v).toFixed(d); return state.lang === 'en' ? s : s.replace('.', ','); };
+
+  /* ================= Icons ================= */
+  const I = {
+    chev: '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.75" width="18" height="12.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    open: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.5"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.75" width="14" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.25 10.75V7.5a3.75 3.75 0 0 1 7.5 0v3.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.75h8.5l3.5 3.5v15H6z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 11h6M9 14.5h6M9 18h4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+  };
+  const ST = {
+    quiet: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12" stroke="currentColor" stroke-width="1.5"/></svg>',
+    watch: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.25a5.75 5.75 0 0 0 0 11.5z" fill="currentColor"/></svg>',
+    examine: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="currentColor"/></svg>',
+    signal: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="6.5" y="0.5" width="3" height="15" fill="var(--a-signal)"/></svg>'
+  };
+  const stWord = k => ({ quiet: x('Innenfor normalen', 'Within normal'), watch: x('Følg med', 'Keep an eye on'), examine: x('Bør undersøkes', 'Should be examined') }[k]);
+  const status = (k, text) => `<span class="st st-${k === 'examine' ? 'watch' : k}">${ST[k]}${text || stWord(k)}</span>`;
+  const TAB_ICONS = {
+    ringen: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="1.3 3.098" stroke-dashoffset="0.65" transform="rotate(-90 12 12)"/><path d="M12 2v7" stroke="currentColor" stroke-width="1.6"/></svg>',
+    signaler: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M5.2 6.3l4.2 6.3M18.8 6.3l-4.2 6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 20.25h16" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>',
+    grunnlinjen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h2.5M7.5 12h3M13.5 12h3M19.5 12h2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="12" r="1.75" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="1.75" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="12" r="2.4" fill="currentColor"/></svg>',
+    hudkartet: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.75" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.25 21.5V15H6.5l1.2-6.25h8.6L17.5 15h-1.75v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="13.6" cy="11.6" r="1.1" fill="currentColor"/></svg>',
+    meg: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.75 20.5c0-4.1 3.2-6.75 7.25-6.75s7.25 2.65 7.25 6.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+  };
+  const SMALL_ICON = '<svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true"><path d="M72.1645 14.6015A47 47 0 1 1 47.8355 14.6015" fill="none" stroke="#F4F6F5" stroke-width="12" stroke-dasharray="7 17.60914" stroke-dashoffset="15.80457"/><rect x="55.5" y="7" width="9" height="32" fill="#19B3A1"/></svg>';
+  const WORDMARK = '<svg width="96" height="31" viewBox="0 0 685.5 223" aria-hidden="true"><g fill="currentColor"><path d="M0 220V2H38V130.32L107.83 65.2L130.95 89.99L76.85 140.44L131.66 197.21L106.2 221.8L38 151.18V220Z"/><path d="M153 220H191V140.2Q191 119.3 201.75 109.65Q212.5 100 234.5 100Q238.4 100 241.1 100.15Q243.8 100.3 245.3 100.9V65.2Q242.6 64 236.3 64Q218.1 64 205.3 74.2Q195.38 82.11 189.9 95.61V67H153Z"/><path d="M270 220H308V67H270ZM268.4 41.8H309.6V0H268.4Z"/><path d="M351 220H389V137.6Q389 124.8 394.25 115.3Q399.5 105.8 408.85 100.4Q418.2 95 430.2 95Q444.1 95 451.3 102.1Q458.5 109.2 458.5 123.4V220H496.5V115.5Q496.5 92.1 482.65 78.05Q468.8 64 443.8 64Q422.8 64 407.75 74Q395.26 82.3 387.9 95.35V67H351Z"/><path d="M606 64A79.5 79.5 0 1 1 606 223A79.5 79.5 0 1 1 606 64ZM606 98.8A44.7 44.7 0 1 0 606 188.2A44.7 44.7 0 1 0 606 98.8Z"/></g></svg>';
+
+  /* ================= Data (Eksempeldata – fiktiv person) ================= */
+  const MODULES = [['hjerte', 12], ['blod', 21], ['kropp', 10], ['hud', 10], ['oye', 4], ['lunge', 3]];
+  const SPECIAL = { 3: { kind: 'signal', p: 1.2, prev: 1.06 }, 23: { kind: 'watch', p: 1.07, prev: 1.12 }, 37: { kind: 'signal', p: 0.34, prev: 0.5 }, 47: { kind: 'signal', p: 1.3, prev: 0.86 } };
+  const TICKS = (() => {
+    const r = rng(46); const out = []; let i = 0;
+    MODULES.forEach(([m, n]) => { for (let k = 0; k < n; k++, i++) { const s = SPECIAL[i]; const p = s ? s.p : 0.12 + r() * 0.6; out.push({ m, kind: s ? s.kind : 'quiet', p, prev: s ? s.prev : Math.max(0.06, Math.min(0.85, p + (r() - 0.5) * 0.16)) }); } });
+    return out;
+  })();
+
+  const SIGNALS = {
+    blodtrykk: {
+      screen: 'signal-blodtrykk', name: ['Blodtrykk', 'Blood pressure'], val: '138/86', unit: 'mmHg', kind: 'watch',
+      head: ['Blodtrykk 138/86 – litt over idealet', 'Blood pressure 138/86 – slightly above ideal'],
+      short: ['Det er vanlig, og det trenger ikke medisin nå. Vi vil se hvordan det er hjemme.', 'It is common, and it does not need medication now. We want to see how it is at home.'],
+      stText: ['Følg med – litt over idealet', 'Keep an eye on – slightly above ideal'],
+      rowSub: ['Litt over idealet · følg med', 'Slightly above ideal · keep an eye on'],
+      measured: ['Snitt av tre målinger i hvile, 19.11.2029', 'Average of three resting readings, 19 Nov 2029'],
+      plain: ['Blodtrykket ditt er 138/86. Det er litt over idealet, og veldig vanlig. Det er ikke et blodtrykk som trenger medisin nå, men det har krøpet litt opp tre år på rad.', 'Your blood pressure is 138/86. It is slightly above ideal, and very common. It does not need medication now, but it has crept up a little three years in a row.'],
+      means: [['Overtrykket har gått fra 131 ved nullpunktet til 134 i fjor og 138 nå.', 'Systolic pressure has gone from 131 at your baseline to 134 last year and 138 now.'], ['Over mange år øker et blodtrykk over idealet risikoen for hjerte- og karsykdom. Jo tidligere det tas tak i, jo enklere er det.', 'Over many years, blood pressure above ideal raises the risk of heart and vascular disease. The earlier it is addressed, the easier it is.']],
+      notMeans: [['Det betyr ikke at du har høyt blodtrykk som sykdom. Det krever flere målinger, helst hjemme.', 'It does not mean you have high blood pressure as a condition. That takes more readings, ideally at home.'], ['Én måling på klinikken kan være påvirket av at du var spent eller hadde det travelt.', 'A single clinic reading can be affected by being nervous or rushed.'], ['Det betyr ikke at du trenger medisin nå.', 'It does not mean you need medication now.']],
+      note: ['Jeg vil se blodtrykket ditt hjemme før vi sier noe mer. Mål morgen og kveld i sju dager i januar, så snakker vi sammen på video i februar.', 'I would like to see your blood pressure at home before we say more. Measure morning and evening for seven days in January, and we will talk on video in February.'],
+      next: [['Mål hjemme i sju dager · uke 2, 2030', 'Measure at home for seven days · week 2, 2030'], ['Videosamtale med legen · februar 2030 · inkludert', 'Video call with your doctor · February 2030 · included']],
+      sources: [['ESC 2024 Guidelines for the management of elevated blood pressure and hypertension. European Heart Journal, 2024.', 'ESC 2024 Guidelines for the management of elevated blood pressure and hypertension. European Heart Journal, 2024.'], ['Helsedirektoratet. Nasjonal faglig retningslinje for forebygging av hjerte- og karsykdom (NORRISK 2).', 'Norwegian Directorate of Health. National guideline for the prevention of cardiovascular disease (NORRISK 2).']]
+    },
+    foflekk: {
+      screen: 'signal-foflekk', name: ['Føflekk B12', 'Mole B12'], val: '5,3', valEn: '5.3', unit: 'mm', kind: 'quiet',
+      head: ['Føflekk B12 har vokst 1,2 mm', 'Mole B12 has grown 1.2 mm'],
+      short: ['Hudlegen har sett på nærbildene og vurderer den som stille. Vi tar et nytt bilde i mai for å være sikre.', 'The dermatologist has looked at the close-ups and assesses it as quiet. We will take a new image in May to be sure.'],
+      stText: ['Vurdert av hudlege 22.11.2029: stille', 'Assessed by a dermatologist 22 Nov 2029: quiet'],
+      rowSub: ['Vurdert av hudlege: stille', 'Assessed by a dermatologist: quiet'],
+      measured: ['Venstre skulderblad. Diameter målt på nærbildet, 19.11.2029', 'Left shoulder blade. Diameter measured on the close-up, 19 Nov 2029'],
+      plain: ['Føflekken på venstre skulderblad har vokst fra 4,1 til 5,3 mm siden i fjor. Hudlegen har sett på nærbildene og vurderer mønsteret som rolig.', 'The mole on your left shoulder blade has grown from 4.1 to 5.3 mm since last year. The dermatologist has looked at the close-ups and assesses the pattern as calm.'],
+      means: [['Det var den eneste av 64 føflekker som hadde endret seg siden i fjor.', 'It was the only one of 64 moles that had changed since last year.'], ['Når en føflekk endrer seg, vil vi følge den tettere en periode.', 'When a mole changes, we follow it more closely for a while.']],
+      notMeans: [['Det betyr ikke at føflekken er farlig. Mange føflekker endrer seg litt med årene.', 'It does not mean the mole is dangerous. Many moles change a little over the years.'], ['De andre føflekkene er sammenlignet på oversiktsbildene, og ingen av dem har endret seg.', 'The other moles were compared on the overview images, and none of them have changed.']],
+      note: ['Hudlegen og jeg er enige: dette ser rolig ut. Vi tar et nytt nærbilde i mai for sikkerhets skyld.', 'The dermatologist and I agree: this looks calm. We will take a new close-up in May to be safe.'],
+      next: [['Nytt nærbilde · mai 2030 · inkludert', 'New close-up · May 2030 · included'], ['Ser du at den endrer seg raskt, klør eller blør, send oss en melding.', 'If you notice it changing quickly, itching or bleeding, send us a message.']],
+      sources: [['Hudlegens vurdering av dermatoskopiske bilder, 22.11.2029. Ligger i journalen din.', 'The dermatologist’s assessment of dermoscopic images, 22 Nov 2029. Stored in your record.'], ['Helsedirektoratet. Nasjonalt handlingsprogram for maligne melanomer.', 'Norwegian Directorate of Health. National action programme for malignant melanoma.']]
+    },
+    gripestyrke: {
+      screen: 'signal-gripestyrke', name: ['Gripestyrke', 'Grip strength'], val: '31', unit: 'kg', kind: 'signal',
+      head: ['Gripestyrken er 31 kg – opp fra 27 kg', 'Grip strength is 31 kg – up from 27 kg'],
+      short: ['En god endring siden nullpunktet. Muskelstyrke henger sammen med god helse når vi blir eldre.', 'A good change since your baseline. Muscle strength is linked to good health as we age.'],
+      stText: ['Positiv endring', 'Positive change'],
+      rowSub: ['Bedre enn ved nullpunktet', 'Better than at your baseline'],
+      measured: ['Beste av tre forsøk, dominant hånd, 19.11.2029', 'Best of three attempts, dominant hand, 19 Nov 2029'],
+      plain: ['Gripestyrken din har økt fra 27 kg ved nullpunktet i 2027 til 31 kg nå. Det er midt i det vanlige området for kvinner i din alder.', 'Your grip strength has increased from 27 kg at your baseline in 2027 to 31 kg now. That is in the middle of the typical range for women your age.'],
+      means: [['Gripestyrke er et enkelt mål som henger sammen med muskelstyrken i resten av kroppen.', 'Grip strength is a simple measure that reflects muscle strength in the rest of the body.'], ['Styrketreningen du startet med etter 2027, ser ut til å vises i tallene.', 'The strength training you started after 2027 seems to show in the numbers.']],
+      notMeans: [['Den sier ikke noe om hjertet eller blodårene alene.', 'It says nothing about your heart or blood vessels on its own.'], ['Forskjeller på 1–2 kg kan skyldes dagsform.', 'Differences of 1–2 kg can be down to how you feel that day.']],
+      note: ['Fin utvikling. Fortsett med styrketreningen.', 'Good progress. Keep up the strength training.'],
+      next: [['Ingen tiltak. Fortsett som du gjør.', 'Nothing to do. Carry on as you are.']],
+      sources: [['Dodds RM m.fl. Grip strength across the life course: normative data from twelve British studies. PLoS One, 2014.', 'Dodds RM et al. Grip strength across the life course: normative data from twelve British studies. PLoS One, 2014.']]
+    }
+  };
+  const SIG_ORDER = ['blodtrykk', 'foflekk', 'gripestyrke'];
+
+  const CHARTS = {
+    apob: { n: ['ApoB', 'ApoB'], u: 'g/L', dec: 2, v: [0.94, 0.96, 0.98], d: [0.4, 1.4], b: [0.55, 1.25], st: 'quiet', cap: ['Normalområde 0,55–1,25 g/L. Stiplet linje: nullpunktet ditt.', 'Normal range 0.55–1.25 g/L. Dotted line: your baseline.'] },
+    hba1c: { n: ['HbA1c', 'HbA1c'], u: 'mmol/mol', dec: 0, v: [35, 35, 36], d: [26, 50], b: [26, 42], st: 'quiet', cap: ['Normalt under 42 mmol/mol. Stiplet linje: nullpunktet ditt.', 'Normal below 42 mmol/mol. Dotted line: your baseline.'] },
+    grip: { n: ['Gripestyrke', 'Grip strength'], u: 'kg', dec: 0, v: [27, 29, 31], d: [18, 42], b: [24, 36], st: 'signal', cap: ['Vanlig for kvinner 45–49 år: 24–36 kg (Dodds m.fl. 2014).', 'Typical for women aged 45–49: 24–36 kg (Dodds et al. 2014).'] },
+    pwv: { n: ['Karstivhet (PWV)', 'Arterial stiffness (PWV)'], u: 'm/s', dec: 1, v: [7.4, 7.5, 7.6], d: [5, 11.5], b: [5, 10], st: 'quiet', cap: ['Pulsbølgehastighet. Normalt under 10 m/s.', 'Pulse wave velocity. Normal below 10 m/s.'] },
+    bp: { n: ['Overtrykk', 'Systolic'], u: 'mmHg', dec: 0, v: [131, 134, 138], d: [100, 146], b: [100, 120], th: 140, h: 150, lab: 'below', st: 'watch', cap: ['Feltet viser ikke forhøyet (under 120). Stiplet strek ved 140: grensen for høyt blodtrykk.', 'The band shows non-elevated (below 120). Dashed line at 140: the threshold for high blood pressure.'] }
+  };
+  const YEARS = [2027, 2028, 2029];
+
+  const VISITS = [
+    { y: 2027, date: ['23.11.2027', '23 Nov 2027'], label: ['Nullpunkt', 'Baseline'], sig: [['Hudkartet satt: 64 føflekker', 'Skin map set: 64 moles'], ['Vitamin D 41 nmol/L – følg med', 'Vitamin D 41 nmol/L – keep an eye on'], ['Gripestyrke 27 kg – litt under snittet', 'Grip strength 27 kg – slightly below average']], adv: ['Styrketrening to ganger i uka.', 'Strength training twice a week.'] },
+    { y: 2028, date: ['20.11.2028', '20 Nov 2028'], label: ['Bursdagstimen', 'Birthday visit'], sig: [['Blodtrykk 134/84 – litt over idealet', 'Blood pressure 134/84 – slightly above ideal'], ['Gripestyrke 29 kg – bedre', 'Grip strength 29 kg – better']], adv: ['Fortsett med styrketreningen.', 'Keep up the strength training.'] },
+    { y: 2029, date: ['19.11.2029', '19 Nov 2029'], label: ['Siste besøk', 'Latest visit'], sig: [['Blodtrykk 138/86 – litt over idealet', 'Blood pressure 138/86 – slightly above ideal'], ['Føflekk B12 har vokst 1,2 mm', 'Mole B12 has grown 1.2 mm'], ['Gripestyrke 31 kg – opp fra 27', 'Grip strength 31 kg – up from 27']], adv: ['Gå raskt i 30 minutter hver dag.', 'Walk briskly for 30 minutes every day.'] },
+    { y: 2030, date: ['18.–23.11.2030', '18–23 Nov 2030'], label: ['Neste', 'Next'], future: true }
+  ];
+
+  const GROUPS = [['lipider', ['Lipider', 'Lipids']], ['sukker', ['Sukker', 'Blood sugar']], ['nyre', ['Nyre og salter', 'Kidneys and salts']], ['lever', ['Lever', 'Liver']], ['jern', ['Jern', 'Iron']], ['stoffskifte', ['Stoffskifte', 'Thyroid']], ['vitaminer', ['Vitaminer', 'Vitamins']], ['betennelse', ['Betennelse', 'Inflammation']], ['blodstatus', ['Blodstatus', 'Blood count']]];
+  const BLOOD = [
+    ['lipider', ['Totalkolesterol', 'Total cholesterol'], 5.1, 1, 'mmol/L', 3.3, 6.9, ['Alt kolesterolet i blodet.', 'All the cholesterol in your blood.']],
+    ['lipider', ['LDL-kolesterol', 'LDL cholesterol'], 3.0, 1, 'mmol/L', 1.4, 4.7, ['Kolesterolet som kan avleires i blodårene.', 'The cholesterol that can build up in blood vessels.']],
+    ['lipider', ['HDL-kolesterol', 'HDL cholesterol'], 1.7, 1, 'mmol/L', 1.0, 2.7, ['Kolesterolet som fraktes bort fra blodårene.', 'The cholesterol carried away from blood vessels.']],
+    ['lipider', ['Triglyserider', 'Triglycerides'], 1.0, 1, 'mmol/L', 0.45, 2.6, ['Fett i blodet. Påvirkes av det du nylig har spist.', 'Fat in the blood. Affected by what you have just eaten.']],
+    ['lipider', ['ApoB', 'ApoB'], 0.98, 2, 'g/L', 0.55, 1.25, ['Antall partikler som kan avleire kolesterol. Et presist mål på kolesterolrisiko.', 'The number of particles that can deposit cholesterol. A precise measure of cholesterol risk.']],
+    ['lipider', ['Lp(a)', 'Lp(a)'], 18, 0, 'nmol/L', null, 75, ['Arvelig fettpartikkel. Holder seg nesten lik hele livet, så vi måler den én gang.', 'An inherited fat particle. It stays almost the same for life, so we measure it once.']],
+    ['sukker', ['HbA1c', 'HbA1c'], 36, 0, 'mmol/mol', 20, 42, ['Gjennomsnittlig blodsukker de siste to til tre månedene.', 'Average blood sugar over the last two to three months.']],
+    ['sukker', ['Glukose', 'Glucose'], 5.2, 1, 'mmol/L', 4.0, 6.0, ['Blodsukkeret akkurat da prøven ble tatt.', 'Blood sugar at the moment the sample was taken.']],
+    ['nyre', ['Kreatinin', 'Creatinine'], 66, 0, 'µmol/L', 45, 90, ['Avfallsstoff fra musklene som nyrene skiller ut.', 'A waste product from muscles that the kidneys remove.']],
+    ['nyre', ['eGFR', 'eGFR'], 98, 0, 'mL/min/1,73 m²', 60, null, ['Et anslag på hvor godt nyrene filtrerer blodet.', 'An estimate of how well your kidneys filter blood.']],
+    ['nyre', ['Kalium', 'Potassium'], 4.1, 1, 'mmol/L', 3.5, 4.4, ['Salt som er viktig for hjerterytmen og musklene.', 'A salt that matters for heart rhythm and muscles.']],
+    ['nyre', ['Natrium', 'Sodium'], 140, 0, 'mmol/L', 137, 145, ['Salt som styrer væskebalansen i kroppen.', 'A salt that controls the body’s fluid balance.']],
+    ['lever', ['ALAT', 'ALT'], 21, 0, 'U/L', 10, 45, ['Enzym fra leveren. Stiger når levercellene er belastet.', 'A liver enzyme. It rises when liver cells are under strain.']],
+    ['lever', ['GGT', 'GGT'], 18, 0, 'U/L', 10, 45, ['Enzym fra lever og galleveier. Påvirkes blant annet av alkohol.', 'An enzyme from the liver and bile ducts. Affected by alcohol, among other things.']],
+    ['jern', ['Ferritin', 'Ferritin'], 64, 0, 'µg/L', 15, 150, ['Kroppens jernlager.', 'The body’s iron stores.']],
+    ['jern', ['Jern', 'Iron'], 18, 0, 'µmol/L', 9, 34, ['Jern i blodet akkurat nå. Varierer gjennom døgnet.', 'Iron in the blood right now. It varies through the day.']],
+    ['jern', ['Transferrinmetning', 'Transferrin saturation'], 28, 0, '%', 10, 50, ['Hvor mye av jerntransporten i blodet som er i bruk.', 'How much of the blood’s iron transport is in use.']],
+    ['stoffskifte', ['TSH', 'TSH'], 1.9, 1, 'mIU/L', 0.5, 4.1, ['Hormonet som styrer skjoldbruskkjertelen.', 'The hormone that controls the thyroid gland.']],
+    ['stoffskifte', ['Fritt T4', 'Free T4'], 15, 0, 'pmol/L', 12, 22, ['Stoffskiftehormon fra skjoldbruskkjertelen.', 'Thyroid hormone from the thyroid gland.']],
+    ['vitaminer', ['Vitamin D', 'Vitamin D'], 46, 0, 'nmol/L', 50, 150, ['Vitamin D (25-OH), viktig for skjelett og muskler.', 'Vitamin D (25-OH), important for bones and muscles.'], 'watch', ['Litt under normalområdet, og vanlig i Norge om vinteren. Legen anbefaler tilskudd fra oktober til april, for eksempel tran. Vi måler igjen neste år.', 'Slightly below the normal range, and common in Norway in winter. Your doctor recommends a supplement from October to April, such as cod liver oil. We will measure again next year.']],
+    ['vitaminer', ['Vitamin B12', 'Vitamin B12'], 380, 0, 'pmol/L', 150, 650, ['Viktig for nervene og for å lage blod.', 'Important for the nerves and for making blood.']],
+    ['vitaminer', ['Folat', 'Folate'], 16, 0, 'nmol/L', 7, 45, ['B-vitamin som trengs for å lage nye celler.', 'A B vitamin needed to make new cells.']],
+    ['betennelse', ['CRP', 'CRP'], 0.8, 1, 'mg/L', null, 5, ['Stiger ved betennelse eller infeksjon i kroppen.', 'Rises with inflammation or infection in the body.']],
+    ['blodstatus', ['Hemoglobin', 'Haemoglobin'], 13.6, 1, 'g/dL', 11.7, 15.3, ['Stoffet i de røde blodcellene som frakter oksygen.', 'The substance in red blood cells that carries oxygen.']],
+    ['blodstatus', ['Erytrocytter', 'Red blood cells'], 4.5, 1, '10¹²/L', 3.9, 5.2, ['Antall røde blodceller.', 'The number of red blood cells.']],
+    ['blodstatus', ['Hematokrit', 'Haematocrit'], 0.41, 2, '', 0.35, 0.46, ['Andelen av blodet som er røde blodceller.', 'The share of the blood that is red blood cells.']],
+    ['blodstatus', ['MCV', 'MCV'], 90, 0, 'fL', 82, 98, ['Størrelsen på de røde blodcellene.', 'The size of the red blood cells.']],
+    ['blodstatus', ['MCH', 'MCH'], 30, 0, 'pg', 27, 33, ['Mengden hemoglobin i hver røde blodcelle.', 'The amount of haemoglobin in each red blood cell.']],
+    ['blodstatus', ['Leukocytter', 'White blood cells'], 5.6, 1, '10⁹/L', 3.5, 10.0, ['Hvite blodceller, en del av immunforsvaret.', 'White blood cells, part of the immune system.']],
+    ['blodstatus', ['Trombocytter', 'Platelets'], 254, 0, '10⁹/L', 145, 390, ['Blodplater, som hjelper blodet å levre seg.', 'Platelets, which help the blood clot.']],
+    ['blodstatus', ['Nøytrofile', 'Neutrophils'], 3.2, 1, '10⁹/L', 1.5, 7.3, ['Den vanligste typen hvite blodceller.', 'The most common type of white blood cell.']],
+    ['blodstatus', ['Lymfocytter', 'Lymphocytes'], 1.8, 1, '10⁹/L', 1.1, 3.3, ['Hvite blodceller som husker tidligere infeksjoner.', 'White blood cells that remember earlier infections.']],
+    ['blodstatus', ['Monocytter', 'Monocytes'], 0.4, 1, '10⁹/L', 0.2, 0.8, ['Hvite blodceller som rydder opp i vevet.', 'White blood cells that clear up tissue.']]
+  ].map((r, i) => ({ id: 'b' + i, g: r[0], n: r[1], v: r[2], d: r[3], u: r[4], lo: r[5], hi: r[6], e: r[7], st: r[8] || 'quiet', note: r[9] }));
+
+  const MSGS = [
+    { id: 'hudlege', unread: true, from: ['Sykepleier, Krino Majorstuen', 'Nurse, Krino Majorstuen'], title: ['Hudlegen har vurdert føflekk B12: stille', 'The dermatologist has assessed mole B12: quiet'], date: ['22.11.2029', '22 Nov 2029'], time: '10.24',
+      body: [['Hei, Ingrid.', 'Hi Ingrid,'], ['Hudlegen har sett på nærbildene av føflekk B12 på venstre skulderblad. Vurderingen er at den er stille.', 'The dermatologist has looked at the close-ups of mole B12 on your left shoulder blade. The assessment is that it is quiet.'], ['Den har vokst litt siden i fjor, og derfor tar vi et nytt bilde i mai for å se at den holder seg rolig. Det er inkludert i oppfølgingen, og du velger tid når det passer deg.', 'It has grown a little since last year, so we will take a new image in May to check that it stays calm. This is included in your follow-up, and you choose a time that suits you.'], ['Du trenger ikke gjøre noe nå.', 'You don’t need to do anything now.'], ['Vennlig hilsen sykepleier, Krino Majorstuen', 'Kind regards, nurse at Krino Majorstuen']],
+      action: { go: 'hudkartet', label: ['Se B12 i hudkartet', 'See B12 on the skin map'] } },
+    { id: 'blodsvar', from: ['Krino Majorstuen', 'Krino Majorstuen'], title: ['Blodsvarene dine er klare', 'Your blood results are ready'], date: ['21.11.2029', '21 Nov 2029'], time: '14.12',
+      body: [['Hei, Ingrid.', 'Hi Ingrid,'], ['Alle 33 analysene er klare og gjennomgått av legen din. 32 er stille. Vitamin D er litt lavt, og legen anbefaler tilskudd i vinterhalvåret.', 'All 33 analyses are ready and have been reviewed by your doctor. 32 are quiet. Vitamin D is slightly low, and your doctor recommends a supplement in the winter months.'], ['Vennlig hilsen Krino Majorstuen', 'Kind regards, Krino Majorstuen']],
+      action: { go: 'blodsvar', label: ['Åpne blodsvar', 'Open blood results'] } },
+    { id: 'fastlege', from: ['Krino Majorstuen', 'Krino Majorstuen'], title: ['Fastlegebrevet er sendt', 'Your GP Letter has been sent'], date: ['19.11.2029', '19 Nov 2029'], time: '16.41',
+      body: [['Hei, Ingrid.', 'Hi Ingrid,'], ['Fastlegebrevet ble sendt til fastlegekontoret ditt via Norsk helsenett kl. 16.40, og vi har fått kvittering for at det er mottatt. Du kan lese nøyaktig det samme som fastlegen.', 'Your GP Letter was sent to your GP’s practice via the Norwegian Health Network at 16.40, and we have received a receipt. You can read exactly what your GP received.'], ['Vennlig hilsen Krino Majorstuen', 'Kind regards, Krino Majorstuen']],
+      action: { go: 'fastlegen', label: ['Les Fastlegebrevet', 'Read the GP Letter'] } },
+    { id: 'velkommen', from: ['Krino Majorstuen', 'Krino Majorstuen'], title: ['Vi ses i morgen kl. 08.15', 'See you tomorrow at 08.15'], date: ['18.11.2029', '18 Nov 2029'], time: '12.00',
+      body: [['Hei, Ingrid.', 'Hi Ingrid,'], ['Vi gleder oss til å se deg i morgen, mandag 19. november kl. 08.15. Besøket tar omtrent 70 minutter: rundt 45 minutter med målinger og 20 minutter med legen i Signalrommet.', 'We look forward to seeing you tomorrow, Monday 19 November at 08.15. The visit takes about 70 minutes: around 45 minutes of measurements and 20 minutes with your doctor in the Signal Room.'], ['Du kan ta med én følgeperson uten ekstra kostnad. Ta med spørsmålene dine, så tar vi med målingene.', 'You are welcome to bring one companion at no extra cost. Bring your questions, and we’ll bring the measurements.'], ['Vennlig hilsen Krino Majorstuen', 'Kind regards, Krino Majorstuen']] }
+  ];
+  const unreadCount = () => MSGS.filter(m => m.unread && !state.read[m.id]).length;
+
+  /* ================= Screens registry ================= */
+  const SCREENS = {
+    velkommen: { onboarding: true, dark: true, name: ['Velkommen', 'Welcome'], purpose: ['Første møte med appen. Måleringen tegner seg én gang, med klokka, og signalstreken kommer sist. Innlogging skjer med BankID (simulert her) – vi spør aldri om passord.', 'The first meeting with the app. The Measuring Ring draws itself once, clockwise, with the signal tick last. Sign-in uses BankID (simulated here) – we never ask for a password.'] },
+    samtykke: { onboarding: true, parent: 'velkommen', name: ['Samtykke', 'Consent'], purpose: ['Før vi viser noe, forklarer vi hvor dataene ligger (Norge og EØS) og hva som er valgfritt. Fastlegebrevet og forskning kan endres når som helst.', 'Before showing anything, we explain where the data lives (Norway and the EEA) and what is optional. The GP Letter and research use can be changed at any time.'] },
+    varsler: { onboarding: true, parent: 'samtykke', name: ['Varsler', 'Notifications'], purpose: ['Vi sender aldri funn som push-varsel. Et varsel sier bare at noe er klart, aldri hva det er. Alvorlige funn formidler legen ansikt til ansikt eller på telefon.', 'We never send findings as push notifications. A notification only says something is ready, never what it is. Serious findings are given by a doctor in person or by phone.'] },
+    ringen: { root: true, tab: 'ringen', name: ['Ringen din', 'Your ring'], purpose: ['Startskjermen. 60 nøkkelmål som streker: lengden viser hvor du ligger mot normalområdet. Nesten alt er stille i Grafitt, tre streker lyser i Krino Signal og én i Rav. Sentrum er tomt.', 'The home screen. 60 key measures as ticks: the length shows where you are against the normal range. Almost everything is quiet in Graphite, three ticks light up in Krino Signal and one in Amber. The centre is empty.'] },
+    signaler: { root: true, tab: 'signaler', name: ['Tre signaler', 'Three signals'], purpose: ['Legens prioritering fra besøket: maks tre ting, legens notat, ett hovedråd for året og hva som skjer videre. Oppfølgingen i 12 måneder er inkludert.', 'The doctor’s priorities from the visit: at most three things, the doctor’s note, one main advice for the year and what happens next. 12 months of follow-up is included.'] },
+    'signal-blodtrykk': { parent: 'signaler', name: ['Blodtrykk', 'Blood pressure'], sig: 'blodtrykk', purpose: ['Ett signal forklart: verdien med enhet, referanseområdet, utviklingen siden i fjor, hva det betyr og ikke betyr, legens notat og kildene.', 'One signal explained: the value with its unit, the reference range, the change since last year, what it means and doesn’t mean, the doctor’s note and the sources.'] },
+    'signal-foflekk': { parent: 'signaler', name: ['Føflekk B12', 'Mole B12'], sig: 'foflekk', purpose: ['Et hudsignal: endringen fra i fjor, nærbildene (illustrert) og hudlegens vurdering.', 'A skin signal: the change since last year, the close-ups (illustrated) and the dermatologist’s assessment.'] },
+    'signal-gripestyrke': { parent: 'signaler', name: ['Gripestyrke', 'Grip strength'], sig: 'gripestyrke', purpose: ['Et signal kan også være en god endring. Her: gripestyrken siden nullpunktet.', 'A signal can also be a good change. Here: grip strength since the baseline.'] },
+    grunnlinjen: { root: true, tab: 'grunnlinjen', name: ['Grunnlinjen', 'Baseline'], purpose: ['Ett punkt per besøk. Grafene viser utviklingen mot ditt eget nullpunkt og normalområdet. Ingen helsescore.', 'One point per visit. The charts show the change against your own baseline and the normal range. No health score.'] },
+    hudkartet: { root: true, tab: 'hudkartet', name: ['Hudkartet', 'Skin map'], purpose: ['Føflekkene som lyspunkter på en mørk silhuett. Endrede punkter får en tynn ring i Rav. Trykk på et punkt for nærbilde og vurdering.', 'Moles as points of light on a dark silhouette. Changed points get a thin Amber ring. Tap a point for a close-up and the assessment.'] },
+    blodsvar: { parent: 'meg', name: ['Blodsvar', 'Blood results'], purpose: ['33 analyser fra laboratoriet, gruppert. Hver verdi har enhet, referanseområde og et statusord: stille, følg med eller bør undersøkes. Aldri rødt.', '33 laboratory analyses, grouped. Each value has a unit, a reference range and a status word: quiet, keep an eye on or should be examined. Never red.'] },
+    'ikke-vet': { parent: 'meg', name: ['Hva vi ikke vet', 'What we don’t know'], purpose: ['Ærlig om grensene: det målingene ikke kan si, og hvorfor vi lar noen tester være.', 'Honest about the limits: what the measurements cannot tell, and why we leave some tests out.'] },
+    fastlegen: { parent: 'meg', name: ['Del med fastlegen', 'Share with your GP'], purpose: ['Fastlegebrevet sendes via Norsk helsenett. Du ser nøyaktig det fastlegen får, og du kan si nei.', 'The GP Letter is sent via the Norwegian Health Network. You see exactly what your GP receives, and you can say no.'] },
+    bestill: { parent: 'meg', name: ['Bestilling og medlemskap', 'Booking and membership'], purpose: ['Bursdagstimen og medlemskapet. Medlemskapet fornyes bare med ditt uttrykkelige ja. Krino Hud bare når legen anbefaler det.', 'The Birthday visit and membership. Membership renews only with your explicit yes. Krino Skin Check only when the doctor recommends it.'] },
+    meldinger: { parent: 'meg', name: ['Meldinger', 'Messages'], purpose: ['Sikre meldinger fra klinikken. Svar fra legen og hudlegen kommer hit, aldri som push-varsel med innhold.', 'Secure messages from the clinic. Replies from the doctor and dermatologist arrive here, never as a push notification with content.'] },
+    meg: { root: true, tab: 'meg', name: ['Meg', 'Me'], purpose: ['Samlet inngang til meldinger, bestilling, deling med fastlegen, blodsvar og personvern.', 'One place for messages, booking, sharing with your GP, blood results and privacy.'] },
+    profil: { parent: 'meg', name: ['Profil og personvern', 'Profile and privacy'], purpose: ['Eksport av data, sletting av konto, innsynslogg, språk (bokmål og engelsk) og mørk modus om kvelden.', 'Data export, account deletion, access log, language (Norwegian and English) and dark mode in the evening.'] }
+  };
+  MSGS.forEach(m => { SCREENS['melding-' + m.id] = { parent: 'meldinger', name: m.title, msg: m.id, purpose: ['En sikker melding fra klinikken, lagret i journalen din. Du kan svare her.', 'A secure message from the clinic, stored in your record. You can reply here.'] }; });
+  const LINKS = ['velkommen', 'samtykke', 'varsler', 'ringen', 'signaler', 'signal-blodtrykk', 'grunnlinjen', 'hudkartet', 'blodsvar', 'ikke-vet', 'fastlegen', 'bestill', 'meldinger', 'meg', 'profil'];
+  const TABS = [['ringen', ['Ringen', 'Ring']], ['signaler', ['Signaler', 'Signals']], ['grunnlinjen', ['Grunnlinjen', 'Baseline']], ['hudkartet', ['Hudkartet', 'Skin map']], ['meg', ['Meg', 'Me']]];
+
+  /* ================= DOM refs ================= */
+  const app = $('#app'), screensEl = $('#screens'), tabbar = $('#tabbar'), sheetLayer = $('#sheetLayer');
+  let stack = [], pending = null, current = null, lastFocus = null;
+  const scrollMem = {};
+
+  /* ================= Shared template parts ================= */
+  const h1 = (id, t, cls = '') => `<h1 class="ltitle ${cls}" id="h-${id}" tabindex="-1">${t}</h1>`;
+  const navbar = () => {
+    const prev = stack.length > 1 ? stack[stack.length - 2] : (SCREENS[current] && SCREENS[current].parent);
+    const label = prev ? L(SCREENS[prev].name) : x('Tilbake', 'Back');
+    const short = label.length > 22 ? x('Tilbake', 'Back') : label;
+    return `<div class="navbar"><button class="back" data-act="back" aria-label="${esc(x('Tilbake til ', 'Back to ') + label)}">${I.back}<span>${esc(short)}</span></button></div>`;
+  };
+  const row = o => `<button class="row" ${o.go ? `data-go="${o.go}"` : ''} ${o.act ? `data-act="${o.act}"` : ''} ${o.id ? `id="${o.id}"` : ''}>${o.lead || ''}<span class="row-main"><span class="row-title">${o.title}</span>${o.sub ? `<span class="row-sub">${o.sub}</span>` : ''}</span>${o.right ? `<span class="row-right">${o.right}</span>` : ''}${I.chev}</button>`;
+  const sw = (id, on, labelId) => `<button class="switch" id="${id}" role="switch" aria-checked="${on}" aria-labelledby="${labelId}" data-act="toggle" data-key="${id}"></button>`;
+
+  /* ================= Ring ================= */
+  function ringSVG(animate) {
+    const c = 160, r0 = 90, base = 8, k = 24;
+    let q = '', lit = '', prev = '';
+    const pt = (r, a) => [(c + r * Math.cos(a)).toFixed(2), (c + r * Math.sin(a)).toFixed(2)];
+    TICKS.forEach((t, i) => {
+      const a = (i * 6 - 90) * Math.PI / 180;
+      const [x1, y1] = pt(r0, a), [x2, y2] = pt(r0 + base + t.p * k, a);
+      q += `<line class="tk" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="--i:${i}"/>`;
+      if (t.kind !== 'quiet') lit += `<line class="tk-lit ${t.kind}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+      if (state.prevRing) { const [px, py] = pt(r0 + base + t.prev * k, a); prev += `<circle class="tk-prev" cx="${px}" cy="${py}" r="2"/>`; }
+    });
+    const label = x('Ringen din fra kroppsmålingen 19.11.2029. 60 nøkkelmål: 56 stille. Tre signaler: blodtrykk, føflekk B12 og gripestyrke. Én følg med: vitamin D.', 'Your ring from the measurement on 19 Nov 2029. 60 key measures: 56 quiet. Three signals: blood pressure, mole B12 and grip strength. One keep an eye on: vitamin D.');
+    return `<svg class="ring${animate ? ' draw' : ''}" viewBox="0 0 320 320" role="img" aria-label="${esc(label)}"><circle class="ring-norm" cx="160" cy="160" r="${r0 + base + k}"/><g>${q}</g><g>${prev}</g><g>${lit}</g></svg>`;
+  }
+
+  /* ================= Charts ================= */
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(entries => entries.forEach(e => { const el = e.target; if (!el.isConnected) { ro.unobserve(el); return; } const w = Math.round(el.clientWidth); if (w && w !== +el.dataset.w) drawChart(el); })) : null;
+  function drawChart(el) {
+    const s = CHARTS[el.dataset.chart]; const w = Math.round(el.clientWidth); if (!w) return;
+    el.dataset.w = w;
+    const h = s.h || 136, pl = 4, pr = 4, pt = s.lab === 'below' ? 20 : 28, pb = 26;
+    const n = s.v.length, inner = w - pl - pr, gx = 34;
+    const X = i => pl + gx + i * ((inner - 2 * gx) / (n - 1));
+    const Y = v => pt + (1 - (v - s.d[0]) / (s.d[1] - s.d[0])) * (h - pt - pb);
+    const bTop = Y(Math.min(s.b[1], s.d[1])), bBot = Y(Math.max(s.b[0], s.d[0]));
+    let g = `<rect class="band" x="${pl}" y="${bTop.toFixed(1)}" width="${inner}" height="${(bBot - bTop).toFixed(1)}" rx="4"/>`;
+    if (s.th) g += `<line class="thr" x1="${pl}" x2="${w - pr}" y1="${Y(s.th).toFixed(1)}" y2="${Y(s.th).toFixed(1)}"/><text class="ax" x="${pl + 2}" y="${(Y(s.th) - 6).toFixed(1)}" text-anchor="start">${s.th}</text>`;
+    g += `<line class="base" x1="${pl}" x2="${w - pr}" y1="${Y(s.v[0]).toFixed(1)}" y2="${Y(s.v[0]).toFixed(1)}"/>`;
+    g += `<path class="ln" d="${s.v.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('')}"/>`;
+    s.v.forEach((v, i) => {
+      const last = i === n - 1;
+      g += `<circle class="pt${last ? ' now' : ''}" cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${last ? 6 : 5}"/>`;
+      g += `<text x="${X(i).toFixed(1)}" y="${(s.lab === 'below' ? Y(v) + 20 : Y(v) - 12).toFixed(1)}" text-anchor="middle">${num(v, s.dec)}</text>`;
+      g += `<text class="ax" x="${X(i).toFixed(1)}" y="${h - 4}" text-anchor="middle">${YEARS[i]}</text>`;
+    });
+    const aria = `${L(s.n)}: ` + s.v.map((v, i) => `${YEARS[i]} ${num(v, s.dec)} ${s.u}`).join(', ') + '. ' + L(s.cap);
+    el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(aria)}">${g}</svg>`;
+  }
+  function mountCharts(root) { $$('.chart', root).forEach(el => { drawChart(el); if (ro) ro.observe(el); }); }
+  const chartCard = (key, extra = '') => { const s = CHARTS[key]; const last = s.v[s.v.length - 1];
+    const stHtml = s.st === 'signal' ? status('signal', x('Signal – positiv endring', 'Signal – positive change')) : status(s.st);
+    return `<div class="card"><div class="chart-head"><h2>${L(s.n)}</h2><span class="mono">${num(last, s.dec)} <span class="muted" style="font-size:13px">${s.u}</span></span></div>${stHtml}<div class="chart" data-chart="${key}"></div><p class="chart-cap">${L(s.cap)}</p>${extra}</div>`; };
+
+  /* ================= Range bars ================= */
+  function rangeBar(o) {
+    const pos = v => ((v - o.min) / (o.max - o.min) * 100);
+    const segs = o.segs.map(sg => `<div class="rbar-seg" style="width:calc(${(pos(sg[1]) - pos(sg[0])).toFixed(2)}% - 2px);background:${sg[2]}"></div>`).join('');
+    const prev = o.prev != null ? `<div class="rbar-prev" style="left:${pos(o.prev).toFixed(2)}%" title="${esc(o.prevLabel || '')}"></div>` : '';
+    return `<div class="rbar" role="img" aria-label="${esc(o.aria)}"><div class="rbar-track">${segs}${prev}<div class="rbar-mark${o.kind === 'watch' ? ' watch' : ''}" style="left:${pos(o.v).toFixed(2)}%"></div><div class="rbar-val" style="left:${pos(o.v).toFixed(2)}%">${o.vLabel}</div></div><div class="rbar-scale">${o.scale.map(t => `<span style="left:${pos(t).toFixed(2)}%">${t}</span>`).join('')}</div><div class="rbar-legend">${o.legend.map(l => `<span><i style="background:${l[0]}"></i>${l[1]}</span>`).join('')}${o.prev != null ? `<span><i style="border:2px solid var(--a-text);border-radius:6px;background:var(--a-surface)"></i>${o.prevLabel}</span>` : ''}</div></div>`;
+  }
+
+  /* ================= Body map ================= */
+  const RH = [[108, 58], [109, 74], [122, 80], [140, 86], [150, 96], [154, 116], [158, 160], [161, 190], [166, 228], [170, 262], [174, 282], [170, 300], [162, 298], [158, 280], [156, 262], [150, 226], [146, 192], [142, 158], [137, 128], [132, 124], [131, 142], [126, 182], [127, 206], [134, 236], [135, 262], [131, 300], [126, 336], [124, 360], [122, 392], [117, 414], [124, 428], [120, 434], [104, 434], [104, 414], [106, 392], [108, 360], [108, 338], [106, 300], [103, 268]];
+  const BODY_PTS = [...RH, [100, 262], ...RH.slice().reverse().map(([px, py]) => [200 - px, py])];
+  const BODY_D = (() => { const p = BODY_PTS, n = p.length, f = v => v.toFixed(1); let d = `M${p[0][0]} ${p[0][1]}`; for (let i = 0; i < n; i++) { const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n]; d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${p2[0]} ${p2[1]}`; } return d + 'Z'; })();
+  const NAMED = [
+    { id: 'B12', view: 'back', x: 78, y: 112, site: ['Venstre skulderblad', 'Left shoulder blade'], changed: true, derm: true, size: [4.1, 5.3], assessed: ['Vurdert av hudlege 22.11.2029: stille. Har vokst 1,2 mm siden i fjor. Nytt nærbilde i mai 2030 (inkludert).', 'Assessed by a dermatologist 22 Nov 2029: quiet. Has grown 1.2 mm since last year. New close-up in May 2030 (included).'], sig: true },
+    { id: 'B04', view: 'back', x: 113, y: 198, site: ['Korsryggen, høyre side', 'Lower back, right side'], derm: true, size: [3.6, 3.6], assessed: ['Vurdert av hudlege 22.11.2029: stille. Uendret siden 2027.', 'Assessed by a dermatologist 22 Nov 2029: quiet. Unchanged since 2027.'] },
+    { id: 'B21', view: 'back', x: 85, y: 378, site: ['Venstre legg', 'Left calf'], size: [2.8, 2.8] },
+    { id: 'F07', view: 'front', x: 42, y: 236, site: ['Høyre underarm', 'Right forearm'], size: [2.4, 2.4] },
+    { id: 'F11', view: 'front', x: 118, y: 300, site: ['Venstre lår', 'Left thigh'], derm: true, size: [3.9, 3.9], assessed: ['Vurdert av hudlege 20.11.2028: stille. Uendret siden.', 'Assessed by a dermatologist 20 Nov 2028: quiet. Unchanged since.'] }
+  ];
+  let MOLES = null;
+  function genMoles() {
+    if (MOLES) return MOLES;
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 200 440'); svg.setAttribute('aria-hidden', 'true');
+    svg.style.cssText = 'position:absolute;left:-9999px;top:0;width:200px;height:440px;visibility:hidden;pointer-events:none';
+    const path = document.createElementNS(ns, 'path'); path.setAttribute('d', BODY_D); svg.appendChild(path);
+    document.body.appendChild(svg);
+    let inside;
+    try { const P = svg.createSVGPoint(); inside = (px, py) => { P.x = px; P.y = py; return path.isPointInFill(P); }; inside(100, 150); }
+    catch (e) { inside = (px, py) => (py > 80 && py < 250 && Math.abs(px - 100) < 26) || (py >= 250 && py < 420 && Math.abs(px - 100) > 4 && Math.abs(px - 100) < 22); }
+    const ok = (px, py) => inside(px, py) && inside(px + 5, py) && inside(px - 5, py) && inside(px, py + 5) && inside(px, py - 5);
+    const out = [];
+    const make = (view, count, seed) => {
+      const r = rng(seed), list = NAMED.filter(m => m.view === view).map(m => ({ ...m }));
+      let guard = 0;
+      while (list.length < count && guard++ < 6000) {
+        const px = 20 + r() * 160, py = 66 + r() * 360;
+        if (view === 'back' && py > 250 && r() < 0.45) continue;
+        if (!ok(px, py)) continue;
+        if (list.some(m => (m.x - px) ** 2 + (m.y - py) ** 2 < 110)) continue;
+        list.push({ view, x: +px.toFixed(1), y: +py.toFixed(1), size: [+(2 + r() * 2).toFixed(1)] });
+      }
+      const used = new Set(list.filter(m => m.id).map(m => m.id));
+      let k = 1; const pfx = view === 'back' ? 'B' : 'F';
+      list.filter(m => !m.id).sort((a, b) => a.y - b.y || a.x - b.x).forEach(m => { while (used.has(pfx + String(k).padStart(2, '0'))) k++; m.id = pfx + String(k).padStart(2, '0'); used.add(m.id); m.size = [m.size[0], m.size[0]]; });
+      out.push(...list);
+    };
+    make('front', 22, 7); make('back', 42, 12);
+    svg.remove();
+    MOLES = out; return out;
+  }
+  function siteOf(m) {
+    if (m.site) return L(m.site);
+    const dx = m.x - 100, ax = Math.abs(dx), personRight = m.view === 'front' ? dx < 0 : dx > 0;
+    const side = personRight ? x('høyre', 'right') : x('venstre', 'left');
+    const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+    if (m.y < 70) return m.view === 'front' ? x('Hals', 'Neck') : x('Nakke', 'Back of the neck');
+    if (ax > 33 && m.y < 305) { if (m.y > 262) return cap(side) + x(' hånd', ' hand'); return cap(side) + (m.y < 192 ? x(' overarm', ' upper arm') : x(' underarm', ' forearm')); }
+    if (m.y < 150) return m.view === 'front' ? cap(x('brystet, ', 'chest, ') + side + x(' side', ' side')) : cap(x('øvre rygg, ', 'upper back, ') + side + x(' side', ' side'));
+    if (m.y < 240) return m.view === 'front' ? cap(x('magen, ', 'abdomen, ') + side + x(' side', ' side')) : cap(x('korsryggen, ', 'lower back, ') + side + x(' side', ' side'));
+    if (m.y < 270) return cap(side) + x(' hofte', ' hip');
+    if (m.y < 345) return cap(side) + x(' lår', ' thigh');
+    if (m.y < 412) return cap(side) + (m.view === 'front' ? x(' legg, forside', ' shin') : x(' legg', ' calf'));
+    return cap(side) + x(' fot', ' foot');
+  }
+  function mapSVG(view) {
+    const moles = genMoles().filter(m => m.view === view);
+    const dots = moles.map(m => `<circle class="mole" cx="${m.x}" cy="${m.y}" r="${m.id === 'B12' ? 2.5 : 2.1}"/>${m.changed ? `<circle class="mole-ring" cx="${m.x}" cy="${m.y}" r="6"/>` : ''}${state.selMole === m.id ? `<circle class="sel-ring" cx="${m.x}" cy="${m.y}" r="9.5"/>` : ''}`).join('');
+    const named = moles.filter(m => m.site).map(m => `<circle class="hit" cx="${m.x}" cy="${m.y}" r="11" tabindex="0" role="button" data-act="open-mole" data-mole="${m.id}" aria-label="${esc(x('Føflekk ', 'Mole ') + m.id + ', ' + L(m.site) + (m.changed ? x(', endret siden i fjor', ', changed since last year') : ''))}"/><circle class="focus-ring" cx="${m.x}" cy="${m.y}" r="12" fill="none"/>`).join('');
+    const aria = view === 'front' ? x(`Forside av kroppen med ${moles.length} føflekker. Ingen er endret siden i fjor.`, `Front of the body with ${moles.length} moles. None changed since last year.`) : x(`Baksiden av kroppen med ${moles.length} føflekker. Én er endret siden i fjor: B12 på venstre skulderblad, ringet inn.`, `Back of the body with ${moles.length} moles. One changed since last year: B12 on the left shoulder blade, ringed.`);
+    return `<svg class="map" id="bodyMap" viewBox="0 0 200 440" role="group" aria-label="${esc(aria)}"><ellipse class="sil" cx="100" cy="33" rx="21" ry="26"/><path class="sil" d="${BODY_D}"/>${dots}${named}</svg>`;
+  }
+  function dermSVG(seed, mm, label) {
+    const r = rng(seed * 97 + Math.round(mm * 10)), uid = 'd' + seed + '-' + Math.round(mm * 10);
+    const R = mm * 8.6, pts = [];
+    const rr = rng(seed * 31);
+    for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; const k = 0.86 + rr() * 0.24 + 0.05 * Math.sin(a * 3 + seed); pts.push([100 + Math.cos(a) * R * k, 100 + Math.sin(a) * R * k * 0.92]); }
+    const blob = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('') + 'Z';
+    const inner = pts.map((p, i) => (i ? 'L' : 'M') + (100 + (p[0] - 100) * 0.5).toFixed(1) + ' ' + (100 + (p[1] - 100) * 0.55 + 3).toFixed(1)).join('') + 'Z';
+    let lines = ''; for (let i = 0; i < 9; i++) { const y0 = 20 + i * 20 + r() * 6; lines += `<path d="M0 ${y0.toFixed(1)}Q100 ${(y0 + 12 - r() * 24).toFixed(1)} 200 ${(y0 + 6).toFixed(1)}" stroke="#D2B699" stroke-width="1" fill="none"/>`; }
+    let dots = ''; for (let i = 0; i < 7; i++) { const a = r() * Math.PI * 2, d = r() * R * 0.6; dots += `<circle cx="${(100 + Math.cos(a) * d).toFixed(1)}" cy="${(100 + Math.sin(a) * d).toFixed(1)}" r="${(1 + r() * 1.4).toFixed(1)}" fill="#4A300D"/>`; }
+    return `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(label)}"><defs><clipPath id="c-${uid}"><circle cx="100" cy="100" r="88"/></clipPath><clipPath id="b-${uid}"><path d="${blob}"/></clipPath><pattern id="n-${uid}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(${(r() * 50).toFixed(0)})"><path d="M0 0H9M0 0V9" stroke="#4E340F" stroke-width="1.5" fill="none"/></pattern></defs><circle cx="100" cy="100" r="99" fill="#14110E"/><g clip-path="url(#c-${uid})"><rect width="200" height="200" fill="#E3CCB4"/>${lines}<path d="${blob}" fill="#A0712F"/><rect width="200" height="200" fill="url(#n-${uid})" clip-path="url(#b-${uid})" opacity=".8"/><path d="${inner}" fill="#6E4718" opacity=".55"/>${dots}</g><path d="M128 172h17.2" stroke="#F4F6F5" stroke-width="2.5"/></svg>`;
+  }
+
+  /* ================= Screen renderers ================= */
+  const R = {};
+  R.velkommen = () => `<div class="welcome"><div class="wm">${WORDMARK}</div><div class="welcome-ring">
+    <svg class="logo-ring${state.welcomeDrawn ? '' : ' draw'}" viewBox="0 0 120 120" role="img" aria-label="${x('Krino-symbolet Måleringen', 'The Krino symbol, the Measuring Ring')}"><mask id="wl-mask"><path class="reveal" d="M60 12A48 48 0 1 1 59.999 12" fill="none" stroke="#fff" stroke-width="12" pathLength="1"/></mask><g mask="url(#wl-mask)"><circle cx="60" cy="60" r="48" fill="none" stroke="#F4F6F5" stroke-width="8" stroke-dasharray="1.6 3.42655" stroke-dashoffset="0.8" transform="rotate(-90 60 60)"/></g><rect class="sig" x="58.25" y="8" width="3.5" height="26" fill="#19B3A1"/></svg></div>
+    <h1 class="w-title" id="h-velkommen" tabindex="-1">${x('Mer signal.<br>Mindre støy.', 'More signal.<br>Less noise.')}</h1>
+    <p class="w-lead">${x('Her finner du målingene dine, legens vurdering og planen for året.', 'Here you’ll find your measurements, your doctor’s assessment and the plan for the year.')}</p>
+    <button class="btn" id="bankidBtn" data-act="bankid">${x('Logg inn med BankID', 'Sign in with BankID')}</button>
+    <p class="w-small">${x('Appen får du når du har bestilt en kroppsmåling.', 'You get access to the app once you have booked a measurement.')}</p></div>`;
+
+  R.samtykke = () => `${navbar()}${h1('samtykke', x('Før vi viser svarene dine', 'Before we show your results'), 's')}
+    <p class="lead">${x('To ting du bør vite, og to valg du kan endre når som helst.', 'Two things you should know, and two choices you can change at any time.')}</p>
+    <div class="card info"><span class="info-ico">${I.map}</span><div><h2>${x('Dataene dine blir i Norge og EØS', 'Your data stays in Norway and the EEA')}</h2><p class="small muted">${x('Krino Helse AS er ansvarlig for journalen din. Vi lagrer data i Microsoft Azure i Norge (Norway East, med reserve i Norway West), kryptert med våre egne nøkler. Vi selger aldri data.', 'Krino Helse AS is responsible for your health record. We store data in Microsoft Azure in Norway (Norway East, with backup in Norway West), encrypted with our own keys. We never sell data.')}</p></div></div>
+    <div class="card info"><span class="info-ico">${I.doc}</span><div><h2>${x('Appen viser bare det legen har godkjent', 'The app shows only what your doctor has approved')}</h2><p class="small muted">${x('Ingen svar kommer automatisk fra en maskin. En lege ser på alt før du ser det her.', 'No result comes automatically from a machine. A doctor looks at everything before you see it here.')}</p></div></div>
+    <div class="card"><div class="sw-row"><div class="sw-text"><h2 id="lbl-c-gp">${x('Send Fastlegebrevet til fastlegen min', 'Send the GP Letter to my GP')}</h2><p class="small muted">${x('Fastlegen får et kort sammendrag via Norsk helsenett samme dag. Vi følger selv opp det vi finner. Etter helsepersonelloven får fastlegen normalt epikrise, men du kan si nei (§§ 26 og 29).', 'Your GP gets a short summary via the Norwegian Health Network the same day. We follow up our own findings. Under Norwegian law your GP normally receives a discharge summary, but you can say no.')}</p></div>${sw('c-gp', state.shareGP, 'lbl-c-gp')}</div></div>
+    <div class="card"><div class="sw-row"><div class="sw-text"><h2 id="lbl-c-research">${x('Forskning og kvalitet', 'Research and quality')}</h2><p class="small muted">${x('Avidentifiserte data kan hjelpe oss å gjøre målingene bedre. Valgfritt, og nei er standard. Vi spør på nytt før hvert nytt prosjekt.', 'De-identified data can help us improve the measurements. Optional, and no is the default. We ask again before each new project.')}</p></div>${sw('c-research', state.research, 'lbl-c-research')}</div></div>
+    <button class="btn" id="consentNext" data-go="varsler">${x('Godta og fortsett', 'Accept and continue')}</button>
+    <p class="xs muted" style="margin-top:12px">${x('Du kan endre valgene under Meg → Profil og personvern.', 'You can change these under Me → Profile and privacy.')}</p>`;
+
+  R.varsler = () => `${navbar()}${h1('varsler', x('Varsler som ikke sier for mye', 'Notifications that don’t say too much'), 's')}
+    <p class="lead">${x('Vi sender aldri funn som push-varsel. Et varsel sier bare at noe er klart. Hva det er, ser du først når du har logget inn.', 'We never send findings as push notifications. A notification only says something is ready. You see what it is only after you sign in.')}</p>
+    <div class="notif-prev" role="img" aria-label="${x('Eksempel på et varsel: Du har en ny melding fra klinikken.', 'Example notification: You have a new message from the clinic.')}"><span class="ic">${SMALL_ICON}</span><div style="flex:1"><div class="nt"><span>Krino</span><span>${x('nå', 'now')}</span></div><p>${x('Du har en ny melding fra klinikken.', 'You have a new message from the clinic.')}</p></div></div>
+    <p class="small muted" style="margin-top:14px">${x('Alvorlige funn får du alltid vite av en lege, ansikt til ansikt eller på telefon. Aldri bare i appen.', 'You always hear about serious findings from a doctor, in person or by phone. Never only in the app.')}</p>
+    <div class="card"><fieldset><legend>${x('Hva vil du få varsel om?', 'What should we notify you about?')}</legend>
+      <label class="choice"><input type="radio" name="notif" id="n-praktisk" value="praktisk" ${state.notif === 'praktisk' ? 'checked' : ''} data-act="notif"><span class="choice-text"><span class="choice-title">${x('Praktiske beskjeder (anbefalt)', 'Practical updates (recommended)')}</span><span class="small muted">${x('Svar er klare, påminnelse om timen, ny melding.', 'Results are ready, appointment reminders, new message.')}</span></span></label>
+      <label class="choice"><input type="radio" name="notif" id="n-ingen" value="ingen" ${state.notif === 'ingen' ? 'checked' : ''} data-act="notif"><span class="choice-text"><span class="choice-title">${x('Ingen varsler', 'No notifications')}</span><span class="small muted">${x('Du ser alt når du åpner appen.', 'You see everything when you open the app.')}</span></span></label>
+    </fieldset></div>
+    <button class="btn" id="notifDone" data-act="finish-onboarding">${x('Fortsett til ringen din', 'Continue to your ring')}</button>`;
+
+  R.ringen = () => {
+    const animate = !state.ringDrawn; state.ringDrawn = true;
+    const u = unreadCount();
+    return `<div class="root-head"><span class="greet">${greet()}, Ingrid</span><button class="icon-btn" data-go="meldinger" id="mailBtn" aria-label="${esc(x('Meldinger', 'Messages') + (u ? x(`, ${u} ulest`, `, ${u} unread`) : ''))}">${I.mail}${u ? `<span class="badge" aria-hidden="true">${u}</span>` : ''}</button></div>
+    ${h1('ringen', x('Ringen din', 'Your ring'))}
+    <p class="demo-note">${x('Eksempeldata – fiktiv person: Ingrid, 46', 'Sample data – fictional person: Ingrid, 46')}</p>
+    <figure class="ring-fig">${ringSVG(animate)}</figure>
+    <p class="ring-meta"><span>${x('Kroppsmåling', 'Measurement')}</span><span class="mono">${x('19.11.2029', '19 Nov 2029')}</span></p>
+    <ul class="legend"><li><span class="lg q"></span>${x('56 stille', '56 quiet')}</li><li><span class="lg s"></span>${x('3 signaler', '3 signals')}</li><li><span class="lg w"></span>${x('1 følg med', '1 keep an eye on')}</li></ul>
+    <p class="ring-expl">${x('Hver strek er ett nøkkelmål. Jo lengre streken er, jo lenger fra midten av normalområdet ligger du. Den tynne sirkelen er grensen for normalen.', 'Each tick is one key measure. The longer the tick, the further you are from the middle of the normal range. The thin circle marks the edge of normal.')}</p>
+    <div class="centered"><button class="link-btn" id="prevRingBtn" data-act="prev-ring" aria-pressed="${state.prevRing}">${state.prevRing ? x('Skjul fjoråret', 'Hide last year') : x('Vis fjoråret som prikker', 'Show last year as dots')}</button></div>
+    <div class="facts"><div><span class="k">${x('Nullpunkt', 'Baseline')}</span><span class="v mono">${x('nov. 2027', 'Nov 2027')}</span></div><div><span class="k">${x('Besøk', 'Visits')}</span><span class="v mono">3</span></div><div><span class="k">${x('Neste', 'Next')}</span><span class="v mono">${x('nov. 2030', 'Nov 2030')}</span></div></div>
+    <h2 class="sec-title">${x('Tre signaler fra legen', 'Three signals from your doctor')}</h2>
+    <div class="list">${SIG_ORDER.map(k => { const s = SIGNALS[k]; return row({ go: s.screen, id: 'home-' + k, lead: '<span class="tickglyph" aria-hidden="true"></span>', title: L(s.name) + (k === 'blodtrykk' ? ' <span class="mono">138/86</span>' : k === 'gripestyrke' ? ' <span class="mono">31 kg</span>' : ''), sub: L(s.rowSub) }); }).join('')}</div>
+    <div class="card warm"><h2>${x('Ett hovedråd for året', 'One main advice for the year')}</h2><p class="advice">${x('Gå raskt i 30 minutter hver dag.', 'Walk briskly for 30 minutes every day.')}</p><p class="sig-line">${x('Fra legen din', 'From your doctor')} · <span class="mono">${x('19.11.2029', '19 Nov 2029')}</span></p></div>
+    <div class="card"><h2>${x('Neste: Bursdagstimen', 'Next: your Birthday visit')}</h2><p class="mono" style="font-size:20px;margin:4px 0 6px">${x('18.–23.11.2030', '18–23 Nov 2030')}</p><p class="small muted">${x('Uken rundt bursdagen din. Inkludert i medlemskapet.', 'The week around your birthday. Included in your membership.')}</p><button class="btn ghost" data-go="bestill" id="homeBook">${x('Velg tid', 'Choose a time')}</button></div>
+    <div class="list">${row({ go: 'blodsvar', id: 'home-blood', title: x('Blodsvar', 'Blood results'), sub: x('33 analyser · 32 stille, 1 følg med', '33 analyses · 32 quiet, 1 keep an eye on') })}${row({ go: 'fastlegen', id: 'home-gp', title: x('Fastlegebrevet', 'GP Letter'), sub: state.shareGP ? x('Sendt via Norsk helsenett 19.11.2029', 'Sent via the Norwegian Health Network 19 Nov 2029') : x('Du har valgt å ikke sende brev', 'You have chosen not to send letters') })}${row({ go: 'ikke-vet', id: 'home-unknown', title: x('Hva målingene ikke kan si', 'What the measurements can’t tell') })}</div>`;
+  };
+
+  R.signaler = () => `<div class="root-head"></div>${h1('signaler', x('Tre signaler', 'Three signals'))}
+    <p class="lead">${x('Fra kroppsmålingen 19.11.2029. Legen din valgte disse tre. Alt annet er stille.', 'From your measurement on 19 Nov 2029. Your doctor chose these three. Everything else is quiet.')}</p>
+    <p class="allquiet">${ST.quiet.replace('<svg', '<svg width="16" height="16"')}<span>${x('56 av 60 nøkkelmål er stille.', '56 of 60 key measures are quiet.')}</span></p>
+    ${SIG_ORDER.map(k => { const s = SIGNALS[k]; return `<article class="card sigcard"><h2><span class="tickglyph" aria-hidden="true"></span><span>${L(s.head)}</span></h2>${s.kind === 'signal' ? status('signal', L(s.stText)) : status(s.kind, L(s.stText))}<p>${L(s.short)}</p><button class="link-btn" data-go="${s.screen}" id="more-${k}">${x('Les mer', 'Read more')}<span class="vh"> ${x('om', 'about')} ${L(s.name)}</span></button></article>`; }).join('')}
+    <div class="card"><h2>${x('Legens notat', 'Your doctor’s note')}</h2><p class="quote">${x('«Ingrid, det meste hos deg er stille, og det er godt å se at styrketreningen har gitt resultat. Blodtrykket har krøpet litt opp tre år på rad. Det er ikke farlig nå, men det er det vi skal jobbe med i år.»', '“Ingrid, most things are quiet, and it is good to see the strength training paying off. Your blood pressure has crept up three years in a row. It is not dangerous now, but it is what we will work on this year.”')}</p><p class="sig-line">${x('Legen din, spesialist i allmennmedisin', 'Your doctor, specialist in general practice')} · <span class="mono">${x('19.11.2029', '19 Nov 2029')}</span></p></div>
+    <div class="card warm"><h2>${x('Ett hovedråd for året', 'One main advice for the year')}</h2><p class="advice">${x('Gå raskt i 30 minutter hver dag.', 'Walk briskly for 30 minutes every day.')}</p><p class="small">${x('Rask gange senker blodtrykket for mange, og det passer inn i en vanlig hverdag. Du trenger ikke telle skritt.', 'Brisk walking lowers blood pressure for many people, and it fits into an ordinary day. You don’t need to count steps.')}</p></div>
+    <h2 class="sec-title">${x('Hva skjer videre', 'What happens next')}</h2>
+    <div class="card"><ul class="steps">
+      ${[[1, ['Fastlegebrevet er sendt', 'GP Letter sent'], ['19.11.2029', '19 Nov 2029']], [1, ['Hudlegen har vurdert B12: stille', 'Dermatologist assessed B12: quiet'], ['22.11.2029', '22 Nov 2029']], [0, ['Mål blodtrykket hjemme i sju dager', 'Measure your blood pressure at home for seven days'], ['Uke 2, 2030 · vi sender en påminnelse', 'Week 2, 2030 · we will remind you']], [0, ['Videosamtale med legen', 'Video call with your doctor'], ['Februar 2030 · inkludert', 'February 2030 · included']], [0, ['Nytt nærbilde av B12', 'New close-up of B12'], ['Mai 2030 · inkludert', 'May 2030 · included']], [0, ['Bursdagstimen', 'Birthday visit'], ['18.–23.11.2030', '18–23 Nov 2030']]].map(s => `<li><span class="ico" style="color:${s[0] ? 'var(--a-accent)' : 'var(--a-muted)'}">${s[0] ? I.check : I.open}</span><span><span class="t">${L(s[1])}</span><br><span class="d">${s[0] ? x('Ferdig · ', 'Done · ') : ''}${L(s[2])}</span></span></li>`).join('')}
+    </ul><p class="small muted" style="margin-top:8px">${x('Oppfølgingen i 12 måneder er inkludert i prisen. Du betaler ikke mer for dette.', '12 months of follow-up is included in the price. You pay nothing extra for this.')}</p></div>
+    <div class="list">${row({ go: 'ikke-vet', id: 'sig-unknown', title: x('Hva målingene ikke kan si', 'What the measurements can’t tell') })}</div>`;
+
+  function renderSignal(key) {
+    const s = SIGNALS[key];
+    let ref = '';
+    if (key === 'blodtrykk') {
+      ref = `<div class="card"><h2>${x('Referanseområde', 'Reference range')}</h2><p class="small muted">${x('Overtrykk (det øvre tallet), i mmHg.', 'Systolic pressure (the upper number), in mmHg.')}</p>${rangeBar({ min: 90, max: 170, v: 138, kind: 'watch', vLabel: '138', prev: 134, prevLabel: x('I fjor: 134', 'Last year: 134'), segs: [[90, 120, 'var(--a-band)'], [120, 140, 'var(--a-band-2)'], [140, 170, 'var(--a-band-3)']], scale: [90, 120, 140, 170], legend: [['var(--a-band)', x('Ikke forhøyet', 'Not elevated')], ['var(--a-band-2)', x('Forhøyet', 'Elevated')], ['var(--a-band-3)', x('Høyt', 'High')]], aria: x('Overtrykk 138 mmHg, i området forhøyet (120 til 139). I fjor 134. Høyt blodtrykk fra 140.', 'Systolic 138 mmHg, in the elevated range (120 to 139). Last year 134. High from 140.') })}<p class="small muted" style="margin-top:14px">${x('Undertrykket ditt er 86 (forhøyet er 70–89). Kategoriene følger ESC 2024.', 'Your diastolic pressure is 86 (elevated is 70–89). Categories follow ESC 2024.')}</p></div>`;
+      ref += `<div class="card"><h2>${x('Utviklingen', 'The trend')}</h2><p class="small muted">${x('Opp 4 mmHg siden i fjor, og 7 siden nullpunktet.', 'Up 4 mmHg since last year, and 7 since your baseline.')}</p><div class="chart" data-chart="bp"></div><p class="chart-cap">${L(CHARTS.bp.cap)}</p><table class="minitab"><caption class="vh">${x('Blodtrykk per besøk', 'Blood pressure per visit')}</caption><tbody>${[['2027', '131/82'], ['2028', '134/84'], ['2029', '138/86']].map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]} mmHg</td></tr>`).join('')}</tbody></table></div>`;
+    } else if (key === 'gripestyrke') {
+      ref = `<div class="card"><h2>${x('Referanseområde', 'Reference range')}</h2><p class="small muted">${x('Vanlig for kvinner 45–49 år, i kg.', 'Typical for women aged 45–49, in kg.')}</p>${rangeBar({ min: 15, max: 45, v: 31, kind: 'signal', vLabel: '31', prev: 27, prevLabel: x('Nullpunkt: 27', 'Baseline: 27'), segs: [[15, 24, 'var(--a-band-2)'], [24, 36, 'var(--a-band)'], [36, 45, 'var(--a-band-2)']], scale: [15, 24, 36, 45], legend: [['var(--a-band)', x('Vanlig for alderen', 'Typical for your age')]], aria: x('Gripestyrke 31 kg, innenfor det vanlige området 24 til 36 kg. Nullpunktet var 27.', 'Grip strength 31 kg, within the typical range 24 to 36 kg. Baseline was 27.') })}</div>
+        <div class="card"><h2>${x('Utviklingen', 'The trend')}</h2><div class="chart" data-chart="grip"></div><p class="chart-cap">${L(CHARTS.grip.cap)}</p></div>`;
+    } else {
+      ref = `<div class="card"><h2>${x('Nærbildene', 'The close-ups')}</h2><div class="derm-pair"><figure>${dermSVG(12, 4.1, x('Illustrert nærbilde av B12 fra 2028, 4,1 mm', 'Illustrated close-up of B12 from 2028, 4.1 mm'))}<figcaption class="mono">2028 · ${num(4.1, 1)} mm</figcaption></figure><figure>${dermSVG(12, 5.3, x('Illustrert nærbilde av B12 fra 2029, 5,3 mm', 'Illustrated close-up of B12 from 2029, 5.3 mm'))}<figcaption class="mono">2029 · ${num(5.3, 1)} mm</figcaption></figure></div><p class="illu-note">${x('Illustrasjon – ikke et ekte bilde av huden din. Den hvite streken er 1 mm.', 'Illustration – not a real image of your skin. The white line is 1 mm.')}</p><button class="btn ghost" data-act="open-mole" data-mole="B12" id="sigMoleBtn">${x('Se B12 i hudkartet', 'See B12 on the skin map')}</button></div>`;
+    }
+    const valTxt = key === 'foflekk' ? num(5.3, 1) : s.val;
+    const st = s.kind === 'signal' ? status('signal', L(s.stText)) : status(s.kind, L(s.stText));
+    return `${navbar()}${h1(s.screen, L(s.name))}
+      <div class="big-val"><span class="n">${valTxt}</span><span class="u">${s.unit}</span></div>${st}
+      <p class="small muted" style="margin:6px 0 0">${L(s.measured)}</p>
+      <div class="card"><p>${L(s.plain)}</p></div>${ref}
+      <h2 class="sec-title">${x('Hva det betyr', 'What it means')}</h2><div class="card"><ul class="bullets">${s.means.map(m => `<li>${L(m)}</li>`).join('')}</ul></div>
+      <h2 class="sec-title">${x('Hva det ikke betyr', 'What it doesn’t mean')}</h2><div class="card"><ul class="bullets">${s.notMeans.map(m => `<li>${L(m)}</li>`).join('')}</ul></div>
+      <div class="card warm"><h2>${x('Legens notat', 'Your doctor’s note')}</h2><p class="quote">${x('«', '“')}${L(s.note)}${x('»', '”')}</p><p class="sig-line">${x('Legen din', 'Your doctor')} · <span class="mono">${x('19.11.2029', '19 Nov 2029')}</span></p></div>
+      <h2 class="sec-title">${x('Hva skjer videre', 'What happens next')}</h2><div class="card"><ul class="steps">${s.next.map(n => `<li><span class="ico" style="color:var(--a-muted)">${I.open}</span><span class="t">${L(n)}</span></li>`).join('')}</ul>${key === 'blodtrykk' ? `<button class="btn ghost" data-go="meldinger" id="bpMsg">${x('Send hjemmemålingene i en melding', 'Send your home readings in a message')}</button>` : ''}</div>
+      <h2 class="sec-title">${x('Kilder', 'Sources')}</h2><ul class="sources">${s.sources.map(r => `<li>${L(r)}</li>`).join('')}</ul>
+      <p class="xs muted" style="margin-top:16px">${x('Godkjent av legen din 19.11.2029. Appen viser bare det legen har godkjent.', 'Approved by your doctor on 19 Nov 2029. The app shows only what your doctor has approved.')}</p>`;
+  }
+  R['signal-blodtrykk'] = () => renderSignal('blodtrykk');
+  R['signal-foflekk'] = () => renderSignal('foflekk');
+  R['signal-gripestyrke'] = () => renderSignal('gripestyrke');
+
+  R.grunnlinjen = () => {
+    const v = VISITS[state.visit];
+    const detail = v.future
+      ? `<div class="card"><h2>${x('Bursdagstimen 2030', 'Birthday visit 2030')}</h2><p class="mono" style="margin:2px 0 8px">${L(v.date)}</p><p class="small muted">${x('Ikke booket ennå. Den nye ringen tegnes oppå den gamle, så du ser utviklingen.', 'Not booked yet. The new ring is drawn on top of the old one, so you can see the change.')}</p><button class="btn ghost" data-go="bestill" id="tlBook">${x('Velg tid', 'Choose a time')}</button></div>`
+      : `<div class="card"><div class="chart-head"><h2>${L(v.label)}</h2><span class="mono small">${L(v.date)}</span></div><p class="small muted" style="margin:8px 0 4px">${x('Signaler fra legen', 'Signals from your doctor')}</p><ul class="steps">${v.sig.map(s => `<li><span class="ico" style="display:grid;place-items:center"><span class="tickglyph"></span></span><span class="t" style="font-weight:400">${L(s)}</span></li>`).join('')}</ul><p class="small muted" style="margin:10px 0 2px">${x('Hovedråd', 'Main advice')}</p><p class="serif" style="font-size:20px;margin:0">${L(v.adv)}</p></div>`;
+    return `<div class="root-head"></div>${h1('grunnlinjen', x('Grunnlinjen', 'Baseline'))}
+      <p class="lead">${x('Ett punkt per besøk. Den stiplede linjen i grafene er nullpunktet ditt fra 23.11.2027.', 'One point per visit. The dotted line in the charts is your baseline from 23 Nov 2027.')}</p>
+      <div class="tl" role="group" aria-label="${x('Besøk', 'Visits')}">${VISITS.map((vv, i) => `<button id="visit-${vv.y}" class="${vv.future ? 'future' : ''}" aria-pressed="${state.visit === i}" data-act="visit" data-i="${i}"><span class="p"></span><span class="y">${vv.y}</span><span class="l">${L(vv.label)}</span></button>`).join('')}</div>
+      ${detail}
+      <h2 class="sec-title">${x('Utvikling', 'Trends')}</h2>
+      ${chartCard('apob')}${chartCard('hba1c')}${chartCard('grip')}${chartCard('pwv')}
+      <div class="list">${row({ go: 'blodsvar', id: 'tl-blood', title: x('Alle blodsvar', 'All blood results'), sub: x('33 analyser fra 19.11.2029', '33 analyses from 19 Nov 2029') })}</div>
+      <p class="xs muted" style="margin-top:14px">${x('Vi viser ingen samlet helsescore. Ett tall kan ikke beskrive en kropp.', 'We show no overall health score. One number cannot describe a body.')}</p>`;
+  };
+
+  R.hudkartet = () => {
+    const moles = genMoles();
+    const nf = moles.filter(m => m.view === 'front').length, nb = moles.filter(m => m.view === 'back').length;
+    const follow = NAMED.map(n => moles.find(m => m.id === n.id));
+    return `<div class="root-head"></div>${h1('hudkartet', x('Hudkartet', 'Skin map'))}
+      <p class="lead">${x(`${nf + nb} føflekker kartlagt. Én har endret seg siden i fjor, og den er vurdert av hudlege.`, `${nf + nb} moles mapped. One has changed since last year, and a dermatologist has assessed it.`)}</p>
+      <div class="seg" role="group" aria-label="${x('Velg side', 'Choose side')}"><button id="view-front" aria-pressed="${state.mapView === 'front'}" data-act="map-view" data-v="front">${x('Forside', 'Front')} <span class="mono muted" style="font-size:13px">${nf}</span></button><button id="view-back" aria-pressed="${state.mapView === 'back'}" data-act="map-view" data-v="back">${x('Bakside', 'Back')} <span class="mono muted" style="font-size:13px">${nb}</span></button></div>
+      <div class="map-wrap" id="mapWrap">${mapSVG(state.mapView)}</div>
+      <div class="map-sides" aria-hidden="true">${state.mapView === 'front' ? `<span>${x('Høyre', 'Right')}</span><span>${x('Venstre', 'Left')}</span>` : `<span>${x('Venstre', 'Left')}</span><span>${x('Høyre', 'Right')}</span>`}</div>
+      <div class="map-legend"><span><svg class="lgm" viewBox="0 0 14 14" aria-hidden="true"><rect width="14" height="14" rx="3" fill="var(--a-sil)"/><circle cx="7" cy="7" r="2" fill="var(--a-mole)"/></svg>${x('Føflekk', 'Mole')}</span><span><svg class="lgm" viewBox="0 0 14 14" aria-hidden="true"><rect width="14" height="14" rx="3" fill="var(--a-sil)"/><circle cx="7" cy="7" r="1.6" fill="var(--a-mole)"/><circle cx="7" cy="7" r="4.6" fill="none" stroke="var(--a-watch-on-dark)" stroke-width="1.4"/></svg>${x('Endret siden i fjor', 'Changed since last year')}</span></div>
+      <p class="small muted" style="text-align:center;margin:10px 0 0">${x('Trykk på et punkt for nærbilde og vurdering.', 'Tap a point for a close-up and assessment.')}</p>
+      <h2 class="sec-title">${x('Føflekker vi følger med på', 'Moles we are keeping an eye on')}</h2>
+      <div class="list">${follow.map(m => row({ act: 'open-mole', id: 'mole-row-' + m.id, lead: m.changed ? `<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="2.4" fill="var(--a-text)"/><circle cx="11" cy="11" r="7.5" fill="none" stroke="var(--a-watch)" stroke-width="1.6"/></svg>` : `<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="2.4" fill="var(--a-text)"/></svg>`, title: `<span class="mono">${m.id}</span> · ${L(m.site)}`, sub: m.changed ? x('Endret · vurdert av hudlege: stille', 'Changed · assessed by a dermatologist: quiet') : (m.derm ? x('Uendret · vurdert av hudlege: stille', 'Unchanged · assessed by a dermatologist: quiet') : x('Uendret · stille', 'Unchanged · quiet')) }).replace('<button class="row"', `<button class="row" data-mole="${m.id}"`)).join('')}</div>
+      <p class="xs muted" style="margin-top:14px">${x('Bildene tas med CE-merket utstyr i klinikken og vurderes av lege og hudlege. Appen gjør ingen egen vurdering av huden din.', 'Images are taken with CE-marked equipment in the clinic and assessed by a doctor and a dermatologist. The app makes no assessment of your skin on its own.')}</p>`;
+  };
+
+  function moleSheet(m) {
+    const seed = parseInt(m.id.slice(1), 10) + (m.view === 'back' ? 100 : 0);
+    const imgs = m.changed
+      ? `<div class="derm-pair"><figure>${dermSVG(12, m.size[0], x('Illustrert nærbilde fra 2028', 'Illustrated close-up from 2028'))}<figcaption class="mono">2028 · ${num(m.size[0], 1)} mm</figcaption></figure><figure>${dermSVG(12, m.size[1], x('Illustrert nærbilde fra 2029', 'Illustrated close-up from 2029'))}<figcaption class="mono">2029 · ${num(m.size[1], 1)} mm</figcaption></figure></div>`
+      : `<div class="derm-pair one"><figure>${dermSVG(seed, m.size[1], x('Illustrert nærbilde', 'Illustrated close-up'))}<figcaption class="mono">2029 · ${num(m.size[1], 1)} mm</figcaption></figure></div>`;
+    const kind = m.derm ? x('Dermatoskopi (nærbilde)', 'Dermoscopy (close-up)') : x('Utsnitt fra oversiktsbildet', 'Detail from the overview image');
+    const assess = m.assessed ? L(m.assessed) : x('Sammenlignet med fjoråret av legen din 19.11.2029: uendret. Stille. Det trengs ikke nærbilde.', 'Compared with last year by your doctor on 19 Nov 2029: unchanged. Quiet. No close-up needed.');
+    return `<div class="sheet-head"><h2 id="sheet-title">${x('Føflekk', 'Mole')} <span class="mono">${m.id}</span></h2><button class="close-btn" data-act="close-sheet" aria-label="${x('Lukk', 'Close')}">${I.close}</button></div>
+      <p class="muted" style="margin:0 0 6px">${siteOf(m)} · ${m.view === 'front' ? x('forside', 'front') : x('bakside', 'back')}</p>
+      ${m.changed ? status('watch', x('Endret siden i fjor', 'Changed since last year')) + '<br>' : ''}${status('quiet', m.derm ? x('Vurdert av hudlege: stille', 'Assessed by a dermatologist: quiet') : x('Vurdert av lege: stille', 'Assessed by a doctor: quiet'))}
+      ${imgs}<p class="illu-note">${kind}. ${x('Illustrasjon – ikke et ekte bilde av huden din. Den hvite streken er 1 mm.', 'Illustration – not a real image of your skin. The white line is 1 mm.')}</p>
+      <div class="card"><p class="small" style="margin:0">${assess}</p></div>
+      ${m.changed ? `<button class="btn" data-act="sheet-go" data-to="bestill" id="moleBook">${x('Velg tid for nytt nærbilde', 'Choose a time for a new close-up')}</button><button class="btn ghost" data-act="sheet-go" data-to="signal-foflekk" id="moleSignal">${x('Les signalet', 'Read the signal')}</button>` : ''}`;
+  }
+
+  R.blodsvar = () => {
+    const list = state.bloodFilter === 'alle' ? BLOOD : BLOOD.filter(b => b.st !== 'quiet');
+    const groups = GROUPS.map(([g, gn]) => { const rows = list.filter(b => b.g === g); if (!rows.length) return ''; return `<section class="bgroup"><h2>${L(gn)}</h2><div class="list" style="margin-top:0">${rows.map(bloodRow).join('')}</div></section>`; }).join('');
+    return `${navbar()}${h1('blodsvar', x('Blodsvar', 'Blood results'))}
+      <p class="lead">${x('33 analyser fra blodprøven 19.11.2029. Analysert ved Fürst Medisinsk Laboratorium og gjennomgått av legen din 21.11.2029.', '33 analyses from your blood sample on 19 Nov 2029. Analysed by Fürst Medical Laboratory and reviewed by your doctor on 21 Nov 2029.')}</p>
+      <div class="sum-chips">${status('quiet', x('32 stille', '32 quiet'))}${status('watch', x('1 følg med', '1 keep an eye on'))}${status('examine', x('0 bør undersøkes', '0 should be examined'))}</div>
+      <div class="seg" role="group" aria-label="${x('Filter', 'Filter')}"><button id="bf-alle" aria-pressed="${state.bloodFilter === 'alle'}" data-act="blood-filter" data-v="alle">${x('Alle 33', 'All 33')}</button><button id="bf-folg" aria-pressed="${state.bloodFilter === 'folg'}" data-act="blood-filter" data-v="folg">${x('Bare følg med', 'Keep an eye on only')}</button></div>
+      ${groups}
+      <h2 class="sec-title">${x('Slik leser du statusordene', 'How to read the status words')}</h2>
+      <div class="card"><ul class="legend-rows"><li>${status('quiet')}<span>${x('Stille. Ingen tiltak, vi måler igjen neste år.', 'Quiet. Nothing to do, we measure again next year.')}</span></li><li>${status('watch')}<span>${x('Litt utenfor eller på grensen. Vi ser på det igjen neste gang.', 'Slightly outside or at the edge. We look again next time.')}</span></li><li>${status('examine')}<span>${x('Legen har snakket med deg om det og lagt en plan før det vises her.', 'Your doctor has talked to you about it and made a plan before it is shown here.')}</span></li></ul></div>
+      <p class="small muted" style="margin-top:16px">${x('Referanseområdene er laboratoriets og gjelder kvinner i din alder. HbA1c og kolesterol ble også målt med hurtigtest under besøket. Vi tar ikke tumormarkører eller gentester.', 'Reference ranges are the laboratory’s and apply to women your age. HbA1c and cholesterol were also measured with a rapid test during the visit. We do not test tumour markers or genes.')}</p>
+      <div class="list">${row({ go: 'ikke-vet', id: 'blood-unknown', title: x('Hvorfor vi lar noen tester være', 'Why we leave some tests out') })}</div>`;
+  };
+  function bloodRange(b) {
+    const dd = v => Math.max(b.d, (String(v).split('.')[1] || '').length);
+    if (b.lo == null) return x('under ', 'below ') + num(b.hi, dd(b.hi));
+    if (b.hi == null) return x('over ', 'above ') + num(b.lo, dd(b.lo));
+    return num(b.lo, dd(b.lo)) + '–' + num(b.hi, dd(b.hi));
+  }
+  function bloodRow(b) {
+    let lo = b.lo, hi = b.hi, dmin, dmax;
+    if (lo == null) { dmin = 0; dmax = hi * 1.7; lo = 0; }
+    else if (hi == null) { dmin = 0; dmax = lo * 2.4; hi = dmax; }
+    else { const sp = hi - lo; dmin = Math.max(0, lo - sp * 0.4); dmax = hi + sp * 0.4; }
+    dmin = Math.min(dmin, b.v); dmax = Math.max(dmax, b.v);
+    const P = v => ((v - dmin) / (dmax - dmin) * 100).toFixed(1);
+    const open = !!state.openBlood[b.id];
+    return `<button class="brow" id="${b.id}" aria-expanded="${open}" aria-controls="${b.id}-d" data-act="blood-row" data-id="${b.id}">
+      <span class="brow-top"><span class="brow-name">${L(b.n)}</span><span class="brow-val">${num(b.v, b.d)}<small>${b.u}</small></span></span>
+      <span class="brow-mid">${status(b.st)}<span class="brow-ref">${x('ref. ', 'ref. ')}${bloodRange(b)}</span></span>
+      <span class="mb" aria-hidden="true"><span class="rg" style="left:${P(lo)}%;width:${(P(hi) - P(lo)).toFixed(1)}%"></span><span class="vd${b.st !== 'quiet' ? ' watch' : ''}" style="left:${P(b.v)}%"></span></span></button>
+      <div class="bdetail" id="${b.id}-d" ${open ? '' : 'hidden'}><p>${L(b.e)}</p><p>${x('Referanseområde', 'Reference range')}: <span class="mono">${bloodRange(b)} ${b.u}</span></p>${b.note ? `<p class="note">${L(b.note)}</p>` : ''}</div>`;
+  }
+
+  R['ikke-vet'] = () => {
+    const items = [
+      [['Vi kan ikke love at du er frisk.', 'We cannot promise you are healthy.'], ['Vi måler det som kan endre en beslutning. At alt er stille, betyr at vi ikke fant noe å gjøre noe med i dag – ikke at ingenting kan skje.', 'We measure what can change a decision. Everything being quiet means we found nothing to act on today – not that nothing can happen.']],
+      [['Et hvile-EKG ser hjertet i ti sekunder.', 'A resting ECG sees your heart for ten seconds.'], ['Det viser rytmen og kan vise tegn på tidligere skade, men ikke hvordan hjertet tåler belastning, eller om blodårene i hjertet er trange.', 'It shows the rhythm and can show signs of earlier damage, but not how your heart copes with exertion, or whether the heart’s own vessels are narrowed.']],
+      [['Vi ser ikke inn i kroppen.', 'We don’t look inside the body.'], ['Vi bruker ikke røntgen, CT, MR eller ultralyd. Pulsbølgehastighet og ankel-arm-indeks sier noe om blodårene i armer og bein, ikke om hjertets egne blodårer.', 'We don’t use X-ray, CT, MRI or ultrasound. Pulse wave velocity and ankle-brachial index say something about the vessels in your arms and legs, not about the heart’s own vessels.']],
+      [['Én måling er et øyeblikksbilde.', 'One measurement is a snapshot.'], ['Blodtrykk og blodverdier varierer fra dag til dag. Derfor legger vi mer vekt på utviklingen fra år til år enn på ett enkelt tall.', 'Blood pressure and blood values vary from day to day. That is why we put more weight on the change from year to year than on a single number.']],
+      [['Risikotall gjelder grupper, ikke deg alene.', 'Risk figures apply to groups, not to you alone.'], ['NORRISK 2 anslår hvor mange av 100 personer med tall som dine som får hjerteinfarkt eller hjerneslag de neste ti årene. Den kan ikke si hva som skjer med akkurat deg.', 'NORRISK 2 estimates how many of 100 people with numbers like yours will have a heart attack or stroke in the next ten years. It cannot say what will happen to you specifically.']],
+      [['Hudkartet ser huden, ikke det under.', 'The skin map sees the skin, not what lies beneath.'], ['Vi følger føflekker og flekker på huden. Hodebunn under tykt hår, slimhinner og fotsåler ser vi ikke like godt.', 'We follow moles and spots on the skin. We can’t see the scalp under thick hair, mucous membranes or the soles of the feet as well.']],
+      [['Vi tar ikke tumormarkører eller gentester.', 'We don’t test tumour markers or genes.'], ['Tumormarkører i blodet gir mange falske svar hos friske og fører ofte til unødvendige undersøkelser. Gentester krever egen godkjenning og veiledning, og er ikke med i kroppsmålingen.', 'Tumour markers in the blood give many false results in healthy people and often lead to unnecessary tests. Genetic tests require separate approval and counselling, and are not part of the measurement.']],
+      [['Noen ganger tar vi feil.', 'Sometimes we are wrong.'], ['Noe kan se mistenkelig ut og vise seg å være ufarlig. Vi publiserer hvert år hvor mange vi henviser videre, og hvor ofte det viser seg å være noe.', 'Something can look suspicious and turn out to be harmless. Every year we publish how many people we refer on, and how often it turns out to be something.']]
+    ];
+    return `${navbar()}${h1('ikke-vet', x('Hva vi ikke vet', 'What we don’t know'))}
+      <p class="lead">${x('Ingen måling kan si alt. Her er det målingene dine ikke kan svare på, og hvorfor vi lar noen tester være.', 'No measurement can tell everything. Here is what your measurements can’t answer, and why we leave some tests out.')}</p>
+      ${items.map(it => `<div class="card"><h2>${L(it[0])}</h2><p class="small">${L(it[1])}</p></div>`).join('')}
+      <div class="card warm"><p class="quote" style="margin:0">${x('Vi lover ikke at du lever lenger. Vi hjelper deg å vite mer om kroppen din, og å gjøre noe med det som betyr noe.', 'We don’t promise you will live longer. We help you know more about your body, and act on what matters.')}</p></div>
+      <button class="btn ghost" data-go="meldinger" id="unknownAsk">${x('Spør oss om noe', 'Ask us something')}</button>`;
+  };
+
+  R.fastlegen = () => {
+    const steps = [[['Laget og godkjent av legen din', 'Written and approved by your doctor'], '19.11.2029 16.05'], [['Sendt via Norsk helsenett', 'Sent via the Norwegian Health Network'], '19.11.2029 16.40'], [['Mottatt hos fastlegekontoret', 'Received by your GP’s practice'], '19.11.2029 16.41']];
+    return `${navbar()}${h1('fastlegen', x('Del med fastlegen', 'Share with your GP'))}
+      <p class="lead">${x('Fastlegen din får et kort brev etter hvert besøk: Fastlegebrevet. Det sier hva vi fant, og at vi følger opp selv.', 'Your GP receives a short letter after every visit: the GP Letter. It says what we found, and that we follow up ourselves.')}</p>
+      <div class="card"><div class="sw-row"><div class="sw-text"><h2 id="lbl-gp">${x('Send Fastlegebrevet til fastlegen min', 'Send the GP Letter to my GP')}</h2><p class="small muted">${x('Fastlegen din er hentet fra Fastlegeregisteret. Du kan endre dette når som helst.', 'Your GP is looked up in the national GP register. You can change this at any time.')}</p></div>${sw('gp', state.shareGP, 'lbl-gp')}</div></div>
+      ${state.shareGP
+        ? `<div class="card"><h2>${x('Sendt via Norsk helsenett', 'Sent via the Norwegian Health Network')}</h2><ul class="steps">${steps.map(s => `<li><span class="ico" style="color:var(--a-accent)">${I.check}</span><span><span class="t">${L(s[0])}</span><br><span class="d mono">${state.lang === 'en' ? s[1].replace('19.11.2029', '19 Nov 2029') : s[1].replace(' ', ' kl. ')}</span></span></li>`).join('')}</ul></div>`
+        : `<div class="ok" role="status">${I.check}<p>${x('Fastlegen får ikke brev etter neste besøk. Brev som allerede er sendt, ligger i journalen hos fastlegen. Må vi henvise deg videre, snakker vi med deg først.', 'Your GP will not get a letter after your next visit. Letters already sent stay in your GP’s records. If we need to refer you, we will talk to you first.')}</p></div>`}
+      <h2 class="sec-title">${x('Slik ser brevet ut', 'What the letter looks like')}</h2>
+      <article class="letter" aria-label="${x('Forhåndsvisning av Fastlegebrevet', 'Preview of the GP Letter')}">
+        <div class="lh"><strong>${x('Fastlegebrev', 'GP Letter')}</strong><span class="mono">19.11.2029</span></div>
+        <p class="xs muted" style="font-family:var(--font-sans);margin-top:4px">${x('Fra Krino Majorstuen, Oslo · Gjelder: Ingrid, født 1983', 'From Krino Majorstuen, Oslo · Re: Ingrid, born 1983')}</p>
+        <h3>${x('Sammendrag', 'Summary')}</h3><p>${x('Legeledet kroppsmåling med hud, hjerte og kar, kropp, øye og blodprøver. Gjennomgått med pasienten samme dag.', 'Doctor-led body measurement covering skin, heart and vessels, body, eyes and blood. Reviewed with the patient the same day.')}</p>
+        <h3>${x('Tre signaler', 'Three signals')}</h3>
+        <p>${x('Blodtrykk 138/86 mmHg (snitt av tre i hvile), stigende siden 2027. Vi følger opp med hjemmemåling og videokonsultasjon i februar 2030.', 'Blood pressure 138/86 mmHg (mean of three at rest), rising since 2027. We follow up with home readings and a video consultation in February 2030.')}</p>
+        <p>${x('Pigmentert lesjon, venstre scapula, 4,1 → 5,3 mm. Vurdert av hudlege 22.11.2029: benign. Ny dermatoskopi hos oss i mai 2030.', 'Pigmented lesion, left scapula, 4.1 → 5.3 mm. Assessed by a dermatologist 22 Nov 2029: benign. Repeat dermoscopy with us in May 2030.')}</p>
+        <p>${x('Gripestyrke 31 kg, bedret fra 27 kg (2027).', 'Grip strength 31 kg, improved from 27 kg (2027).')}</p>
+        <h3>${x('Øvrig', 'Other')}</h3><p>${x('EKG, ABI, PWV, øyetrykk og netthinnefoto uten anmerkning. 32 av 33 blodprøver innenfor referanseområdet. 25-OH vitamin D 46 nmol/L, tilskudd anbefalt. NORRISK 2: lav risiko.', 'ECG, ABI, PWV, eye pressure and retinal photo unremarkable. 32 of 33 blood tests within the reference range. 25-OH vitamin D 46 nmol/L, supplement recommended. NORRISK 2: low risk.')}</p>
+        <h3>${x('Oppfølging', 'Follow-up')}</h3><p>${x('Krino følger opp egne funn. Det forventes ingen tiltak fra fastlegen.', 'Krino follows up its own findings. No action is expected from the GP.')}</p>
+        <p class="xs" style="font-family:var(--font-sans);margin:14px 0 0">${x('Lege, Krino Majorstuen (spesialist i allmennmedisin)', 'Doctor, Krino Majorstuen (specialist in general practice)')}</p>
+      </article>
+      <h2 class="sec-title">${x('Brev som er sendt', 'Letters sent')}</h2>
+      <div class="card"><ul class="log">${[['19.11.2029', '19 Nov 2029'], ['20.11.2028', '20 Nov 2028'], ['23.11.2027', '23 Nov 2027']].map(d => `<li><span>${x('Fastlegebrev', 'GP Letter')}</span><span class="mono">${L(d)}</span></li>`).join('')}</ul></div>`;
+  };
+
+  R.bestill = () => {
+    const days = [['man', 'Mon', 18], ['tir', 'Tue', 19], ['ons', 'Wed', 20], ['tor', 'Thu', 21], ['fre', 'Fri', 22], ['lør', 'Sat', 23]];
+    const times = state.booking.day === 23 ? ['09.00', '10.30', '13.45'] : state.booking.day === 21 ? ['07.30', '08.15', '12.30', '17.15', '18.45'] : ['07.30', '09.45', '11.15', '16.30', '19.15'];
+    const dayName = d => { const f = days.find(z => z[2] === d); return f ? (state.lang === 'en' ? f[1] : f[0]) : ''; };
+    const b = state.booking;
+    const bookPart = b.done
+      ? `<div class="ok" role="status">${I.check}<p><strong>${x('Du er booket.', 'You’re booked.')}</strong> ${x('Ta med spørsmålene dine, så tar vi med målingene.', 'Bring your questions, and we’ll bring the measurements.')}<br><span class="mono small">${dayName(b.day)} ${b.day}.11.2030 ${x('kl.', 'at')} ${b.time}</span></p></div><button class="btn plain" data-act="book-change" id="bookChange">${x('Endre timen', 'Change the appointment')}</button>`
+      : `<div class="days" role="group" aria-label="${x('Velg dag', 'Choose a day')}">${days.map(d => `<button class="day" id="day-${d[2]}" aria-pressed="${b.day === d[2]}" data-act="book-day" data-d="${d[2]}" aria-label="${esc((state.lang === 'en' ? d[1] : d[0]) + ' ' + d[2] + '.11.2030' + (d[2] === 21 ? x(', bursdagen din', ', your birthday') : ''))}"><span class="dn">${state.lang === 'en' ? d[1] : d[0]}</span><span class="dd">${d[2]}</span>${d[2] === 21 ? '<span class="bd" aria-hidden="true"></span>' : ''}</button>`).join('')}</div>
+        <p class="xs muted" style="margin:8px 0 0">${x('Prikken markerer bursdagen din, torsdag 21. november.', 'The dot marks your birthday, Thursday 21 November.')}</p>
+        ${b.day ? `<div class="times" role="group" aria-label="${x('Velg tid', 'Choose a time')}">${times.map(t => `<button class="time" id="time-${t.replace('.', '')}" aria-pressed="${b.time === t}" data-act="book-time" data-t="${t}">${t}</button>`).join('')}</div>` : ''}
+        ${b.day && b.time ? `<div class="summary"><div class="kv"><span>${x('Tid', 'Time')}</span><span class="mono">${dayName(b.day)} ${b.day}.11.2030 ${b.time}</span></div><div class="kv"><span>${x('Sted', 'Place')}</span><span>Krino Majorstuen</span></div><div class="kv"><span>${x('Varighet', 'Duration')}</span><span>${x('ca. 70 min', 'about 70 min')}</span></div><div class="kv"><span>${x('Pris', 'Price')}</span><span>${x('Inkludert i medlemskapet', 'Included in membership')}</span></div><button class="btn" data-act="book-confirm" id="bookConfirm">${x('Reserver timen', 'Reserve the appointment')}</button></div>` : ''}`;
+    const r = state.renew;
+    const renewPart = r.done
+      ? `<div class="ok" role="status">${I.check}<p>${x('Fornyet til 30.11.2031. Du har 14 dagers angrerett.', 'Renewed until 30 Nov 2031. You have a 14-day right of withdrawal.')}</p></div>`
+      : `<label class="choice" style="margin-top:6px"><input type="checkbox" id="renewCheck" data-act="renew-check" ${r.checked ? 'checked' : ''}><span class="choice-text"><span class="choice-title">${x('Ja, jeg vil fornye Krino Medlem for 3&nbsp;790&nbsp;kr for perioden 01.12.2030–30.11.2031.', 'Yes, I want to renew Krino Membership for NOK 3,790 for 1 Dec 2030 – 30 Nov 2031.')}</span><span class="small muted">${x('Du kan angre i 14 dager.', 'You can withdraw within 14 days.')}</span></span></label>
+        <div class="paybox">${x('Betaling med Vipps eller kort skjer her (prototype – ingen betaling).', 'Payment with Vipps or card happens here (prototype – no payment).')}</div>
+        <button class="btn" id="renewBtn" data-act="renew" ${r.checked ? '' : 'disabled'}>${x('Forny medlemskapet', 'Renew membership')}</button>`;
+    const h = state.hud;
+    const hudSlots = [['tir 14.05.2030', 'Tue 14 May 2030', '07.45'], ['tor 16.05.2030', 'Thu 16 May 2030', '17.30'], ['lør 18.05.2030', 'Sat 18 May 2030', '10.15']];
+    const hudPart = h.done
+      ? `<div class="ok" role="status">${I.check}<p>${x('Nytt nærbilde av B12 er booket:', 'New close-up of B12 booked:')} <span class="mono small">${L(hudSlots[h.time].slice(0, 2))} ${h.time != null ? hudSlots[h.time][2] : ''}</span></p></div>`
+      : `<div class="times" role="group" aria-label="${x('Velg tid for Krino Hud', 'Choose a time for Krino Skin Check')}">${hudSlots.map((s, i) => `<button class="time" style="font-size:15px" id="hud-${i}" aria-pressed="${h.time === i}" data-act="hud-time" data-i="${i}">${L(s.slice(0, 2))} ${s[2]}</button>`).join('')}</div>${h.time != null ? `<button class="btn" data-act="hud-confirm" id="hudConfirm">${x('Reserver hudkontrollen', 'Reserve the skin check')}</button>` : ''}`;
+    return `${navbar()}${h1('bestill', x('Bestilling og medlemskap', 'Booking and membership'), 's')}
+      <div class="card"><div class="chart-head"><h2>Krino ${x('Medlem', 'Membership')}</h2><span class="mono">3&nbsp;790 ${x('kr/år', 'NOK/yr')}</span></div><p class="small muted" style="margin-top:6px">${x('Aktivt til 30.11.2030. Inkluderer én kroppsmåling i året med Bursdagstimen og oppfølging i 12 måneder.', 'Active until 30 Nov 2030. Includes one measurement a year with the Birthday visit and 12 months of follow-up.')}</p></div>
+      <div class="card"><h2>${x('Bursdagstimen 2030', 'Birthday visit 2030')}</h2><p class="small muted">${x('Vi foreslår uken rundt bursdagen din. Velg dag og tid.', 'We suggest the week around your birthday. Choose a day and time.')}</p>${bookPart}</div>
+      <div class="card"><h2>${x('Fornyelse', 'Renewal')}</h2><p class="small muted">${x('Medlemskapet fornyes ikke av seg selv. Vi spør deg 30 dager før, og trekker ingenting uten ditt ja.', 'Membership does not renew by itself. We ask you 30 days before, and charge nothing without your yes.')}</p>${renewPart}</div>
+      <div class="card"><h2>Krino ${x('Hud – nytt bilde av B12', 'Skin Check – new image of B12')}</h2><p class="small muted">${x('Legen anbefalte et nytt nærbilde av føflekken på venstre skulderblad i mai 2030. Inkludert i oppfølgingen.', 'Your doctor recommended a new close-up of the mole on your left shoulder blade in May 2030. Included in your follow-up.')}</p>${hudPart}<p class="xs muted" style="margin-top:12px">${x('Krino Hud koster 1&nbsp;290&nbsp;kr når kontrollen ikke allerede er inkludert, og tilbys bare når legen anbefaler det.', 'Krino Skin Check costs NOK 1,290 when it is not already included, and is offered only when your doctor recommends it.')}</p></div>
+      <p class="xs muted" style="margin-top:16px">${x('Uten medlemskap koster Krino Kroppsmåling 4&nbsp;490&nbsp;kr. Vi selger ingen tilleggstester.', 'Without membership, a Krino measurement costs NOK 4,490. We sell no add-on tests.')}</p>`;
+  };
+
+  R.meldinger = () => `${navbar()}${h1('meldinger', x('Meldinger', 'Messages'))}
+    <p class="lead">${x('Sikre meldinger med klinikken. Vi svarer innen én virkedag.', 'Secure messages with the clinic. We reply within one working day.')}</p>
+    <div class="list">${MSGS.map(m => { const un = m.unread && !state.read[m.id]; return `<button class="row" data-go="melding-${m.id}" id="msg-${m.id}"><span class="${un ? 'dot-unread' : 'dot-read'}" aria-hidden="true"></span><span class="row-main"><span class="row-title" style="${un ? 'font-weight:600' : ''}">${L(m.title)}${un ? `<span class="vh">, ${x('ulest', 'unread')}</span>` : ''}</span><span class="row-sub">${L(m.from)} · <span class="mono">${L(m.date)}</span></span></span>${I.chev}</button>`; }).join('')}</div>
+    <p class="urgent">${x('Haster det? Ring legevakt på', 'Urgent? Call the out-of-hours service on')} <a href="tel:116117">116 117</a>. ${x('Ved akutt sykdom, ring', 'In an emergency, call')} <a href="tel:113">113</a>.</p>`;
+
+  function renderThread(id) {
+    const m = MSGS.find(z => z.id === id); state.read[id] = true;
+    const mine = state.replies[id] || [];
+    return `${navbar()}${h1('melding-' + id, L(m.title), 's')}
+      <p class="bmeta">${L(m.from)} · <span class="mono">${L(m.date)} ${m.time}</span></p>
+      <div class="thread" id="thread"><div class="bubble">${m.body.map(p => `<p>${L(p)}</p>`).join('')}</div><div id="replies"></div></div>
+      ${m.action ? `<button class="btn ghost" data-go="${m.action.go}" id="msgAction">${L(m.action.label)}</button>` : ''}
+      <form class="composer" id="composer" data-thread="${id}" novalidate><label for="msg-input">${x('Skriv et svar', 'Write a reply')}</label><textarea id="msg-input" name="msg" maxlength="1000" placeholder="${x('Skriv her …', 'Type here …')}"></textarea><button class="btn" type="submit" id="msgSend">${x('Send sikker melding', 'Send secure message')}</button></form>
+      <p class="xs muted" style="margin-top:10px">${x('Meldingene lagres i journalen din.', 'Messages are stored in your record.')}</p>
+      <p class="urgent">${x('Haster det? Ring legevakt på', 'Urgent? Call the out-of-hours service on')} <a href="tel:116117">116 117</a>. ${x('Ved akutt sykdom, ring', 'In an emergency, call')} <a href="tel:113">113</a>.</p>
+      ${mine.length ? '' : ''}`;
+  }
+  MSGS.forEach(m => { R['melding-' + m.id] = () => renderThread(m.id); });
+  function paintReplies(root, id) {
+    const box = $('#replies', root); if (!box) return; box.textContent = '';
+    (state.replies[id] || []).forEach(r => {
+      const meta = document.createElement('p'); meta.className = 'bmeta' + (r.me ? ' me' : ''); meta.textContent = r.me ? x('Du · nå', 'You · now') : x('Krino Majorstuen · automatisk svar', 'Krino Majorstuen · automatic reply');
+      const b = document.createElement('div'); b.className = 'bubble' + (r.me ? ' me' : ''); b.textContent = r.text;
+      box.append(meta, b);
+    });
+  }
+
+  R.meg = () => {
+    const u = unreadCount();
+    return `<div class="root-head"></div>${h1('meg', x('Meg', 'Me'))}
+      <div class="me-head"><span class="avatar" aria-hidden="true">I</span><div><div style="font-size:20px;font-weight:600">Ingrid</div><div class="small muted">${x('Medlem siden 2027 · Krino Majorstuen', 'Member since 2027 · Krino Majorstuen')}</div></div></div>
+      <h2 class="sec-title">${x('Oppfølging', 'Follow-up')}</h2>
+      <div class="list">${row({ go: 'meldinger', id: 'me-msgs', title: x('Meldinger', 'Messages'), right: u ? `<span class="badge" style="position:static;display:inline-block">${u}</span><span class="vh"> ${x('ulest', 'unread')}</span>` : '' })}${row({ go: 'bestill', id: 'me-book', title: x('Bestilling og medlemskap', 'Booking and membership'), sub: x('Bursdagstimen 18.–23.11.2030', 'Birthday visit 18–23 Nov 2030') })}${row({ go: 'fastlegen', id: 'me-gp', title: x('Del med fastlegen', 'Share with your GP'), right: state.shareGP ? x('På', 'On') : x('Av', 'Off') })}</div>
+      <h2 class="sec-title">${x('Svarene dine', 'Your results')}</h2>
+      <div class="list">${row({ go: 'blodsvar', id: 'me-blood', title: x('Blodsvar', 'Blood results'), sub: x('33 analyser', '33 analyses') })}${row({ go: 'ikke-vet', id: 'me-unknown', title: x('Hva vi ikke vet', 'What we don’t know') })}</div>
+      <h2 class="sec-title">${x('Konto', 'Account')}</h2>
+      <div class="list">${row({ go: 'profil', id: 'me-profile', title: x('Profil og personvern', 'Profile and privacy'), sub: x('Utseende, språk, samtykker og dine data', 'Appearance, language, consents and your data') })}</div>
+      <p class="xs muted" style="margin-top:20px">${x('Krino-appen viser bare resultater som legen har godkjent. Den stiller ikke diagnoser.', 'The Krino app shows only results your doctor has approved. It does not make diagnoses.')}</p>`;
+  };
+
+  R.profil = () => `${navbar()}${h1('profil', x('Profil og personvern', 'Profile and privacy'), 's')}
+    <div class="card"><fieldset><legend>${x('Utseende', 'Appearance')}</legend>
+      ${[['kveld', ['Mørk om kvelden', 'Dark in the evening'], ['Standard. Mørk fra kl. 19 til 07, lys resten av dagen.', 'Default. Dark from 19:00 to 07:00, light the rest of the day.']], ['lys', ['Alltid lys', 'Always light'], null], ['mork', ['Alltid mørk', 'Always dark'], null]].map(o => `<label class="choice"><input type="radio" name="appearance" id="ap-${o[0]}" value="${o[0]}" data-act="appearance" ${state.appearance === o[0] ? 'checked' : ''}><span class="choice-text"><span class="choice-title">${L(o[1])}</span>${o[2] ? `<span class="small muted">${L(o[2])}</span>` : ''}</span></label>`).join('')}
+    </fieldset></div>
+    <div class="card"><fieldset><legend>${x('Språk', 'Language')}</legend>
+      <label class="choice"><input type="radio" name="lang" id="lang-nb" value="nb" data-act="lang" ${state.lang === 'nb' ? 'checked' : ''}><span class="choice-text"><span class="choice-title" lang="nb">Norsk (bokmål)</span></span></label>
+      <label class="choice"><input type="radio" name="lang" id="lang-en" value="en" data-act="lang" ${state.lang === 'en' ? 'checked' : ''}><span class="choice-text"><span class="choice-title" lang="en">English</span></span></label>
+    </fieldset></div>
+    <h2 class="sec-title">${x('Samtykker', 'Consents')}</h2>
+    <div class="card"><div class="sw-row"><span class="sw-text" id="lbl-p-gp">${x('Send Fastlegebrevet til fastlegen', 'Send the GP Letter to my GP')}</span>${sw('p-gp', state.shareGP, 'lbl-p-gp')}</div>
+      <div class="sw-row" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--a-line)"><span class="sw-text" id="lbl-p-research">${x('Forskning og kvalitet (avidentifisert)', 'Research and quality (de-identified)')}</span>${sw('p-research', state.research, 'lbl-p-research')}</div>
+      <div class="sw-row" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--a-line)"><span class="sw-text" id="lbl-p-notif">${x('Praktiske varsler (aldri funn)', 'Practical notifications (never findings)')}</span>${sw('p-notif', state.notif === 'praktisk', 'lbl-p-notif')}</div></div>
+    <h2 class="sec-title">${x('Dine data', 'Your data')}</h2>
+    <div class="card"><fieldset><legend style="font-size:17px">${x('Eksporter dataene dine', 'Export your data')}</legend>
+      ${[['pdf', ['PDF-sammendrag', 'PDF summary'], ['Lett å lese og dele.', 'Easy to read and share.']], ['fhir', ['FHIR (maskinlesbar)', 'FHIR (machine-readable)'], ['For andre helsetjenester og apper.', 'For other health services and apps.']]].map(o => `<label class="choice"><input type="radio" name="exportFmt" id="ex-${o[0]}" value="${o[0]}" data-act="export-fmt" ${state.exportFmt === o[0] ? 'checked' : ''}><span class="choice-text"><span class="choice-title">${L(o[1])}</span><span class="small muted">${L(o[2])}</span></span></label>`).join('')}
+    </fieldset>
+    ${state.exportDone ? `<div class="ok" role="status">${I.check}<p>${x('Eksporten lages. Du får en melding i appen når den er klar, vanligvis innen 24 timer. (Prototype – ingen fil lages.)', 'The export is being prepared. You will get a message in the app when it is ready, usually within 24 hours. (Prototype – no file is created.)')}</p></div>` : `<button class="btn ghost" data-act="export" id="exportBtn">${x('Lag eksport', 'Create export')}</button>`}
+    <p class="xs muted" style="margin-top:10px">${x('Europeisk format (EHDS) kommer i 2029.', 'European format (EHDS) arrives in 2029.')}</p></div>
+    <div class="card"><h2>${x('Hvem har sett journalen din', 'Who has viewed your record')}</h2><ul class="log">${[[['Lege, Krino Majorstuen', 'Doctor, Krino Majorstuen'], '19.11.2029'], [['Sykepleier, Krino Majorstuen', 'Nurse, Krino Majorstuen'], '19.11.2029'], [['Hudlege, ekstern partner', 'Dermatologist, external partner'], '22.11.2029'], [['Sykepleier, Krino Majorstuen', 'Nurse, Krino Majorstuen'], '22.11.2029']].map(l => `<li><span>${L(l[0])}</span><span class="mono">${state.lang === 'en' ? l[1].replace(/(\d+)\.(\d+)\.(\d+)/, (a, d, mo, y) => `${+d} ${['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+mo]} ${y}`) : l[1]}</span></li>`).join('')}</ul><p class="xs muted" style="margin-top:8px">${x('Hvert oppslag i journalen logges. Du har rett til å se loggen.', 'Every look-up in your record is logged. You have the right to see the log.')}</p></div>
+    <div class="list">${row({ act: 'delete', id: 'deleteBtn', title: x('Slett kontoen', 'Delete account'), sub: x('Les hva som skjer før du bestemmer deg', 'Read what happens before you decide') })}${row({ act: 'logout', id: 'logoutBtn', title: x('Logg ut', 'Sign out') })}</div>
+    <p class="xs muted" style="margin-top:20px">${x('Krino Helse AS er behandlingsansvarlig for journalen din. Data lagres i Azure Norway East og West. Krino-appen versjon 1.0 (prototype).', 'Krino Helse AS is the data controller for your health record. Data is stored in Azure Norway East and West. Krino app version 1.0 (prototype).')}</p>`;
+
+  function deleteSheet() {
+    return `<div class="sheet-head"><h2 id="sheet-title">${x('Slette kontoen?', 'Delete your account?')}</h2><button class="close-btn" data-act="close-sheet" aria-label="${x('Lukk', 'Close')}">${I.close}</button></div>
+      ${state.deleteDone ? `<div class="ok" role="status">${I.check}<p>${x('Prototype: ingenting er slettet. I appen ville kontoen nå blitt slettet, og du ville fått en bekreftelse i Helsenorge-innboksen.', 'Prototype: nothing has been deleted. In the real app your account would now be deleted.')}</p></div><button class="btn ghost" data-act="close-sheet">${x('Lukk', 'Close')}</button>`
+      : `<p class="small">${x('Vi sletter appkontoen, meldingene i appen og valgene dine. Journalen din må vi etter loven oppbevare, også etter at du har slettet appen. Du kan når som helst be om innsyn i den, og du kan be om å få slettet opplysninger. Det vurderer vi etter helsepersonelloven.', 'We delete your app account, the messages in the app and your choices. By law we must keep your health record, even after you delete the app. You can ask to see it at any time, and you can ask for information to be deleted. We assess that under the Health Personnel Act.')}</p>
+      <p class="small">${x('Har du et aktivt medlemskap, avsluttes det uten flere trekk.', 'If you have an active membership, it ends with no further charges.')}</p>
+      <label for="deleteInput" class="small" style="display:block;margin-top:12px">${x('Skriv SLETT for å bekrefte', 'Type DELETE to confirm')}</label>
+      <input class="textin" id="deleteInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button class="btn" id="deleteConfirm" data-act="delete-confirm" disabled>${x('Slett kontoen', 'Delete account')}</button>
+      <button class="btn plain" data-act="close-sheet">${x('Avbryt', 'Cancel')}</button>`}`;
+  }
+  function bankidSheet(done) {
+    return `<div class="sheet-head"><h2 id="sheet-title">${x('Logg inn med BankID', 'Sign in with BankID')}</h2><button class="close-btn" data-act="close-sheet" aria-label="${x('Lukk', 'Close')}">${I.close}</button></div>
+      ${done ? `<div class="ok" role="status">${I.check}<p>${x('Du er logget inn.', 'You are signed in.')}</p></div>`
+      : `<p class="small">${x('Åpne BankID-appen på telefonen og bekreft innloggingen til Krino.', 'Open the BankID app on your phone and confirm the sign-in to Krino.')}</p>
+      <div class="wait"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>${x('Venter på bekreftelse i BankID-appen', 'Waiting for confirmation in the BankID app')}</span></div>
+      <p class="xs muted" style="margin-top:12px">${x('Prototype – ingen ekte innlogging. Krino spør aldri om fødselsnummer, passord eller kode i appen.', 'Prototype – no real sign-in. Krino never asks for your national ID number, password or PIN in the app.')}</p>
+      <button class="btn" data-act="bankid-ok" id="bankidOk">${x('Jeg har bekreftet i BankID-appen', 'I have confirmed in the BankID app')}</button>
+      <button class="btn plain" data-act="close-sheet">${x('Avbryt', 'Cancel')}</button>`}`;
+  }
+
+  /* ================= Mounts ================= */
+  const MOUNT = {
+    'signal-blodtrykk': mountCharts, 'signal-gripestyrke': mountCharts, grunnlinjen: mountCharts,
+    hudkartet: root => {
+      const svg = $('#bodyMap', root); if (!svg) return;
+      svg.addEventListener('click', e => {
+        if (e.target.closest('[data-mole]')) return;
+        const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+        const ctm = svg.getScreenCTM(); if (!ctm) return;
+        const p = pt.matrixTransform(ctm.inverse());
+        const unitsPerPx = 440 / svg.getBoundingClientRect().height;
+        let best = null, bd = Infinity;
+        genMoles().filter(m => m.view === state.mapView).forEach(m => { const d = Math.hypot(m.x - p.x, m.y - p.y); if (d < bd) { bd = d; best = m; } });
+        if (best && bd < 24 * unitsPerPx) openMole(best.id);
+      });
+      svg.addEventListener('keydown', e => { const t = e.target.closest('[data-mole]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openMole(t.dataset.mole); } });
+    }
+  };
+  MSGS.forEach(m => { MOUNT['melding-' + m.id] = root => paintReplies(root, m.id); });
+
+  /* ================= Navigation ================= */
+  function defaultStack(id) { const s = []; let c = id; while (c) { s.unshift(c); c = SCREENS[c].parent; } return s; }
+  function go(id, mode = 'push') { pending = mode; if (location.hash.slice(1) === id) route(); else location.hash = id; }
+  function route() {
+    let id = decodeURIComponent(location.hash.slice(1));
+    if (!SCREENS[id]) id = 'velkommen';
+    const mode = pending || 'jump'; pending = null;
+    const S = SCREENS[id];
+    let dir = 'fade';
+    if (mode === 'push' && stack.length && !S.root) {
+      const i = stack.indexOf(id);
+      if (i >= 0) { stack = stack.slice(0, i + 1); dir = 'back'; } else { stack.push(id); dir = 'push'; }
+    } else if (mode === 'back') { const i = stack.lastIndexOf(id); stack = i >= 0 ? stack.slice(0, i + 1) : defaultStack(id); dir = 'back'; }
+    else { stack = defaultStack(id); dir = mode === 'push' && S.onboarding ? 'push' : 'fade'; }
+    if (S.onboarding && mode === 'push') dir = 'push';
+    show(id, current ? dir : 'none');
+  }
+  function tabOf() { const r = stack[0]; return SCREENS[r] && SCREENS[r].tab; }
+  function show(id, dir, opts = {}) {
+    closeSheet(true);
+    const S = SCREENS[id];
+    const old = $('.screen.current', screensEl);
+    if (old && !opts.rerender) scrollMem[old.dataset.id] = old.scrollTop;
+    current = id;
+    applyMode();
+    const el = document.createElement('section');
+    el.className = 'screen current'; el.dataset.id = id; el.setAttribute('aria-labelledby', 'h-' + id);
+    el.innerHTML = (R[id] || R.velkommen)();
+    screensEl.appendChild(el);
+    tabbar.hidden = !!S.onboarding;
+    renderTabs(); updateNotes(id);
+    if (MOUNT[id]) MOUNT[id](el);
+    el.addEventListener('scroll', () => { const nb = $('.navbar', el); if (nb) nb.classList.toggle('scrolled', el.scrollTop > 4); }, { passive: true });
+    if (opts.rerender) el.scrollTop = opts.scrollTop || 0;
+    else if (dir === 'back' && scrollMem[id]) el.scrollTop = scrollMem[id];
+    if (old) {
+      old.classList.remove('current'); old.setAttribute('aria-hidden', 'true'); old.inert = true;
+      if (reduced.matches || dir === 'none' || opts.rerender || !el.animate) old.remove();
+      else {
+        const ease = 'cubic-bezier(0.2,0,0,1)'; let a, b, d = 280;
+        if (dir === 'push') { a = [{ transform: 'translateX(40px)', opacity: 0 }, { transform: 'none', opacity: 1 }]; b = [{ transform: 'none', opacity: 1 }, { transform: 'translateX(-28px)', opacity: 0 }]; }
+        else if (dir === 'back') { a = [{ transform: 'translateX(-28px)', opacity: 0 }, { transform: 'none', opacity: 1 }]; b = [{ transform: 'none', opacity: 1 }, { transform: 'translateX(40px)', opacity: 0 }]; }
+        else { a = [{ opacity: 0 }, { opacity: 1 }]; b = [{ opacity: 1 }, { opacity: 0 }]; d = 180; }
+        el.animate(a, { duration: d, easing: ease });
+        const an = old.animate(b, { duration: d, easing: ease, fill: 'forwards' });
+        const rm = () => { if (old.isConnected) old.remove(); };
+        an.onfinish = rm; setTimeout(rm, d + 120);
+      }
+    }
+    if (opts.focusId) { const f = document.getElementById(opts.focusId); if (f) f.focus({ preventScroll: true }); }
+    else if (dir !== 'none' && !opts.rerender) { const h = $('#h-' + CSS.escape(id), el); if (h) h.focus({ preventScroll: true }); }
+  }
+  function rerender(focusId) {
+    const el = $('.screen.current', screensEl); const st = el ? el.scrollTop : 0;
+    const fid = focusId || (document.activeElement && document.activeElement.id && el && el.contains(document.activeElement) ? document.activeElement.id : null);
+    show(current, 'none', { rerender: true, scrollTop: st, focusId: fid });
+  }
+  function renderTabs() {
+    const t = tabOf(), u = unreadCount();
+    tabbar.setAttribute('aria-label', x('Hovedmeny', 'Main menu'));
+    tabbar.innerHTML = TABS.map(([id, name]) => `<button class="tab" id="tab-${id}" data-tab="${id}" ${t === id ? 'aria-current="page"' : ''}>${TAB_ICONS[id]}<span>${L(name)}</span>${id === 'meg' && u ? `<span class="badge" aria-hidden="true">${u}</span><span class="vh">, ${u} ${x('ulest melding', 'unread message')}</span>` : ''}</button>`).join('');
+  }
+
+  /* ================= Sheets ================= */
+  function openSheet(html, after) {
+    sheetLayer.innerHTML = `<div class="scrim" data-act="close-sheet"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="grabber" aria-hidden="true"></div><div id="sheetBody">${html}</div></div>`;
+    sheetLayer.hidden = false; screensEl.inert = true; tabbar.inert = true;
+    if (!lastFocus) lastFocus = document.activeElement;
+    const sh = $('.sheet', sheetLayer);
+    if (!reduced.matches && sh.animate) { sh.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(0.2,0,0,1)' }); $('.scrim', sheetLayer).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); }
+    const f = $('#sheet-title', sheetLayer); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+    if (after) after(sh);
+  }
+  function setSheet(html, after) { const b = $('#sheetBody', sheetLayer); if (!b) return; b.innerHTML = html; const f = $('#sheet-title', sheetLayer); if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); } if (after) after($('.sheet', sheetLayer)); }
+  function closeSheet(silent) {
+    if (sheetLayer.hidden) return;
+    sheetLayer.hidden = true; sheetLayer.innerHTML = ''; screensEl.inert = false; tabbar.inert = false;
+    const lf = lastFocus; lastFocus = null;
+    if (!silent && lf && lf.isConnected) lf.focus({ preventScroll: true });
+    if (state.selMole && current === 'hudkartet' && !silent) { state.selMole = null; rerender(lf && lf.id); }
+  }
+  function openMole(id) {
+    const m = genMoles().find(z => z.id === id); if (!m) return;
+    if (current !== 'hudkartet') { state.mapView = m.view; state.selMole = id; go('hudkartet', 'tab'); setTimeout(() => openSheet(moleSheet(m)), 250); return; }
+    const focusBefore = document.activeElement;
+    if (state.mapView !== m.view) state.mapView = m.view;
+    state.selMole = id; rerender();
+    lastFocus = (focusBefore && focusBefore.id && document.getElementById(focusBefore.id)) || $('#mole-row-' + id);
+    openSheet(moleSheet(m));
+  }
+
+  /* ================= Actions ================= */
+  const ACT = {
+    back: () => { const prev = stack.length > 1 ? stack[stack.length - 2] : SCREENS[current].parent; if (prev) go(prev, 'back'); },
+    bankid: () => openSheet(bankidSheet(false)),
+    'bankid-ok': () => { setSheet(bankidSheet(true)); setTimeout(() => { closeSheet(true); go('samtykke', 'push'); }, reduced.matches ? 300 : 700); },
+    'close-sheet': () => closeSheet(),
+    'sheet-go': t => { closeSheet(true); state.selMole = null; go(t.dataset.to, 'push'); },
+    'finish-onboarding': () => go('ringen', 'tab'),
+    toggle: t => {
+      const k = t.dataset.key;
+      if (k === 'c-gp' || k === 'gp' || k === 'p-gp') state.shareGP = !state.shareGP;
+      else if (k === 'c-research' || k === 'p-research') state.research = !state.research;
+      else if (k === 'p-notif') state.notif = state.notif === 'praktisk' ? 'ingen' : 'praktisk';
+      if (k === 'gp') rerender(t.id); else t.setAttribute('aria-checked', String(k.includes('gp') ? state.shareGP : k.includes('research') ? state.research : state.notif === 'praktisk'));
+    },
+    'prev-ring': t => { state.prevRing = !state.prevRing; rerender(t.id); },
+    visit: t => { state.visit = +t.dataset.i; rerender(t.id); },
+    'map-view': t => { state.mapView = t.dataset.v; state.selMole = null; rerender(t.id); },
+    'open-mole': t => openMole(t.dataset.mole),
+    'blood-filter': t => { state.bloodFilter = t.dataset.v; rerender(t.id); },
+    'blood-row': t => { const id = t.dataset.id; state.openBlood[id] = !state.openBlood[id]; const open = state.openBlood[id]; t.setAttribute('aria-expanded', String(open)); const d = document.getElementById(id + '-d'); if (d) d.hidden = !open; },
+    'book-day': t => { state.booking.day = +t.dataset.d; state.booking.time = null; rerender(t.id); },
+    'book-time': t => { state.booking.time = t.dataset.t; rerender(t.id); },
+    'book-confirm': () => { state.booking.done = true; rerender(); const ok = $('.screen.current .ok'); if (ok) { ok.setAttribute('tabindex', '-1'); ok.focus(); } },
+    'book-change': () => { state.booking = { day: null, time: null, done: false }; rerender(); },
+    'renew-check': t => { state.renew.checked = t.checked; const b = $('#renewBtn'); if (b) b.disabled = !t.checked; },
+    renew: () => { if (!state.renew.checked) return; state.renew.done = true; rerender(); },
+    'hud-time': t => { state.hud.time = +t.dataset.i; rerender(t.id); },
+    'hud-confirm': () => { state.hud.done = true; rerender(); },
+    notif: t => { state.notif = t.value; },
+    appearance: t => { state.appearance = t.value; store.set('appearance', t.value); applyMode(); },
+    lang: t => { state.lang = t.value; store.set('lang', t.value); document.documentElement.lang = state.lang; rerender(t.id); staticTexts(); },
+    'export-fmt': t => { state.exportFmt = t.value; },
+    export: () => { state.exportDone = true; rerender(); },
+    delete: () => { state.deleteDone = false; openSheet(deleteSheet(), wireDelete); },
+    'delete-confirm': () => { state.deleteDone = true; setSheet(deleteSheet()); },
+    logout: () => { state.ringDrawn = false; state.welcomeDrawn = false; go('velkommen', 'tab'); }
+  };
+  function wireDelete(sh) {
+    const inp = $('#deleteInput', sh), btn = $('#deleteConfirm', sh); if (!inp) return;
+    inp.addEventListener('input', () => { btn.disabled = inp.value.trim().toUpperCase() !== x('SLETT', 'DELETE'); });
+  }
+
+  app.addEventListener('click', e => {
+    const t = e.target.closest('[data-go],[data-act],[data-tab]');
+    if (!t || !app.contains(t)) return;
+    if (t.matches('input')) { if (t.dataset.act && ACT[t.dataset.act]) ACT[t.dataset.act](t, e); return; }
+    if (t.dataset.tab) { e.preventDefault(); const id = t.dataset.tab; if (current === id) { const el = $('.screen.current', screensEl); if (el) el.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' }); } else if (tabOf() === id) go(id, 'back'); else go(id, 'tab'); return; }
+    if (t.dataset.go) { e.preventDefault(); go(t.dataset.go, 'push'); return; }
+    if (t.dataset.act && ACT[t.dataset.act]) { e.preventDefault(); ACT[t.dataset.act](t, e); }
+  });
+  app.addEventListener('submit', e => {
+    const f = e.target.closest('#composer'); if (!f) return; e.preventDefault();
+    const ta = $('#msg-input', f); const text = ta.value.trim(); if (!text) { ta.focus(); return; }
+    const id = f.dataset.thread; (state.replies[id] = state.replies[id] || []).push({ me: true, text });
+    ta.value = ''; const root = $('.screen.current', screensEl); paintReplies(root, id);
+    setTimeout(() => { if (current !== 'melding-' + id) return; state.replies[id].push({ me: false, text: x('Takk for meldingen. En sykepleier svarer deg innen én virkedag. (Prototype – meldingen er ikke sendt.)', 'Thank you for your message. A nurse will reply within one working day. (Prototype – the message was not sent.)') }); paintReplies($('.screen.current', screensEl), id); }, reduced.matches ? 0 : 900);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheetLayer.hidden) closeSheet(); });
+
+  /* ================= Theme, clock, notes ================= */
+  function applyMode() {
+    let m = state.appearance;
+    if (m === 'kveld') { const h = new Date().getHours(); m = (h >= 19 || h < 7) ? 'dark' : 'light'; } else m = m === 'mork' ? 'dark' : 'light';
+    app.dataset.mode = m;
+    app.dataset.force = (SCREENS[current] && SCREENS[current].dark) ? 'dark' : '';
+    const dark = m === 'dark' || app.dataset.force === 'dark';
+    document.body.style.setProperty('--a-bg', dark ? '#0E1A24' : '#F4F6F5');
+  }
+  function greet() { const h = new Date().getHours(); if (h < 5 || h >= 18) return x('God kveld', 'Good evening'); if (h < 10) return x('God morgen', 'Good morning'); return x('God dag', 'Good afternoon'); }
+  function clock() { const d = new Date(); $('#sbTime').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  function updateNotes(id) {
+    const S = SCREENS[id];
+    $('#nowName').textContent = L(S.name);
+    $('#nowPurpose').textContent = L(S.purpose);
+    const active = S.msg ? 'meldinger' : (S.sig ? 'signal-blodtrykk' : id);
+    $$('#screenLinks a').forEach(a => { if (a.dataset.id === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  function staticTexts() {
+    $('#notesTitle').textContent = x('Krino-appen', 'The Krino app');
+    $('#notesLead').textContent = x('Klikkbar prototype av appen som følger kroppsmålingen. Den viser bare det legen har godkjent.', 'A clickable prototype of the app that follows the Krino measurement. It shows only what the doctor has approved.');
+    $('#nowLabel').textContent = x('Skjermen du ser nå', 'The screen you are looking at');
+    $('#navTitle').textContent = x('Alle skjermer', 'All screens');
+    $('#notesFoot').textContent = x('Prototype, versjon 12.12.2026. Ingen ekte helsedata, ingen innlogging og ingen betaling. Lenkene åpner hver skjerm direkte.', 'Prototype, version 12 Dec 2026. No real health data, no sign-in and no payment. The links open each screen directly.');
+    $('#screenLinks').innerHTML = LINKS.map(id => `<li><a href="#${id}" data-id="${id}">${esc(L(SCREENS[id].name))}</a></li>`).join('');
+    if (current) updateNotes(current);
+  }
+
+  /* ================= Phone scaling ================= */
+  function fit() {
+    const wrap = $('#phoneWrap'), phone = $('#phone'), stage = $('#stage');
+    if (window.innerWidth < 600) { wrap.style.width = ''; wrap.style.height = ''; phone.style.transform = ''; return; }
+    const wide = window.innerWidth >= 1040;
+    const availH = (wide ? stage.clientHeight : window.innerHeight) - 48;
+    const availW = stage.clientWidth - 32;
+    const s = Math.max(0.5, Math.min(1, availH / 866, availW / 412));
+    phone.style.transform = s < 1 ? `scale(${s})` : '';
+    wrap.style.width = (412 * s) + 'px'; wrap.style.height = (866 * s) + 'px';
+  }
+
+  /* ================= Boot ================= */
+  document.documentElement.lang = state.lang;
+  staticTexts(); applyMode(); clock(); fit();
+  setInterval(() => { clock(); applyMode(); }, 30000);
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', route);
+  if (!location.hash) { try { history.replaceState(null, '', '#velkommen'); } catch (e) { /* sandbox */ } }
+  route();
+  setTimeout(() => { state.welcomeDrawn = true; }, 900);
+}
+</script>
+</body>
+</html>

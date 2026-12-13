@@ -1,0 +1,2584 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+bygg_modell.py - genererer Krino_finansmodell.xlsx med levende formler.
+
+Modellen bygges fra bunnen hver gang. Alle forutsetninger ligger i arket
+"Forutsetninger" (globale) og "Klinikker" (per klinikk). Ingen tall er
+hardkodet i formlene utover enhetsomregninger (12 mnd/år, 60 min/time, MNOK).
+
+Bruk:
+  python3 bygg_modell.py              # bygg + scenariokjøring i LibreOffice + CSV-eksport
+  python3 bygg_modell.py --kun-bygg   # bare bygg arbeidsboken (krever ikke LibreOffice)
+
+Krav: Python 3, openpyxl. For scenariokjøring/CSV: LibreOffice (soffice) på PATH.
+Kilder: venture/BESLUTNINGER.md og venture/research/01-12 (se kolonnen "Kilde").
+"""
+import argparse
+import csv
+import datetime as dt
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from openpyxl import Workbook, load_workbook
+from openpyxl.comments import Comment
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter as CL
+from openpyxl.workbook.defined_name import DefinedName
+from openpyxl.worksheet.datavalidation import DataValidation
+
+HER = Path(__file__).resolve().parent
+UT = HER / "Krino_finansmodell.xlsx"
+CSV_DIR = HER / "csv"
+STATISK_JSON = HER / "csv" / "scenarioresultater.json"
+
+D = dt.datetime
+
+# --------------------------------------------------------------------------------------
+# Stil
+# --------------------------------------------------------------------------------------
+ARIAL = "Arial"
+F_IN = Font(name=ARIAL, size=10, color="0000FF")
+F_CALC = Font(name=ARIAL, size=10, color="000000")
+F_CALC_B = Font(name=ARIAL, size=10, color="000000", bold=True)
+F_BOLD = Font(name=ARIAL, size=10, bold=True)
+F_HEAD = Font(name=ARIAL, size=10, bold=True, color="FFFFFF")
+F_TITLE = Font(name=ARIAL, size=15, bold=True, color="0E1A24")
+F_SUB = Font(name=ARIAL, size=10, italic=True, color="56626C")
+F_TXT = Font(name=ARIAL, size=10, color="0E1A24")
+F_NOTE = Font(name=ARIAL, size=9, italic=True, color="56626C")
+F_STATIC = Font(name=ARIAL, size=10, color="8A5E17")
+FILL_HEAD = PatternFill("solid", fgColor="0E1A24")   # Polarnatt
+FILL_SEC = PatternFill("solid", fgColor="D7DDE0")    # Hårlinje
+FILL_TOT = PatternFill("solid", fgColor="E9E1D8")    # Sand
+FILL_KEY = PatternFill("solid", fgColor="FFFF00")    # nøkkelinput (scenariovelger)
+FILL_IN = PatternFill("solid", fgColor="F4F6F5")     # Isbre
+THIN = Side(style="thin", color="D7DDE0")
+BOX = Border(top=THIN, bottom=THIN, left=THIN, right=THIN)
+
+FMT_MNOK = '#,##0.0;(#,##0.0);"-"'
+FMT_MNOK2 = '#,##0.00;(#,##0.00);"-"'
+FMT_MNOK3 = '#,##0.000;(#,##0.000);"-"'
+FMT_INT = '#,##0;(#,##0);"-"'
+FMT_NOK = '#,##0;(#,##0);"-"'
+FMT_PCT = '0.0%;(0.0%);"-"'
+FMT_DATE = 'mmm yyyy'
+FMT_DATEF = 'dd.mm.yyyy'
+FMT_FTE = '0.0;(0.0);"-"'
+FMT_X = '0.00'
+FMT_X3 = '0.000'
+FMT_YEAR = '0'
+FMT_FLAG = '0'
+
+SCEN = ["Base", "Nedside", "Oppside"]
+
+
+def put(ws, r, c, v, font=F_CALC, fmt=None, fill=None, align=None, border=None, comment=None):
+    cell = ws.cell(row=r, column=c, value=v)
+    if font is not None:
+        cell.font = font
+    if fmt:
+        cell.number_format = fmt
+    if fill is not None:
+        cell.fill = fill
+    if align is not None:
+        cell.alignment = align
+    if border is not None:
+        cell.border = border
+    if comment:
+        cell.comment = Comment(comment, "Krino-modell")
+    return cell
+
+
+def header_row(ws, r, values, start_col=1, widths=None):
+    for i, v in enumerate(values):
+        put(ws, r, start_col + i, v, font=F_HEAD, fill=FILL_HEAD,
+            align=Alignment(horizontal="center" if i else "left", vertical="center", wrap_text=True))
+
+
+def section(ws, r, text, ncols):
+    for c in range(1, ncols + 1):
+        put(ws, r, c, None, fill=FILL_SEC)
+    put(ws, r, 1, text, font=F_BOLD, fill=FILL_SEC)
+
+
+def add_name(wb, name, ref):
+    wb.defined_names[name] = DefinedName(name, attr_text=ref)
+
+
+def q(sheet):
+    return "'" + sheet + "'"
+
+
+# --------------------------------------------------------------------------------------
+# Sheet names
+# --------------------------------------------------------------------------------------
+S_FOR = "Forside"
+S_INP = "Forutsetninger"
+S_KL = "Klinikker"
+S_M = "Månedlig"
+S_A = "Årlig"
+S_OE = "Oslo_enhet"
+S_ET = "Etablering_Oslo"
+S_KAP = "Kapital"
+S_SEN = "Sensitivitet"
+S_KTR = "Kontroller"
+
+# Månedlig: kolonne D = tom "før modellstart", E..BL = jan 2027 - des 2031, BN = sum
+M_FIRST = 5
+N_MONTHS = 60
+M_LAST = M_FIRST + N_MONTHS - 1  # 64 = BL
+M_SUM = M_LAST + 2                # 66 = BN
+MC = [CL(c) for c in range(M_FIRST, M_LAST + 1)]
+MF, ML = MC[0], MC[-1]
+YEARS = [2027, 2028, 2029, 2030, 2031]
+
+# --------------------------------------------------------------------------------------
+# 1. Forutsetninger (globale inputs med scenario-kolonner)
+# --------------------------------------------------------------------------------------
+# Hver post: n=navn, l=tekst, u=enhet, v=verdi (eller tuple Base/Ned/Opp), f=format, s=kilde, k=kommentar
+# calc=formel (svart, ingen scenario-kolonner)
+INPUTS = [
+    ("#", "1. Generelt, tid og valuta"),
+    dict(n="inp_Start", l="Modellstart (første måned)", u="dato", v=D(2027, 1, 1), f=FMT_DATEF,
+         s="Oppdrag: månedlig jan. 2027 - des. 2031"),
+    dict(n="KrPerMNOK", l="Kroner per MNOK (enhetsomregning)", u="kr", v=1_000_000, f=FMT_NOK, s="Enhet"),
+    dict(n="inp_Basisaar", l="Basisår for lønn, priser og kostnader", u="år", v=2027, f=FMT_YEAR,
+         s="BESLUTNINGER §4 (lønn 2027)"),
+    dict(n="inp_P90", l="P90-åpning Oslo (kapital dimensjoneres hit)", u="dato", v=D(2028, 2, 1), f=FMT_DATEF,
+         s="BESLUTNINGER §7 (P50 1.11.2027, P90 feb. 2028)"),
+    dict(n="inp_EUR", l="Valutakurs EUR", u="NOK per EUR", v=10.73, f=FMT_X,
+         s="notat 09 (innledning) / notat 12: Norges Bank 11.12.2026"),
+    dict(n="inp_DKK", l="Valutakurs DKK", u="NOK per DKK", v=1.44, f=FMT_X,
+         s="notat 09 (innledning): avledet av EUR/DKK 7,46"),
+
+    ("#", "2. Priser (NOK per måling, sluttpris; helsetjenester er mva-unntatt i Norge, mval. § 3-2)"),
+    dict(n="inp_Listepris", l="Listepris Krino Kroppsmåling", u="kr", v=(4490, 3990, 4490), f=FMT_NOK,
+         s="BESLUTNINGER §3. Nedside: prisport-fallback 3 990 (BESLUTNINGER §3 og §11)"),
+    dict(n="inp_Medlemspris", l="Krino Medlem (gjentak etter 12 mnd)", u="kr", v=(3790, 3390, 3790), f=FMT_NOK,
+         s="BESLUTNINGER §3. Nedside: notat 08 §2.1 (3 390)"),
+    dict(n="inp_Grunnleggerpris", l="Grunnleggerpris (de første 2 000 private)", u="kr", v=(3690, 3290, 3690),
+         f=FMT_NOK, s="BESLUTNINGER §3. Nedside: notat 08 §2.1 (3 290)"),
+    dict(n="inp_GrunnleggerSluttPlan", l="Grunnleggerpris: fast sluttdato (plan)", u="dato", v=D(2028, 1, 31),
+         f=FMT_DATEF, s="BESLUTNINGER §3"),
+    dict(n="inp_Pilotpris", l="Pilotpris (400 inviterte, okt. 2027)", u="kr", v=2490, f=FMT_NOK,
+         s="BESLUTNINGER §3 og §7"),
+    dict(n="inp_SammenPris", l="Krino Sammen (pris for to personer)", u="kr", v=(8290, 7190, 8290), f=FMT_NOK,
+         s="BESLUTNINGER §3. Nedside: notat 08 §2.1 (3 595 per person)"),
+    dict(n="inp_SammenPers", l="Personer per Sammen-kjøp", u="pers.", v=2, f=FMT_INT, s="BESLUTNINGER §3"),
+    dict(n="inp_B2BPris", l="Krino Bedrift, vektet pris per ansatt", u="kr", v=(3590, 3200, 3590), f=FMT_NOK,
+         s="BESLUTNINGER §3 (3 890 / 3 590 / 3 290; vektet ca. 3 590). Nedside: notat 08 §2.1 (snitt 3 200)"),
+    dict(n="inp_ForsikringPris", l="Forsikringspartner", u="kr", v=(3590, 3400, 3590), f=FMT_NOK,
+         s="BESLUTNINGER §3. Nedside: notat 08 §2.1 (3 400)"),
+    dict(n="inp_RefListe", l="Referanse-listepris for prisindeks (utland)", u="kr", v=4490, f=FMT_NOK,
+         s="Modellvalg: prisindeks i Klinikker = kundepris i NOK / 4 490", k="Holdes fast i alle scenarioer slik at prisendringer i Norge slår likt ut i alle land."),
+    dict(n="inp_NyListe2029", l="Ny listepris fra 1.1.2029 (0 = bare KPI-justering)", u="kr", v=(0, 0, 4990),
+         f=FMT_NOK, s="BESLUTNINGER §3 (neste prissteg testes mot 4 990 i 2029). Oppside: 4 990"),
+    dict(n="inp_PrisjustFraAar", l="Første år med prisjustering", u="år", v=2029, f=FMT_YEAR,
+         s="notat 08 §2.1 (KPI +3 % fra 2029)"),
+    dict(n="inp_Prisvekst", l="Årlig prisjustering (KPI) fra 2029", u="%/år", v=0.03, f=FMT_PCT,
+         s="notat 08 §2.1"),
+    dict(n="inp_FolgPris", l="Følgetjenester per måling (Krino Hud, hudlegetime, fjerning)", u="kr", v=200,
+         f=FMT_NOK, s="BESLUTNINGER §3 (200 kr fra år 2); notat 08 §2.1"),
+    dict(n="inp_FolgFraAar", l="Følgetjenester fra driftsår", u="driftsår", v=2, f=FMT_INT,
+         s="BESLUTNINGER §3"),
+    dict(n="inp_FolgCOGS", l="Varekost følgetjenester", u="% av oms.", v=0.40, f=FMT_PCT,
+         s="Oppdrag; notat 08 §2.1"),
+
+    ("#", "3. Kundemiks for nye kunder (andel av nye betalende målinger; privat liste/grunnlegger = resten)"),
+    dict(n="inp_AndelSammen", l="Andel Krino Sammen", u="%", v=0.15, f=FMT_PCT, s="BESLUTNINGER §4"),
+    dict(n="inp_AndelForsikring", l="Andel forsikringspartner", u="%", v=0.08, f=FMT_PCT, s="BESLUTNINGER §4"),
+    dict(n="inp_B2BLav", l="Andel Krino Bedrift, 2027-2028", u="%", v=0.08, f=FMT_PCT,
+         s="BESLUTNINGER §4 (8 % i 2027-28); notat 09 §4.5 (7,5 % år 1)"),
+    dict(n="inp_B2BHoy", l="Andel Krino Bedrift fra 2029", u="%", v=(0.15, 0.15, 0.20), f=FMT_PCT,
+         s="BESLUTNINGER §4 (15 %). Oppside: 20 % (oppdrag)"),
+    dict(n="inp_B2BLavTilAar", l="Siste år med lav B2B-andel", u="år", v=2028, f=FMT_YEAR, s="BESLUTNINGER §4"),
+    dict(n="inp_AndelPrivatHoy", l="Andel privat liste/grunnlegger fra 2029 (beregnet)", u="%",
+         calc="=1-inp_B2BHoy-inp_AndelSammen-inp_AndelForsikring", f=FMT_PCT, s="BESLUTNINGER §4 (62 %)"),
+
+    ("#", "4. Gjenkjøp"),
+    dict(n="inp_GjenkjopForste", l="Gjenkjøp: førstegangskunder etter 12 mnd", u="%", v=0.45, f=FMT_PCT,
+         s="BESLUTNINGER §4 (ikke Nekos PR-tall på 75 %)"),
+    dict(n="inp_GjenkjopMedlem", l="Gjenkjøp: medlemmer (gjentakere) etter nye 12 mnd", u="%", v=0.80,
+         f=FMT_PCT, s="BESLUTNINGER §4"),
+
+    ("#", "5. Variable kostnader per måling (NOK, 2027-nivå, inkl. ikke-fradragsberettiget mva)"),
+    dict(n="inp_Lab", l="Laboratoriepanel (Fürst, mva-fritt)", u="kr", v=(550, 700, 550), f=FMT_NOK,
+         s="BESLUTNINGER §4 (550). Nedside 700: notat 08 §3.1 (450-700), BESLUTNINGER §11 (mål ≤ 650)"),
+    dict(n="inp_POC", l="POC-blod (Afinion, HbA1c og lipider) inkl. mva", u="kr", v=250, f=FMT_NOK,
+         s="BESLUTNINGER §4; notat 08 §2.2"),
+    dict(n="inp_Forbruk", l="Forbruk, fundus, KI og sky inkl. mva", u="kr", v=311, f=FMT_NOK,
+         s="BESLUTNINGER §4; notat 05 §7, notat 08 §2.2"),
+    dict(n="inp_Betaling", l="Betalingsgebyr (Adyen)", u="kr", v=50, f=FMT_NOK, s="BESLUTNINGER §4"),
+    dict(n="inp_Hudlege", l="Ekstern hudlege (25 % x 350 kr)", u="kr", v=88, f=FMT_NOK,
+         s="BESLUTNINGER §2 og §4; notat 06 §7"),
+    dict(n="inp_Oppfolging", l="Inkludert oppfølging i 12 mnd", u="kr", v=100, f=FMT_NOK, s="BESLUTNINGER §4"),
+    dict(n="inp_VarSum", l="Sum variabel kostnad per måling (beregnet)", u="kr",
+         calc="=inp_Lab+inp_POC+inp_Forbruk+inp_Betaling+inp_Hudlege+inp_Oppfolging", f=FMT_NOK,
+         s="BESLUTNINGER §4 (1 350 kr)"),
+    dict(n="inp_KPI", l="Kostnadsvekst (KPI) for variable kostnader og drift", u="%/år", v=0.03, f=FMT_PCT,
+         s="notat 08 §2.1 (KPI 3 %)"),
+
+    ("#", "6. Kapasitet, opptrapping og tidsplan"),
+    dict(n="inp_SlotMin", l="Slot per målesuite", u="min", v=45, f=FMT_INT, s="BESLUTNINGER §4"),
+    dict(n="inp_SlotTimer", l="Timer med slot-oppstart per suite per uke", u="t/uke", v=61, f=FMT_INT,
+         s="notat 06 §2 (61 oppstarter/uke ved 60 min); notat 08 §2.6 (16 104 ved 45 min)"),
+    dict(n="inp_Uker", l="Åpne uker per år", u="uker", v=49.5, f="0.0", s="BESLUTNINGER §4"),
+    dict(n="inp_KapPerSuite", l="Teoretisk kapasitet per suite per år (beregnet)", u="målinger",
+         calc="=inp_SlotTimer*60/inp_SlotMin*inp_Uker", f=FMT_INT, s="Beregnet"),
+    dict(n="inp_RefSuiter", l="Referanse: suiter i Oslo-standarden", u="suiter", v=4, f=FMT_INT,
+         s="BESLUTNINGER §4"),
+    dict(n="inp_RefAreal", l="Referanse: areal Oslo Majorstuen", u="m²", v=567, f=FMT_INT,
+         s="BESLUTNINGER §5 (Oscars gate 20, ca. 567 m²)"),
+    dict(n="inp_KapOslo", l="Teoretisk kapasitet Oslo, 4 suiter (beregnet)", u="målinger/år",
+         calc="=inp_KapPerSuite*inp_RefSuiter", f=FMT_INT, s="BESLUTNINGER §4 (≈ 16 100)"),
+    dict(n="inp_Ramp1", l="Opptrapping: andel av teoretisk, driftsår 1", u="%", v=(0.45, 0.405, 0.55), f=FMT_PCT,
+         s="BESLUTNINGER §4. Nedside: -10 % volum. Oppside: raskere opptrapping (oppdrag)"),
+    dict(n="inp_Ramp2", l="Opptrapping: driftsår 2", u="%", v=(0.75, 0.675, 0.80), f=FMT_PCT,
+         s="BESLUTNINGER §4"),
+    dict(n="inp_Ramp3", l="Opptrapping: driftsår 3 og senere", u="%", v=(0.85, 0.765, 0.88), f=FMT_PCT,
+         s="BESLUTNINGER §4"),
+    dict(n="inp_PopupUtn", l="Utnyttelse pop-up i aktive måneder", u="%", v=(0.70, 0.63, 0.80), f=FMT_PCT,
+         s="BESLUTNINGER §8 (port: pop-up ≥ 70 % belegg)"),
+    dict(n="inp_JuliMnd", l="Sesongmåned (juli)", u="mnd", v=7, f=FMT_INT, s="BESLUTNINGER §4"),
+    dict(n="inp_JuliFaktor", l="Sesongfaktor juli", u="faktor", v=0.7, f=FMT_X, s="BESLUTNINGER §4"),
+    dict(n="inp_ForsinkelseOslo", l="Forsinkelse åpning Oslo Majorstuen", u="mnd", v=(0, 3, 0), f=FMT_INT,
+         s="Nedside: P90 feb. 2028 (BESLUTNINGER §7)"),
+    dict(n="inp_ForsinkelseOvrige", l="Forsinkelse øvrige klinikker og pop-up", u="mnd", v=(0, 3, 0), f=FMT_INT,
+         s="Nedside: tregere utrulling (oppdrag)"),
+    dict(n="inp_Suite5Aktiv", l="Suite nr. 5 i Oslo Majorstuen fra sep. 2029 (1 = ja)", u="1/0", v=(1, 0, 1),
+         f=FMT_FLAG, s="BESLUTNINGER §8 (flaggskip 4 -> 5 suiter) og §4 (lokalet forberedt for suite nr. 5 i 2029). "
+                       "Nedside: ikke bygget"),
+    dict(n="inp_GrunnleggerSlutt", l="Grunnleggerpris: sluttdato justert for forsinkelse (beregnet)", u="dato",
+         calc="=EDATE(inp_GrunnleggerSluttPlan,inp_ForsinkelseOslo)", f=FMT_DATEF,
+         s="Modellvalg: flyttes like mye som åpningen"),
+
+    ("#", "7. Bemanning og lønn (globale parametre; roller i tabell under)"),
+    dict(n="inp_Legeminutter", l="Legeminutter per måling (20 samtale + 5 forberedelse)", u="min", v=25,
+         f=FMT_INT, s="BESLUTNINGER §4"),
+    dict(n="inp_ProdTimer", l="Produktive timer per årsverk", u="t/år", v=1500, f=FMT_INT, s="notat 06 §2"),
+    dict(n="inp_Sosfaktor", l="Sosiale kostnader og pensjon (faktor på lønn)", u="faktor", v=1.28, f=FMT_X,
+         s="BESLUTNINGER §4 (5 % OTP + 10 % over 7,1G, AGA 14,1 %)"),
+    dict(n="inp_Skift", l="Kvelds- og lørdagstillegg for skiftroller", u="%", v=0.07, f=FMT_PCT,
+         s="notat 06 §5.1 og §6.3 (ca. 7 %)"),
+    dict(n="inp_Vikar", l="Buffer vikar og overtid (andel av klinikklønn)", u="%", v=0.03, f=FMT_PCT,
+         s="notat 06 §10.5; notat 08 §2.1"),
+    dict(n="inp_Lonnsvekst", l="Lønnsvekst per år", u="%/år", v=0.04, f=FMT_PCT, s="BESLUTNINGER §4"),
+    dict(n="inp_KursPerLege", l="Kurs og fagutvikling per lege-årsverk", u="kr/år", v=30000, f=FMT_NOK,
+         s="notat 06 §10.5"),
+    dict(n="inp_LedSpl", l="Ledende sykepleier før åpning (antall)", u="FTE", v=1, f=FMT_FTE,
+         s="BESLUTNINGER §6 (aug. 2027)"),
+    dict(n="inp_RekrMnd", l="Rekrutteringskost bokføres (mnd før åpning)", u="mnd", v=3, f=FMT_INT,
+         s="Modellvalg"),
+    dict(n="inp_LandssjefLonn", l="Landssjef, grunnlønn (Norge-nivå, x lønnsindeks)", u="kr/år", v=1_200_000,
+         f=FMT_NOK, s="Estimat: IKT-leder median 1,2 MNOK (notat 06 §4.3)"),
+    dict(n="inp_LandssjefMnd", l="Landssjef ansettes (mnd før åpning i nytt land)", u="mnd", v=12, f=FMT_INT,
+         s="BESLUTNINGER §6 (country manager DK 2029); notat 12 §4.6 (T-9)"),
+
+    ("#", "8. Lokaler"),
+    dict(n="inp_LeiePerM2", l="Husleie per m² (Oslo Majorstuen, 2027)", u="kr/m²/år", v=3800, f=FMT_NOK,
+         s="BESLUTNINGER §5"),
+    dict(n="inp_FellesPerM2", l="Felleskostnader per m²", u="kr/m²/år", v=525, f=FMT_NOK, s="BESLUTNINGER §5"),
+    dict(n="inp_LeieMvaNO", l="Mva-effekt på husleie (Norge; utleier mister fradrag)", u="%", v=0.075,
+         f=FMT_PCT, s="BESLUTNINGER §5 (ca. 7,5 %); notat 08 §4.4"),
+    dict(n="inp_Leiefri", l="Leiefri periode fra leiestart", u="mnd", v=5, f=FMT_INT, s="BESLUTNINGER §5"),
+    dict(n="inp_LeieFor", l="Leiestart før åpning (nye klinikker)", u="mnd", v=8, f=FMT_INT,
+         s="Som Oslo: leiestart 1.3.2027, åpning 1.11.2027 (notat 08 §2.1)"),
+    dict(n="inp_KPIHusleie", l="KPI-regulering husleie", u="%/år", v=0.03, f=FMT_PCT,
+         s="BESLUTNINGER §5 (100 % KPI); notat 08 §2.1 (3 %)"),
+    dict(n="inp_GarantiMnd", l="Bankgaranti (måneder husleie, bundne midler)", u="mnd", v=6, f=FMT_INT,
+         s="BESLUTNINGER §5"),
+
+    ("#", "9. Annen klinikkdrift (MNOK/år, 2027-nivå, Oslo-standard med 4 suiter, inkl. mva)"),
+    dict(n="inp_Service", l="Service- og driftskontrakter (utstyr, EPJ, sky, sikkerhet)", u="MNOK/år", v=1.63,
+         f=FMT_MNOK2, s="notat 08 §2.1 (1,30 eks. mva = 1,63 inkl.); notat 05 §6"),
+    dict(n="inp_Drift", l="Renhold, strøm og vedlikehold", u="MNOK/år", v=1.15, f=FMT_MNOK2,
+         s="notat 08 §2.1"),
+    dict(n="inp_ComplLop", l="Compliance løpende (internkontroll, revisjon, personvern)", u="MNOK/år", v=0.81,
+         f=FMT_MNOK2, s="notat 08 §2.1; notat 02 §3"),
+
+    ("#", "10. Markedsføring"),
+    dict(n="inp_CAC", l="CAC per ny betalende kunde (etter lanseringsvindu)", u="kr", v=(700, 1200, 600),
+         f=FMT_NOK, s="Oppdrag (600-800); BESLUTNINGER §9 (A-krav CAC ≤ 800); notat 08 §5.4. Nedside 1 200"),
+    dict(n="inp_LansSlutt", l="Lanseringsvindu varer til (mnd etter åpning)", u="mnd", v=1, f=FMT_INT,
+         s="Modellvalg: Oslo-budsjettet 2,8 MNOK dekker hele 2027 (BESLUTNINGER §7)"),
+    dict(n="inp_MerkevarePst", l="Sentralt merkevarebudsjett (andel av konsernomsetning)", u="%", v=0.02,
+         f=FMT_PCT, s="Estimat (egen vurdering)"),
+    dict(n="inp_MerkevareFraAar", l="Merkevarebudsjett fra år", u="år", v=2028, f=FMT_YEAR, s="Modellvalg"),
+
+    ("#", "11. Capex-tidspunkt, avskrivning og leasing"),
+    dict(n="inp_ByggStart", l="Ombygging starter (mnd før åpning)", u="mnd", v=6, f=FMT_INT,
+         s="BESLUTNINGER §7 (byggestart mai 2027)"),
+    dict(n="inp_ByggSlutt", l="Ombygging ferdig (mnd før åpning)", u="mnd", v=2, f=FMT_INT,
+         s="BESLUTNINGER §7 (installasjon sep. 2027)"),
+    dict(n="inp_UtstyrStart", l="Utstyr betales fra (mnd før åpning)", u="mnd", v=2, f=FMT_INT,
+         s="BESLUTNINGER §7 (sep. 2027)"),
+    dict(n="inp_UtstyrSlutt", l="Utstyr betales til (mnd før åpning)", u="mnd", v=1, f=FMT_INT,
+         s="BESLUTNINGER §7"),
+    dict(n="inp_AppStart", l="App og plattform: eksternt kjøp fra (mnd før åpning)", u="mnd", v=8, f=FMT_INT,
+         s="BESLUTNINGER §7 (appen startes mars-april 2027)"),
+    dict(n="inp_AvsOmb", l="Avskrivningstid ombygging (= leietid)", u="mnd", v=84, f=FMT_INT,
+         s="Oppdrag; BESLUTNINGER §5 (7 år fast)"),
+    dict(n="inp_AvsUtst", l="Avskrivningstid utstyr", u="mnd", v=60, f=FMT_INT, s="Oppdrag"),
+    dict(n="inp_AvsApp", l="Avskrivningstid app", u="mnd", v=48, f=FMT_INT, s="Oppdrag"),
+    dict(n="inp_LeaseAndel", l="Leaset andel av utstyrskost (IT og felles utstyr)", u="%", v=0.24, f=FMT_PCT,
+         s="BESLUTNINGER §5; notat 05 §5: (IT 0,65 + felles 0,545) x 1,08 x 1,10 / 5,91 MNOK eks. mva"),
+    dict(n="inp_LeaseRente", l="Leasingrente (nominell)", u="%/år", v=0.09, f=FMT_PCT, s="notat 09 §2.2 (7-11 %)"),
+    dict(n="inp_LeaseMnd", l="Leasingløpetid", u="mnd", v=60, f=FMT_INT, s="BESLUTNINGER §5; notat 09 §2.2"),
+    dict(n="inp_LeaseFaktor", l="Annuitetsfaktor leasing per måned (beregnet)", u="per kr",
+         calc="=(inp_LeaseRente/12)/(1-(1+inp_LeaseRente/12)^(-inp_LeaseMnd))", f="0.00000", s="Beregnet"),
+
+    ("#", "12. Skatt, mva og SkatteFUNN"),
+    dict(n="inp_Skatt", l="Selskapsskatt (når fremførbart underskudd er brukt opp)", u="%", v=0.22, f=FMT_PCT,
+         s="Oppdrag; skatteloven"),
+    dict(n="inp_Mva", l="Mva-sats Norge (ikke-fradragsberettiget på innkjøp)", u="%", v=0.25, f=FMT_PCT,
+         s="Oppdrag; notat 02, notat 08 §4"),
+    dict(n="inp_MvaDK", l="Dansk moms på tjenesten (basecase)", u="%", v=0.25, f=FMT_PCT,
+         s="BESLUTNINGER §8; notat 11 §6 (SKM2011.48.SR)"),
+    dict(n="inp_SFBelop", l="SkatteFUNN-utbetaling per år (risikomotor)", u="MNOK", v=0.4, f=FMT_MNOK2,
+         s="notat 09 §2.1 og §2.4 (0,3-0,6 MNOK/år)"),
+    dict(n="inp_SFFraAar", l="SkatteFUNN: første utbetalingsår", u="år", v=2028, f=FMT_YEAR,
+         s="notat 09 §2.1 (kostnader 2027 utbetales høsten 2028)"),
+    dict(n="inp_SFMnd", l="SkatteFUNN: utbetalingsmåned", u="mnd", v=10, f=FMT_INT, s="notat 09 §2.4 (okt.)"),
+
+    ("#", "13. Hovedkontor (HK) - drift; bemanning i tabell under"),
+    dict(n="inp_HKDrift", l="HK annen drift per HK-årsverk (revisjon, verktøy, juridisk, reiser)", u="MNOK/år",
+         v=0.2425, f=FMT_MNOK3, s="notat 08 §2.1 (1,94 MNOK for 8 HK-årsverk)"),
+
+    ("#", "14. Finansiering"),
+    dict(n="inp_BroDato", l="Bro (konvertibel) - dato", u="dato", v=D(2027, 1, 1), f=FMT_DATEF,
+         s="BESLUTNINGER §7 og §9 (des. 2026-jan. 2027)"),
+    dict(n="inp_BroBelop", l="Bro (konvertibel) - beløp, konverteres i seed", u="MNOK", v=10, f=FMT_MNOK,
+         s="BESLUTNINGER §9"),
+    dict(n="inp_Seed1Dato", l="Seed transje 1 - dato", u="dato", v=D(2027, 2, 1), f=FMT_DATEF,
+         s="BESLUTNINGER §7"),
+    dict(n="inp_Seed1Belop", l="Seed transje 1 - beløp", u="MNOK", v=45, f=FMT_MNOK, s="BESLUTNINGER §9"),
+    dict(n="inp_Seed2Dato", l="Seed transje 2 - dato", u="dato", v=D(2027, 5, 1), f=FMT_DATEF,
+         s="BESLUTNINGER §7"),
+    dict(n="inp_Seed2Belop", l="Seed transje 2 - beløp", u="MNOK", v=36, f=FMT_MNOK,
+         s="BESLUTNINGER §9: 30. Økt til 36 i modellen slik at laveste kontantbeholdning før Series A er ≥ 3 mnd brenning",
+         k="Endring mot BESLUTNINGER: pop-up (2028 H2), leiestart og garanti for Vika og HK-vekst i 2028 kommer før Series A. Med 30 MNOK blir laveste kontanter 6,7 MNOK i nov. 2028 (1,7 mnd brenning)."),
+    dict(n="inp_ADato", l="Series A - dato", u="dato", v=D(2028, 12, 1), f=FMT_DATEF, s="BESLUTNINGER §9"),
+    dict(n="inp_ABelop", l="Series A - beløp (EUR 25 m)", u="MNOK", v=270, f=FMT_MNOK, s="BESLUTNINGER §9"),
+    dict(n="inp_BDato", l="Series B - dato (2030 Q2)", u="dato", v=D(2030, 5, 1), f=FMT_DATEF,
+         s="BESLUTNINGER §9"),
+    dict(n="inp_BBelop", l="Series B - beløp (EUR 60 m)", u="MNOK", v=650, f=FMT_MNOK, s="BESLUTNINGER §9"),
+    dict(n="inp_INDato", l="Innovasjon Norge oppstartslån - utbetaling", u="dato", v=D(2027, 4, 1),
+         f=FMT_DATEF, s="notat 09 §2.1 (søkes når seed lukkes)"),
+    dict(n="inp_INBelop", l="Innovasjon Norge oppstartslån - beløp", u="MNOK", v=2, f=FMT_MNOK,
+         s="BESLUTNINGER §9; notat 09 §2.1"),
+    dict(n="inp_INRentefri", l="Oppstartslån: rentefri periode", u="mnd", v=24, f=FMT_INT, s="notat 09 §2.1"),
+    dict(n="inp_INRente", l="Oppstartslån: rente etter rentefri periode", u="%/år", v=0.082, f=FMT_PCT,
+         s="notat 09 §2.1 (8,20 %)"),
+    dict(n="inp_INAvdragsfri", l="Oppstartslån: avdragsfri periode", u="mnd", v=36, f=FMT_INT, s="notat 09 §2.1"),
+    dict(n="inp_INLopetid", l="Oppstartslån: løpetid", u="mnd", v=72, f=FMT_INT, s="notat 09 §2.1 (6 år)"),
+    dict(n="inp_VDRamme", l="Venturelån: ramme (trekkes automatisk ved behov)", u="MNOK", v=80, f=FMT_MNOK,
+         s="BESLUTNINGER §9 (venturelån og leasing ≈ 90 MNOK fra 2029)"),
+    dict(n="inp_VDFra", l="Venturelån: tilgjengelig fra", u="dato", v=D(2029, 1, 1), f=FMT_DATEF,
+         s="BESLUTNINGER §9 (2029-)"),
+    dict(n="inp_VDBuffer", l="Venturelån: trekkes når kontanter ellers < buffer", u="MNOK", v=20, f=FMT_MNOK,
+         s="Modellvalg (ca. 3 mnd brenning)"),
+    dict(n="inp_VDRente", l="Venturelån: rente (kun renter i modellperioden)", u="%/år", v=0.12, f=FMT_PCT,
+         s="Estimat (egen vurdering)"),
+    dict(n="inp_Innskuddsrente", l="Renteinntekt på bankinnskudd", u="%/år", v=0.02, f=FMT_PCT,
+         s="Estimat (egen vurdering)"),
+
+    ("#", "15. Verdsettelse og eierskap (indikativt, forutsetninger)"),
+    dict(n="inp_SeedPre", l="Seed pre-money", u="MNOK", v=130, f=FMT_MNOK,
+         s="Forutsetning: 120-150 (oppdrag); notat 09 §2.5 (EUR 10-12 m); notat 12 §6.1 (110-150)"),
+    dict(n="inp_APre", l="Series A pre-money", u="MNOK", v=700, f=FMT_MNOK,
+         s="Forutsetning: 600-800 (oppdrag); notat 12 §6.1 (EUR 55-80 m)"),
+    dict(n="inp_BPre", l="Series B pre-money", u="MNOK", v=2250, f=FMT_MNOK,
+         s="Forutsetning: 2 000-2 500 (oppdrag); notat 12 §6.1 (EUR 180-260 m)"),
+    dict(n="inp_BroRabatt", l="Bro: konverteringsrabatt i seed", u="%", v=0.20, f=FMT_PCT,
+         s="Estimat (markedsstandard)"),
+    dict(n="inp_ESOPSeed", l="Opsjonsprogram (ESOP) etter seed, andel fullt utvannet", u="%", v=0.10,
+         f=FMT_PCT, s="Oppdrag (10-12 %); BESLUTNINGER §1 (skatteloven § 5-14)"),
+    dict(n="inp_ESOPA", l="ESOP fylles opp til (etter Series A)", u="%", v=0.12, f=FMT_PCT,
+         s="Oppdrag (10-12 %)"),
+]
+
+# Bemanningsmodell per klinikkrolle
+ROLES = [
+    # key, navn, min FTE, minutter per måling (None = legeminutter), planleggingstap, lønn 2027, skiftrolle, kilde
+    ("Lege", "Lege (konsultasjon, deltid/bistilling)", 2.5, None, 0.0, 1_350_000, 1,
+     "BESLUTNINGER §4 (lønn 1,35 MNOK; 3,6 FTE moden). Min 2,5: notat 06 §10.2 (én lege hele åpningstiden)"),
+    ("Spl", "Sykepleier", 5.0, 45, 0.15, 720_000, 1,
+     "BESLUTNINGER §4 (720 k; 8 FTE moden). Bundet til suiten hele sloten; tap +15 % (notat 06 §2)"),
+    ("Bio", "Bioingeniør / helsesekretær (felles stasjon)", 2.0, 15, 0.15, 720_000, 1,
+     "BESLUTNINGER §4 (felles stasjon ca. 15 min; 2,5 FTE moden)"),
+    ("Vert", "Kundevert", 3.0, 20, 0.15, 520_000, 1,
+     "BESLUTNINGER §4 (vert 520 k; 3,6 FTE moden). Min 3,0: notat 06 §10.2"),
+    ("Sjef", "Klinikksjef", 1.0, 0, 0.0, 900_000, 0, "BESLUTNINGER §4 og §6 (900 k)"),
+]
+
+# Hovedkontor (FTE som årssnitt; ansettes fra startdato)
+HK = [
+    ("CEO (founder)", 1_400_000, D(2027, 1, 1), [1, 1, 1, 1, 1], "notat 06 §4.3 og §10.2; BESLUTNINGER §6"),
+    ("Medisinsk direktør", 1_750_000, D(2027, 5, 1), [1, 1, 1, 1, 1],
+     "BESLUTNINGER §4 og §6 (starter senest mai 2027)"),
+    ("CTO", 1_400_000, D(2027, 1, 1), [1, 1, 1, 1, 1], "BESLUTNINGER §6; notat 06 §4.3"),
+    ("Utviklere (inkl. data/KI)", 1_050_000, D(2027, 2, 1), [3, 3, 4, 5, 5],
+     "BESLUTNINGER §6 (3 utviklere jan.-mars 2027); notat 06 §10.3 (5 i år 3)"),
+    ("Produktdesigner", 900_000, D(2027, 2, 1), [1, 1, 1, 1.5, 1.5], "BESLUTNINGER §6; notat 06 §10.3"),
+    ("Markedssjef", 1_000_000, D(2027, 3, 1), [1, 1, 1, 1, 1], "BESLUTNINGER §6 (mars 2027)"),
+    ("Growth og innhold", 1_000_000, D(2030, 1, 1), [0, 0, 0, 1, 1],
+     "notat 08 §2.1 (growth fra 2030); notat 06 §10.3"),
+    ("Kundeservice", 620_000, D(2027, 7, 1), [1, 1, 2, 2, 3],
+     "notat 06 §4.3 og §10.3 (2 i år 3); skaleres med klinikker"),
+    ("B2B-salg (Krino Bedrift)", 850_000, D(2028, 3, 1), [0, 1, 1.5, 2, 2.5],
+     "BESLUTNINGER §6 (mars 2028); notat 06 §10.3 (1,5); notat 09 §4.5"),
+    ("Kvalitet og regulatorisk (ISO 13485/MDR)", 900_000, D(2028, 1, 1), [0, 0.5, 1, 1.5, 1.5],
+     "BESLUTNINGER §6 (0,5 FTE 2028); notat 06 §10.3; notat 11 §2.2"),
+    ("CFO/COO", 1_250_000, D(2029, 1, 1), [0, 0, 1, 1, 1], "BESLUTNINGER §6 (2029); notat 06 §10.3"),
+    ("People/HR", 850_000, D(2029, 1, 1), [0, 0, 0.5, 1, 1], "notat 06 §10.3 (0,5)"),
+    ("Utrulling og etablering (prosjektleder)", 1_100_000, D(2029, 1, 1), [0, 0, 1, 1, 1],
+     "Estimat; notat 12 §4.6 (playbook per ny klinikk)"),
+    ("Sentral hudlege-hub (telemedisin)", 1_550_000, D(2029, 1, 1), [0, 0, 0.4, 0.8, 1],
+     "BESLUTNINGER §8; notat 06 §7 (20-40 % stilling fra 10-12 000 målinger); notat 12 §4.3"),
+    ("Krino Academy (opplæring)", 790_000, D(2029, 1, 1), [0, 0, 0.5, 1, 1],
+     "BESLUTNINGER §8; lønn som teamleder sykepleie (notat 06 §4.3)"),
+]
+
+FOU = [
+    ("ISO 13485 og MDR klasse IIa for egen KI (kontrollorgan, klinisk evaluering, rådgivning)",
+     [0, 2.5, 2.5, 1.0, 1.0], "notat 11 §2.2 (3-8 MNOK over to år); BESLUTNINGER §1 (IIa i 2029)"),
+    ("Sensor-FoU (termografi og radar)", [0, 1.0, 1.5, 2.0, 2.0], "BESLUTNINGER §5 (1-2 MNOK/år fra 2028)"),
+]
+
+# --------------------------------------------------------------------------------------
+# 2. Klinikker
+# --------------------------------------------------------------------------------------
+CLINICS = ["OSL1", "POP", "OSL2", "BGO", "CPH", "HEL", "TRD", "DUB"]
+K_FIRST = 4  # kolonne D
+KCOL = {cid: CL(K_FIRST + i) for i, cid in enumerate(CLINICS)}
+FIXED = [c for c in CLINICS if c != "POP"]
+
+# Pop-up-opphold (by, planlagt start, måneder)
+STINTS = [
+    ("Bergen", D(2028, 8, 1), 3), ("Stavanger", D(2028, 11, 1), 3),
+    ("Trondheim", D(2029, 3, 1), 3), ("Stavanger", D(2029, 9, 1), 3),
+    ("Trondheim", D(2030, 3, 1), 3), ("Stavanger", D(2030, 9, 1), 3),
+    ("Stavanger", D(2031, 3, 1), 3), ("Stavanger", D(2031, 9, 1), 3),
+]
+
+ROLE_MIN_LINK = "MIN_LINK"  # markør: lenke til rolletabellen
+
+# rad-spesifikasjon: key, tekst, enhet, verdier (liste per klinikk) eller ("F", mal), format, kilde
+# I maler: {c} = klinikkens kolonne, {r:key} = rad for annen parameter
+KROWS = [
+    ("navn", "Klinikk", "", ["Oslo Majorstuen", "Pop-up-krets (Bergen/Stavanger/Trondheim)", "Oslo Vika/Aker Brygge",
+                              "Bergen (fast)", "København", "Helsinki", "Trondheim", "Dublin"], None,
+     "BESLUTNINGER §8"),
+    ("land", "Land", "", ["Norge", "Norge", "Norge", "Norge", "Danmark", "Finland", "Norge", "Irland"], None,
+     "BESLUTNINGER §8"),
+    ("format", "Format", "", ["Flaggskip", "Pop-up (2 suiter)", "Standard (B2B-tung)", "Standard", "Flaggskip DK",
+                               "Standard", "Standard", "Standard (engelsk test)"], None, "BESLUTNINGER §8"),
+    ("#", "Tidsplan og omfang"),
+    ("popup", "Pop-up (1 = ja)", "1/0", [0, 1, 0, 0, 0, 0, 0, 0], FMT_FLAG, "BESLUTNINGER §8"),
+    ("nyland", "Nytt land: landssjef ansettes (1 = ja)", "1/0", [0, 0, 0, 0, 1, 1, 0, 1], FMT_FLAG,
+     "BESLUTNINGER §6 og §8"),
+    ("plan_open", "Planlagt åpning (1. i måneden)", "dato",
+     [D(2027, 11, 1), ("F", "='Klinikker'!$D${r:st_plan1}"), D(2029, 5, 1), D(2029, 11, 1), D(2030, 5, 1),
+      D(2030, 11, 1), D(2031, 2, 1), D(2031, 8, 1)], FMT_DATEF,
+     "BESLUTNINGER §7-8 (Q2 = mai, Q4 = nov., Q1 = feb., Q3 = aug.; pop-up = første opphold)"),
+    ("delaygrp", "Forsinkelsesgruppe (1 = Oslo, 2 = øvrige)", "1/2", [1, 2, 2, 2, 2, 2, 2, 2], FMT_INT,
+     "Modellvalg"),
+    ("delay", "Forsinkelse i aktivt scenario", "mnd",
+     ("F", "=IF({c}{r:delaygrp}=1,inp_ForsinkelseOslo,inp_ForsinkelseOvrige)"), FMT_INT, "Forutsetninger §6"),
+    ("open", "Faktisk åpning (aktivt scenario)", "dato",
+     ("F", "=DATE(YEAR(EDATE({c}{r:plan_open},{c}{r:delay})),MONTH(EDATE({c}{r:plan_open},{c}{r:delay})),1)"),
+     FMT_DATEF, "Beregnet"),
+    ("inc_b", "Inkludert - Base (1/0)", "1/0", [1, 1, 1, 1, 1, 1, 1, 1], FMT_FLAG, "BESLUTNINGER §8"),
+    ("inc_n", "Inkludert - Nedside (1/0)", "1/0", [1, 1, 1, 1, 1, 1, 0, 0], FMT_FLAG,
+     "Oppdrag: Nedside dropper Dublin og Trondheim"),
+    ("inc_o", "Inkludert - Oppside (1/0)", "1/0", [1, 1, 1, 1, 1, 1, 1, 1], FMT_FLAG, "BESLUTNINGER §8"),
+    ("incl", "Inkludert (aktivt scenario)", "1/0", ("F", "=CHOOSE(ScenIdx,{c}{r:inc_b},{c}{r:inc_n},{c}{r:inc_o})"),
+     FMT_FLAG, "Beregnet"),
+    ("suites", "Målesuiter", "suiter", [4, 2, 4, 4, 4, 4, 4, 4], FMT_INT,
+     "BESLUTNINGER §4 og §8; notat 09 §5.3"),
+    ("dagfakt", "Åpningstid-faktor (andel av Oslos åpningstid)", "faktor", [1, 0.44, 1, 1, 1, 1, 1, 1], FMT_X,
+     "Pop-up 3 dager/uke i leid legekontor: notat 09 §5.2 variant F (2 673/år ved 60-min slot = ca. 3 560 ved 45 min)"),
+    ("kap_aar", "Teoretisk kapasitet (målinger/år)", "målinger",
+     ("F", "={c}{r:suites}*inp_KapPerSuite*{c}{r:dagfakt}"), FMT_INT, "BESLUTNINGER §4 (Oslo ≈ 16 100)"),
+    ("rampfakt", "Opptrappingsfaktor (x globale opptrappingssatser)", "faktor", [1, 1, 1, 1, 1, 1, 1, 1], FMT_X,
+     "Modellvalg (spak per klinikk)"),
+    ("ext_in", "Utvidelse: ekstra suiter (krever bryter i Forutsetninger)", "suiter", [1, 0, 0, 0, 0, 0, 0, 0],
+     FMT_INT, "BESLUTNINGER §4/§5 (suite nr. 5)"),
+    ("ext_date", "Utvidelse fra (dato)", "dato", [D(2029, 9, 1), None, None, None, None, None, None, None],
+     FMT_DATEF, "BESLUTNINGER §5 (2029)"),
+    ("ext_capex_in", "Utvidelse: capex (MNOK inkl. mva)", "MNOK", [1.5, 0, 0, 0, 0, 0, 0, 0], FMT_MNOK2,
+     "notat 05 §4 (956 k eks. mva per suite x 1,25) + 0,3 ombygging (estimat)"),
+    ("ext", "Utvidelse aktiv: ekstra suiter", "suiter", ("F", "={c}{r:ext_in}*inp_Suite5Aktiv"), FMT_INT,
+     "Beregnet"),
+    ("#", "Pris og mva"),
+    ("valuta", "Valuta", "", ["NOK", "NOK", "NOK", "NOK", "DKK", "EUR", "NOK", "EUR"], None, ""),
+    ("lokalpris", "Lokal listepris (kunden betaler, inkl. ev. mva)", "lokal valuta",
+     [("F", "=inp_RefListe"), ("F", "=inp_RefListe"), ("F", "=inp_RefListe"), ("F", "=inp_RefListe"), 3450, 359,
+      ("F", "=inp_RefListe"), 399], FMT_NOK,
+     "DK: DKK 3 450 ≈ NOK 4 970 inkl. moms (oppdrag: ≈ 4 990). FI: EUR 359. IE: EUR 399 (oppdrag)"),
+    ("fx", "Valutakurs (NOK per enhet)", "NOK",
+     [1, 1, 1, 1, ("F", "=inp_DKK"), ("F", "=inp_EUR"), 1, ("F", "=inp_EUR")], FMT_X, "Forutsetninger §1"),
+    ("kundepris", "Kundepris omregnet til NOK", "kr", ("F", "={c}{r:lokalpris}*{c}{r:fx}"), FMT_NOK, "Beregnet"),
+    ("pidx", "Prisindeks (kundepris / referanse-listepris)", "indeks", ("F", "={c}{r:kundepris}/inp_RefListe"),
+     FMT_X3, "Beregnet; alle segmentpriser skaleres med indeksen"),
+    ("mva", "Mva på tjenesten (inntekt føres netto)", "%",
+     [0, 0, 0, 0, ("F", "=inp_MvaDK"), 0, 0, 0], FMT_PCT,
+     "Norge/Finland/Irland: unntatt (notat 11 §6). DK: 25 % basecase (BESLUTNINGER §8)"),
+    ("fradrag", "Fradrag for inngående mva (1 = ja)", "1/0", [0, 0, 0, 0, 1, 0, 0, 0], FMT_FLAG,
+     "DK momspliktig => fradrag (BESLUTNINGER §8); ellers ikke fradrag (mval. § 3-2)"),
+    ("innkjop", "Innkjøpsfaktor (1 = kostnad inkl. mva; DK = eks. mva)", "faktor",
+     ("F", "=IF({c}{r:fradrag}=1,1/(1+inp_Mva),1)"), FMT_X3, "Beregnet"),
+    ("varkost", "Variabel kost per måling (2027-nivå)", "kr",
+     ("F", "=inp_Lab+inp_Hudlege+inp_Betaling+inp_Oppfolging+(inp_POC+inp_Forbruk)*{c}{r:innkjop}"), FMT_NOK,
+     "BESLUTNINGER §4; DK: mva-andelen (POC, forbruk) eks. mva"),
+    ("#", "Lønn og bemanning"),
+    ("wageidx", "Lønnsindeks (Oslo = 1,00)", "indeks", [1, 1, 1, 1, 1.30, 0.85, 1, 1.05], FMT_X,
+     "notat 10 §3.5: sykepleierlønn DK 94 124 / NO 72 430 USD = 1,30; FI vektet lege/sykepleier ≈ 0,85; "
+     "IE sykepleier 76 263 / 72 430 = 1,05 (legelønn IE x2,6 er en risiko)"),
+    ("min_Lege", "Minimum lege-FTE når åpent", "FTE", [ROLE_MIN_LINK, 0.5] + [ROLE_MIN_LINK] * 6, FMT_FTE,
+     "Rolletabell (Forutsetninger); pop-up: lege på video (notat 09 §5.2)"),
+    ("min_Spl", "Minimum sykepleier-FTE", "FTE", [ROLE_MIN_LINK, 2.0] + [ROLE_MIN_LINK] * 6, FMT_FTE,
+     "Rolletabell; pop-up: notat 09 §5.2"),
+    ("min_Bio", "Minimum bioingeniør/helsesekretær-FTE", "FTE", [ROLE_MIN_LINK, 1.0] + [ROLE_MIN_LINK] * 6,
+     FMT_FTE, "Rolletabell; pop-up: notat 09 §5.2"),
+    ("min_Vert", "Minimum vert-FTE", "FTE", [ROLE_MIN_LINK, 1.0] + [ROLE_MIN_LINK] * 6, FMT_FTE,
+     "Rolletabell; pop-up: estimat"),
+    ("min_Sjef", "Klinikksjef-FTE", "FTE", [ROLE_MIN_LINK, 0.0] + [ROLE_MIN_LINK] * 6, FMT_FTE,
+     "Rolletabell; pop-up styres fra Oslo"),
+    ("min_tot", "Minimumsbemanning totalt", "FTE", ("F", "=SUM({c}{r:min_Lege}:{c}{r:min_Sjef})"), FMT_FTE,
+     "BESLUTNINGER §4 (14,5 FTE ved åpning)"),
+    ("kmgr", "Klinikksjef starter (mnd før åpning)", "mnd", [5, 0, 3, 3, 3, 3, 3, 3], FMT_INT,
+     "BESLUTNINGER §6 (juni 2027); øvrige: notat 12 §4.6"),
+    ("klead", "Ledende sykepleier starter (mnd før åpning)", "mnd", [3, 0, 2, 2, 2, 2, 2, 2], FMT_INT,
+     "BESLUTNINGER §6 (aug. 2027)"),
+    ("kclin", "Klinisk stab starter (mnd før åpning)", "mnd", [1.5, 0, 2, 2, 2, 2, 2, 2], FMT_X,
+     "BESLUTNINGER §6 (15.09.2027 = 1,5 mnd); øvrige 2 mnd (oppdrag 2-3; notat 12 §4.6)"),
+    ("rekr", "Rekrutteringskost (engang)", "MNOK", [1.2, 0.3, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6], FMT_MNOK2,
+     "notat 06 §10.5 (1,2 år 0, deretter 0,6)"),
+    ("#", "Volum og kunder"),
+    ("pilot", "Pilotmålinger måneden før åpning", "målinger", [400, 0, 0, 0, 0, 0, 0, 0], FMT_INT,
+     "BESLUTNINGER §3 og §7"),
+    ("quota", "Grunnleggerkvote (private kunder)", "kunder", [2000, 0, 0, 0, 0, 0, 0, 0], FMT_INT,
+     "BESLUTNINGER §3"),
+    ("rep", "Gjenkjøp modelleres (1 = ja)", "1/0", [1, 0, 1, 1, 1, 1, 1, 1], FMT_FLAG,
+     "Pop-up: engangsbesøk (modellvalg)"),
+    ("#", "Lokaler"),
+    ("areal", "Areal", "m²", [567, 0, 467, 450, 567, 450, 450, 450], FMT_INT,
+     "BESLUTNINGER §5 (567); notat 03 §10 (Munkedamsveien 59B 467 m²); notat 09 §5.3 (standard 350-450)"),
+    ("leieidx", "Leieindeks per m² (Oslo Majorstuen = 1,00)", "indeks",
+     [1, 0, 1.24, 0.55, 0.85, 0.60, 0.51, 1.47], FMT_X,
+     "Vika: notat 03 §10 (≈ 2,5 MNOK for 467 m²). Bergen/Trondheim: notat 09 §5.1 (2 200-3 000 / 2 000-2 800 "
+     "mot 4 745 kr/m²). CPH/HEL/DUB: notat 10 §3.5 (1 749 / 1 224 / 3 024 mot Oslo 2 057 EUR/m²)"),
+    ("leiemva", "Mva-effekt på husleie", "%",
+     [("F", "=inp_LeieMvaNO"), ("F", "=inp_LeieMvaNO"), ("F", "=inp_LeieMvaNO"), ("F", "=inp_LeieMvaNO"), 0,
+      ("F", "=inp_LeieMvaNO"), ("F", "=inp_LeieMvaNO"), ("F", "=inp_LeieMvaNO")], FMT_PCT,
+     "BESLUTNINGER §5; DK: fradrag => 0; FI/IE: som Norge (estimat)"),
+    ("leie_ovr", "Husleie overstyrt (MNOK/år, tom = beregnet)", "MNOK/år",
+     [None, 0.35, None, None, None, None, None, None], FMT_MNOK2,
+     "Pop-up: notat 09 §5.2 variant F (leid legekontor 0,35 MNOK/år; belastes bare i aktive måneder)"),
+    ("leie", "Husleie inkl. mva-effekt (MNOK/år, 2027-nivå)", "MNOK/år",
+     ("F", "=IF({c}{r:leie_ovr}>0,{c}{r:leie_ovr},{c}{r:areal}*(inp_LeiePerM2+inp_FellesPerM2)*{c}{r:leieidx}*(1+{c}{r:leiemva})/KrPerMNOK)"),
+     FMT_MNOK2, "BESLUTNINGER §5 (Oslo ≈ 2,45 + 7,5 %)"),
+    ("lstart_ovr", "Leiestart overstyrt (dato)", "dato", [D(2027, 3, 1), None, None, None, None, None, None, None],
+     FMT_DATEF, "notat 08 §2.1 (leieforhold fra 1.3.2027; signering 15.02.2027, BESLUTNINGER §5)"),
+    ("lstart", "Leiestart", "dato",
+     ("F", "=IF({c}{r:lstart_ovr}>0,{c}{r:lstart_ovr},DATE(YEAR(EDATE({c}{r:open},-inp_LeieFor)),MONTH(EDATE({c}{r:open},-inp_LeieFor)),1))"),
+     FMT_DATEF, "Beregnet"),
+    ("gar_ovr", "Bankgaranti overstyrt (MNOK)", "MNOK", [1.2, None, None, None, None, None, None, None], FMT_MNOK2,
+     "BESLUTNINGER §8 (25,1 + garanti 1,2); notat 08 §2.1"),
+    ("garanti", "Bankgaranti (bundne midler)", "MNOK",
+     ("F", "=IF({c}{r:popup}=1,0,IF({c}{r:gar_ovr}>0,{c}{r:gar_ovr},{c}{r:leie}*inp_GarantiMnd/12))"), FMT_MNOK2,
+     "BESLUTNINGER §5 (6 mnd)"),
+    ("#", "Capex (MNOK; input inkl. mva, effektivt etter innkjøpsfaktor)"),
+    ("omb_in", "Ombygging netto etter TI (inkl. mva)", "MNOK", [16.5, 0, 14.5, 14.5, 20.7, 15.2, 14.5, 16.6],
+     FMT_MNOK2, "BESLUTNINGER §5 (16,5); øvrige: total iht. BESLUTNINGER §8 fordelt 69/31 som Oslo"),
+    ("utst_in", "Medisinsk utstyr og IT (inkl. mva)", "MNOK", [7.4, 5.0, 6.5, 6.5, 9.3, 6.8, 6.5, 7.4], FMT_MNOK2,
+     "BESLUTNINGER §5 (7,4); pop-up-sett 5 (BESLUTNINGER §8)"),
+    ("app_in", "App og plattform, eksternt kjøp (inkl. mva)", "MNOK", [1.25, 0, 0, 0, 0, 0, 0, 0], FMT_MNOK2,
+     "BESLUTNINGER §5"),
+    ("capex_in", "Capex totalt iht. BESLUTNINGER §8 (kontroll)", "MNOK",
+     ("F", "={c}{r:omb_in}+{c}{r:utst_in}+{c}{r:app_in}"), FMT_MNOK2,
+     "BESLUTNINGER §8: 25,1 / 5 / 21 / 21 / 30 / 22 / 21 / 24"),
+    ("omb", "Ombygging (effektiv)", "MNOK", ("F", "={c}{r:omb_in}*{c}{r:innkjop}"), FMT_MNOK2, "Beregnet"),
+    ("utst", "Utstyr (effektiv)", "MNOK", ("F", "={c}{r:utst_in}*{c}{r:innkjop}"), FMT_MNOK2, "Beregnet"),
+    ("app", "App (effektiv)", "MNOK", ("F", "={c}{r:app_in}*{c}{r:innkjop}"), FMT_MNOK2, "Beregnet"),
+    ("ext_capex", "Utvidelse capex (effektiv)", "MNOK", ("F", "={c}{r:ext_capex_in}*{c}{r:innkjop}*{c}{r:ext}"),
+     FMT_MNOK2, "Beregnet"),
+    ("capex", "Capex effektivt totalt (ekskl. garanti)", "MNOK",
+     ("F", "={c}{r:omb}+{c}{r:utst}+{c}{r:app}+{c}{r:ext_capex}"), FMT_MNOK2, "Beregnet"),
+    ("#", "Drift og markedsføring"),
+    ("opex_ovr", "Annen drift overstyrt (MNOK/år i aktive mnd)", "MNOK/år",
+     [None, 1.7, None, None, None, None, None, None], FMT_MNOK2,
+     "Pop-up: notat 09 §5.2 (service, IT og annet 1,1) + reise/opphold 0,6 (estimat)"),
+    ("opex", "Annen klinikkdrift (MNOK/år, 2027-nivå)", "MNOK/år",
+     ("F", "=IF({c}{r:opex_ovr}>0,{c}{r:opex_ovr},(inp_Service*{c}{r:suites}/inp_RefSuiter+inp_Drift*{c}{r:areal}/inp_RefAreal+inp_ComplLop)*{c}{r:innkjop})"),
+     FMT_MNOK2, "notat 08 §2.1 (1,63 + 1,15 + 0,81), skalert med suiter og areal"),
+    ("compl", "Compliance- og juridisk etablering (engang)", "MNOK", [1.5, 0.2, 0.3, 0.3, 0.5, 0.5, 0.3, 0.5],
+     FMT_MNOK2, "Oslo: notat 08 §2.1 (1,5 inkl. mva). Nytt land: notat 11 §9 (øvre del). Øvrige: estimat"),
+    ("complmnd", "Compliance-etablering fordeles over (mnd før åpning)", "mnd", [10, 2, 4, 4, 4, 4, 4, 4], FMT_INT,
+     "BESLUTNINGER §7 (jan.-okt. 2027)"),
+    ("launch_in", "Lanseringsbudsjett (MNOK inkl. mva)", "MNOK", [2.8, 0, 1.5, 1.5, 2.8, 2.8, 1.5, 2.8], FMT_MNOK2,
+     "BESLUTNINGER §7 (2,8 i 2027). Ny by i Norge 1,5 og nytt land 2,8 (estimat)"),
+    ("launch", "Lanseringsbudsjett (effektivt)", "MNOK", ("F", "={c}{r:launch_in}*{c}{r:innkjop}"), FMT_MNOK2,
+     "Beregnet"),
+    ("lstartm", "Lanseringsvindu starter (mnd før åpning)", "mnd", [10, 0, 3, 3, 3, 3, 3, 3], FMT_INT,
+     "BESLUTNINGER §7 (venteliste 15.01.2027)"),
+    ("lokalmkt", "Lokal markedsføring per aktiv måned (pop-up)", "MNOK/mnd", [0, 0.13, 0, 0, 0, 0, 0, 0],
+     FMT_MNOK2, "notat 09 §5.2 (lokal markedsføring 0,8 MNOK/år ≈ 0,4 per opphold)"),
+    ("#", "Port (go/no-go) - kontrolleres i tabellen under"),
+    ("port", "Port iht. BESLUTNINGER §8", "",
+     ["-", "Oslo ≥ 60 % utnyttelse i 3 mnd", "Oslo klinikk-EBITDA positiv 2 kvartaler, ≥ 10 B2B-avtaler",
+      "Pop-up ≥ 70 % belegg, venteliste ≥ 3:1", "Bindende momsafgørelse", "Lisens LVV/Valvira, forsikringspilot",
+      "Pop-up-data", "Ingen Neko-klinikk annonsert / bedre B2B-avtaler"], None, "BESLUTNINGER §8"),
+]
+
+# --------------------------------------------------------------------------------------
+# Builder
+# --------------------------------------------------------------------------------------
+
+
+class Model:
+    def __init__(self, static=None):
+        self.wb = Workbook()
+        self.static = static or {}
+        self.names = {}
+        self.krow = {}
+        self.mrow = {}
+        self.arow = {}
+        self.oe = {}
+        wb = self.wb
+        wb.active.title = S_FOR
+        for s in [S_INP, S_KL, S_M, S_A, S_OE, S_ET, S_KAP, S_SEN, S_KTR]:
+            wb.create_sheet(s)
+        self.ws = {s: wb[s] for s in wb.sheetnames}
+
+    # ---------------- Forutsetninger ----------------
+    def build_inputs(self):
+        ws = self.ws[S_INP]
+        wb = self.wb
+        put(ws, 1, 1, "Forutsetninger - alle globale inputs", font=F_TITLE)
+        put(ws, 2, 1, "Blå tekst = input (endres her). Svart = formel. Kolonne G er aktiv verdi for valgt scenario "
+                      "og brukes av alle formler via navn (kolonne A). Klinikk-spesifikke inputs ligger i arket Klinikker.",
+            font=F_SUB)
+        put(ws, 3, 2, "Aktivt scenario:", font=F_BOLD)
+        put(ws, 3, 3, "=Scenario", font=F_CALC_B)
+        put(ws, 3, 6, "Scenarioindeks:", font=F_BOLD)
+        put(ws, 3, 7, "=MATCH(C3,$D$5:$F$5,0)", font=F_CALC_B, fmt="0")
+        add_name(wb, "ScenIdx", f"{q(S_INP)}!$G$3")
+        header_row(ws, 5, ["Navn (brukes i formler)", "Forutsetning", "Enhet", "Base", "Nedside", "Oppside",
+                           "Aktiv verdi", "Kilde", "Kommentar"])
+        r = 6
+        for item in INPUTS:
+            if isinstance(item, tuple):
+                section(ws, r, item[1], 9)
+                r += 1
+                continue
+            n = item["n"]
+            put(ws, r, 1, n, font=F_NOTE)
+            put(ws, r, 2, item["l"], font=F_TXT)
+            put(ws, r, 3, item.get("u", ""), font=F_TXT)
+            fmt = item.get("f")
+            if "calc" in item:
+                put(ws, r, 7, item["calc"], font=F_CALC_B, fmt=fmt)
+            else:
+                v = item["v"]
+                vals = v if isinstance(v, tuple) else (v, v, v)
+                for j, val in enumerate(vals):
+                    put(ws, r, 4 + j, val, font=F_IN, fmt=fmt, fill=FILL_IN)
+                put(ws, r, 7, f"=INDEX($D{r}:$F{r},ScenIdx)", font=F_CALC_B, fmt=fmt)
+            put(ws, r, 8, item.get("s", ""), font=F_NOTE)
+            if item.get("k"):
+                put(ws, r, 9, item["k"], font=F_NOTE)
+            add_name(wb, n, f"{q(S_INP)}!$G${r}")
+            self.names[n] = (S_INP, r, 7)
+            r += 1
+
+        # Rolletabell
+        r += 1
+        section(ws, r, "16. Bemanningsmodell per klinikkrolle (Oslo-standard; FTE = maks(minimum, målinger x minutter "
+                       "x (1 + tap) / 60 / produktive timer))", 9)
+        r += 1
+        header_row(ws, r, ["Navn", "Rolle", "Min. FTE (standard)", "Minutter per måling", "Planleggingstap",
+                           "Lønn 2027 (kr)", "Skiftrolle (1/0)", "Kostnad per FTE (kr/år, lastet)", "Kilde"])
+        r += 1
+        r0 = r
+        for key, navn, mn, mins, tap, lonn, skift, kilde in ROLES:
+            put(ws, r, 1, f"Rolle_{key}", font=F_NOTE)
+            put(ws, r, 2, navn, font=F_TXT)
+            put(ws, r, 3, mn, font=F_IN, fmt=FMT_FTE, fill=FILL_IN)
+            if mins is None:
+                put(ws, r, 4, "=inp_Legeminutter", font=F_CALC, fmt=FMT_INT)
+            else:
+                put(ws, r, 4, mins, font=F_IN, fmt=FMT_INT, fill=FILL_IN)
+            put(ws, r, 5, tap, font=F_IN, fmt=FMT_PCT, fill=FILL_IN)
+            put(ws, r, 6, lonn, font=F_IN, fmt=FMT_NOK, fill=FILL_IN)
+            put(ws, r, 7, skift, font=F_IN, fmt=FMT_FLAG, fill=FILL_IN)
+            put(ws, r, 8, f"=F{r}*(1+inp_Skift*G{r})*inp_Sosfaktor", font=F_CALC, fmt=FMT_NOK)
+            put(ws, r, 9, kilde, font=F_NOTE)
+            add_name(wb, f"Rolle_{key}_Min", f"{q(S_INP)}!$C${r}")
+            add_name(wb, f"Rolle_{key}_MinPer", f"{q(S_INP)}!$D${r}")
+            add_name(wb, f"Rolle_{key}_Tap", f"{q(S_INP)}!$E${r}")
+            add_name(wb, f"Rolle_{key}_Kost", f"{q(S_INP)}!$H${r}")
+            r += 1
+        add_name(wb, "RolleKost", f"{q(S_INP)}!$H${r0}:$H${r - 1}")
+        put(ws, r, 2, "Sum minimumsbemanning per klinikk (+ medisinsk direktør i HK = 14,5 FTE i Oslo, "
+                      "BESLUTNINGER §4 og notat 06 §10.2)", font=F_BOLD)
+        put(ws, r, 3, f"=SUM(C{r0}:C{r - 1})", font=F_CALC_B, fmt=FMT_FTE)
+        r += 1
+        # Kontroll: moden bemanning ved 85 % i Oslo
+        put(ws, r, 2, "Kontroll: FTE ved moden drift i Oslo (driftsår 3, før sesong) - BESLUTNINGER §4: ca. 19",
+            font=F_TXT)
+        frm = "+".join([f"MAX(C{r0 + i},inp_KapOslo*inp_Ramp3*D{r0 + i}*(1+E{r0 + i})/60/inp_ProdTimer)"
+                        for i in range(len(ROLES))])
+        put(ws, r, 3, "=" + frm, font=F_CALC_B, fmt=FMT_FTE)
+        self.names["moden_fte_row"] = r
+        r += 2
+
+        # HK-tabell
+        section(ws, r, "17. Hovedkontor - bemanning (årsverk som snitt i året; lønn x sosiale kostnader x lønnsvekst)", 9)
+        r += 1
+        header_row(ws, r, ["", "Rolle", "Lønn 2027 (kr)", "Start (dato)"] + [str(y) for y in YEARS] +
+                   ["Kostnad per FTE (kr/år)", "Kilde"])
+        self.hk_hdr = r
+        for j, y in enumerate(YEARS):
+            put(ws, r, 5 + j, y, font=F_HEAD, fill=FILL_HEAD, fmt=FMT_YEAR, align=Alignment(horizontal="center"))
+        add_name(wb, "HK_Aar", f"{q(S_INP)}!$E${r}:$I${r}")
+        r += 1
+        self.hk_rows = []
+        for navn, lonn, start, ftes, kilde in HK:
+            put(ws, r, 2, navn, font=F_TXT)
+            put(ws, r, 3, lonn, font=F_IN, fmt=FMT_NOK, fill=FILL_IN)
+            put(ws, r, 4, start, font=F_IN, fmt=FMT_DATEF, fill=FILL_IN)
+            for j, v in enumerate(ftes):
+                put(ws, r, 5 + j, v, font=F_IN, fmt=FMT_FTE, fill=FILL_IN)
+            put(ws, r, 10, f"=C{r}*inp_Sosfaktor", font=F_CALC, fmt=FMT_NOK)
+            put(ws, r, 11, kilde, font=F_NOTE)
+            self.hk_rows.append(r)
+            r += 1
+        put(ws, r, 2, "Sum HK-årsverk (ekskl. landssjefer, som beregnes per nytt land)", font=F_BOLD)
+        for j in range(5):
+            c = CL(5 + j)
+            put(ws, r, 5 + j, f"=SUM({c}{self.hk_rows[0]}:{c}{self.hk_rows[-1]})", font=F_CALC_B, fmt=FMT_FTE)
+        add_name(wb, "HK_Kost", f"{q(S_INP)}!$J${self.hk_rows[0]}:$J${self.hk_rows[-1]}")
+        r += 2
+
+        # FoU
+        section(ws, r, "18. FoU og regulatorisk program (MNOK per år, eksterne kostnader; personell ligger i HK)", 9)
+        r += 1
+        header_row(ws, r, ["", "Program", "", ""] + [str(y) for y in YEARS] + ["", "Kilde"])
+        for j, y in enumerate(YEARS):
+            put(ws, r, 5 + j, y, font=F_HEAD, fill=FILL_HEAD, fmt=FMT_YEAR, align=Alignment(horizontal="center"))
+        add_name(wb, "FoU_Aar", f"{q(S_INP)}!$E${r}:$I${r}")
+        r += 1
+        self.fou_rows = []
+        for navn, vals, kilde in FOU:
+            put(ws, r, 2, navn, font=F_TXT)
+            for j, v in enumerate(vals):
+                put(ws, r, 5 + j, v, font=F_IN, fmt=FMT_MNOK, fill=FILL_IN)
+            put(ws, r, 11, kilde, font=F_NOTE)
+            self.fou_rows.append(r)
+            r += 1
+
+        ws.column_dimensions["A"].width = 24
+        ws.column_dimensions["B"].width = 62
+        ws.column_dimensions["C"].width = 13
+        for c in "DEFG":
+            ws.column_dimensions[c].width = 13
+        ws.column_dimensions["H"].width = 70
+        ws.column_dimensions["I"].width = 40
+        ws.column_dimensions["J"].width = 16
+        ws.column_dimensions["K"].width = 60
+        ws.freeze_panes = "C6"
+
+    # ---------------- Klinikker ----------------
+    def build_klinikker(self):
+        ws = self.ws[S_KL]
+        wb = self.wb
+        put(ws, 1, 1, "Klinikker - utrullingsplan og parametre per klinikk", font=F_TITLE)
+        put(ws, 2, 1, "Rekkefølge og porter fra BESLUTNINGER §8. Blå = input, svart = formel. Datoer skal være 1. i "
+                      "måneden. Inkludering og forsinkelse styres av scenario.", font=F_SUB)
+        header_row(ws, 4, ["Parameter", "Nøkkel", "Enhet"] + CLINICS + ["Kilde / forutsetning"])
+        # Allokér rader
+        r = 5
+        rows_spec = []
+        for spec in KROWS:
+            if spec[0] == "#":
+                rows_spec.append(("#", spec[1], r))
+            else:
+                self.krow[spec[0]] = r
+                rows_spec.append((spec, None, r))
+            r += 1
+        # pop-up-opphold
+        r += 1
+        st_head = r
+        r += 2
+        self.st_rows = []
+        for i in range(len(STINTS)):
+            self.st_rows.append(r)
+            r += 1
+        self.krow["st_plan1"] = self.st_rows[0]
+        self.kl_gate_start = r + 1
+
+        def fill_tmpl(tmpl, col):
+            out = tmpl.replace("{c}", col)
+            while "{r:" in out:
+                i = out.index("{r:")
+                j = out.index("}", i)
+                key = out[i + 3:j]
+                out = out[:i] + str(self.krow[key]) + out[j + 1:]
+            return out
+
+        role_row_key = {"min_Lege": "Lege", "min_Spl": "Spl", "min_Bio": "Bio", "min_Vert": "Vert",
+                        "min_Sjef": "Sjef"}
+        for spec, title, rr in rows_spec:
+            if spec == "#":
+                section(ws, rr, title, 3 + len(CLINICS) + 1)
+                continue
+            key, label, unit, vals, fmt, src = spec
+            put(ws, rr, 1, label, font=F_TXT)
+            put(ws, rr, 2, key, font=F_NOTE)
+            put(ws, rr, 3, unit, font=F_TXT)
+            put(ws, rr, 4 + len(CLINICS), src, font=F_NOTE)
+            for i, cid in enumerate(CLINICS):
+                col = KCOL[cid]
+                if isinstance(vals, tuple) and vals[0] == "F":
+                    put(ws, rr, K_FIRST + i, fill_tmpl(vals[1], col), font=F_CALC, fmt=fmt)
+                    continue
+                v = vals[i]
+                if v == ROLE_MIN_LINK:
+                    put(ws, rr, K_FIRST + i, f"=Rolle_{role_row_key[key]}_Min", font=F_CALC, fmt=fmt)
+                elif isinstance(v, tuple) and v[0] == "F":
+                    put(ws, rr, K_FIRST + i, fill_tmpl(v[1], col), font=F_CALC, fmt=fmt)
+                elif isinstance(v, str) and key in ("navn", "land", "format", "valuta", "port"):
+                    put(ws, rr, K_FIRST + i, v, font=F_BOLD if key == "navn" else F_TXT,
+                        align=Alignment(wrap_text=True, vertical="top"))
+                else:
+                    put(ws, rr, K_FIRST + i, v, font=F_IN, fmt=fmt, fill=FILL_IN)
+        # Pop-up-opphold
+        section(ws, st_head, "Pop-up-krets: opphold (BESLUTNINGER §8: Bergen og Stavanger 2028 H2, 3 mnd hver; "
+                             "deretter Trondheim før fast klinikk 2031 og Stavanger før fast klinikk 2032)",
+                3 + len(CLINICS) + 1)
+        header_row(ws, st_head + 1, ["Opphold", "By", "Mnd", "Planlagt start", "", "Faktisk start", "Slutt (ekskl.)",
+                                     "", "", "", "", "Kilde"])
+        for i, (by, start, mnd) in enumerate(STINTS):
+            rr = self.st_rows[i]
+            put(ws, rr, 1, f"Opphold {i + 1}", font=F_TXT)
+            put(ws, rr, 2, by, font=F_IN, fill=FILL_IN)
+            put(ws, rr, 3, mnd, font=F_IN, fmt=FMT_INT, fill=FILL_IN)
+            put(ws, rr, 4, start, font=F_IN, fmt=FMT_DATEF, fill=FILL_IN)
+            put(ws, rr, 6, f"=DATE(YEAR(EDATE(D{rr},inp_ForsinkelseOvrige)),MONTH(EDATE(D{rr},inp_ForsinkelseOvrige)),1)",
+                font=F_CALC, fmt=FMT_DATEF)
+            put(ws, rr, 7, f"=EDATE(F{rr},C{rr})", font=F_CALC, fmt=FMT_DATEF)
+            put(ws, rr, 12, "BESLUTNINGER §8; notat 09 §5.5" if i < 2 else "Modellvalg (to opphold per år)",
+                font=F_NOTE)
+        add_name(wb, "Popup_Start", f"{q(S_KL)}!$F${self.st_rows[0]}:$F${self.st_rows[-1]}")
+        add_name(wb, "Popup_Slutt", f"{q(S_KL)}!$G${self.st_rows[0]}:$G${self.st_rows[-1]}")
+
+        ws.column_dimensions["A"].width = 50
+        ws.column_dimensions["B"].width = 11
+        ws.column_dimensions["C"].width = 12
+        for i in range(len(CLINICS)):
+            ws.column_dimensions[CL(K_FIRST + i)].width = 15
+        ws.column_dimensions[CL(K_FIRST + len(CLINICS))].width = 80
+        ws.freeze_panes = "D5"
+
+    def K(self, cid, key):
+        return f"{q(S_KL)}!${KCOL[cid]}${self.krow[key]}"
+
+    # ---------------- Månedlig ----------------
+    def build_maanedlig(self):
+        ws = self.ws[S_M]
+        wb = self.wb
+        put(ws, 1, 1, "Månedlig modell jan. 2027 - des. 2031 (MNOK der ikke annet er angitt; kostnader negative)",
+            font=F_TITLE)
+        specs = []  # (key, label, unit, fn, fmt, kind) kind: 'row'|'sec'|'blank'
+
+        def sec(t):
+            specs.append(("#", t))
+
+        def row(key, label, unit, fn, fmt, note="", total=True, bold=False):
+            specs.append((key, label, unit, fn, fmt, note, total, bold))
+
+        R = self.mrow
+        K = self.K
+
+        # Globale tidsrader (rad 2-5 skrives separat)
+        sec("Globale drivere")
+        row("price", "Prisnivå (indeks mot 2027-28)", "indeks",
+            lambda c, p, i: f"=IF({c}$3<inp_PrisjustFraAar,1,IF(inp_NyListe2029>0,inp_NyListe2029/inp_Listepris,1+inp_Prisvekst)*(1+inp_Prisvekst)^({c}$3-inp_PrisjustFraAar))",
+            FMT_X3, total=False)
+        row("wage", "Lønnsnivå (indeks 2027 = 1)", "indeks",
+            lambda c, p, i: f"=(1+inp_Lonnsvekst)^({c}$3-inp_Basisaar)", FMT_X3, total=False)
+        row("kpi", "Kostnadsnivå KPI (indeks 2027 = 1)", "indeks",
+            lambda c, p, i: f"=(1+inp_KPI)^({c}$3-inp_Basisaar)", FMT_X3, total=False)
+        row("rentidx", "Husleienivå (indeks 2027 = 1)", "indeks",
+            lambda c, p, i: f"=(1+inp_KPIHusleie)^({c}$3-inp_Basisaar)", FMT_X3, total=False)
+        row("season", "Sesongfaktor", "faktor",
+            lambda c, p, i: f"=IF({c}$4=inp_JuliMnd,inp_JuliFaktor,1)", FMT_X, total=False)
+        row("b2b", "Andel Krino Bedrift av nye", "%",
+            lambda c, p, i: f"=IF({c}$3<=inp_B2BLavTilAar,inp_B2BLav,inp_B2BHoy)", FMT_PCT, total=False)
+        row("priv", "Andel privat liste/grunnlegger av nye", "%",
+            lambda c, p, i: f"=1-{c}{R['b2b']}-inp_AndelSammen-inp_AndelForsikring", FMT_PCT, total=False)
+        row("popcal", "Pop-up-kalender (1 = opphold pågår)", "1/0",
+            lambda c, p, i: f"=MIN(1,SUMPRODUCT(({c}$2>=Popup_Start)*({c}$2<Popup_Slutt)))", FMT_FLAG, total=False)
+        row("foundflag", "Grunnleggerpris gjelder (1/0)", "1/0",
+            lambda c, p, i: f"=IF({c}$2<=inp_GrunnleggerSlutt,1,0)", FMT_FLAG, total=False)
+        row("brandflag", "Sentralt merkevarebudsjett aktivt (1/0)", "1/0",
+            lambda c, p, i: f"=IF({c}$3>=inp_MerkevareFraAar,1,0)", FMT_FLAG, total=False)
+
+        # Klinikkblokker
+        for cid in CLINICS:
+            k = lambda key, cid=cid: K(cid, key)
+            r_ = lambda key, cid=cid: R[(cid, key)]
+            sec(f"Klinikk {cid}: " + {"OSL1": "Oslo Majorstuen", "POP": "Pop-up-krets", "OSL2": "Oslo Vika",
+                                       "BGO": "Bergen", "CPH": "København", "HEL": "Helsinki", "TRD": "Trondheim",
+                                       "DUB": "Dublin"}[cid])
+
+            def add(key, label, unit, fn, fmt, total=True, bold=False, cid=cid):
+                row((cid, key), label, unit, fn, fmt, cid, total, bold)
+
+            add("akt", "Aktiv drift (1/0)", "1/0",
+                lambda c, p, i, k=k: f"={k('incl')}*IF({k('popup')}=1,{c}{R['popcal']},IF({c}$2>={k('open')},1,0))",
+                FMT_FLAG, total=False)
+            add("dm", "Driftsmåned nr.", "mnd",
+                lambda c, p, i, k=k: f"=IF(AND({k('incl')}=1,{c}$2>={k('open')}),(YEAR({c}$2)-YEAR({k('open')}))*12+MONTH({c}$2)-MONTH({k('open')})+1,0)",
+                FMT_INT, total=False)
+            add("da", "Driftsår nr.", "år",
+                lambda c, p, i, r_=r_: f"=IF({c}{r_('dm')}>0,ROUNDUP({c}{r_('dm')}/12,0),0)", FMT_INT, total=False)
+            add("suites", "Suiter", "suiter",
+                lambda c, p, i, k=k: f"={k('suites')}+IF(AND({k('ext')}>0,{c}$2>={k('ext_date')}),{k('ext')},0)",
+                FMT_INT, total=False)
+            add("cap", "Teoretisk kapasitet", "målinger",
+                lambda c, p, i, k=k, r_=r_: f"={k('incl')}*{c}{r_('suites')}*inp_KapPerSuite/12*{k('dagfakt')}",
+                FMT_INT, total=False)
+            add("capakt", "Kapasitet i aktive måneder", "målinger",
+                lambda c, p, i, r_=r_: f"={c}{r_('cap')}*{c}{r_('akt')}", FMT_INT)
+            add("util", "Utnyttelse (mål, andel av teoretisk)", "%",
+                lambda c, p, i, k=k, r_=r_: f"=IF({c}{r_('akt')}=0,0,MIN(1,IF({k('popup')}=1,inp_PopupUtn,CHOOSE(MIN({c}{r_('da')},3),inp_Ramp1,inp_Ramp2,inp_Ramp3)*{k('rampfakt')})))",
+                FMT_PCT, total=False)
+            add("target", "Målvolum (kapasitet x utnyttelse x sesong)", "målinger",
+                lambda c, p, i, r_=r_: f"={c}{r_('cap')}*{c}{r_('util')}*{c}{R['season']}", FMT_INT)
+            add("lagN", "Nye kunder for 12 mnd siden", "kunder",
+                lambda c, p, i, r_=r_: None if i < 12 else f"={MC[i - 12]}{r_('new')}", FMT_INT, total=False)
+            add("lagR", "Gjentakere for 12 mnd siden", "kunder",
+                lambda c, p, i, r_=r_: None if i < 12 else f"={MC[i - 12]}{r_('rep')}", FMT_INT, total=False)
+            add("repD", "Gjentaksetterspørsel (45 % / 80 %)", "målinger",
+                lambda c, p, i, k=k, r_=r_: f"={k('rep')}*(inp_GjenkjopForste*{c}{r_('lagN')}+inp_GjenkjopMedlem*{c}{r_('lagR')})",
+                FMT_INT)
+            add("rep", "Gjentaksmålinger (medlem)", "målinger",
+                lambda c, p, i, r_=r_: f"=MIN({c}{r_('repD')},{c}{r_('cap')}*{c}{R['season']}*{c}{r_('akt')})", FMT_INT)
+            add("pilot", "Pilotmålinger", "målinger",
+                lambda c, p, i, k=k: f"=IF(AND({k('incl')}=1,{c}$2=EDATE({k('open')},-1)),{k('pilot')},0)", FMT_INT)
+            add("newpaid", "Nye betalende kunder (ekskl. pilot)", "målinger",
+                lambda c, p, i, r_=r_: f"=MAX(0,{c}{r_('target')}-{c}{r_('rep')})", FMT_INT)
+            add("new", "Nye kunder inkl. pilot", "målinger",
+                lambda c, p, i, r_=r_: f"={c}{r_('newpaid')}+{c}{r_('pilot')}", FMT_INT)
+            add("tot", "Målinger totalt", "målinger",
+                lambda c, p, i, r_=r_: f"={c}{r_('new')}+{c}{r_('rep')}", FMT_INT, bold=True)
+            add("privn", "  herav privat (liste/grunnlegger)", "målinger",
+                lambda c, p, i, r_=r_: f"={c}{r_('newpaid')}*{c}{R['priv']}", FMT_INT)
+            add("found", "  herav grunnleggerpris", "målinger",
+                lambda c, p, i, k=k, r_=r_: f"={c}{R['foundflag']}*MIN({c}{r_('privn')},MAX(0,{k('quota')}-{p}{r_('fcum')}))",
+                FMT_INT)
+            add("fcum", "  grunnleggerkunder akkumulert", "kunder",
+                lambda c, p, i, r_=r_: f"={p}{r_('fcum')}+{c}{r_('found')}", FMT_INT, total=False)
+            add("list", "  herav listepris", "målinger",
+                lambda c, p, i, r_=r_: f"={c}{r_('privn')}-{c}{r_('found')}", FMT_INT)
+            add("sam", "  herav Krino Sammen", "målinger",
+                lambda c, p, i, r_=r_: f"={c}{r_('newpaid')}*inp_AndelSammen", FMT_INT)
+            add("b2bn", "  herav Krino Bedrift", "målinger",
+                lambda c, p, i, r_=r_: f"={c}{r_('newpaid')}*{c}{R['b2b']}", FMT_INT)
+            add("ins", "  herav forsikring", "målinger",
+                lambda c, p, i, r_=r_: f"={c}{r_('newpaid')}*inp_AndelForsikring", FMT_INT)
+            add("rev_scan", "Omsetning målinger", "MNOK",
+                lambda c, p, i, k=k, r_=r_: (
+                    f"=(({c}{r_('found')}*inp_Grunnleggerpris+{c}{r_('list')}*inp_Listepris"
+                    f"+{c}{r_('sam')}*inp_SammenPris/inp_SammenPers+{c}{r_('b2bn')}*inp_B2BPris"
+                    f"+{c}{r_('ins')}*inp_ForsikringPris+{c}{r_('rep')}*inp_Medlemspris)*{c}{R['price']}"
+                    f"+{c}{r_('pilot')}*inp_Pilotpris)*{k('pidx')}/(1+{k('mva')})/KrPerMNOK"), FMT_MNOK3)
+            add("rev_oth", "Omsetning følgetjenester", "MNOK",
+                lambda c, p, i, k=k, r_=r_: f"={c}{r_('tot')}*IF({c}{r_('da')}>=inp_FolgFraAar,inp_FolgPris,0)*{c}{R['price']}*{k('pidx')}/(1+{k('mva')})/KrPerMNOK",
+                FMT_MNOK3)
+            add("rev", "Omsetning totalt", "MNOK",
+                lambda c, p, i, r_=r_: f"={c}{r_('rev_scan')}+{c}{r_('rev_oth')}", FMT_MNOK3, bold=True)
+            add("var", "Variable kostnader (inkl. varekost følgetjenester)", "MNOK",
+                lambda c, p, i, k=k, r_=r_: f"=-({c}{r_('tot')}*{k('varkost')}*{c}{R['kpi']}/KrPerMNOK+{c}{r_('rev_oth')}*inp_FolgCOGS)",
+                FMT_MNOK3)
+            add("pre_mgr", "Før åpning: klinikksjef ansatt (1/0)", "1/0",
+                lambda c, p, i, k=k: f"=IF(AND({k('incl')}=1,{c}$2<{k('open')},{c}$2>=EDATE({k('open')},-{k('kmgr')})),1,0)",
+                FMT_FLAG, total=False)
+            add("pre_lead", "Før åpning: ledende sykepleier ansatt (1/0)", "1/0",
+                lambda c, p, i, k=k: f"=IF(AND({k('incl')}=1,{c}$2<{k('open')},{c}$2>=EDATE({k('open')},-{k('klead')})),1,0)",
+                FMT_FLAG, total=False)
+            add("pre_clin", "Før åpning: andel klinisk stab ansatt", "andel",
+                lambda c, p, i, k=k: f"=IF(AND({k('incl')}=1,{c}$2<{k('open')}),MAX(0,MIN(1,{k('kclin')}-((YEAR({k('open')})-YEAR({c}$2))*12+MONTH({k('open')})-MONTH({c}$2))+1)),0)",
+                FMT_X, total=False)
+            for rk in ["Lege", "Spl", "Bio", "Vert", "Sjef"]:
+                if rk == "Sjef":
+                    fn = (lambda c, p, i, k=k, r_=r_: f"=IF({c}{r_('akt')}=1,{k('min_Sjef')},{c}{r_('pre_mgr')}*{k('min_Sjef')})")
+                elif rk == "Spl":
+                    fn = (lambda c, p, i, k=k, r_=r_: (
+                        f"=IF({c}{r_('akt')}=1,MAX({k('min_Spl')},{c}{r_('tot')}*Rolle_Spl_MinPer*(1+Rolle_Spl_Tap)/60/(inp_ProdTimer/12)),"
+                        f"MIN({k('min_Spl')},{c}{r_('pre_lead')}*inp_LedSpl+{c}{r_('pre_clin')}*MAX(0,{k('min_Spl')}-inp_LedSpl)))"))
+                else:
+                    fn = (lambda c, p, i, k=k, r_=r_, rk=rk: (
+                        f"=IF({c}{r_('akt')}=1,MAX({k('min_' + rk)},{c}{r_('tot')}*Rolle_{rk}_MinPer*(1+Rolle_{rk}_Tap)/60/(inp_ProdTimer/12)),"
+                        f"{c}{r_('pre_clin')}*{k('min_' + rk)})"))
+                add(f"fte_{rk}", {"Lege": "FTE lege", "Spl": "FTE sykepleier", "Bio": "FTE bioingeniør/helsesekretær",
+                                  "Vert": "FTE vert", "Sjef": "FTE klinikksjef"}[rk], "FTE", fn, FMT_FTE, total=False)
+            add("fte", "FTE klinikk totalt", "FTE",
+                lambda c, p, i, r_=r_: f"=SUM({c}{r_('fte_Lege')}:{c}{r_('fte_Sjef')})", FMT_FTE, total=False,
+                bold=True)
+            add("lonn", "Lønn klinikk (inkl. sosiale, skift, vikarbuffer)", "MNOK",
+                lambda c, p, i, k=k, r_=r_: f"=-SUMPRODUCT({c}{r_('fte_Lege')}:{c}{r_('fte_Sjef')},RolleKost)*{c}{R['wage']}*{k('wageidx')}*(1+inp_Vikar)/12/KrPerMNOK",
+                FMT_MNOK3)
+            add("perskost", "Andre personalkostnader (kurs, rekruttering)", "MNOK",
+                lambda c, p, i, k=k, r_=r_: f"=-({c}{r_('fte_Lege')}*inp_KursPerLege/12*{c}{R['kpi']}/KrPerMNOK+IF(AND({k('incl')}=1,{c}$2=EDATE({k('open')},-inp_RekrMnd)),{k('rekr')},0))",
+                FMT_MNOK3)
+            add("rent", "Husleie inkl. mva-effekt", "MNOK",
+                lambda c, p, i, k=k, r_=r_: f"=-IF({k('popup')}=1,{c}{r_('akt')}*{k('leie')}/12,IF(AND({k('incl')}=1,{c}$2>=EDATE({k('lstart')},inp_Leiefri)),{k('leie')}/12,0))*{c}{R['rentidx']}",
+                FMT_MNOK3)
+            add("opex", "Annen klinikkdrift (service, renhold, compliance)", "MNOK",
+                lambda c, p, i, k=k, r_=r_: f"=-{c}{r_('akt')}*{k('opex')}/12*{c}{R['kpi']}", FMT_MNOK3)
+            add("compl", "Compliance-etablering (engang)", "MNOK",
+                lambda c, p, i, k=k: f"=-IF(AND({k('incl')}=1,{c}$2<{k('open')},{c}$2>=EDATE({k('open')},-{k('complmnd')})),{k('compl')}/MAX(1,{k('complmnd')}),0)",
+                FMT_MNOK3)
+            add("mkt", "Markedsføring (lansering + CAC + lokal)", "MNOK",
+                lambda c, p, i, k=k, r_=r_: (
+                    f"=-(IF(AND({k('incl')}=1,{c}$2>=EDATE({k('open')},-{k('lstartm')}),{c}$2<=EDATE({k('open')},inp_LansSlutt)),{k('launch')}/({k('lstartm')}+inp_LansSlutt+1),0)"
+                    f"+IF(AND({k('incl')}=1,{c}$2>EDATE({k('open')},inp_LansSlutt)),{c}{r_('newpaid')}*inp_CAC*{c}{R['kpi']}/KrPerMNOK,0)"
+                    f"+{c}{r_('akt')}*{k('lokalmkt')})"), FMT_MNOK3)
+            add("ebitda", "Klinikk-EBITDA", "MNOK",
+                lambda c, p, i, r_=r_: f"={c}{r_('rev')}+{c}{r_('var')}+{c}{r_('lonn')}+{c}{r_('perskost')}+{c}{r_('rent')}+{c}{r_('opex')}+{c}{r_('compl')}+{c}{r_('mkt')}",
+                FMT_MNOK3, bold=True)
+            add("lm_fte", "Landssjef (HK) FTE", "FTE",
+                lambda c, p, i, k=k: f"=IF(AND({k('incl')}=1,{k('nyland')}=1,{c}$2>=EDATE({k('open')},-inp_LandssjefMnd)),1,0)",
+                FMT_FTE, total=False)
+            add("lm_cost", "Landssjef (HK) lønnskost", "MNOK",
+                lambda c, p, i, k=k, r_=r_: f"=-{c}{r_('lm_fte')}*inp_LandssjefLonn*inp_Sosfaktor*{c}{R['wage']}*{k('wageidx')}/12/KrPerMNOK",
+                FMT_MNOK3)
+            add("cx_omb", "Capex ombygging", "MNOK",
+                lambda c, p, i, k=k: f"=-IF(AND({k('incl')}=1,{c}$2>=EDATE({k('open')},-inp_ByggStart),{c}$2<=EDATE({k('open')},-inp_ByggSlutt)),{k('omb')}/(inp_ByggStart-inp_ByggSlutt+1),0)",
+                FMT_MNOK3)
+            add("cx_utst", "Capex utstyr", "MNOK",
+                lambda c, p, i, k=k: f"=-IF(AND({k('incl')}=1,{c}$2>=EDATE({k('open')},-inp_UtstyrStart),{c}$2<=EDATE({k('open')},-inp_UtstyrSlutt)),{k('utst')}/(inp_UtstyrStart-inp_UtstyrSlutt+1),0)",
+                FMT_MNOK3)
+            add("cx_app", "Capex app og plattform (eksternt)", "MNOK",
+                lambda c, p, i, k=k: f"=-IF(AND({k('incl')}=1,{c}$2>=EDATE({k('open')},-inp_AppStart),{c}$2<{k('open')}),{k('app')}/inp_AppStart,0)",
+                FMT_MNOK3)
+            add("cx_ext", "Capex utvidelse (suite 5)", "MNOK",
+                lambda c, p, i, k=k: f"=-IF(AND({k('incl')}=1,{k('ext')}>0,{c}$2=EDATE({k('ext_date')},-1)),{k('ext_capex')},0)",
+                FMT_MNOK3)
+            add("garanti", "Bankgaranti (bundne midler)", "MNOK",
+                lambda c, p, i, k=k: f"=-IF(AND({k('incl')}=1,{c}$2={k('lstart')}),{k('garanti')},0)", FMT_MNOK3)
+            add("da_omb", "Avskrivning ombygging", "MNOK",
+                lambda c, p, i, k=k: f"=-IF(AND({k('incl')}=1,{c}$2>={k('open')},{c}$2<EDATE({k('open')},inp_AvsOmb)),{k('omb')}/inp_AvsOmb,0)",
+                FMT_MNOK3)
+            add("da_utst", "Avskrivning utstyr (inkl. utvidelse)", "MNOK",
+                lambda c, p, i, k=k: (
+                    f"=-IF(AND({k('incl')}=1,{c}$2>={k('open')},{c}$2<EDATE({k('open')},inp_AvsUtst)),{k('utst')}/inp_AvsUtst,0)"
+                    f"-IF(AND({k('incl')}=1,{k('ext')}>0,{c}$2>={k('ext_date')},{c}$2<EDATE({k('ext_date')},inp_AvsUtst)),{k('ext_capex')}/inp_AvsUtst,0)"),
+                FMT_MNOK3)
+            add("da_app", "Avskrivning app", "MNOK",
+                lambda c, p, i, k=k: f"=-IF(AND({k('incl')}=1,{c}$2>={k('open')},{c}$2<EDATE({k('open')},inp_AvsApp)),{k('app')}/inp_AvsApp,0)",
+                FMT_MNOK3)
+            add("lease_new", "Leasingfinansiering av utstyr (IT og felles)", "MNOK",
+                lambda c, p, i, r_=r_: f"=-({c}{r_('cx_utst')}+{c}{r_('cx_ext')})*inp_LeaseAndel", FMT_MNOK3)
+            add("cumcf", "Akkumulert klinikk-EBITDA + capex (tilbakebetaling)", "MNOK",
+                lambda c, p, i, r_=r_: f"={p}{r_('cumcf')}+{c}{r_('ebitda')}+{c}{r_('cx_omb')}+{c}{r_('cx_utst')}+{c}{r_('cx_app')}+{c}{r_('cx_ext')}",
+                FMT_MNOK2, total=False)
+            add("capchk", "Kontroll: ledig kapasitet (skal være ≥ 0)", "målinger",
+                lambda c, p, i, r_=r_: f"={c}{r_('cap')}-{c}{r_('tot')}", FMT_INT, total=False)
+
+        # ---- Konsern ----
+        def sumc(key):
+            return lambda c, p, i: "=" + "+".join(f"{c}{R[(cid, key)]}" for cid in CLINICS)
+
+        sec("Konsern: volum og klinikker")
+        row("g_new", "Nye kunder inkl. pilot", "målinger", sumc("new"), FMT_INT)
+        row("g_pilot", "  herav pilot", "målinger", sumc("pilot"), FMT_INT)
+        row("g_rep", "Gjentaksmålinger", "målinger", sumc("rep"), FMT_INT)
+        row("g_tot", "Målinger totalt", "målinger", sumc("tot"), FMT_INT, bold=True)
+        row("g_capakt", "Teoretisk kapasitet i aktive klinikker", "målinger", sumc("capakt"), FMT_INT)
+        row("g_open", "Faste klinikker i drift", "antall",
+            lambda c, p, i: "=" + "+".join(f"{c}{R[(cid, 'akt')]}" for cid in FIXED), FMT_INT, total=False)
+        row("g_popakt", "Pop-up aktiv (1/0)", "1/0", lambda c, p, i: f"={c}{R[('POP', 'akt')]}", FMT_FLAG)
+        row("g_fte_kl", "FTE klinikker", "FTE", sumc("fte"), FMT_FTE, total=False)
+
+        sec("Konsern: resultat (MNOK)")
+        row("g_rev", "Omsetning", "MNOK", sumc("rev"), FMT_MNOK3, bold=True)
+        row("g_rev_scan", "  herav målinger", "MNOK", sumc("rev_scan"), FMT_MNOK3)
+        row("g_rev_oth", "  herav følgetjenester", "MNOK", sumc("rev_oth"), FMT_MNOK3)
+        row("g_var", "Variable kostnader", "MNOK", sumc("var"), FMT_MNOK3)
+        row("g_lonn", "Lønn klinikker", "MNOK", sumc("lonn"), FMT_MNOK3)
+        row("g_perskost", "Andre personalkostnader klinikker", "MNOK", sumc("perskost"), FMT_MNOK3)
+        row("g_rent", "Husleie", "MNOK", sumc("rent"), FMT_MNOK3)
+        row("g_opex", "Annen klinikkdrift", "MNOK", sumc("opex"), FMT_MNOK3)
+        row("g_compl", "Compliance-etablering", "MNOK", sumc("compl"), FMT_MNOK3)
+        row("g_mkt", "Markedsføring klinikker", "MNOK", sumc("mkt"), FMT_MNOK3)
+        row("g_kebitda", "Klinikk-EBITDA (sum klinikker)", "MNOK", sumc("ebitda"), FMT_MNOK3, bold=True)
+        # HK
+        hk0 = self.hk_rows[0]
+        for j, hr in enumerate(self.hk_rows):
+            row(f"hk_{j}", "HK FTE: " + HK[j][0], "FTE",
+                lambda c, p, i, hr=hr: f"=IF({c}$2>={q(S_INP)}!$D${hr},INDEX({q(S_INP)}!$E${hr}:$I${hr},MATCH({c}$3,HK_Aar,0)),0)",
+                FMT_FTE, total=False)
+        row("hk_lm", "HK FTE: landssjefer", "FTE", sumc("lm_fte"), FMT_FTE, total=False)
+        row("hk_fte", "HK FTE totalt", "FTE",
+            lambda c, p, i: f"=SUM({c}{R['hk_0']}:{c}{R['hk_lm']})", FMT_FTE, total=False, bold=True)
+        row("hk_lonn", "HK lønn (ekskl. landssjefer)", "MNOK",
+            lambda c, p, i: f"=-SUMPRODUCT({c}{R['hk_0']}:{c}{R['hk_' + str(len(HK) - 1)]},HK_Kost)*{c}{R['wage']}/12/KrPerMNOK",
+            FMT_MNOK3)
+        row("hk_lmcost", "HK landssjefer", "MNOK", sumc("lm_cost"), FMT_MNOK3)
+        row("hk_drift", "HK annen drift", "MNOK",
+            lambda c, p, i: f"=-{c}{R['hk_fte']}*inp_HKDrift/12*{c}{R['kpi']}", FMT_MNOK3)
+        row("hk_brand", "Sentralt merkevarebudsjett", "MNOK",
+            lambda c, p, i: f"=-{c}{R['brandflag']}*inp_MerkevarePst*{c}{R['g_rev']}", FMT_MNOK3)
+        row("hk_tot", "Hovedkontor totalt", "MNOK",
+            lambda c, p, i: f"={c}{R['hk_lonn']}+{c}{R['hk_lmcost']}+{c}{R['hk_drift']}+{c}{R['hk_brand']}",
+            FMT_MNOK3, bold=True)
+        for j, fr in enumerate(self.fou_rows):
+            row(f"fou_{j}", "FoU: " + FOU[j][0], "MNOK",
+                lambda c, p, i, fr=fr: f"=-INDEX({q(S_INP)}!$E${fr}:$I${fr},MATCH({c}$3,FoU_Aar,0))/12", FMT_MNOK3)
+        row("fou_tot", "FoU og regulatorisk totalt", "MNOK",
+            lambda c, p, i: f"=SUM({c}{R['fou_0']}:{c}{R['fou_' + str(len(FOU) - 1)]})", FMT_MNOK3, bold=True)
+        row("g_ebitda", "Konsern-EBITDA", "MNOK",
+            lambda c, p, i: f"={c}{R['g_kebitda']}+{c}{R['hk_tot']}+{c}{R['fou_tot']}", FMT_MNOK3, bold=True)
+        row("g_da", "Avskrivninger", "MNOK",
+            lambda c, p, i: "=" + "+".join(f"{c}{R[(cid, k_)]}" for cid in CLINICS for k_ in ("da_omb", "da_utst", "da_app")),
+            FMT_MNOK3)
+        row("g_ebit", "EBIT", "MNOK", lambda c, p, i: f"={c}{R['g_ebitda']}+{c}{R['g_da']}", FMT_MNOK3, bold=True)
+
+        sec("Finansiering, renter og skatt (MNOK)")
+        row("l_new", "Leasing: ny finansiering", "MNOK", sumc("lease_new"), FMT_MNOK3)
+        row("l_pmt", "Leasing: terminbeløp", "MNOK",
+            lambda c, p, i: f"=-SUMIFS(${MF}{R['l_new']}:${ML}{R['l_new']},${MF}$5:${ML}$5,\">=\"&({c}$5-inp_LeaseMnd),${MF}$5:${ML}$5,\"<=\"&({c}$5-1))*inp_LeaseFaktor",
+            FMT_MNOK3)
+        row("l_int", "Leasing: renter", "MNOK", lambda c, p, i: f"=-{p}{R['l_bal']}*inp_LeaseRente/12", FMT_MNOK3)
+        row("l_princ", "Leasing: avdrag", "MNOK", lambda c, p, i: f"={c}{R['l_pmt']}-{c}{R['l_int']}", FMT_MNOK3)
+        row("l_bal", "Leasing: saldo", "MNOK",
+            lambda c, p, i: f"={p}{R['l_bal']}+{c}{R['l_new']}+{c}{R['l_princ']}", FMT_MNOK2, total=False)
+        row("in_draw", "IN oppstartslån: utbetaling", "MNOK",
+            lambda c, p, i: f"=IF(AND(YEAR({c}$2)=YEAR(inp_INDato),MONTH({c}$2)=MONTH(inp_INDato)),inp_INBelop,0)",
+            FMT_MNOK3)
+        row("in_int", "IN oppstartslån: renter", "MNOK",
+            lambda c, p, i: f"=-{p}{R['in_bal']}*IF({c}$2>=EDATE(inp_INDato,inp_INRentefri),inp_INRente/12,0)",
+            FMT_MNOK3)
+        row("in_rep", "IN oppstartslån: avdrag", "MNOK",
+            lambda c, p, i: f"=-IF(AND({c}$2>=EDATE(inp_INDato,inp_INAvdragsfri),{c}$2<EDATE(inp_INDato,inp_INLopetid)),inp_INBelop/(inp_INLopetid-inp_INAvdragsfri),0)",
+            FMT_MNOK3)
+        row("in_bal", "IN oppstartslån: saldo", "MNOK",
+            lambda c, p, i: f"={p}{R['in_bal']}+{c}{R['in_draw']}+{c}{R['in_rep']}", FMT_MNOK2, total=False)
+        row("vd_int", "Venturelån: renter", "MNOK", lambda c, p, i: f"=-{p}{R['vd_bal']}*inp_VDRente/12", FMT_MNOK3)
+        row("int_inc", "Renteinntekter bankinnskudd", "MNOK",
+            lambda c, p, i: f"=MAX(0,{p}{R['cash']})*inp_Innskuddsrente/12", FMT_MNOK3)
+        row("fin", "Netto finansposter", "MNOK",
+            lambda c, p, i: f"={c}{R['l_int']}+{c}{R['in_int']}+{c}{R['vd_int']}+{c}{R['int_inc']}", FMT_MNOK3)
+        row("ebt", "Resultat før skatt", "MNOK", lambda c, p, i: f"={c}{R['g_ebit']}+{c}{R['fin']}", FMT_MNOK3,
+            bold=True)
+        row("cumebt", "Akkumulert resultat før skatt", "MNOK",
+            lambda c, p, i: f"={p}{R['cumebt']}+{c}{R['ebt']}", FMT_MNOK2, total=False)
+        row("taxcum", "Akkumulert betalbar skatt", "MNOK",
+            lambda c, p, i: f"=MAX({p}{R['taxcum']},inp_Skatt*MAX(0,{c}{R['cumebt']}))", FMT_MNOK2, total=False)
+        row("tax", "Skatt (22 % når underskudd er brukt opp)", "MNOK",
+            lambda c, p, i: f"=-({c}{R['taxcum']}-{p}{R['taxcum']})", FMT_MNOK3)
+        row("sf", "SkatteFUNN (utbetaling)", "MNOK",
+            lambda c, p, i: f"=IF(AND({c}$3>=inp_SFFraAar,{c}$4=inp_SFMnd),inp_SFBelop,0)", FMT_MNOK3)
+        row("net", "Årsresultat", "MNOK", lambda c, p, i: f"={c}{R['ebt']}+{c}{R['tax']}+{c}{R['sf']}", FMT_MNOK3,
+            bold=True)
+
+        sec("Kontantstrøm (MNOK)")
+        row("cf_ebitda", "Konsern-EBITDA", "MNOK", lambda c, p, i: f"={c}{R['g_ebitda']}", FMT_MNOK3)
+        row("cf_tax", "Skatt og SkatteFUNN", "MNOK", lambda c, p, i: f"={c}{R['tax']}+{c}{R['sf']}", FMT_MNOK3)
+        row("cf_capex", "Capex", "MNOK",
+            lambda c, p, i: "=" + "+".join(f"{c}{R[(cid, k_)]}" for cid in CLINICS for k_ in ("cx_omb", "cx_utst", "cx_app", "cx_ext")),
+            FMT_MNOK3)
+        row("cf_gar", "Bankgarantier (bundne midler)", "MNOK", sumc("garanti"), FMT_MNOK3)
+        row("cf_pre", "Kontantstrøm før finansiering", "MNOK",
+            lambda c, p, i: f"={c}{R['cf_ebitda']}+{c}{R['cf_tax']}+{c}{R['cf_capex']}+{c}{R['cf_gar']}", FMT_MNOK3,
+            bold=True)
+        row("cumpre", "Akkumulert kontantstrøm før finansiering", "MNOK",
+            lambda c, p, i: f"={p}{R['cumpre']}+{c}{R['cf_pre']}", FMT_MNOK2, total=False)
+        for key, lab, dn, bn in [("eq_bro", "Bro (konvertibel)", "inp_BroDato", "inp_BroBelop"),
+                                 ("eq_s1", "Seed transje 1", "inp_Seed1Dato", "inp_Seed1Belop"),
+                                 ("eq_s2", "Seed transje 2", "inp_Seed2Dato", "inp_Seed2Belop"),
+                                 ("eq_a", "Series A", "inp_ADato", "inp_ABelop"),
+                                 ("eq_b", "Series B", "inp_BDato", "inp_BBelop")]:
+            row(key, "Egenkapital: " + lab, "MNOK",
+                lambda c, p, i, dn=dn, bn=bn: f"=IF(AND(YEAR({c}$2)=YEAR({dn}),MONTH({c}$2)=MONTH({dn})),{bn},0)",
+                FMT_MNOK3)
+        row("eq_tot", "Egenkapital totalt", "MNOK", lambda c, p, i: f"=SUM({c}{R['eq_bro']}:{c}{R['eq_b']})",
+            FMT_MNOK3, bold=True)
+        row("cf_in", "IN oppstartslån (utbetaling og avdrag)", "MNOK",
+            lambda c, p, i: f"={c}{R['in_draw']}+{c}{R['in_rep']}", FMT_MNOK3)
+        row("cf_lease", "Leasing (ny finansiering og avdrag)", "MNOK",
+            lambda c, p, i: f"={c}{R['l_new']}+{c}{R['l_princ']}", FMT_MNOK3)
+        row("cf_int", "Renter netto", "MNOK", lambda c, p, i: f"={c}{R['fin']}", FMT_MNOK3)
+        row("cash_pre", "Kontanter før venturelån", "MNOK",
+            lambda c, p, i: f"={p}{R['cash']}+{c}{R['cf_pre']}+{c}{R['eq_tot']}+{c}{R['cf_in']}+{c}{R['cf_lease']}+{c}{R['cf_int']}",
+            FMT_MNOK2, total=False)
+        row("vd_draw", "Venturelån: trekk ved behov", "MNOK",
+            lambda c, p, i: f"=IF({c}$2>=inp_VDFra,MIN(inp_VDRamme-{p}{R['vd_bal']},MAX(0,inp_VDBuffer-{c}{R['cash_pre']})),0)",
+            FMT_MNOK3)
+        row("vd_bal", "Venturelån: saldo", "MNOK", lambda c, p, i: f"={p}{R['vd_bal']}+{c}{R['vd_draw']}",
+            FMT_MNOK2, total=False)
+        row("cf_net", "Netto kontantstrøm", "MNOK",
+            lambda c, p, i: f"={c}{R['cf_pre']}+{c}{R['eq_tot']}+{c}{R['cf_in']}+{c}{R['cf_lease']}+{c}{R['cf_int']}+{c}{R['vd_draw']}",
+            FMT_MNOK3, bold=True)
+        row("cash_open", "Kontanter inngående", "MNOK", lambda c, p, i: f"={p}{R['cash']}", FMT_MNOK2, total=False)
+        row("cash", "Kontanter utgående", "MNOK", lambda c, p, i: f"={c}{R['cash_open']}+{c}{R['cf_net']}",
+            FMT_MNOK2, total=False, bold=True)
+        row("cash_a1", "Kontanter ved forsinket Series A (alt. 1)", "MNOK",
+            lambda c, p, i: f"={c}{R['cash']}-IF(AND({c}$2>=inp_ADato,{c}$2<EDATE(inp_ADato,Sens_ADelay1)),inp_ABelop,0)",
+            FMT_MNOK2, total=False)
+        row("cash_a2", "Kontanter ved forsinket Series A (alt. 2)", "MNOK",
+            lambda c, p, i: f"={c}{R['cash']}-IF(AND({c}$2>=inp_ADato,{c}$2<EDATE(inp_ADato,Sens_ADelay2)),inp_ABelop,0)",
+            FMT_MNOK2, total=False)
+        row("burn6", "Snitt kontantstrøm før finansiering siste 6 mnd", "MNOK/mnd",
+            lambda c, p, i: f"=AVERAGE({MC[max(0, i - 5)]}{R['cf_pre']}:{c}{R['cf_pre']})", FMT_MNOK2, total=False)
+        row("runway", "Kontanter i måneder brenning (kontanter / snitt brenning siste 6 mnd)", "mnd",
+            lambda c, p, i: f"=IF({c}{R['burn6']}<0,{c}{R['cash']}/-{c}{R['burn6']},99)", "0.0", total=False)
+
+        sec("Kontroller og balanse (MNOK)")
+        row("chk_cash", "Kontroll: kontanter = sum av alle kontantstrømmer (skal være 0)", "MNOK",
+            lambda c, p, i: (f"={c}{R['cash']}-(SUM(${MF}{R['cf_ebitda']}:{c}{R['cf_ebitda']})+SUM(${MF}{R['cf_tax']}:{c}{R['cf_tax']})"
+                             f"+SUM(${MF}{R['cf_capex']}:{c}{R['cf_capex']})+SUM(${MF}{R['cf_gar']}:{c}{R['cf_gar']})"
+                             f"+SUM(${MF}{R['eq_tot']}:{c}{R['eq_tot']})+SUM(${MF}{R['cf_in']}:{c}{R['cf_in']})"
+                             f"+SUM(${MF}{R['cf_lease']}:{c}{R['cf_lease']})+SUM(${MF}{R['cf_int']}:{c}{R['cf_int']})"
+                             f"+SUM(${MF}{R['vd_draw']}:{c}{R['vd_draw']}))"), FMT_MNOK3, total=False)
+        row("bs_ppe", "Varige driftsmidler netto", "MNOK",
+            lambda c, p, i: f"={p}{R['bs_ppe']}-{c}{R['cf_capex']}+{c}{R['g_da']}", FMT_MNOK2, total=False)
+        row("bs_dep", "Bundne midler (bankgarantier)", "MNOK",
+            lambda c, p, i: f"={p}{R['bs_dep']}-{c}{R['cf_gar']}", FMT_MNOK2, total=False)
+        row("bs_eq", "Egenkapital (innskutt + akkumulert resultat)", "MNOK",
+            lambda c, p, i: f"={p}{R['bs_eq']}+{c}{R['eq_tot']}+{c}{R['net']}", FMT_MNOK2, total=False)
+        row("bs_chk", "Kontroll: eiendeler - gjeld - egenkapital (skal være 0)", "MNOK",
+            lambda c, p, i: f"={c}{R['cash']}+{c}{R['bs_ppe']}+{c}{R['bs_dep']}-{c}{R['l_bal']}-{c}{R['in_bal']}-{c}{R['vd_bal']}-{c}{R['bs_eq']}",
+            FMT_MNOK3, total=False)
+        row("g_fte", "FTE totalt (klinikker + HK)", "FTE",
+            lambda c, p, i: f"={c}{R['g_fte_kl']}+{c}{R['hk_fte']}", FMT_FTE, total=False, bold=True)
+        row("cum_eq", "Akkumulert egenkapital hentet", "MNOK",
+            lambda c, p, i: f"={p}{R['cum_eq']}+{c}{R['eq_tot']}", FMT_MNOK2, total=False)
+        row("cum_cap", "Akkumulert kapital (EK + lån + leasing trukket)", "MNOK",
+            lambda c, p, i: f"={p}{R['cum_cap']}+{c}{R['eq_tot']}+{c}{R['in_draw']}+{c}{R['l_new']}+{c}{R['vd_draw']}",
+            FMT_MNOK2, total=False)
+
+        # ---- Allokér rader og skriv ----
+        r = 7
+        alloc = []
+        for s in specs:
+            if s[0] == "#":
+                alloc.append((s, r))
+                r += 1
+                continue
+            R[s[0]] = r
+            alloc.append((s, r))
+            r += 1
+        self.m_last_row = r - 1
+        # tidsrader
+        put(ws, 2, 1, "Måned", font=F_BOLD)
+        put(ws, 3, 1, "År", font=F_BOLD)
+        put(ws, 4, 1, "Måned nr.", font=F_BOLD)
+        put(ws, 5, 1, "Indeks", font=F_BOLD)
+        put(ws, 6, 1, "Rad / post", font=F_HEAD, fill=FILL_HEAD)
+        put(ws, 6, 2, "Enhet", font=F_HEAD, fill=FILL_HEAD)
+        put(ws, 6, 3, "Klinikk", font=F_HEAD, fill=FILL_HEAD)
+        put(ws, 6, 4, "", fill=FILL_HEAD)
+        put(ws, 6, M_SUM, "Sum 2027-31", font=F_HEAD, fill=FILL_HEAD)
+        put(ws, 2, 4, "Før start", font=F_NOTE)
+        for i, c in enumerate(MC):
+            col = M_FIRST + i
+            put(ws, 2, col, "=inp_Start" if i == 0 else f"=EDATE({MC[i - 1]}2,1)", font=F_CALC_B, fmt="mmm yy",
+                align=Alignment(horizontal="center"))
+            put(ws, 3, col, f"=YEAR({c}$2)", fmt=FMT_YEAR, align=Alignment(horizontal="center"))
+            put(ws, 4, col, f"=MONTH({c}$2)", fmt="0", align=Alignment(horizontal="center"))
+            put(ws, 5, col, f"=(YEAR({c}$2)-YEAR(inp_Start))*12+MONTH({c}$2)-MONTH(inp_Start)+1", fmt="0",
+                align=Alignment(horizontal="center"))
+            put(ws, 6, col, f"={c}2", font=F_HEAD, fill=FILL_HEAD, fmt="mmm yy", align=Alignment(horizontal="center"))
+        grp_start = None
+        for s, rr in alloc:
+            if s[0] == "#":
+                section(ws, rr, s[1], M_SUM)
+                continue
+            key, label, unit, fn, fmt, note, total, bold = s
+            put(ws, rr, 1, label, font=F_BOLD if bold else F_TXT)
+            put(ws, rr, 2, unit, font=F_NOTE)
+            if isinstance(key, tuple):
+                put(ws, rr, 3, key[0], font=F_NOTE)
+            for i, c in enumerate(MC):
+                p = CL(M_FIRST + i - 1)
+                v = fn(c, p, i)
+                if v is not None:
+                    put(ws, rr, M_FIRST + i, v, font=F_CALC_B if bold else F_CALC, fmt=fmt)
+            if total:
+                put(ws, rr, M_SUM, f"=SUM({MF}{rr}:{ML}{rr})", font=F_CALC_B, fmt=fmt, fill=FILL_TOT)
+            if bold:
+                for cc in range(1, M_SUM + 1):
+                    ws.cell(rr, cc).fill = FILL_TOT if cc != M_SUM else FILL_TOT
+        # Grupper klinikkblokker
+        for cid in CLINICS:
+            r1 = R[(cid, "akt")]
+            r2 = R[(cid, "capchk")]
+            ws.row_dimensions.group(r1, r2, outline_level=1, hidden=False)
+        ws.column_dimensions["A"].width = 52
+        ws.column_dimensions["B"].width = 10
+        ws.column_dimensions["C"].width = 7
+        ws.column_dimensions["D"].width = 6
+        for c in MC:
+            ws.column_dimensions[c].width = 9.5
+        ws.column_dimensions[CL(M_SUM - 1)].width = 2
+        ws.column_dimensions[CL(M_SUM)].width = 12
+        ws.freeze_panes = ws.cell(7, M_FIRST)
+        # navn for nøkkelrader
+        add_name(wb, "M_Dato", f"{q(S_M)}!${MF}$2:${ML}$2")
+        add_name(wb, "M_Aar", f"{q(S_M)}!${MF}$3:${ML}$3")
+        add_name(wb, "M_Mnd", f"{q(S_M)}!${MF}$4:${ML}$4")
+        add_name(wb, "M_Kontant", f"{q(S_M)}!${MF}${R['cash']}:${ML}${R['cash']}")
+        add_name(wb, "M_FFin", f"{q(S_M)}!${MF}${R['cf_pre']}:${ML}${R['cf_pre']}")
+
+    def mref(self, key, abs_=True):
+        r = self.mrow[key]
+        return f"{q(S_M)}!${MF}${r}:${ML}${r}"
+
+    # ---------------- Klinikker: portsjekk ----------------
+    def build_gates(self):
+        ws = self.ws[S_KL]
+        r = self.kl_gate_start
+        section(ws, r, "Portsjekk fra modellen (informativ - tidsplanen styres av datoene over, ikke av portene)",
+                3 + len(CLINICS) + 1)
+        r += 1
+        header_row(ws, r, ["Port", "", "", "Måltall", "Krav", "Status", "", "", "", "", "", "Merknad"])
+        r += 1
+        M = self.mref
+        osl_open = self.K("OSL1", "open")
+        pop_open = self.K("POP", "open")
+        vika_open = self.K("OSL2", "open")
+        bgo_open = self.K("BGO", "open")
+
+        def window(rowkey, start, end):
+            return f"SUMIFS({M(rowkey)},M_Dato,\">=\"&{start},M_Dato,\"<\"&{end})"
+
+        gates = [
+            ("Pop-up (2028 H2): Oslo utnyttelse snitt 3 mnd før start",
+             f"=IFERROR(({window(('OSL1', 'tot'), f'EDATE({pop_open},-3)', pop_open)}-{window(('OSL1', 'pilot'), f'EDATE({pop_open},-3)', pop_open)})/{window(('OSL1', 'capakt'), f'EDATE({pop_open},-3)', pop_open)},0)",
+             0.60, ">=", FMT_PCT, "BESLUTNINGER §8. Med trappetrinns-opptrapping (45 % i driftsår 1) nås 60 % først i driftsår 2."),
+            ("Oslo Vika: Oslo klinikk-EBITDA, kvartalet 6-4 mnd før åpning",
+             f"={window(('OSL1', 'ebitda'), f'EDATE({vika_open},-6)', f'EDATE({vika_open},-3)')}",
+             0, ">", FMT_MNOK2, "BESLUTNINGER §8 (positiv i 2 kvartaler)"),
+            ("Oslo Vika: Oslo klinikk-EBITDA, kvartalet 3-1 mnd før åpning",
+             f"={window(('OSL1', 'ebitda'), f'EDATE({vika_open},-3)', vika_open)}",
+             0, ">", FMT_MNOK2, "BESLUTNINGER §8"),
+            ("Bergen fast: pop-up utnyttelse i aktive måneder før åpning",
+             f"=IFERROR(({window(('POP', 'tot'), pop_open, bgo_open)})/{window(('POP', 'capakt'), pop_open, bgo_open)},0)",
+             0.70, ">=", FMT_PCT, "BESLUTNINGER §8 (≥ 70 % belegg)"),
+            ("Series A (des. 2028): Oslo utnyttelse snitt 3 mnd før",
+             f"=IFERROR(({window(('OSL1', 'tot'), 'EDATE(inp_ADato,-3)', 'inp_ADato')}-{window(('OSL1', 'pilot'), 'EDATE(inp_ADato,-3)', 'inp_ADato')})/{window(('OSL1', 'capakt'), 'EDATE(inp_ADato,-3)', 'inp_ADato')},0)",
+             0.65, ">=", FMT_PCT, "BESLUTNINGER §9 (utnyttelse ≥ 65 %)"),
+            ("Series A: Oslo klinikk-EBITDA siste kvartal før runden",
+             f"={window(('OSL1', 'ebitda'), 'EDATE(inp_ADato,-3)', 'inp_ADato')}",
+             0, ">", FMT_MNOK2, "BESLUTNINGER §9 (klinikk-EBITDA positiv)"),
+            ("Series A: CAC (input)", "=inp_CAC", 800, "<=", FMT_NOK, "BESLUTNINGER §9 (CAC ≤ 800 kr)"),
+            ("Series B (2030 Q2): klinikker med positiv EBITDA siste kvartal før runden",
+             "=" + "+".join(f"IF({window((cid, 'ebitda'), 'EDATE(inp_BDato,-3)', 'inp_BDato')}>0,1,0)" for cid in FIXED),
+             3, ">=", FMT_INT, "BESLUTNINGER §9 (3 klinikker med positiv klinikk-EBITDA)"),
+        ]
+        for lab, frm, krav, op, fmt, note in gates:
+            put(ws, r, 1, lab, font=F_TXT)
+            put(ws, r, 4, frm, font=F_CALC_B, fmt=fmt)
+            put(ws, r, 5, krav, font=F_IN, fmt=fmt, fill=FILL_IN)
+            put(ws, r, 6, f'=IF(D{r}{op}E{r},"OK","IKKE OPPFYLT")', font=F_CALC_B)
+            put(ws, r, 12, note, font=F_NOTE)
+            r += 1
+        self.gate_rows = (self.kl_gate_start + 2, r - 1)
+
+    # ---------------- Årlig ----------------
+    def build_aarlig(self):
+        ws = self.ws[S_A]
+        R = self.mrow
+        A = self.arow
+        put(ws, 1, 1, "Årlig sammendrag 2027-2031 (summert fra Månedlig med SUMIFS; MNOK der ikke annet er angitt)",
+            font=F_TITLE)
+        put(ws, 2, 1, "Aktivt scenario:", font=F_BOLD)
+        put(ws, 2, 2, "=Scenario", font=F_CALC_B)
+        header_row(ws, 3, ["Post", "Enhet"] + [str(y) for y in YEARS] + ["Sum 2027-31", "Merknad"])
+        for j, y in enumerate(YEARS):
+            put(ws, 3, 3 + j, y, font=F_HEAD, fill=FILL_HEAD, fmt=FMT_YEAR, align=Alignment(horizontal="center"))
+        lines = []
+
+        def sec(t):
+            lines.append(("#", t))
+
+        def s(key, label, unit, mkey, fmt, total=True, bold=False, note=""):
+            lines.append((key, label, unit, ("sum", mkey), fmt, total, bold, note))
+
+        def e(key, label, unit, mkey, fmt, bold=False, note=""):
+            lines.append((key, label, unit, ("eoy", mkey), fmt, False, bold, note))
+
+        def f(key, label, unit, tmpl, fmt, total=False, bold=False, note=""):
+            lines.append((key, label, unit, ("f", tmpl), fmt, total, bold, note))
+
+        sec("Nøkkeltall")
+        e("open", "Faste klinikker i drift ved årsslutt", "antall", "g_open", FMT_INT, bold=True)
+        s("popm", "Pop-up: aktive måneder", "mnd", "g_popakt", FMT_INT)
+        s("tot", "Målinger totalt", "målinger", "g_tot", FMT_INT, bold=True)
+        s("new", "  herav nye kunder (inkl. pilot)", "målinger", "g_new", FMT_INT)
+        s("rep", "  herav gjentak (medlem)", "målinger", "g_rep", FMT_INT)
+        s("pilot", "  herav pilot", "målinger", "g_pilot", FMT_INT)
+        s("cap", "Teoretisk kapasitet i aktive klinikker", "målinger", "g_capakt", FMT_INT)
+        f("util", "Utnyttelse (ekskl. pilot)", "%", "=IFERROR(({c}{A[tot]}-{c}{A[pilot]})/{c}{A[cap]},0)", FMT_PCT)
+        f("rps", "Omsetning per måling", "kr", "=IFERROR({c}{A[rev]}*KrPerMNOK/{c}{A[tot]},0)", FMT_NOK)
+        f("repsh", "Andel gjentak av målinger", "%", "=IFERROR({c}{A[rep]}/{c}{A[tot]},0)", FMT_PCT)
+        e("fte_kl", "FTE klinikker ved årsslutt", "FTE", "g_fte_kl", FMT_FTE)
+        e("fte_hk", "FTE hovedkontor ved årsslutt", "FTE", "hk_fte", FMT_FTE)
+        e("fte", "FTE totalt ved årsslutt", "FTE", "g_fte", FMT_FTE, bold=True)
+
+        sec("Resultat")
+        s("rev", "Omsetning", "MNOK", "g_rev", FMT_MNOK, bold=True)
+        s("rev_scan", "  målinger", "MNOK", "g_rev_scan", FMT_MNOK)
+        s("rev_oth", "  følgetjenester", "MNOK", "g_rev_oth", FMT_MNOK)
+        s("var", "Variable kostnader", "MNOK", "g_var", FMT_MNOK)
+        f("db", "Dekningsbidrag", "MNOK", "={c}{A[rev]}+{c}{A[var]}", FMT_MNOK, total=True)
+        s("lonn", "Lønn klinikker", "MNOK", "g_lonn", FMT_MNOK)
+        s("perskost", "Andre personalkostnader", "MNOK", "g_perskost", FMT_MNOK)
+        s("rent", "Husleie", "MNOK", "g_rent", FMT_MNOK)
+        s("opex", "Annen klinikkdrift", "MNOK", "g_opex", FMT_MNOK)
+        s("compl", "Compliance-etablering", "MNOK", "g_compl", FMT_MNOK)
+        s("mkt", "Markedsføring klinikker", "MNOK", "g_mkt", FMT_MNOK)
+        s("kebitda", "Klinikk-EBITDA", "MNOK", "g_kebitda", FMT_MNOK, bold=True)
+        f("kmargin", "Klinikk-EBITDA-margin", "%", "=IFERROR({c}{A[kebitda]}/{c}{A[rev]},0)", FMT_PCT)
+        s("hk", "Hovedkontor (lønn, landssjefer, drift, merkevare)", "MNOK", "hk_tot", FMT_MNOK)
+        s("fou", "FoU og regulatorisk program", "MNOK", "fou_tot", FMT_MNOK)
+        f("hkfou", "HK + FoU", "MNOK", "={c}{A[hk]}+{c}{A[fou]}", FMT_MNOK, total=True)
+        s("ebitda", "Konsern-EBITDA", "MNOK", "g_ebitda", FMT_MNOK, bold=True)
+        f("gmargin", "Konsern-EBITDA-margin", "%", "=IFERROR({c}{A[ebitda]}/{c}{A[rev]},0)", FMT_PCT)
+        s("da", "Avskrivninger", "MNOK", "g_da", FMT_MNOK)
+        s("ebit", "EBIT", "MNOK", "g_ebit", FMT_MNOK)
+        s("fin", "Netto finansposter", "MNOK", "fin", FMT_MNOK)
+        s("tax", "Skatt", "MNOK", "tax", FMT_MNOK)
+        s("sf", "SkatteFUNN", "MNOK", "sf", FMT_MNOK)
+        s("net", "Årsresultat", "MNOK", "net", FMT_MNOK, bold=True)
+
+        sec("Kontantstrøm")
+        s("cf_ebitda", "Konsern-EBITDA", "MNOK", "cf_ebitda", FMT_MNOK)
+        s("cf_tax", "Skatt og SkatteFUNN", "MNOK", "cf_tax", FMT_MNOK)
+        s("capex", "Capex", "MNOK", "cf_capex", FMT_MNOK)
+        s("gar", "Bankgarantier", "MNOK", "cf_gar", FMT_MNOK)
+        s("cf_pre", "Kontantstrøm før finansiering", "MNOK", "cf_pre", FMT_MNOK, bold=True)
+        s("eq", "Egenkapital hentet", "MNOK", "eq_tot", FMT_MNOK)
+        s("cf_in", "IN oppstartslån", "MNOK", "cf_in", FMT_MNOK)
+        s("cf_lease", "Leasing netto", "MNOK", "cf_lease", FMT_MNOK)
+        s("vd", "Venturelån trukket", "MNOK", "vd_draw", FMT_MNOK)
+        s("cf_int", "Renter netto", "MNOK", "cf_int", FMT_MNOK)
+        s("cf_net", "Netto kontantstrøm", "MNOK", "cf_net", FMT_MNOK, bold=True)
+        e("cash", "Kontanter ved årsslutt", "MNOK", "cash", FMT_MNOK, bold=True)
+        f("cashmin", "Laveste kontantbeholdning i året", "MNOK", f"=_xlfn.MINIFS(M_Kontant,M_Aar,{{c}}$3)", FMT_MNOK)
+        e("cumeq", "Akkumulert egenkapital hentet", "MNOK", "cum_eq", FMT_MNOK)
+        e("cumcap", "Akkumulert kapital (EK + lån + leasing)", "MNOK", "cum_cap", FMT_MNOK)
+        e("lbal", "Gjeld: leasing ved årsslutt", "MNOK", "l_bal", FMT_MNOK)
+        e("inbal", "Gjeld: IN-lån ved årsslutt", "MNOK", "in_bal", FMT_MNOK)
+        e("vdbal", "Gjeld: venturelån ved årsslutt", "MNOK", "vd_bal", FMT_MNOK)
+
+        sec("Klinikk-EBITDA per klinikk (MNOK)")
+        for cid in CLINICS:
+            s(f"keb_{cid}", cid, "MNOK", (cid, "ebitda"), FMT_MNOK)
+        sec("Målinger per klinikk")
+        for cid in CLINICS:
+            s(f"tot_{cid}", cid, "målinger", (cid, "tot"), FMT_INT)
+        sec("Omsetning per klinikk (MNOK)")
+        for cid in CLINICS:
+            s(f"rev_{cid}", cid, "MNOK", (cid, "rev"), FMT_MNOK)
+        sec("Kontroll mot Månedlig (sum 2027-31 skal være 0)")
+        f("chk_rev", "Omsetning: Årlig - Månedlig", "MNOK",
+          "", FMT_MNOK3)
+        f("chk_ebitda", "Konsern-EBITDA: Årlig - Månedlig", "MNOK", "", FMT_MNOK3)
+        f("chk_cf", "Netto kontantstrøm: Årlig - Månedlig", "MNOK", "", FMT_MNOK3)
+        f("chk_tot", "Målinger: Årlig - Månedlig", "målinger", "", FMT_INT)
+
+        r = 4
+        for ln in lines:
+            if ln[0] == "#":
+                r += 0
+            if ln[0] != "#":
+                A[ln[0]] = r
+            r += 1
+        r = 4
+        for ln in lines:
+            if ln[0] == "#":
+                section(ws, r, ln[1], 9)
+                r += 1
+                continue
+            key, label, unit, (kind, ref), fmt, total, bold, note = ln
+            put(ws, r, 1, label, font=F_BOLD if bold else F_TXT)
+            put(ws, r, 2, unit, font=F_NOTE)
+            for j in range(5):
+                c = CL(3 + j)
+                if kind == "sum":
+                    v = f"=SUMIFS({self.mref(ref)},M_Aar,{c}$3)"
+                elif kind == "eoy":
+                    v = f"=SUMIFS({self.mref(ref)},M_Aar,{c}$3,M_Mnd,12)"
+                else:
+                    if key.startswith("chk_"):
+                        mk = {"chk_rev": ("rev", "g_rev"), "chk_ebitda": ("ebitda", "g_ebitda"),
+                              "chk_cf": ("cf_net", "cf_net"), "chk_tot": ("tot", "g_tot")}[key]
+                        if j == 0:
+                            v = f"=SUM(C{A[mk[0]]}:G{A[mk[0]]})-{q(S_M)}!{CL(M_SUM)}{R[mk[1]]}"
+                        else:
+                            v = None
+                    else:
+                        v = ref.replace("{c}", c)
+                        while "{A[" in v:
+                            i0 = v.index("{A[")
+                            j0 = v.index("]}", i0)
+                            v = v[:i0] + str(A[v[i0 + 3:j0]]) + v[j0 + 2:]
+                if v is not None:
+                    put(ws, r, 3 + j, v, font=F_CALC_B if bold else F_CALC, fmt=fmt)
+            if total:
+                put(ws, r, 8, f"=SUM(C{r}:G{r})", font=F_CALC_B, fmt=fmt, fill=FILL_TOT)
+            if note:
+                put(ws, r, 9, note, font=F_NOTE)
+            if bold:
+                for cc in range(1, 8):
+                    ws.cell(r, cc).fill = FILL_TOT
+            r += 1
+        ws.column_dimensions["A"].width = 52
+        ws.column_dimensions["B"].width = 10
+        for j in range(5):
+            ws.column_dimensions[CL(3 + j)].width = 12
+        ws.column_dimensions["H"].width = 13
+        ws.column_dimensions["I"].width = 40
+        ws.freeze_panes = "C4"
+
+    def aref(self, key, year):
+        return f"{q(S_A)}!${CL(3 + YEARS.index(year))}${self.arow[key]}"
+
+    # ---------------- Oslo_enhet ----------------
+    def build_oslo(self):
+        ws = self.ws[S_OE]
+        wb = self.wb
+        O = self.oe
+        K = lambda key: self.K("OSL1", key)
+        put(ws, 1, 1, "Oslo Majorstuen - enhetsøkonomi ved moden drift (steady state, formelbasert)", font=F_TITLE)
+        put(ws, 2, 1, "Ett år i driftsår 3+ (85 % av teoretisk kapasitet i Base) i valgt analyseårs pris- og "
+                      "lønnsnivå. Bemanning per rolle = maks(minimum, behov). Kostnader negative.", font=F_SUB)
+        r = 4
+        rows = []
+
+        def line(key, label, unit, frm, fmt, inp=False, bold=False, note=""):
+            rows.append((key, label, unit, frm, fmt, inp, bold, note))
+
+        def sec(t):
+            rows.append(("#", t))
+
+        M = self.mref
+        sec("A. Forutsetninger for moden drift")
+        line("aar", "Analyseår (pris-, lønns- og kostnadsnivå)", "år", 2030, FMT_YEAR, inp=True,
+             note="Velg 2029-2031. 2030 = Oslos driftsår 3")
+        line("suiter", "Målesuiter i enhetsanalysen", "suiter", 4, FMT_INT, inp=True,
+             note="BESLUTNINGER §4 (Oslo-standard 4 suiter). Modellen har suite nr. 5 fra sep. 2029 i Base og Oppside")
+        line("cap", "Teoretisk kapasitet (45-min slot)", "målinger/år", "={suiter}*inp_KapPerSuite", FMT_INT)
+        line("util", "Utnyttelse moden drift", "%", "=inp_Ramp3", FMT_PCT, note="BESLUTNINGER §4")
+        line("seas", "Sesongjustering årssnitt (juli 0,7)", "faktor", "=(12-1+inp_JuliFaktor)/12", FMT_X3)
+        line("S", "Målinger per år", "målinger", "={cap}*{util}*{seas}", FMT_INT, bold=True)
+        line("repsh", "Andel gjentak (Oslo i analyseåret, fra modellen)", "%",
+             f"=IFERROR(SUMIFS({M(('OSL1', 'rep'))},M_Aar,{{aar}})/SUMIFS({M(('OSL1', 'tot'))},M_Aar,{{aar}}),0)",
+             FMT_PCT)
+        line("newsh", "Andel nye betalende", "%", "=1-{repsh}", FMT_PCT)
+        line("plev", "Prisnivå", "indeks",
+             "=IF({aar}<inp_PrisjustFraAar,1,IF(inp_NyListe2029>0,inp_NyListe2029/inp_Listepris,1+inp_Prisvekst)*(1+inp_Prisvekst)^({aar}-inp_PrisjustFraAar))",
+             FMT_X3)
+        line("wlev", "Lønnsnivå", "indeks", "=(1+inp_Lonnsvekst)^({aar}-inp_Basisaar)", FMT_X3)
+        line("klev", "KPI-nivå", "indeks", "=(1+inp_KPI)^({aar}-inp_Basisaar)", FMT_X3)
+        line("rlev", "Husleienivå", "indeks", "=(1+inp_KPIHusleie)^({aar}-inp_Basisaar)", FMT_X3)
+        line("b2bsh", "Andel B2B av nye i analyseåret", "%",
+             "=IF({aar}<=inp_B2BLavTilAar,inp_B2BLav,inp_B2BHoy)", FMT_PCT)
+        sec("B. Per måling (NOK)")
+        line("pnew", "Snittpris ny betalende kunde (miks)", "kr",
+             "=((1-{b2bsh}-inp_AndelSammen-inp_AndelForsikring)*inp_Listepris+inp_AndelSammen*inp_SammenPris/inp_SammenPers+{b2bsh}*inp_B2BPris+inp_AndelForsikring*inp_ForsikringPris)*{plev}",
+             FMT_NOK)
+        line("pmem", "Medlemspris (gjentak)", "kr", "=inp_Medlemspris*{plev}", FMT_NOK)
+        line("preal", "Realisert snittpris per måling", "kr", "={newsh}*{pnew}+{repsh}*{pmem}", FMT_NOK, bold=True)
+        line("folg", "Følgetjenester netto etter 40 % varekost", "kr", "=inp_FolgPris*{plev}*(1-inp_FolgCOGS)", FMT_NOK)
+        line("var", "Variabel kostnad", "kr", f"=-{K('varkost')}*{{klev}}", FMT_NOK)
+        line("db", "Dekningsbidrag", "kr", "={preal}+{folg}+{var}", FMT_NOK, bold=True)
+        line("cac", "CAC per måling (andel nye x CAC)", "kr", "=-{newsh}*inp_CAC*{klev}", FMT_NOK)
+        line("dbc", "Bidrag etter CAC", "kr", "={db}+{cac}", FMT_NOK, bold=True)
+        line("staffps", "Klinikklønn per måling", "kr", "={staff}*KrPerMNOK/{S}", FMT_NOK)
+        line("rentps", "Husleie per måling", "kr", "={rent}*KrPerMNOK/{S}", FMT_NOK)
+        line("opexps", "Annen drift per måling", "kr", "={opex}*KrPerMNOK/{S}", FMT_NOK)
+        line("ebps", "Klinikk-EBITDA per måling", "kr", "={ebitda}*KrPerMNOK/{S}", FMT_NOK, bold=True)
+        sec("C. Bemanning ved moden drift")
+        for rk, lab in [("Lege", "lege"), ("Spl", "sykepleier"), ("Bio", "bioingeniør/helsesekretær"),
+                        ("Vert", "vert"), ("Sjef", "klinikksjef")]:
+            line(f"k_{rk}", f"FTE-behov per måling: {lab}", "FTE/måling",
+                 f"=Rolle_{rk}_MinPer*(1+Rolle_{rk}_Tap)/60/inp_ProdTimer", "0.000000")
+            line(f"m_{rk}", f"Minimum FTE: {lab}", "FTE", f"={K('min_' + rk)}", FMT_FTE)
+            line(f"c_{rk}", f"Kostnad per FTE i analyseåret: {lab}", "kr",
+                 f"=Rolle_{rk}_Kost*{{wlev}}*{K('wageidx')}*(1+inp_Vikar)", FMT_NOK)
+            line(f"f_{rk}", f"FTE ved moden drift: {lab}", "FTE", f"=MAX({{m_{rk}}},{{S}}*{{k_{rk}}})", FMT_FTE)
+        line("fte", "FTE klinikk totalt", "FTE", "={f_Lege}+{f_Spl}+{f_Bio}+{f_Vert}+{f_Sjef}", FMT_FTE, bold=True)
+        sec("D. Årsresultat ved moden drift (MNOK)")
+        line("rev", "Omsetning (målinger + følgetjenester)", "MNOK",
+             "={S}*({preal}+inp_FolgPris*{plev})/KrPerMNOK", FMT_MNOK2)
+        line("varm", "Variable kostnader inkl. varekost følgetjenester", "MNOK",
+             "={S}*({var}-inp_FolgPris*{plev}*inp_FolgCOGS)/KrPerMNOK", FMT_MNOK2)
+        line("cacm", "Markedsføring (CAC)", "MNOK", "={S}*{cac}/KrPerMNOK", FMT_MNOK2)
+        line("staff", "Klinikklønn", "MNOK",
+             "=-({f_Lege}*{c_Lege}+{f_Spl}*{c_Spl}+{f_Bio}*{c_Bio}+{f_Vert}*{c_Vert}+{f_Sjef}*{c_Sjef})/KrPerMNOK",
+             FMT_MNOK2)
+        line("kurs", "Kurs (leger)", "MNOK", "=-{f_Lege}*inp_KursPerLege*{klev}/KrPerMNOK", FMT_MNOK2)
+        line("rent", "Husleie inkl. mva-effekt", "MNOK", f"=-{K('leie')}*{{rlev}}", FMT_MNOK2)
+        line("opex", "Annen klinikkdrift", "MNOK",
+             f"=-(inp_Service*{{suiter}}/inp_RefSuiter+inp_Drift*{K('areal')}/inp_RefAreal+inp_ComplLop)*{K('innkjop')}*{{klev}}",
+             FMT_MNOK2)
+        line("ebitda", "Klinikk-EBITDA moden drift", "MNOK",
+             "={rev}+{varm}+{cacm}+{staff}+{kurs}+{rent}+{opex}", FMT_MNOK2, bold=True)
+        line("margin", "Klinikk-EBITDA-margin", "%", "=IFERROR({ebitda}/{rev},0)", FMT_PCT)
+        line("model", "Kontroll: Oslo klinikk-EBITDA i analyseåret fra Månedlig", "MNOK",
+             f"=SUMIFS({M(('OSL1', 'ebitda'))},M_Aar,{{aar}})", FMT_MNOK2,
+             note="Avviker fordi modellen har suite nr. 5 fra sep. 2029 (Base), månedlig bemanning og faktisk miks")
+        sec("E. Tilbakebetaling")
+        line("capex", "Capex Oslo (ombygging + utstyr + app, ekskl. garanti)", "MNOK",
+             f"={K('omb')}+{K('utst')}+{K('app')}", FMT_MNOK2)
+        line("pb_simple", "Enkel tilbakebetaling ved moden EBITDA", "mnd",
+             '=IF({ebitda}>0,{capex}/({ebitda}/12),"Ingen (EBITDA ≤ 0)")', "0")
+        line("pb_model", "Tilbakebetaling fra åpning i modellen (akk. klinikk-EBITDA ≥ capex)", "mnd",
+             f'=IF(INDEX({M(("OSL1", "cumcf"))},1,COLUMNS(M_Dato))<0,"Etter des. 2031",COUNTIFS({M(("OSL1", "cumcf"))},"<0",M_Dato,">="&{K("open")})+1)',
+             "0", note="BESLUTNINGER §8: mål ≤ 36 mnd")
+
+        # allokér
+        for ln in rows:
+            if ln[0] != "#":
+                O[ln[0]] = r
+            r += 1
+        r = 4
+        header_row(ws, 3, ["Post", "Enhet", "Verdi", "Merknad"])
+
+        def sub(frm):
+            out = frm
+            for kk, rr in sorted(O.items(), key=lambda x: -len(x[0])):
+                out = out.replace("{" + kk + "}", f"$C${rr}")
+            return out
+
+        for ln in rows:
+            if ln[0] == "#":
+                section(ws, r, ln[1], 4)
+                r += 1
+                continue
+            key, label, unit, frm, fmt, inp, bold, note = ln
+            put(ws, r, 1, label, font=F_BOLD if bold else F_TXT)
+            put(ws, r, 2, unit, font=F_NOTE)
+            if inp:
+                put(ws, r, 3, frm, font=F_IN, fmt=fmt, fill=FILL_IN)
+            else:
+                put(ws, r, 3, sub(frm) if isinstance(frm, str) else frm, font=F_CALC_B if bold else F_CALC, fmt=fmt)
+            if note:
+                put(ws, r, 4, note, font=F_NOTE)
+            r += 1
+        for kk, rr in O.items():
+            add_name(wb, f"OE_{kk}", f"{q(S_OE)}!$C${rr}")
+
+        # F. Utnyttelsestabell
+        r += 1
+        section(ws, r, "F. Klinikk-EBITDA ved ulik utnyttelse (moden drift, analyseåret)", 8)
+        r += 1
+        header_row(ws, r, ["Post", "Enhet", "60 %", "70 %", "80 %", "90 %", "Base (moden)", ""])
+        self.oe_util_hdr = r
+        utils = [0.6, 0.7, 0.8, 0.9, "=OE_util"]
+        r += 1
+        put(ws, r, 1, "Utnyttelse (andel av teoretisk)", font=F_TXT)
+        for j, u in enumerate(utils):
+            put(ws, r, 3 + j, u, font=F_IN if not isinstance(u, str) else F_CALC, fmt=FMT_PCT,
+                fill=FILL_IN if not isinstance(u, str) else None)
+        ur = r
+        r += 1
+        S_expr = lambda col: f"OE_cap*{col}{ur}*OE_seas"
+        put(ws, r, 1, "Målinger per år", font=F_TXT)
+        put(ws, r, 2, "målinger", font=F_NOTE)
+        for j in range(5):
+            col = CL(3 + j)
+            put(ws, r, 3 + j, "=" + S_expr(col), fmt=FMT_INT)
+        sr = r
+        r += 1
+        put(ws, r, 1, "Klinikk-EBITDA", font=F_BOLD)
+        put(ws, r, 2, "MNOK", font=F_NOTE)
+        for j in range(5):
+            col = CL(3 + j)
+            put(ws, r, 3 + j, "=" + self.ebitda_expr(f"{col}{sr}"), font=F_CALC_B, fmt=FMT_MNOK2)
+        er = r
+        r += 1
+        put(ws, r, 1, "Klinikk-EBITDA-margin", font=F_TXT)
+        for j in range(5):
+            col = CL(3 + j)
+            put(ws, r, 3 + j, f"=IFERROR({col}{er}/({col}{sr}*(OE_preal+inp_FolgPris*OE_plev)/KrPerMNOK),0)",
+                fmt=FMT_PCT)
+        r += 1
+        put(ws, r, 1, "FTE klinikk", font=F_TXT)
+        for j in range(5):
+            col = CL(3 + j)
+            S = f"{col}{sr}"
+            put(ws, r, 3 + j, "=" + "+".join(f"MAX(OE_m_{rk},{S}*OE_k_{rk})" for rk in ["Lege", "Spl", "Bio", "Vert", "Sjef"]),
+                fmt=FMT_FTE)
+        r += 1
+        put(ws, r, 1, "Klinikk-EBITDA med én suite ekstra (suite nr. 5) ved samme utnyttelse", font=F_TXT)
+        put(ws, r, 2, "MNOK", font=F_NOTE)
+        for j in range(5):
+            col = CL(3 + j)
+            S5 = f"((OE_suiter+1)*inp_KapPerSuite*{col}{ur}*OE_seas)"
+            put(ws, r, 3 + j, "=" + self.ebitda_expr(S5) + "-inp_Service/inp_RefSuiter*OE_klev", fmt=FMT_MNOK2)
+        add_name(wb, "OE_Suite5Base", f"{q(S_OE)}!$G${r}")
+        self.oe_util_rows = (ur, sr, er)
+        r += 2
+
+        # G. Break-even
+        section(ws, r, "G. Break-even for klinikken (før HK) - interpolert i et rutenett av volum", 8)
+        r += 1
+        npts = 33
+        header_row(ws, r, ["Punkt", "", "Målinger/år", "Klinikk-EBITDA (MNOK)", "", "", "", ""])
+        r += 1
+        g0 = r
+        for i in range(npts):
+            put(ws, r, 1, i, font=F_NOTE)
+            put(ws, r, 3, f"=OE_cap*A{r}/MAX($A${g0}:$A${g0 + npts - 1})", fmt=FMT_INT)
+            put(ws, r, 4, "=" + self.ebitda_expr(f"C{r}"), fmt=FMT_MNOK2)
+            r += 1
+        g1 = r - 1
+        r += 1
+        put(ws, r, 1, "Antall punkter med negativ EBITDA", font=F_TXT)
+        put(ws, r, 3, f'=COUNTIF(D{g0}:D{g1},"<0")', fmt=FMT_INT)
+        nr = r
+        r += 1
+        put(ws, r, 1, "Break-even målinger per år (klinikk-EBITDA = 0)", font=F_BOLD)
+        put(ws, r, 3,
+            f'=IF(C{nr}=0,0,IF(C{nr}>=ROWS(C{g0}:C{g1}),"Ikke innen kapasitet",INDEX(C{g0}:C{g1},C{nr})+(0-INDEX(D{g0}:D{g1},C{nr}))*(INDEX(C{g0}:C{g1},C{nr}+1)-INDEX(C{g0}:C{g1},C{nr}))/(INDEX(D{g0}:D{g1},C{nr}+1)-INDEX(D{g0}:D{g1},C{nr}))))',
+            font=F_CALC_B, fmt=FMT_INT)
+        add_name(wb, "OE_BreakEven", f"{q(S_OE)}!$C${r}")
+        ber = r
+        r += 1
+        put(ws, r, 1, "Break-even som andel av teoretisk kapasitet", font=F_TXT)
+        put(ws, r, 3, f"=IFERROR(C{ber}/OE_cap,0)", fmt=FMT_PCT)
+        add_name(wb, "OE_BreakEvenPst", f"{q(S_OE)}!$C${r}")
+        r += 1
+        put(ws, r, 1, "Break-even per måned (snitt)", font=F_TXT)
+        put(ws, r, 3, f"=IFERROR(C{ber}/12,0)", fmt=FMT_INT)
+        ws.column_dimensions["A"].width = 64
+        ws.column_dimensions["B"].width = 12
+        for c in "CDEFG":
+            ws.column_dimensions[c].width = 14
+        ws.column_dimensions["D"].width = 22
+        ws.freeze_panes = "C4"
+
+    def ebitda_expr(self, S, pm="1", lab="inp_Lab", dmin="inp_Legeminutter", cac="inp_CAC"):
+        """Klinikk-EBITDA (MNOK) for Oslo i moden drift ved S målinger/år. Brukes i utnyttelses-, break-even- og
+        sensitivitetstabeller. pm = prismultiplikator, lab = labkost (kr), dmin = legeminutter, cac = CAC (kr)."""
+        kL = f"{dmin}*(1+Rolle_Lege_Tap)/60/inp_ProdTimer"
+        staff = (f"(MAX(OE_m_Lege,{S}*{kL})*(OE_c_Lege+inp_KursPerLege*OE_klev)"
+                 f"+MAX(OE_m_Spl,{S}*OE_k_Spl)*OE_c_Spl+MAX(OE_m_Bio,{S}*OE_k_Bio)*OE_c_Bio"
+                 f"+MAX(OE_m_Vert,{S}*OE_k_Vert)*OE_c_Vert+OE_m_Sjef*OE_c_Sjef)/KrPerMNOK")
+        unit = (f"(OE_preal*{pm}+OE_folg+OE_var+(inp_Lab-{lab})*OE_klev-OE_newsh*{cac}*OE_klev)/KrPerMNOK")
+        return f"{S}*{unit}-{staff}+OE_rent+OE_opex"
+
+    # ---------------- Etablering_Oslo ----------------
+    def build_etablering(self):
+        ws = self.ws[S_ET]
+        wb = self.wb
+        M = self.mref
+        put(ws, 1, 1, "Etableringsbudsjett Oslo Majorstuen - kontantbehov til åpning og til P90", font=F_TITLE)
+        put(ws, 2, 1, "Summert fra Månedlig (SUMIFS). «Til åpning» = alle måneder før åpningsmåneden. "
+                      "«Til P90» = til og med P90-måneden (feb. 2028). Utbetalinger negative.", font=F_SUB)
+        put(ws, 4, 1, "Åpning Oslo (aktivt scenario)", font=F_BOLD)
+        put(ws, 4, 3, f"={self.K('OSL1', 'open')}", font=F_CALC_B, fmt=FMT_DATEF)
+        put(ws, 5, 1, "P90-måned", font=F_BOLD)
+        put(ws, 5, 3, "=inp_P90", font=F_CALC_B, fmt=FMT_DATEF)
+        header_row(ws, 7, ["Post", "Kilde i modellen", "Til åpning (MNOK)", "Til P90 (MNOK)",
+                           "Referanse (MNOK)", "Referansekilde"])
+
+        def til(rowkey, col):
+            if col == "open":
+                return f"SUMIFS({M(rowkey)},M_Dato,\"<\"&$C$4)"
+            return f"SUMIFS({M(rowkey)},M_Dato,\"<=\"&$C$5)"
+
+        lines = [
+            ("Ombygging netto etter TI", [("OSL1", "cx_omb")], "Capex", -16.5, "BESLUTNINGER §5"),
+            ("Medisinsk utstyr og IT (4 suiter)", [("OSL1", "cx_utst")], "Capex", -7.4, "BESLUTNINGER §5"),
+            ("App og plattform (eksternt kjøp)", [("OSL1", "cx_app")], "Capex", -1.25, "BESLUTNINGER §5"),
+            ("Bankgaranti (6 mnd husleie, bundet)", [("OSL1", "garanti")], "Garanti", -1.2, "BESLUTNINGER §8"),
+            ("Lønn hovedkontor før åpning", ["hk_lonn", "hk_lmcost"], "HK", None, ""),
+            ("Lønn klinikk før åpning (inkl. pilotmåneden)", [("OSL1", "lonn")], "Klinikk", None, ""),
+            ("  Sum lønn før åpning (HK + klinikk)", "SUMLONN", "", -12.1, "notat 08 §2.1 (jan.-okt.: 12,1)"),
+            ("Andre personalkostnader (rekruttering, kurs)", [("OSL1", "perskost")], "Klinikk", -1.2,
+             "notat 06 §10.5 (rekruttering 1,2)"),
+            ("Markedsføring (venteliste, forhåndslansering, lansering)", [("OSL1", "mkt"), "hk_brand"], "Klinikk/HK",
+             -2.8, "BESLUTNINGER §7 (2,8 for hele 2027)"),
+            ("Compliance-etablering (juridisk, DPIA, Normen, pen-test)", [("OSL1", "compl")], "Klinikk", -1.5,
+             "notat 08 §2.1"),
+            ("Husleie (etter 5 mnd leiefritt)", [("OSL1", "rent")], "Klinikk", None, ""),
+            ("Annen klinikkdrift (service, renhold, compliance)", [("OSL1", "opex")], "Klinikk", None, ""),
+            ("HK annen drift (revisjon, verktøy, juridisk, reiser)", ["hk_drift"], "HK", None, ""),
+            ("FoU og regulatorisk program", ["fou_tot"], "FoU", None, ""),
+            ("Omsetning (pilot og første driftsmåneder)", [("OSL1", "rev")], "Klinikk", 1.0,
+             "BESLUTNINGER §3 (400 x 2 490 kr)"),
+            ("Variable kostnader", [("OSL1", "var")], "Klinikk", None, ""),
+            ("Skatt og SkatteFUNN", ["cf_tax"], "Konsern", None, ""),
+        ]
+        r = 8
+        first = r
+        line_rows = []
+        sumlonn_row = None
+        lonn_rows = []
+        for lab, keys, src, ref, refsrc in lines:
+            put(ws, r, 1, lab, font=F_TXT if not lab.startswith("  ") else F_NOTE)
+            put(ws, r, 2, src, font=F_NOTE)
+            if keys == "SUMLONN":
+                put(ws, r, 3, f"={'+'.join('C' + str(x) for x in lonn_rows)}", font=F_NOTE, fmt=FMT_MNOK2)
+                put(ws, r, 4, f"={'+'.join('D' + str(x) for x in lonn_rows)}", font=F_NOTE, fmt=FMT_MNOK2)
+                sumlonn_row = r
+            else:
+                for j, col in enumerate(["open", "p90"]):
+                    put(ws, r, 3 + j, "=" + "+".join(til(k_, col) for k_ in keys), fmt=FMT_MNOK2)
+                line_rows.append(r)
+                if lab.startswith("Lønn"):
+                    lonn_rows.append(r)
+            if ref is not None:
+                put(ws, r, 5, ref, font=F_IN, fmt=FMT_MNOK2, fill=FILL_IN)
+                put(ws, r, 6, refsrc, font=F_NOTE)
+            r += 1
+        put(ws, r, 1, "A. Kontantbehov før finansiering (sum poster)", font=F_BOLD)
+        for j in range(2):
+            col = CL(3 + j)
+            put(ws, r, 3 + j, "=" + "+".join(f"{col}{x}" for x in line_rows), font=F_CALC_B, fmt=FMT_MNOK2,
+                fill=FILL_TOT)
+        ra = r
+        add_name(wb, "ET_BehovAapning", f"{q(S_ET)}!$C${ra}")
+        add_name(wb, "ET_BehovP90", f"{q(S_ET)}!$D${ra}")
+        r += 1
+        put(ws, r, 1, "Kontroll: kumulativ kontantstrøm før finansiering fra Månedlig", font=F_NOTE)
+        put(ws, r, 3, f"={til('cf_pre', 'open')}", fmt=FMT_MNOK2)
+        put(ws, r, 4, f"={til('cf_pre', 'p90')}", fmt=FMT_MNOK2)
+        put(ws, r, 5, f"=ROUND(C{r}-C{ra},6)+ROUND(D{r}-D{ra},6)", fmt=FMT_MNOK3)
+        put(ws, r, 6, "Avvik (skal være 0)", font=F_NOTE)
+        rchk = r
+        self.et_chk = rchk
+        r += 1
+        put(ws, r, 1, "Leasing (ny finansiering minus avdrag) og renter", font=F_TXT)
+        put(ws, r, 3, f"={til('cf_lease', 'open')}+{til('cf_int', 'open')}", fmt=FMT_MNOK2)
+        put(ws, r, 4, f"={til('cf_lease', 'p90')}+{til('cf_int', 'p90')}", fmt=FMT_MNOK2)
+        rl = r
+        r += 1
+        put(ws, r, 1, "B. Netto kontantbehov etter leasing (finansieres med egenkapital og lån)", font=F_BOLD)
+        put(ws, r, 3, f"=C{ra}+C{rl}", font=F_CALC_B, fmt=FMT_MNOK2, fill=FILL_TOT)
+        put(ws, r, 4, f"=D{ra}+D{rl}", font=F_CALC_B, fmt=FMT_MNOK2, fill=FILL_TOT)
+        rb = r
+        r += 2
+        put(ws, r, 1, "Finansiering hentet i perioden (bro, seed, IN-lån)", font=F_TXT)
+        put(ws, r, 3, f"={til('eq_tot', 'open')}+{til('in_draw', 'open')}", fmt=FMT_MNOK2)
+        put(ws, r, 4, f"={til('eq_tot', 'p90')}+{til('in_draw', 'p90')}", fmt=FMT_MNOK2)
+        rf = r
+        r += 1
+        put(ws, r, 1, "Kontantbeholdning ved periodens slutt (= finansiering + netto behov)", font=F_BOLD)
+        put(ws, r, 3, f"=C{rf}+C{rb}", font=F_CALC_B, fmt=FMT_MNOK2)
+        put(ws, r, 4, f"=D{rf}+D{rb}", font=F_CALC_B, fmt=FMT_MNOK2)
+        rk = r
+        r += 1
+        put(ws, r, 1, "Kontroll mot Månedlig (kontanter siste måned i perioden)", font=F_NOTE)
+        put(ws, r, 3, f"=INDEX(M_Kontant,1,MATCH(EDATE($C$4,-1),M_Dato,0))", fmt=FMT_MNOK2)
+        put(ws, r, 4, f"=INDEX(M_Kontant,1,MATCH($C$5,M_Dato,0))", fmt=FMT_MNOK2)
+        r += 2
+        put(ws, r, 1, "Lesing: Kontantbehov A er det founder må finansiere før første krone fra driften. Referansen "
+                      "(kolonne E) viser tallene i BESLUTNINGER og notat 08 for sammenligning.", font=F_NOTE)
+        ws.column_dimensions["A"].width = 66
+        ws.column_dimensions["B"].width = 14
+        ws.column_dimensions["C"].width = 18
+        ws.column_dimensions["D"].width = 18
+        ws.column_dimensions["E"].width = 16
+        ws.column_dimensions["F"].width = 40
+        ws.freeze_panes = "A8"
+
+    # ---------------- Kapital ----------------
+    def build_kapital(self):
+        ws = self.ws[S_KAP]
+        wb = self.wb
+        put(ws, 1, 1, "Kapital - runder, verdsettelse (indikativ) og eiertabell", font=F_TITLE)
+        put(ws, 2, 1, "Beløp og datoer fra Forutsetninger §14 (BESLUTNINGER §9). Pre-money er forutsetninger, ikke "
+                      "avtalte vilkår. Broen konverterer i seed med rabatt.", font=F_SUB)
+        header_row(ws, 4, ["Runde", "Dato", "Beløp (MNOK)", "Pre-money (MNOK)", "Post-money (MNOK)",
+                           "Andel til nye investorer", "Kilde / grunnlag"])
+        r = 5
+        put(ws, r, 1, "Bro (konvertibel, konverterer i seed)", font=F_TXT)
+        put(ws, r, 2, "=inp_BroDato", fmt=FMT_DATEF)
+        put(ws, r, 3, "=inp_BroBelop", fmt=FMT_MNOK)
+        put(ws, r, 7, "BESLUTNINGER §9; rabatt inp_BroRabatt", font=F_NOTE)
+        rb = r
+        r += 1
+        put(ws, r, 1, "Seed (transje 1 + 2)", font=F_TXT)
+        put(ws, r, 2, "=inp_Seed1Dato", fmt=FMT_DATEF)
+        put(ws, r, 3, "=inp_Seed1Belop+inp_Seed2Belop", fmt=FMT_MNOK)
+        put(ws, r, 4, "=inp_SeedPre", fmt=FMT_MNOK)
+        put(ws, r, 5, f"=D{r}+C{r}+C{rb}/(1-inp_BroRabatt)", fmt=FMT_MNOK)
+        put(ws, r, 6, f"=(C{r}+C{rb}/(1-inp_BroRabatt))/E{r}", fmt=FMT_PCT)
+        put(ws, r, 7, "BESLUTNINGER §9 (45 + 30; transje 2 økt til 36 i modellen); post-money inkl. konvertert bro",
+            font=F_NOTE)
+        rs = r
+        r += 1
+        put(ws, r, 1, "Series A", font=F_TXT)
+        put(ws, r, 2, "=inp_ADato", fmt=FMT_DATEF)
+        put(ws, r, 3, "=inp_ABelop", fmt=FMT_MNOK)
+        put(ws, r, 4, "=inp_APre", fmt=FMT_MNOK)
+        put(ws, r, 5, f"=D{r}+C{r}", fmt=FMT_MNOK)
+        put(ws, r, 6, f"=C{r}/E{r}", fmt=FMT_PCT)
+        put(ws, r, 7, "BESLUTNINGER §9 (EUR 25 m)", font=F_NOTE)
+        ra = r
+        r += 1
+        put(ws, r, 1, "Series B", font=F_TXT)
+        put(ws, r, 2, "=inp_BDato", fmt=FMT_DATEF)
+        put(ws, r, 3, "=inp_BBelop", fmt=FMT_MNOK)
+        put(ws, r, 4, "=inp_BPre", fmt=FMT_MNOK)
+        put(ws, r, 5, f"=D{r}+C{r}", fmt=FMT_MNOK)
+        put(ws, r, 6, f"=C{r}/E{r}", fmt=FMT_PCT)
+        put(ws, r, 7, "BESLUTNINGER §9 (EUR 60 m)", font=F_NOTE)
+        rB = r
+        r += 1
+        put(ws, r, 1, "Sum egenkapital", font=F_BOLD)
+        put(ws, r, 3, f"=SUM(C{rb}:C{rB})", font=F_CALC_B, fmt=FMT_MNOK)
+        r += 1
+        put(ws, r, 1, "Innovasjon Norge oppstartslån", font=F_TXT)
+        put(ws, r, 2, "=inp_INDato", fmt=FMT_DATEF)
+        put(ws, r, 3, "=inp_INBelop", fmt=FMT_MNOK)
+        put(ws, r, 7, "notat 09 §2.1", font=F_NOTE)
+        r += 1
+        put(ws, r, 1, "Leasing (IT og felles utstyr, trukket 2027-31)", font=F_TXT)
+        put(ws, r, 3, f"=SUM({self.mref('l_new')})", fmt=FMT_MNOK)
+        put(ws, r, 7, "BESLUTNINGER §5; Månedlig", font=F_NOTE)
+        r += 1
+        put(ws, r, 1, "Venturelån (trukket ved behov 2029-31)", font=F_TXT)
+        put(ws, r, 2, "=inp_VDFra", fmt=FMT_DATEF)
+        put(ws, r, 3, f"=SUM({self.mref('vd_draw')})", fmt=FMT_MNOK)
+        put(ws, r, 7, "BESLUTNINGER §9 (≈ 90 MNOK inkl. leasing); ramme inp_VDRamme", font=F_NOTE)
+        r += 2
+
+        # Eiertabell
+        section(ws, r, "Eiertabell (fullt utvannet, indikativ)", 7)
+        r += 1
+        header_row(ws, r, ["Eier", "Før bro", "Etter seed", "Etter Series A", "Etter Series B",
+                           "Verdi etter B (MNOK)", "Merknad"])
+        r += 1
+        holders = ["Gründere", "Opsjonsprogram (ESOP)", "Bro-investorer", "Seed-investorer", "Series A-investorer",
+                   "Series B-investorer"]
+        hr = {h: r + i for i, h in enumerate(holders)}
+        dA = f"(D{ra}/E{ra})"
+        dB = f"(D{rB}/E{rB})"
+        # Etter seed
+        seed_post = f"E{rs}"
+        vals = {
+            "Gründere": (1, f"=D{rs}/{seed_post}-inp_ESOPSeed"),
+            "Opsjonsprogram (ESOP)": (0, "=inp_ESOPSeed"),
+            "Bro-investorer": (0, f"=C{rb}/(1-inp_BroRabatt)/{seed_post}"),
+            "Seed-investorer": (0, f"=C{rs}/{seed_post}"),
+            "Series A-investorer": (0, 0),
+            "Series B-investorer": (0, 0),
+        }
+        # Etter A: ESOP fylles opp til inp_ESOPA fra pre-money (pro rata fra øvrige eksisterende)
+        topup = f"MAX(0,inp_ESOPA-C{hr['Opsjonsprogram (ESOP)']}*{dA})"
+        others_factor = f"(((1-C{hr['Opsjonsprogram (ESOP)']})*{dA}-{topup})/(1-C{hr['Opsjonsprogram (ESOP)']}))"
+        for h in holders:
+            rr = hr[h]
+            put(ws, rr, 1, h, font=F_TXT)
+            put(ws, rr, 2, vals[h][0], fmt=FMT_PCT, font=F_CALC)
+            put(ws, rr, 3, vals[h][1], fmt=FMT_PCT)
+            if h == "Opsjonsprogram (ESOP)":
+                put(ws, rr, 4, f"=C{rr}*{dA}+{topup}", fmt=FMT_PCT)
+            elif h == "Series A-investorer":
+                put(ws, rr, 4, f"=F{ra}", fmt=FMT_PCT)
+            elif h == "Series B-investorer":
+                put(ws, rr, 4, 0, fmt=FMT_PCT)
+            else:
+                put(ws, rr, 4, f"=C{rr}*{others_factor}", fmt=FMT_PCT)
+            if h == "Series B-investorer":
+                put(ws, rr, 5, f"=F{rB}", fmt=FMT_PCT)
+            else:
+                put(ws, rr, 5, f"=D{rr}*{dB}", fmt=FMT_PCT)
+            put(ws, rr, 6, f"=E{rr}*E{rB}", fmt=FMT_MNOK)
+        rr = hr[holders[-1]] + 1
+        put(ws, rr, 1, "Sum (skal være 100 %)", font=F_BOLD)
+        for j in range(4):
+            col = CL(2 + j)
+            put(ws, rr, 2 + j, f"=SUM({col}{hr[holders[0]]}:{col}{hr[holders[-1]]})", font=F_CALC_B, fmt=FMT_PCT)
+        put(ws, rr, 6, f"=SUM(F{hr[holders[0]]}:F{hr[holders[-1]]})", font=F_CALC_B, fmt=FMT_MNOK)
+        self.kap_sum_row = rr
+        add_name(wb, "KAP_GrundereB", f"{q(S_KAP)}!$E${hr['Gründere']}")
+        put(ws, hr["Opsjonsprogram (ESOP)"], 7, "10 % etter seed, fylles opp til 12 % i Series A (oppdrag)",
+            font=F_NOTE)
+        put(ws, hr["Bro-investorer"], 7, "Konverterer til seed-pris minus rabatt", font=F_NOTE)
+        r = rr + 2
+        put(ws, r, 1, "Nøkkeltall kapital", font=F_BOLD)
+        r += 1
+        for lab, frm, fmt in [
+            ("Laveste kontantbeholdning 2027-31 (MNOK)", "=MIN(M_Kontant)", FMT_MNOK),
+            ("Måned for laveste kontantbeholdning", "=INDEX(M_Dato,1,MATCH(MIN(M_Kontant),M_Kontant,0))", FMT_DATE),
+            ("Kontanter ved utgangen av 2031 (MNOK)", "=INDEX(M_Kontant,1,COLUMNS(M_Kontant))", FMT_MNOK),
+            ("Største akkumulerte kontantbehov før finansiering, 2027-31 (MNOK)",
+             f"=MIN({self.mref('cumpre')})", FMT_MNOK),
+            ("Måned for største akkumulerte kontantbehov",
+             f"=INDEX(M_Dato,1,MATCH(MIN({self.mref('cumpre')}),{self.mref('cumpre')},0))", FMT_DATE),
+            ("Venturelån trukket totalt (MNOK)", f"=SUM({self.mref('vd_draw')})", FMT_MNOK),
+        ]:
+            put(ws, r, 1, lab, font=F_TXT)
+            put(ws, r, 3, frm, font=F_CALC_B, fmt=fmt)
+            r += 1
+        ws.column_dimensions["A"].width = 58
+        for c in "BCDEF":
+            ws.column_dimensions[c].width = 16
+        ws.column_dimensions["G"].width = 52
+
+    # ---------------- Sensitivitet ----------------
+    def build_sens(self):
+        ws = self.ws[S_SEN]
+        wb = self.wb
+        put(ws, 1, 1, "Sensitivitet", font=F_TITLE)
+        put(ws, 2, 1, "Tabell 1-4 er formelbaserte og regnes om når forutsetningene endres. Tabell 5 er statisk.",
+            font=F_SUB)
+        r = 4
+        # Tabell 1: pris x utnyttelse
+        section(ws, r, "1. Oslo klinikk-EBITDA moden drift (MNOK) - listepris x utnyttelse "
+                       "(alle priser skaleres proporsjonalt med listeprisen)", 8)
+        r += 1
+        put(ws, r, 1, "Listepris (kr) \\ utnyttelse", font=F_BOLD)
+        utils = [0.6, 0.7, 0.8, 0.85, 0.9]
+        for j, u in enumerate(utils):
+            put(ws, r, 2 + j, u, font=F_IN, fmt=FMT_PCT, fill=FILL_IN)
+        hr = r
+        r += 1
+        for pz in [3990, 4490, 4990]:
+            put(ws, r, 1, pz, font=F_IN, fmt=FMT_NOK, fill=FILL_IN)
+            for j in range(len(utils)):
+                col = CL(2 + j)
+                S = f"(OE_cap*{col}${hr}*OE_seas)"
+                put(ws, r, 2 + j, "=" + self.ebitda_expr(S, pm=f"($A{r}/inp_Listepris)"), fmt=FMT_MNOK2)
+            r += 1
+        r += 1
+        # Tabell 2: lab x legeminutter
+        section(ws, r, "2. Oslo klinikk-EBITDA moden drift (MNOK) - labkost per panel x legeminutter per måling "
+                       "(utnyttelse som i aktivt scenario)", 8)
+        r += 1
+        put(ws, r, 1, "Labkost (kr) \\ legeminutter", font=F_BOLD)
+        mins = [20, 25, 30, 35]
+        for j, m in enumerate(mins):
+            put(ws, r, 2 + j, m, font=F_IN, fmt=FMT_INT, fill=FILL_IN)
+        hr = r
+        r += 1
+        for lab in [450, 550, 650, 700, 900]:
+            put(ws, r, 1, lab, font=F_IN, fmt=FMT_NOK, fill=FILL_IN)
+            for j in range(len(mins)):
+                col = CL(2 + j)
+                put(ws, r, 2 + j, "=" + self.ebitda_expr("OE_S", lab=f"$A{r}", dmin=f"{col}${hr}"), fmt=FMT_MNOK2)
+            r += 1
+        r += 1
+        # Tabell 3: Series A-forsinkelse
+        section(ws, r, "3. Konsernets laveste kontantbeholdning (MNOK) ved forsinket Series A "
+                       "(driften uendret; ekskl. renteeffekt)", 8)
+        r += 1
+        header_row(ws, r, ["Forsinkelse Series A (mnd)", "Laveste kontanter (MNOK)", "Måned", "", "", "", "", ""])
+        r += 1
+        put(ws, r, 1, 0, font=F_CALC, fmt=FMT_INT)
+        put(ws, r, 2, "=MIN(M_Kontant)", fmt=FMT_MNOK2)
+        put(ws, r, 3, "=INDEX(M_Dato,1,MATCH(MIN(M_Kontant),M_Kontant,0))", fmt=FMT_DATE)
+        r += 1
+        for nm, dv, key in [("Sens_ADelay1", 3, "cash_a1"), ("Sens_ADelay2", 6, "cash_a2")]:
+            put(ws, r, 1, dv, font=F_IN, fmt=FMT_INT, fill=FILL_IN)
+            add_name(wb, nm, f"{q(S_SEN)}!$A${r}")
+            rng = self.mref(key)
+            put(ws, r, 2, f"=MIN({rng})", fmt=FMT_MNOK2)
+            put(ws, r, 3, f"=INDEX(M_Dato,1,MATCH(MIN({rng}),{rng},0))", fmt=FMT_DATE)
+            r += 1
+        put(ws, r, 1, "Negativ verdi = finansieringsgap som må dekkes av bro/venturelån før runden.", font=F_NOTE)
+        r += 2
+        # Tabell 4: enkeltvariabler
+        section(ws, r, "4. Enkeltvariabler: Oslo klinikk-EBITDA moden drift (MNOK)", 8)
+        r += 1
+        header_row(ws, r, ["Variabel", "Lav", "Høy", "EBITDA lav", "EBITDA høy", "Basis", "", ""])
+        r += 1
+        singles = [
+            ("Listepris (alle priser skaleres)", 3990, 4990,
+             lambda v: self.ebitda_expr("OE_S", pm=f"({v}/inp_Listepris)")),
+            ("Labkost per panel (kr)", 450, 900, lambda v: self.ebitda_expr("OE_S", lab=v)),
+            ("Legeminutter per måling", 20, 35, lambda v: self.ebitda_expr("OE_S", dmin=v)),
+            ("CAC per ny kunde (kr)", 400, 1200, lambda v: self.ebitda_expr("OE_S", cac=v)),
+            ("Utnyttelse moden drift", 0.70, 0.90, lambda v: self.ebitda_expr(f"(OE_cap*{v}*OE_seas)")),
+        ]
+        for lab, lo, hi, fn in singles:
+            put(ws, r, 1, lab, font=F_TXT)
+            fmt = FMT_PCT if isinstance(lo, float) and lo < 1 else FMT_NOK
+            put(ws, r, 2, lo, font=F_IN if not isinstance(lo, str) else F_CALC, fmt=fmt,
+                fill=FILL_IN if not isinstance(lo, str) else None)
+            put(ws, r, 3, hi, font=F_IN if not isinstance(hi, str) else F_CALC, fmt=fmt,
+                fill=FILL_IN if not isinstance(hi, str) else None)
+            put(ws, r, 4, "=" + fn(f"B{r}"), fmt=FMT_MNOK2)
+            put(ws, r, 5, "=" + fn(f"C{r}"), fmt=FMT_MNOK2)
+            put(ws, r, 6, "=OE_ebitda", fmt=FMT_MNOK2)
+            r += 1
+        r += 1
+        # Tabell 5: statisk scenariotabell
+        section(ws, r, "5. Scenarioer - statisk tabell, beregnet i Python ved omregning i LibreOffice "
+                       "(oppdateres når bygg_modell.py kjøres)", 8)
+        r += 1
+        header_row(ws, r, ["Nøkkeltall"] + SCEN + ["", "", "", ""])
+        r += 1
+        st = self.static
+        if st:
+            for lab, key, fmt in STATIC_KEYS:
+                put(ws, r, 1, lab, font=F_TXT)
+                for j, sc in enumerate(SCEN):
+                    v = st.get(sc, {}).get(key)
+                    put(ws, r, 2 + j, v, font=F_STATIC, fmt=fmt)
+                r += 1
+        else:
+            put(ws, r, 1, "Ikke beregnet ennå (kjør bygg_modell.py uten --kun-bygg)", font=F_NOTE)
+        ws.column_dimensions["A"].width = 46
+        for c in "BCDEFG":
+            ws.column_dimensions[c].width = 16
+
+    # ---------------- Kontroller ----------------
+    def build_kontroller(self):
+        ws = self.ws[S_KTR]
+        R = self.mrow
+        put(ws, 1, 1, "Kontroller (alle skal vise OK)", font=F_TITLE)
+        header_row(ws, 3, ["Kontroll", "Verdi", "Toleranse", "Status", "Forklaring"])
+        r = 4
+        cap_mins = ",".join(f"MIN({self.mref((cid, 'capchk'))})" for cid in CLINICS)
+        errs = "+".join(
+            f"SUMPRODUCT(--ISERROR({q(s)}!A1:{CL(mc)}{mr}))" for s, mc, mr in
+            [(S_INP, 11, 220), (S_KL, 16, 100), (S_M, M_SUM, self.m_last_row), (S_A, 9, 120),
+             (S_OE, 8, 160), (S_ET, 6, 40), (S_KAP, 7, 40), (S_SEN, 8, 60)])
+        checks = [
+            ("Antall feilverdier (REF, VALUE, DIV/0, NAME m.fl.) i modellarkene", f"={errs}", 0,
+             "abs", "Teller ISERROR i alle modellark"),
+            ("Kontantavstemming: sum |kontanter - sum av kontantstrømmer| over 60 mnd",
+             f"=SUMPRODUCT(ABS({self.mref('chk_cash')}))", 0.000001, "abs",
+             "Inngående + strømmer = utgående, uavhengig beregnet"),
+            ("Balanse: sum |eiendeler - gjeld - egenkapital| over 60 mnd",
+             f"=SUMPRODUCT(ABS({self.mref('bs_chk')}))", 0.000001, "abs", "Kontanter + driftsmidler + garantier"),
+            ("Årlig = Månedlig: omsetning", f"={q(S_A)}!C{self.arow['chk_rev']}", 0.000001, "abs", "SUMIFS-kontroll"),
+            ("Årlig = Månedlig: konsern-EBITDA", f"={q(S_A)}!C{self.arow['chk_ebitda']}", 0.000001, "abs", ""),
+            ("Årlig = Månedlig: netto kontantstrøm", f"={q(S_A)}!C{self.arow['chk_cf']}", 0.000001, "abs", ""),
+            ("Årlig = Månedlig: målinger", f"={q(S_A)}!C{self.arow['chk_tot']}", 0.000001, "abs", ""),
+            ("Kapasitet: minste ledige kapasitet i noen klinikk/måned (≥ 0)", f"=MIN({cap_mins})", 0, "min",
+             "Målinger overstiger aldri teoretisk kapasitet"),
+            ("Etablering: sum poster = kumulativ kontantstrøm fra Månedlig", f"={q(S_ET)}!E{self.et_chk}",
+             0.000001, "abs", ""),
+            ("Eiertabell summerer til 100 % etter Series B", f"={q(S_KAP)}!E{self.kap_sum_row}-1", 0.000001, "abs",
+             ""),
+            ("Laveste kontantbeholdning ≥ 0 (MNOK)", "=MIN(M_Kontant)", 0, "min", "Ingen måned med negative kontanter"),
+            ("Laveste kontantbeholdning i måneder brenning (minste verdi over 60 mnd av kontanter / "
+             "snitt brenning siste 6 mnd)", f"=MIN({self.mref('runway')})", 3,
+             "min", "Krav i oppdraget: ≥ ca. 3 måneders brenning"),
+        ]
+        for lab, frm, tol, kind, note in checks:
+            put(ws, r, 1, lab, font=F_TXT)
+            put(ws, r, 2, frm, font=F_CALC_B, fmt="0.000")
+            put(ws, r, 3, tol, font=F_IN, fmt="0.000000", fill=FILL_IN)
+            if kind == "abs":
+                put(ws, r, 4, f'=IF(ABS(B{r})<=C{r},"OK","FEIL")', font=F_CALC_B)
+            else:
+                put(ws, r, 4, f'=IF(B{r}>=C{r},"OK","FEIL")', font=F_CALC_B)
+            put(ws, r, 5, note, font=F_NOTE)
+            if lab.startswith("Laveste kontantbeholdning i måneder"):
+                add_name(self.wb, "KTR_BurnMnd", f"{q(S_KTR)}!$B${r}")
+                put(ws, r + 1, 1, "  Måned med færrest måneder brenning", font=F_NOTE)
+                put(ws, r + 1, 2, f"=INDEX(M_Dato,1,MATCH(MIN({self.mref('runway')}),{self.mref('runway')},0))",
+                    font=F_CALC, fmt=FMT_DATE)
+                add_name(self.wb, "KTR_BurnDato", f"{q(S_KTR)}!$B${r + 1}")
+                add_name(self.wb, "KTR_BurnKontant", f"{q(S_KTR)}!$B${r + 2}")
+                put(ws, r + 2, 1, "  Kontanter i den måneden (MNOK)", font=F_NOTE)
+                put(ws, r + 2, 2, f"=INDEX(M_Kontant,1,MATCH(MIN({self.mref('runway')}),{self.mref('runway')},0))",
+                    font=F_CALC, fmt=FMT_MNOK)
+                r += 2
+            r += 1
+        put(ws, r + 1, 1, "Samlet status", font=F_BOLD)
+        put(ws, r + 1, 4, f'=IF(COUNTIF(D4:D{r - 1},"FEIL")=0,"ALT OK","SJEKK")', font=F_CALC_B)
+        self.ktr_status = f"{q(S_KTR)}!$D${r + 1}"
+        ws.column_dimensions["A"].width = 80
+        ws.column_dimensions["B"].width = 14
+        ws.column_dimensions["C"].width = 12
+        ws.column_dimensions["D"].width = 10
+        ws.column_dimensions["E"].width = 50
+
+    # ---------------- Forside ----------------
+    def build_forside(self):
+        ws = self.ws[S_FOR]
+        wb = self.wb
+        put(ws, 1, 1, "KRINO - finansmodell 2027-2031", font=Font(name=ARIAL, size=20, bold=True, color="0E1A24"))
+        put(ws, 2, 1, "Krino Kroppsmåling: legeledet kroppsmåling med lege samme dag og 12 mnd oppfølging. "
+                      "Første klinikk Oslo Majorstuen 1.11.2027.", font=F_SUB)
+        put(ws, 3, 1, "Mer signal. Mindre støy.", font=Font(name=ARIAL, size=11, italic=True, color="0A7A6E"))
+        r = 5
+        put(ws, r, 1, "Formål", font=F_BOLD)
+        put(ws, r, 2, "Månedlig drifts-, kontantstrøm- og kapitalmodell for Krino Group (klinikker, hovedkontor, "
+                      "FoU og finansiering) jan. 2027 - des. 2031, bygget på founder-beslutningene i BESLUTNINGER.md "
+                      "og research-notatene 01-12.", font=F_TXT, align=Alignment(wrap_text=True, vertical="top"))
+        ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=8)
+        ws.row_dimensions[r].height = 30
+        r += 2
+        put(ws, r, 1, "Velg scenario", font=F_BOLD)
+        put(ws, r, 2, "Base", font=Font(name=ARIAL, size=12, bold=True, color="0000FF"), fill=FILL_KEY,
+            border=BOX, align=Alignment(horizontal="center"))
+        dv = DataValidation(type="list", formula1='"Base,Nedside,Oppside"', allow_blank=False,
+                            showDropDown=False)
+        dv.error = "Velg Base, Nedside eller Oppside"
+        dv.prompt = "Velg scenario"
+        ws.add_data_validation(dv)
+        dv.add(ws.cell(r, 2))
+        add_name(wb, "Scenario", f"{q(S_FOR)}!$B${r}")
+        put(ws, r, 3, "<- nedtrekksliste: Base / Nedside / Oppside. Alle ark regnes om.", font=F_NOTE)
+        self.sel_cell = (r, 2)
+        r += 1
+        put(ws, r, 1, "Kontrollstatus", font=F_BOLD)
+        put(ws, r, 2, f"={self.ktr_status}", font=F_CALC_B, align=Alignment(horizontal="center"))
+        put(ws, r, 3, "Se arket Kontroller", font=F_NOTE)
+        r += 2
+        # Nøkkeltall per år
+        section(ws, r, "Sammendrag per år (lenket til Årlig; MNOK der ikke annet er angitt)", 8)
+        r += 1
+        header_row(ws, r, ["Nøkkeltall", "Enhet"] + [str(y) for y in YEARS] + ["Sum"])
+        for j, y in enumerate(YEARS):
+            put(ws, r, 3 + j, y, font=F_HEAD, fill=FILL_HEAD, fmt=FMT_YEAR, align=Alignment(horizontal="center"))
+        r += 1
+        summary = [
+            ("Faste klinikker i drift (årsslutt)", "antall", "open", FMT_INT, False),
+            ("Målinger", "antall", "tot", FMT_INT, True),
+            ("Utnyttelse (ekskl. pilot)", "%", "util", FMT_PCT, False),
+            ("Omsetning", "MNOK", "rev", FMT_MNOK, True),
+            ("Omsetning per måling", "kr", "rps", FMT_NOK, False),
+            ("Klinikk-EBITDA", "MNOK", "kebitda", FMT_MNOK, True),
+            ("Klinikk-EBITDA-margin", "%", "kmargin", FMT_PCT, False),
+            ("Hovedkontor + FoU", "MNOK", "hkfou", FMT_MNOK, True),
+            ("Konsern-EBITDA", "MNOK", "ebitda", FMT_MNOK, True),
+            ("Capex", "MNOK", "capex", FMT_MNOK, True),
+            ("Kontantstrøm før finansiering", "MNOK", "cf_pre", FMT_MNOK, True),
+            ("Egenkapital hentet", "MNOK", "eq", FMT_MNOK, True),
+            ("Kontanter ved årsslutt", "MNOK", "cash", FMT_MNOK, False),
+            ("FTE ved årsslutt", "FTE", "fte", FMT_FTE, False),
+        ]
+        for lab, unit, key, fmt, tot in summary:
+            put(ws, r, 1, lab, font=F_TXT)
+            put(ws, r, 2, unit, font=F_NOTE)
+            for j, y in enumerate(YEARS):
+                put(ws, r, 3 + j, f"={self.aref(key, y)}", fmt=fmt)
+            if tot:
+                put(ws, r, 8, f"=SUM(C{r}:G{r})", font=F_CALC_B, fmt=fmt, fill=FILL_TOT)
+            r += 1
+        r += 1
+        section(ws, r, "Nøkkeltall kapital og enhetsøkonomi", 8)
+        r += 1
+        keys = [
+            ("Kontantbehov før finansiering til åpning Oslo", "=-ET_BehovAapning", FMT_MNOK, "MNOK"),
+            ("Kontantbehov før finansiering til P90 (feb. 2028)", "=-ET_BehovP90", FMT_MNOK, "MNOK"),
+            ("Laveste kontantbeholdning 2027-31", "=MIN(M_Kontant)", FMT_MNOK, "MNOK"),
+            ("Måned for laveste kontantbeholdning", "=INDEX(M_Dato,1,MATCH(MIN(M_Kontant),M_Kontant,0))", FMT_DATE, ""),
+            ("Trangeste punkt: færrest måneder brenning i kassen", "=KTR_BurnMnd", "0.0", "mnd"),
+            ("Trangeste punkt: måned", "=KTR_BurnDato", FMT_DATE, ""),
+            ("Trangeste punkt: kontanter", "=KTR_BurnKontant", FMT_MNOK, "MNOK"),
+            ("Oslo: klinikk-EBITDA moden drift (analyseår i Oslo_enhet)", "=OE_ebitda", FMT_MNOK, "MNOK"),
+            ("Oslo: klinikk-EBITDA-margin moden drift", "=OE_margin", FMT_PCT, "%"),
+            ("Oslo: break-even for klinikken (målinger per år)", "=OE_BreakEven", FMT_INT, "målinger"),
+            ("Oslo: break-even som andel av teoretisk kapasitet", "=OE_BreakEvenPst", FMT_PCT, "%"),
+            ("Oslo: tilbakebetaling fra åpning (modell)", "=OE_pb_model", "0", "mnd"),
+        ]
+        for lab, frm, fmt, unit in keys:
+            put(ws, r, 1, lab, font=F_TXT)
+            put(ws, r, 2, unit, font=F_NOTE)
+            put(ws, r, 3, frm, font=F_CALC_B, fmt=fmt)
+            r += 1
+        r += 1
+        section(ws, r, "Slik bruker du modellen", 8)
+        r += 1
+        how = [
+            "1. Velg scenario i den gule cellen over. Alle ark regnes om automatisk.",
+            "2. Endre globale forutsetninger i arket Forutsetninger (kolonne D-F per scenario; G er aktiv verdi).",
+            "3. Endre klinikkplan (datoer, suiter, capex, priser, indekser) i arket Klinikker. Datoer = 1. i måneden.",
+            "4. Månedlig har hele motoren (én blokk per klinikk, deretter konsern, finansiering og kontantstrøm). "
+            "Blokkene kan foldes sammen (+/- i margen).",
+            "5. Årlig summerer Månedlig med SUMIFS. Oslo_enhet viser enhetsøkonomi og break-even. Etablering_Oslo "
+            "viser kontantbehov til åpning og P90. Kapital viser runder og eiertabell. Sensitivitet har formelbaserte "
+            "tabeller og en statisk scenariotabell.",
+            "6. Kontroller må vise ALT OK. Kjør bygg_modell.py for å bygge modellen på nytt og oppdatere CSV-uttrekk.",
+        ]
+        for t in how:
+            put(ws, r, 1, t, font=F_TXT)
+            r += 1
+        r += 1
+        section(ws, r, "Fargekoder og konvensjoner", 8)
+        r += 1
+        put(ws, r, 1, "Blå tekst", font=F_IN)
+        put(ws, r, 2, "Input (hardkodet forutsetning) - kan endres", font=F_TXT)
+        r += 1
+        put(ws, r, 1, "Svart tekst", font=F_CALC)
+        put(ws, r, 2, "Formel - skal ikke overskrives", font=F_TXT)
+        r += 1
+        put(ws, r, 1, "Gul celle", font=F_CALC, fill=FILL_KEY)
+        put(ws, r, 2, "Scenariovelger", font=F_TXT)
+        r += 1
+        put(ws, r, 1, "Brun tekst", font=F_STATIC)
+        put(ws, r, 2, "Statisk verdi beregnet i Python (scenariotabellen i Sensitivitet)", font=F_TXT)
+        r += 1
+        put(ws, r, 1, "Fortegn", font=F_TXT)
+        put(ws, r, 2, "Inntekter og innbetalinger positive, kostnader og utbetalinger negative. Beløp i MNOK, "
+                      "priser i kr. Helsetjenester er mva-unntatt i Norge: kostnader inkl. ikke-fradragsberettiget mva.",
+            font=F_TXT)
+        r += 1
+        put(ws, r, 1, "Kilder", font=F_TXT)
+        put(ws, r, 2, "Kolonnen «Kilde» viser BESLUTNINGER §x eller notat 0x §y. «Estimat» = egen vurdering.",
+            font=F_TXT)
+        ws.column_dimensions["A"].width = 58
+        ws.column_dimensions["B"].width = 14
+        for j in range(6):
+            ws.column_dimensions[CL(3 + j)].width = 13
+
+    def build(self):
+        self.build_inputs()
+        self.build_klinikker()
+        self.build_maanedlig()
+        self.build_gates()
+        self.build_aarlig()
+        self.build_oslo()
+        self.build_etablering()
+        self.build_kapital()
+        self.build_sens()
+        self.build_kontroller()
+        self.build_forside()
+        self.wb.calculation.fullCalcOnLoad = True
+        for ws in self.wb.worksheets:
+            ws.sheet_view.showGridLines = False
+            ws.sheet_view.zoomScale = 90
+        return self.wb
+
+
+STATIC_KEYS = [
+    ("Åpning Oslo", "oslo_open", FMT_DATE),
+    ("Faste klinikker i drift ved utgangen av 2031", "open_2031", FMT_INT),
+    ("Målinger 2028", "tot_2028", FMT_INT),
+    ("Målinger 2031", "tot_2031", FMT_INT),
+    ("Omsetning 2028 (MNOK)", "rev_2028", FMT_MNOK),
+    ("Omsetning 2031 (MNOK)", "rev_2031", FMT_MNOK),
+    ("Klinikk-EBITDA 2029 (MNOK)", "kebitda_2029", FMT_MNOK),
+    ("Klinikk-EBITDA 2031 (MNOK)", "kebitda_2031", FMT_MNOK),
+    ("Konsern-EBITDA 2031 (MNOK)", "ebitda_2031", FMT_MNOK),
+    ("Oslo klinikk-EBITDA moden drift (MNOK)", "oe_ebitda", FMT_MNOK),
+    ("Oslo break-even (målinger/år)", "oe_be", FMT_INT),
+    ("Kontantbehov til åpning (MNOK)", "need_open", FMT_MNOK),
+    ("Kontantbehov til P90 (MNOK)", "need_p90", FMT_MNOK),
+    ("Laveste kontanter (MNOK)", "min_cash", FMT_MNOK),
+    ("Måned for laveste kontanter", "min_cash_date", FMT_DATE),
+    ("Laveste kontanter før Series A (MNOK)", "min_cash_pre_a", FMT_MNOK),
+    ("Måned for laveste kontanter før Series A", "min_cash_pre_a_date", FMT_DATE),
+    ("Færrest måneder brenning i kassen", "runway_min", "0.0"),
+    ("Måned for færrest måneder brenning", "runway_date", FMT_DATE),
+    ("Kontanter des. 2031 (MNOK)", "cash_2031", FMT_MNOK),
+    ("Venturelån trukket (MNOK)", "vd", FMT_MNOK),
+    ("Kontrollstatus", "status", None),
+]
+
+
+# --------------------------------------------------------------------------------------
+# LibreOffice-hjelpere
+# --------------------------------------------------------------------------------------
+
+def lo_recalc(src: Path, outdir: Path) -> Path:
+    outdir.mkdir(parents=True, exist_ok=True)
+    prof = Path(tempfile.mkdtemp(prefix="lo_prof_"))
+    cmd = ["soffice", f"-env:UserInstallation={prof.as_uri()}", "--headless", "--calc", "--convert-to", "xlsx",
+           "--outdir", str(outdir), str(src)]
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+    shutil.rmtree(prof, ignore_errors=True)
+    return outdir / src.name
+
+
+def read_results(path: Path, model: "Model"):
+    wb = load_workbook(path, data_only=True)
+    A = wb[S_A]
+    res = {}
+
+    def av(key, year):
+        return A.cell(model.arow[key], 3 + YEARS.index(year)).value
+
+    res["annual"] = []
+    for y in YEARS:
+        res["annual"].append(dict(
+            year=y, clinics_open_eoy=av("open", y), scans=av("tot", y), revenue_mnok=av("rev", y),
+            clinic_ebitda_mnok=av("kebitda", y), hq_and_rnd_mnok=av("hkfou", y), group_ebitda_mnok=av("ebitda", y),
+            capex_mnok=av("capex", y), equity_raised_mnok=av("eq", y), cash_eoy_mnok=av("cash", y),
+            fte_eoy=av("fte", y), util=av("util", y), rps=av("rps", y), cf_pre=av("cf_pre", y),
+            net=av("net", y), kmargin=av("kmargin", y), vd=av("vd", y), cashmin=av("cashmin", y)))
+    M = wb[S_M]
+    cash = [M.cell(model.mrow["cash"], c).value for c in range(M_FIRST, M_LAST + 1)]
+    dates = [M.cell(2, c).value for c in range(M_FIRST, M_LAST + 1)]
+    mn = min(cash)
+    idx = cash.index(mn)
+    res["min_cash"] = mn
+    res["min_cash_date"] = dates[idx]
+    burn = M.cell(model.mrow["burn6"], M_FIRST + idx).value
+    res["burn6_at_min"] = burn
+    runway = [M.cell(model.mrow["runway"], c).value for c in range(M_FIRST, M_LAST + 1)]
+    ri = runway.index(min(runway))
+    res["runway_min"] = runway[ri]
+    res["runway_date"] = dates[ri]
+    res["runway_cash"] = cash[ri]
+    res["runway_burn"] = M.cell(model.mrow["burn6"], M_FIRST + ri).value
+    adate = wb[S_INP].cell(model.names["inp_ADato"][1], 7).value
+    pre_a = [cash[k] for k in range(len(cash)) if dates[k] < adate]
+    res["min_cash_pre_a"] = min(pre_a)
+    res["min_cash_pre_a_date"] = dates[cash.index(min(pre_a))]
+    res["eq_total"] = sum((M.cell(model.mrow["eq_tot"], c).value or 0) for c in range(M_FIRST, M_LAST + 1))
+    res["cash_2031"] = cash[-1]
+    res["vd"] = sum((M.cell(model.mrow["vd_draw"], c).value or 0) for c in range(M_FIRST, M_LAST + 1))
+    res["cash_series"] = cash
+    E = wb[S_ET]
+    res["need_open"] = -wb[S_ET].cell(  # behov som positivt tall
+        [r for r in range(1, 60) if E.cell(r, 1).value and str(E.cell(r, 1).value).startswith("A. Kontant")][0], 3).value
+    res["need_p90"] = -E.cell(
+        [r for r in range(1, 60) if E.cell(r, 1).value and str(E.cell(r, 1).value).startswith("A. Kontant")][0], 4).value
+    OE = wb[S_OE]
+    res["oe"] = {k: OE.cell(r, 3).value for k, r in model.oe.items()}
+    res["oslo_open"] = wb[S_KL].cell(model.krow["open"], K_FIRST).value
+    res["status"] = wb[S_KTR].cell(int(model.ktr_status.split("$")[-1]), 4).value
+    # break-even
+    for r in range(1, 200):
+        if OE.cell(r, 1).value == "Break-even målinger per år (klinikk-EBITDA = 0)":
+            res["oe_be"] = OE.cell(r, 3).value
+            res["oe_be_pct"] = OE.cell(r + 1, 3).value
+    return res, wb
+
+
+def static_from(res):
+    a = {x["year"]: x for x in res["annual"]}
+    return dict(
+        oslo_open=res["oslo_open"], open_2031=a[2031]["clinics_open_eoy"], tot_2028=a[2028]["scans"],
+        tot_2031=a[2031]["scans"], rev_2028=a[2028]["revenue_mnok"], rev_2031=a[2031]["revenue_mnok"],
+        kebitda_2029=a[2029]["clinic_ebitda_mnok"], kebitda_2031=a[2031]["clinic_ebitda_mnok"],
+        ebitda_2031=a[2031]["group_ebitda_mnok"], oe_ebitda=res["oe"]["ebitda"], oe_be=res.get("oe_be"),
+        need_open=res["need_open"], need_p90=res["need_p90"], min_cash=res["min_cash"],
+        min_cash_date=res["min_cash_date"], min_cash_pre_a=res["min_cash_pre_a"],
+        min_cash_pre_a_date=res["min_cash_pre_a_date"], runway_min=res["runway_min"],
+        runway_date=res["runway_date"], cash_2031=res["cash_2031"], vd=res["vd"], status=res["status"])
+
+
+def set_scenario(src: Path, dst: Path, scen: str, model: "Model"):
+    wb = load_workbook(src)
+    r, c = model.sel_cell
+    wb[S_FOR].cell(r, c).value = scen
+    wb.save(dst)
+
+
+def export_csv(wb_vals, model: "Model"):
+    CSV_DIR.mkdir(exist_ok=True)
+
+    def dump(sheet, fname, max_col=None, min_row=1):
+        ws = wb_vals[sheet]
+        with open(CSV_DIR / fname, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh, delimiter=";")
+            for row in ws.iter_rows(min_row=min_row, max_col=max_col or ws.max_column, values_only=True):
+                if all(v is None for v in row):
+                    continue
+                out = []
+                for v in row:
+                    if isinstance(v, (dt.datetime, dt.date)):
+                        out.append(v.strftime("%Y-%m-%d"))
+                    elif isinstance(v, float):
+                        out.append(f"{v:.4f}".rstrip("0").rstrip("."))
+                    else:
+                        out.append("" if v is None else v)
+                w.writerow(out)
+
+    dump(S_A, "aarlig_sammendrag.csv", max_col=9)
+    dump(S_OE, "oslo_enhetsokonomi.csv", max_col=7)
+    dump(S_ET, "etablering_oslo.csv", max_col=6)
+    dump(S_KAP, "kapital_og_eiertabell.csv", max_col=7)
+    dump(S_SEN, "sensitivitet.csv", max_col=6)
+    dump(S_KL, "klinikker.csv", max_col=12)
+    dump(S_KTR, "kontroller.csv", max_col=5)
+    dump(S_FOR, "forside_sammendrag.csv", max_col=8)
+    # Månedlig konsern (utvalg)
+    ws = wb_vals[S_M]
+    keys = ["g_open", "g_tot", "g_new", "g_rep", "g_rev", "g_kebitda", "hk_tot", "fou_tot", "g_ebitda", "g_da",
+            "net", "cf_capex", "cf_pre", "eq_tot", "cf_lease", "vd_draw", "cash", "g_fte"]
+    with open(CSV_DIR / "maanedlig_konsern.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, delimiter=";")
+        w.writerow(["post", "enhet"] + [ws.cell(2, c).value.strftime("%Y-%m") if hasattr(ws.cell(2, c).value, "strftime")
+                                        else ws.cell(2, c).value for c in range(M_FIRST, M_LAST + 1)])
+        for k in keys:
+            r = model.mrow[k]
+            vals = [ws.cell(r, c).value for c in range(M_FIRST, M_LAST + 1)]
+            w.writerow([ws.cell(r, 1).value, ws.cell(r, 2).value] +
+                       [("" if v is None else (round(v, 4) if isinstance(v, float) else v)) for v in vals])
+    # Månedlig per klinikk (målinger, omsetning, EBITDA)
+    with open(CSV_DIR / "maanedlig_klinikker.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, delimiter=";")
+        w.writerow(["klinikk", "post"] + [ws.cell(2, c).value.strftime("%Y-%m") if hasattr(ws.cell(2, c).value, "strftime")
+                                          else ws.cell(2, c).value for c in range(M_FIRST, M_LAST + 1)])
+        for cid in CLINICS:
+            for k in ["tot", "rev", "ebitda", "fte"]:
+                r = model.mrow[(cid, k)]
+                vals = [ws.cell(r, c).value for c in range(M_FIRST, M_LAST + 1)]
+                w.writerow([cid, ws.cell(r, 1).value] +
+                           [("" if v is None else (round(v, 4) if isinstance(v, float) else v)) for v in vals])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--kun-bygg", action="store_true", help="Bygg bare arbeidsboken")
+    ap.add_argument("--recalc-skript", default=os.environ.get("KRINO_RECALC", ""),
+                    help="Valgfritt: sti til recalc.py som skriver bufrede verdier inn i filen")
+    args = ap.parse_args()
+
+    static = json.loads(STATISK_JSON.read_text()) if STATISK_JSON.exists() else None
+    if static:
+        for sc in static.values():
+            for k in ("oslo_open", "min_cash_date", "min_cash_pre_a_date", "runway_date"):
+                if isinstance(sc.get(k), str):
+                    sc[k] = dt.datetime.fromisoformat(sc[k])
+    m = Model(static)
+    m.build().save(UT)
+    print(f"Skrev {UT}")
+    if args.kun_bygg:
+        return
+
+    if not shutil.which("soffice"):
+        print("soffice ikke funnet - hopper over scenariokjøring og CSV")
+        return
+    tmp = Path(tempfile.mkdtemp(prefix="krino_"))
+    results = {}
+    for sc in SCEN:
+        src = tmp / f"krino_{sc}.xlsx"
+        set_scenario(UT, src, sc, m)
+        out = lo_recalc(src, tmp / f"out_{sc}")
+        res, _ = read_results(out, m)
+        results[sc] = res
+        print(f"{sc}: min kontant {res['min_cash']:.1f} MNOK ({res['min_cash_date']:%Y-%m}), "
+              f"kontroll {res['status']}")
+    statics = {sc: static_from(results[sc]) for sc in SCEN}
+    CSV_DIR.mkdir(exist_ok=True)
+    STATISK_JSON.write_text(json.dumps(statics, default=lambda o: o.isoformat() if hasattr(o, "isoformat") else str(o),
+                                       indent=1, ensure_ascii=False))
+    # Bygg på nytt med statisk scenariotabell (Base valgt)
+    m2 = Model(statics)
+    m2.build().save(UT)
+    out = lo_recalc(UT, tmp / "final")
+    res, wbv = read_results(out, m2)
+    export_csv(wbv, m2)
+    (CSV_DIR / "resultater_base.json").write_text(json.dumps(
+        {k: v for k, v in res.items() if k not in ("cash_series",)},
+        default=lambda o: o.isoformat() if hasattr(o, "isoformat") else str(o), indent=1, ensure_ascii=False))
+    (CSV_DIR / "resultater_alle_scenarioer.json").write_text(json.dumps(
+        {sc: {k: v for k, v in results[sc].items() if k not in ("cash_series",)} for sc in SCEN},
+        default=lambda o: o.isoformat() if hasattr(o, "isoformat") else str(o), indent=1, ensure_ascii=False))
+    if args.recalc_skript and Path(args.recalc_skript).exists():
+        subprocess.run([sys.executable, args.recalc_skript, str(UT), "120"], check=False)
+    print("Ferdig. CSV i", CSV_DIR)
+
+
+if __name__ == "__main__":
+    main()

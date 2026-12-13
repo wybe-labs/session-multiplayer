@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krino – merkevarebok v1.0</title>
+<meta name="claude:search" content="Merkevarebok for Krino, en norsk legeledet kroppsmåling med første klinikk i Oslo. Siden viser logoen Måleringen, farger, typografi, det grafiske systemet, tone of voice, illustrasjoner og bruk på skilt, kort, brev, navneskilt og app. Uttrykket er rolig og nordisk, med store flate felt i Isbre, Polarnatt og Sand og én turkis signalfarge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F4F6F5,#0E1A24);
+  --surface:light-dark(#FFFFFF,#1C2731);
+  --warm:light-dark(#E9E1D8,#1C2731);
+  --text:light-dark(#0E1A24,#F4F6F5);
+  --muted:light-dark(#56626C,#A6ABAE);
+  --line:light-dark(#D7DDE0,#37424A);
+  --line-strong:light-dark(#56626C,#6A7278);
+  --link:light-dark(#0A7A6E,#19B3A1);
+  --accent:light-dark(#0A7A6E,#19B3A1);
+  --on-accent:light-dark(#FFFFFF,#0E1A24);
+  --watch:light-dark(#8A5E17,#B49B70);
+  --band:light-dark(#D7DDE0,#253039);
+  --focus:light-dark(#0A7A6E,#19B3A1);
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --gut:clamp(16px,4vw,48px);
+  --ease:cubic-bezier(.33,1,.68,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+h1,h2,h3,h4{margin:0;font-weight:600;text-wrap:balance}
+p{margin:0 0 1em}
+ul,ol{margin:0;padding:0}
+code,pre,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.serif{font-family:var(--serif)}
+.muted{color:var(--muted)}
+.small{font-size:15px;line-height:1.55}
+.note{font-size:14px;line-height:1.5;color:var(--muted)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gut)}
+.deep{color-scheme:dark;background:#0E1A24;color:var(--text)}
+.warm{background:var(--warm);--link:light-dark(#0E1A24,#19B3A1)}
+.sec{padding-block:clamp(72px,10vw,136px)}
+.bt{border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:20px 56px;align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.sec-head h2{font-size:clamp(36px,5.4vw,56px);line-height:1.03;letter-spacing:-.018em}
+.sec-head p{font-size:clamp(18px,1.7vw,20px);line-height:1.5;color:var(--muted);max-width:34em;margin:0}
+.sub{margin-top:clamp(64px,8vw,104px)}
+.sub-head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px 56px;border-top:1px solid var(--line);padding-top:24px;margin-bottom:36px}
+.sub-head h3{font-size:clamp(24px,2.5vw,30px);line-height:1.15;letter-spacing:-.01em}
+.sub-head p{color:var(--muted);margin:0;max-width:40em}
+@media (max-width:860px){.sec-head,.sub-head{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1020px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}.g4.keep2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;border:1px solid transparent;background:var(--accent);color:var(--on-accent);font:600 16px/1 var(--sans);cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line-strong)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.3;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td:first-child,th:first-child{padding-left:0}
+
+/* ---------- top & nav ---------- */
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px}
+.brand{display:inline-flex;align-items:center;min-height:44px;color:#F4F6F5}
+.brand svg{width:184px;height:auto}
+.topmeta{font-size:15px;color:#A6ABAE;text-align:right}
+@media (max-width:520px){.brand svg{width:140px}.topmeta .d{display:none}}
+.secnav{position:sticky;top:0;z-index:50;background:#0E1A24;color-scheme:dark;border-top:1px solid #1C2731;border-bottom:1px solid #37424A}
+.secnav .scroll{display:flex;overflow-x:auto;scrollbar-width:none;max-width:1240px;margin-inline:auto;padding-inline:max(4px,calc(var(--gut) - 12px))}
+.secnav .scroll::-webkit-scrollbar{display:none}
+.secnav a{flex:none;position:relative;display:inline-flex;align-items:center;min-height:52px;min-width:44px;padding:0 12px;color:#A6ABAE;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+.secnav a:hover{color:#F4F6F5}
+.secnav a[aria-current="true"]{color:#F4F6F5}
+.secnav a[aria-current="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:#19B3A1}
+.secnav .home svg{width:24px;height:24px;color:#F4F6F5}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(32px,6vw,80px) clamp(56px,8vw,112px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:clamp(32px,5vw,72px);align-items:center}
+.kicker{font-size:17px;color:#A6ABAE;margin:0 0 20px}
+.hero h1{font-size:clamp(46px,6.2vw,56px);line-height:1.02;letter-spacing:-.022em;margin:0 0 28px}
+.hero-lead{font-size:clamp(18px,1.8vw,21px);line-height:1.5;max-width:30em;margin:0 0 40px}
+.hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;border-top:1px solid #37424A;padding-top:20px;max-width:640px}
+.hero-meta dt{font-size:14px;color:#A6ABAE;margin:0 0 4px}
+.hero-meta dd{margin:0;font-size:15px;line-height:1.45}
+.hero-fig{margin:0}
+.hero-fig svg{width:min(100%,520px);margin-inline:auto;color:#F4F6F5}
+.hero-fig figcaption{font-size:15px;color:#A6ABAE;text-align:center;max-width:26em;margin:24px auto 0}
+@media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-fig{order:-1}.hero-fig svg{width:min(70vw,300px)}.hero-fig figcaption{display:none}}
+@media (max-width:520px){.hero-meta{grid-template-columns:minmax(0,1fr)}}
+
+/* drawing animation (once, clockwise 600 ms, signal last) */
+.draw .reveal{stroke-dasharray:1 1;stroke-dashoffset:1;animation:kdraw 600ms var(--ease) forwards}
+.draw .sig{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:ksig 220ms var(--ease) 600ms forwards}
+@keyframes kdraw{to{stroke-dashoffset:0}}
+@keyframes ksig{to{transform:scaleY(1)}}
+
+/* ---------- merkevaren ---------- */
+.op{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px 56px}
+.op-name svg{width:min(100%,300px);color:var(--text)}
+@media (min-width:901px){.op-name{position:sticky;top:96px;align-self:start}}
+.op-ety{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.2vw,26px);line-height:1.35;margin:28px 0 12px}
+.op-list{margin:0}
+.op-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.op-row dt{color:var(--muted);font-size:15px;padding-top:3px}
+.op-row dd{margin:0}
+.op-row dd p:last-child{margin-bottom:0}
+.op-tag{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.015em;font-weight:600;margin:0 0 6px}
+.en{color:var(--muted);font-style:italic}
+.op-row ul{list-style:none}
+.op-row li{padding-left:18px;position:relative;margin-bottom:6px}
+.op-row li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--muted)}
+@media (max-width:860px){.op{grid-template-columns:minmax(0,1fr)}.op-row{grid-template-columns:minmax(0,1fr)}}
+.values{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.values div{border-top:1px solid var(--text);padding-top:16px}
+.values h4{font-size:22px;margin-bottom:8px}
+.values p{font-size:15px;line-height:1.55;color:var(--muted);margin:0}
+@media (max-width:1020px){.values{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.values{grid-template-columns:minmax(0,1fr)}}
+.rules{padding-block:clamp(56px,8vw,96px)}
+.rules h3{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.015em;margin-bottom:36px;max-width:16em}
+.rules ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.rules li{border-top:1px solid #37424A;padding:18px 0 22px;font-size:17px;line-height:1.5}
+.rules li b{display:block;font-weight:600;margin-bottom:4px}
+.rules li span{color:#A6ABAE}
+@media (max-width:1020px){.rules ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.rules ul{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- logo ---------- */
+.construct{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px 64px;align-items:center}
+.construct svg{width:min(100%,520px);margin-inline:auto}
+.cn-t{fill:var(--muted);font:400 21px var(--mono)}
+.cn-l{stroke:var(--line-strong);stroke-width:1;fill:none}
+.cn-g{stroke:var(--line);stroke-width:1;fill:none}
+.spec{list-style:none}
+.spec li{border-top:1px solid var(--line);padding:16px 0}
+.spec b{display:block;font-weight:600}
+pre{margin:20px 0 12px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.6}
+@media (max-width:860px){.construct{grid-template-columns:minmax(0,1fr)}}
+.lockups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.lk{margin:0}
+.lk-wide{grid-column:span 2}
+.lk-art{min-height:240px;display:grid;place-items:center;padding:32px;border-radius:4px}
+.lk-art.edge{box-shadow:inset 0 0 0 1px #D7DDE0}
+.lk figcaption{padding-top:14px;font-size:15px;line-height:1.5}
+.lk figcaption b{display:block;font-weight:600;font-size:16px}
+.lk figcaption span{color:var(--muted);display:block}
+.lk code{display:block;font-size:13px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+@media (max-width:860px){.lockups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.lockups{grid-template-columns:minmax(0,1fr)}.lk-wide{grid-column:auto}}
+.f-isbre{background:#F4F6F5;color:#0E1A24}
+.f-white{background:#FFFFFF;color:#0E1A24}
+.f-sand{background:#E9E1D8;color:#0E1A24}
+.f-natt{background:#0E1A24;color:#F4F6F5}
+.f-signal{background:#19B3A1;color:#0E1A24}
+.sizes-row{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-end}
+.sizes-row figure{margin:0;color:var(--text)}
+.sizes-row figcaption{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.4}
+.sizes-row figcaption b{color:var(--text);font-family:var(--mono);font-weight:500;display:block}
+.clear{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;align-items:end}
+.clear figure{margin:0}
+.clear figcaption{font-size:15px;color:var(--muted);margin-top:12px}
+@media (max-width:760px){.clear{grid-template-columns:minmax(0,1fr)}}
+.bgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bgs figure{margin:0}
+.bgs .lk-art{min-height:140px;padding:24px}
+.bgs svg{width:min(100%,180px)}
+.bgs figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+@media (max-width:760px){.bgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.donts figure{margin:0}
+.donts .art{background:#F4F6F5;border-radius:4px;box-shadow:inset 0 0 0 1px #D7DDE0;aspect-ratio:4/3;display:grid;place-items:center;color:#0E1A24}
+.donts svg{width:100%;height:100%}
+.donts figcaption{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;margin-top:12px}
+.donts figcaption svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--muted)}
+.motion{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:center}
+.motion .lk-art{min-height:320px}
+.motion .lk-art svg{width:min(100%,240px)}
+@media (max-width:860px){.motion{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- farger ---------- */
+.swatches{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.sw{min-height:clamp(180px,26vw,340px);padding:18px 16px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.sw.edge{box-shadow:inset 0 0 0 1px var(--line)}
+.sw b{font-size:17px;font-weight:600;margin-bottom:4px}
+.sw span{font-family:var(--mono);font-size:14px;line-height:1.45}
+.sw .rgb{font-size:13px}
+.sw-isbre{box-shadow:inset 0 0 0 1px #D7DDE0}
+@media (max-width:1020px){.swatches{grid-template-columns:repeat(4,minmax(0,1fr))}.sw{min-height:180px}}
+@media (max-width:520px){.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{min-height:150px}}
+.chip{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:8px;box-shadow:inset 0 0 0 1px rgba(86,98,108,.45)}
+.prop{display:flex;height:72px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.prop span{display:block;height:100%}
+.prop-legend{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:16px;font-size:15px}
+.prop-legend b{font-family:var(--mono);font-weight:500}
+.pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.pair{margin:0}
+.pair .sample{height:120px;border-radius:4px;display:flex;align-items:center;padding:0 20px;font-size:20px;font-weight:500}
+.pair .sample.edge{box-shadow:inset 0 0 0 1px #D7DDE0}
+.pair figcaption{padding-top:10px;font-size:15px;line-height:1.45}
+.pair figcaption b{font-family:var(--mono);font-weight:500;font-size:17px;margin-right:6px}
+.pair figcaption span{color:var(--muted);display:block}
+@media (max-width:1020px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.pairs{grid-template-columns:minmax(0,1fr)}}
+.checker{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,36px)}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-size:15px;font-weight:500}
+select{font:400 16px var(--sans);min-height:48px;padding:0 40px 0 14px;border-radius:8px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text);width:100%}
+.cc-out{display:grid;gap:14px;align-content:start}
+.cc-sample{border-radius:8px;padding:24px;min-height:140px;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 0 0 1px var(--line)}
+.cc-sample .big{font-size:28px;font-weight:600;line-height:1.1}
+.cc-sample .sm{font-size:16px;margin-top:6px}
+.cc-ratio{font-family:var(--mono);font-size:40px;font-weight:500;line-height:1}
+@media (max-width:760px){.checker{grid-template-columns:minmax(0,1fr)}}
+.nored{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:start}
+.nored .stmt{font-size:clamp(30px,3.6vw,44px);line-height:1.06;letter-spacing:-.015em;font-weight:600;margin:0 0 16px}
+.status{border-radius:16px;padding:8px 24px}
+.status ul{list-style:none}
+.status li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--sl)}
+.status li:last-child{border-bottom:0}
+.status li svg{width:24px;height:24px;margin-top:1px}
+.status b{display:block;font-weight:600}
+.status span{display:block;font-size:15px;color:var(--sm)}
+.st-light{background:#FFFFFF;color:#0E1A24;--sl:#D7DDE0;--sm:#56626C;--q:#56626C;--w:#8A5E17;box-shadow:inset 0 0 0 1px #D7DDE0}
+.st-dark{background:#0E1A24;color:#F4F6F5;--sl:#37424A;--sm:#A6ABAE;--q:#A6ABAE;--w:#B49B70;box-shadow:inset 0 0 0 1px #37424A}
+@media (max-width:860px){.nored{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- typografi ---------- */
+.spec-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 56px;padding:40px 0;border-top:1px solid var(--line)}
+.spec-row:first-child{border-top:0;padding-top:0}
+.glyph{font-size:clamp(88px,11vw,128px);line-height:.95;letter-spacing:-.02em;margin:0 0 16px}
+.spec-row h3{font-size:24px;margin-bottom:6px}
+.spec-row .meta{font-size:15px;color:var(--muted);line-height:1.5}
+.ts-sample{font-size:clamp(32px,3.6vw,44px);line-height:1.08;letter-spacing:-.015em;font-weight:600;margin:0 0 20px}
+.weights{list-style:none;margin:0 0 20px}
+.weights li{padding:10px 0;border-top:1px solid var(--line);font-size:19px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+.weights li span{font-family:var(--mono);font-size:13px;color:var(--muted);width:120px;flex:none}
+.charset{font-size:19px;line-height:1.6;overflow-wrap:anywhere}
+.mono-stack{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:4px 28px;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(16px,1.8vw,20px);line-height:1.6}
+.mono-stack .u{color:var(--muted)}
+.mono-stack .lab{font-family:var(--sans)}
+.num-big{font-family:var(--mono);font-weight:500;font-size:48px;line-height:52px;font-variant-numeric:tabular-nums;margin:0 0 16px}
+.num-big small{font-size:17px;font-weight:400;color:var(--muted);margin-left:8px}
+.quote{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3vw,36px);line-height:1.25;margin:0 0 16px;max-width:22em}
+.scale{border-top:1px solid var(--line)}
+.scale-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.scale-row .k{font-size:15px;color:var(--muted);line-height:1.45}
+.scale-row .k b{color:var(--text);font-weight:600;display:block;font-size:16px}
+@media (max-width:760px){.spec-row,.scale-row{grid-template-columns:minmax(0,1fr)}}
+.trules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.trule{background:var(--bg);border-radius:8px;padding:22px}
+.warm .trule{background:light-dark(#F4F6F5,#0E1A24)}
+.trule h4{font-size:18px;margin-bottom:10px}
+.trule p{font-size:15px;line-height:1.55;margin:0 0 12px;color:var(--muted)}
+.ex{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 12px;font-size:16px;line-height:1.45;padding-top:10px;border-top:1px solid var(--line)}
+.ex dt{font-size:14px;color:var(--muted)}
+.ex dd{margin:0}
+.ex .no{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+@media (max-width:1020px){.trules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.trules{grid-template-columns:minmax(0,1fr)}}
+.tab-demo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:20px;margin-top:6px}
+.tab-demo div{line-height:1.5}
+.tab-demo .tn{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.tab-demo .pn{font-family:var(--sans);font-variant-numeric:proportional-nums;text-align:right}
+
+/* ---------- grafisk system ---------- */
+.gl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.chart{width:100%;max-width:560px;margin-inline:auto}
+.ch-band{fill:var(--band)}
+.ch-base{stroke:var(--text);stroke-width:1}
+.ch-line{stroke:var(--muted);stroke-width:1.5;fill:none}
+.ch-dot{fill:var(--text)}
+.ch-now{fill:#19B3A1}
+.ch-t{fill:var(--muted);font:400 16px var(--mono)}
+.ch-v{fill:var(--text);font:500 17px var(--mono)}
+.ch-l{fill:var(--muted);font:400 16px var(--sans)}
+@media (max-width:860px){.gl{grid-template-columns:minmax(0,1fr)}}
+.ringband{margin-top:clamp(64px,8vw,104px);padding-block:clamp(56px,8vw,104px)}
+.rb-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:start}
+.rb-grid h3{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.015em;margin-bottom:20px}
+.rb-rules{list-style:none}
+.rb-rules li{border-top:1px solid #37424A;padding:14px 0;font-size:16px;line-height:1.55;color:#A6ABAE}
+.rb-rules li b{color:#F4F6F5;font-weight:600}
+.ring-stage{display:grid;gap:20px}
+.pr{width:min(100%,560px);margin-inline:auto}
+.pr .pr-t{stroke:#F4F6F5;stroke-width:3.4;transition:stroke .5s ease-out}
+.pr.p1 .pr-t.q,.pr.p2 .pr-t.q{stroke:#6A7278}
+.pr.p2 .pr-t.s{stroke:#19B3A1;stroke-width:3.8}
+.pr.p2 .pr-t.w{stroke:#B49B70}
+.pr .pr-norm{fill:none;stroke:#6A7278;stroke-width:1;stroke-dasharray:2 5}
+.pr .pr-arc{fill:none;stroke:#37424A;stroke-width:1.5}
+.pr .pr-lab{fill:#A6ABAE;font:400 19px var(--sans)}
+.pr .pr-prev{fill:#F4F6F5;opacity:.6}
+.pr:not(.show-prev) .pr-prev{display:none}
+.pr.drawing .pr-t{opacity:0;animation:prIn 140ms linear forwards;animation-delay:calc(var(--i) * 10ms)}
+@keyframes prIn{to{opacity:1}}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:center}
+.seg{display:inline-flex;border:1px solid #6A7278;border-radius:10px;padding:3px;margin:0}
+.seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:7px;cursor:pointer;font-size:15px;color:#A6ABAE}
+.seg input:checked + label{background:#F4F6F5;color:#0E1A24;font-weight:600}
+.seg input:focus-visible + label{outline:2px solid #19B3A1;outline-offset:2px}
+.check{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:#19B3A1;margin:0}
+.steps{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:#6A7278}
+.steps li[aria-current="step"]{color:#F4F6F5}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:15px;color:#D7DDE0}
+.legend i{display:inline-block;width:3px;height:14px;margin-right:8px;vertical-align:-2px}
+.siglist{list-style:none;border-top:1px solid #37424A}
+.siglist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid #37424A}
+.siglist .n{font-weight:600}
+.siglist .v{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.siglist .v small{color:#A6ABAE;font-size:14px;margin-left:4px}
+.siglist .d{grid-column:1 / -1;font-size:15px;color:#A6ABAE}
+.siglist .mark{display:inline-block;width:3px;height:14px;margin-right:10px;vertical-align:-2px}
+.advice{font-family:var(--serif);font-weight:300;font-size:24px;line-height:1.3;margin:20px 0 0}
+.room-steps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin-top:clamp(48px,6vw,72px)}
+.room-steps li{border-top:1px solid #37424A;padding-top:14px;font-size:15px;line-height:1.5;color:#A6ABAE}
+.room-steps b{display:block;color:#F4F6F5;font-size:16px;margin-bottom:4px}
+@media (max-width:1020px){.room-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.rb-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.room-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.icons{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:16px}
+.icons figure{margin:0;text-align:center}
+.icons .ic{background:var(--surface);border:1px solid var(--line);border-radius:8px;aspect-ratio:1;display:grid;place-items:center;color:var(--text)}
+.icons svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter}
+.icons .dotf{fill:currentColor;stroke:none}
+.icons figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.3}
+.icons .gridded svg{width:100%;height:auto;max-width:132px}
+@media (max-width:1020px){.icons{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:520px){.icons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.space{list-style:none;display:grid;gap:10px}
+.space li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;font-size:14px}
+.space li span{font-family:var(--mono);color:var(--muted)}
+.space li i{display:block;height:16px;background:var(--text);max-width:100%}
+.radii{display:flex;flex-wrap:wrap;gap:20px}
+.radii figure{margin:0;font-size:14px;color:var(--muted)}
+.radii div{width:96px;height:96px;background:var(--band);border:1px solid var(--line-strong);margin-bottom:8px}
+
+/* ---------- tone ---------- */
+.persona{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 56px;align-items:end}
+.persona blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(32px,4.4vw,52px);line-height:1.1;letter-spacing:-.01em}
+.persona ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.persona li{border-top:1px solid var(--line);padding:12px 0;font-size:16px}
+.persona li b{display:block}
+.persona li span{color:var(--muted);font-size:15px}
+@media (max-width:860px){.persona{grid-template-columns:minmax(0,1fr)}}
+.princ{border-top:1px solid var(--line)}
+.princ-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:10px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.princ-row h4{font-size:19px}
+.say{font-size:clamp(18px,1.6vw,20px);line-height:1.45}
+.say-not{font-size:16px;line-height:1.45;color:var(--muted)}
+.lbl{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+@media (max-width:860px){.princ-row{grid-template-columns:minmax(0,1fr)}}
+.vocab td:first-child{width:50%}
+.vocab td{font-size:16px}
+.vocab .never{color:var(--muted)}
+.micro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.mc h4{font-size:18px}
+.mc .ctx{font-size:14px;color:var(--muted);margin:0 0 2px}
+.mc .bubble{background:var(--bg);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.5}
+.mc .fake-btn{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:16px}
+.mc .never-line{font-size:15px;color:var(--muted)}
+.mc .never-line s{text-decoration-thickness:1px}
+.mc ol{list-style:none;display:grid;gap:8px}
+.mc ol li{font-size:15px;line-height:1.5;padding-left:16px;position:relative}
+.mc ol li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--muted)}
+.mc-wide{grid-column:span 2}
+@media (max-width:1020px){.micro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.micro{grid-template-columns:minmax(0,1fr)}.mc-wide{grid-column:auto}}
+.english{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px}
+.english .lines{list-style:none;border-top:1px solid var(--line)}
+.english .lines li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.english .lines span{font-size:14px;color:var(--muted)}
+@media (max-width:860px){.english{grid-template-columns:minmax(0,1fr)}.english .lines li{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- bilder ---------- */
+.photo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}
+.photo h4{font-size:19px;margin-bottom:10px}
+.photo ul{list-style:none}
+.photo li{border-top:1px solid var(--line);padding:12px 0;font-size:16px;line-height:1.5}
+.photo .avoid li{color:var(--muted)}
+@media (max-width:760px){.photo{grid-template-columns:minmax(0,1fr)}}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.shot{border:1px solid var(--line-strong);border-radius:4px;padding:18px;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between}
+.shot b{font-size:17px}
+.shot p{font-size:15px;line-height:1.5;color:var(--muted);margin:0}
+.shot .frame{font-family:var(--mono);font-size:13px;color:var(--muted)}
+@media (max-width:1020px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.shots{grid-template-columns:minmax(0,1fr)}.shot{aspect-ratio:auto;min-height:200px}}
+.illus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.illus figure{margin:0}
+.illus .big{grid-column:1 / -1}
+.illus svg{width:100%;height:auto;border-radius:4px}
+.illus figcaption{font-size:15px;line-height:1.5;margin-top:12px;max-width:44em}
+.illus figcaption b{display:block;font-size:16px}
+.illus figcaption span{color:var(--muted)}
+@media (max-width:760px){.illus{grid-template-columns:minmax(0,1fr)}}
+.iprinc{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-bottom:48px}
+.iprinc li{border-top:1px solid var(--text);padding-top:12px;font-size:15px;line-height:1.5;color:var(--muted)}
+.iprinc b{display:block;color:var(--text);font-size:16px}
+@media (max-width:1020px){.iprinc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.iprinc{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- i bruk ---------- */
+.use{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 56px;align-items:center;padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}
+.use:first-of-type{border-top:0;padding-top:0}
+.use .stage{background:var(--warm);border-radius:4px;padding:clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:center;overflow:hidden}
+.use .stage.flush{padding:0;background:none}
+.use h3{font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.01em;margin-bottom:12px}
+.use p{color:var(--muted)}
+.use dl{margin:16px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;font-size:15px;border-top:1px solid var(--line);padding-top:16px}
+.use dt{color:var(--muted)}
+.use dd{margin:0}
+@media (max-width:900px){.use{grid-template-columns:minmax(0,1fr)}}
+.facade svg{width:100%;height:auto}
+.a6{width:min(100%,290px);aspect-ratio:105/148;background:#F4F6F5;color:#0E1A24;color-scheme:light;box-shadow:inset 0 0 0 1px #D7DDE0;padding:22px 22px 18px;display:flex;flex-direction:column}
+.a6 .pr{width:72%;margin:4px auto 12px}
+.a6 .pr .pr-t{stroke:#56626C;stroke-width:3.2;transition:none}
+.a6 .pr .pr-t.s{stroke:#19B3A1;stroke-width:3.6}
+.a6 h4{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1}
+.a6 .date{font-family:var(--mono);font-size:14px;color:#56626C;margin:2px 0 10px}
+.a6 ul{list-style:none;font-family:var(--mono);font-size:13px;line-height:1.6}
+.a6 ul li::before{content:"";display:inline-block;width:2px;height:10px;background:#19B3A1;margin-right:8px;vertical-align:-1px}
+.a6 .sign{margin-top:auto;border-top:1px solid #56626C;padding-top:6px;font-size:13px;color:#56626C;display:flex;justify-content:space-between;gap:8px}
+.a6.back{justify-content:space-between}
+.a6.back .ety{font-family:var(--serif);font-weight:300;font-size:21px;line-height:1.3;margin:0}
+.a6.back p{font-size:14px;line-height:1.5;color:#56626C;margin:0}
+.a6.back svg.logo{width:110px;color:#0E1A24}
+.letter{width:min(100%,600px);background:#FFFFFF;color:#0E1A24;color-scheme:light;box-shadow:inset 0 0 0 1px #D7DDE0;padding:clamp(20px,5vw,48px);font-family:var(--serif);font-size:16px;line-height:1.55}
+.letter .lh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;font-family:var(--sans);font-size:13px;color:#56626C;line-height:1.5;padding-bottom:20px;border-bottom:1px solid #D7DDE0;margin-bottom:22px}
+.letter .lh svg{width:120px;color:#0E1A24}
+.letter h4{font-family:var(--sans);font-size:21px;line-height:1.2;margin:0 0 4px}
+.letter .meta{font-family:var(--mono);font-size:13px;color:#56626C;margin:0 0 18px}
+.letter table{font-size:14px;margin:6px 0 18px;border-top:1px solid #D7DDE0}
+.letter th{font-family:var(--sans);color:#56626C;font-size:13px}
+.letter td{font-family:var(--sans);border-color:#D7DDE0}
+.letter th,.letter td{border-color:#D7DDE0;padding:10px 12px 10px 0}
+.letter .val{font-family:var(--mono);white-space:nowrap}
+.letter .st{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:13px;color:#8A5E17;white-space:nowrap}
+.letter .st.q{color:#56626C}
+.letter .st svg{width:14px;height:14px}
+.letter .sig{font-family:var(--sans);font-size:14px;color:#56626C;border-top:1px solid #D7DDE0;padding-top:12px;margin-top:20px}
+.letter .tw{overflow-x:auto}
+.knit{background:#0E1A24;border-radius:4px;padding:clamp(24px,4vw,48px);display:flex;flex-wrap:wrap;gap:16px;justify-content:center;width:100%}
+.badge{background:#D7DDE0;color:#0E1A24;color-scheme:light;border-radius:4px;width:210px;padding:14px 16px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 12px;align-items:center}
+.badge svg{width:30px;height:30px;color:#56626C;grid-row:span 2}
+.badge b{font-size:18px;line-height:1.2}
+.badge span{font-size:15px;color:#56626C;line-height:1.3}
+.sheet{width:min(100%,520px);background:#E9E1D8;color:#0E1A24;color-scheme:light;box-shadow:inset 0 0 0 1px #D7DDE0}
+.use .stage.on-sand{background:light-dark(#D7DDE0,#1C2731)}
+.sheet-top{background:#0E1A24;color:#F4F6F5;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheet-top svg{width:132px;color:#F4F6F5}
+.sheet-top span{font-size:15px;font-weight:600}
+.sheet-body{padding:24px 24px 20px}
+.sheet h4{font-size:clamp(24px,3vw,30px);line-height:1.08;letter-spacing:-.01em;margin:0 0 12px}
+.sheet p{font-size:15px;line-height:1.5;margin:0 0 16px;color:#0E1A24}
+.sheet table{font-size:15px;border-top:1px solid #0E1A24;margin-bottom:16px}
+.sheet td{border-color:rgba(14,26,36,.25);padding:10px 8px 10px 0}
+.sheet td.p{font-family:var(--mono);text-align:right;white-space:nowrap}
+.sheet ul{list-style:none;font-size:14px;line-height:1.5;display:grid;gap:6px;margin-bottom:16px}
+.sheet ul li{padding-left:14px;position:relative}
+.sheet ul li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:1px;background:#0E1A24}
+.sheet .foot{font-size:13px;color:#56626C;border-top:1px solid rgba(14,26,36,.25);padding-top:10px}
+.posts{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;width:100%}
+.post{width:min(100%,300px);aspect-ratio:4/5;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.post.a{background:#F4F6F5;color:#0E1A24;color-scheme:light;box-shadow:inset 0 0 0 1px #D7DDE0}
+.post.b{background:#0E1A24;color:#F4F6F5;color-scheme:dark}
+.post .who{font-size:14px;color:#56626C}
+.post.b .who{color:#A6ABAE}
+.post .stat{font-family:var(--mono);font-weight:500;font-size:56px;line-height:1;letter-spacing:-.02em;margin:0 0 8px}
+.post .t{font-size:18px;line-height:1.3;font-weight:600;margin:0 0 10px}
+.post .s{font-size:14px;line-height:1.45;margin:0;color:#56626C}
+.post .src{font-size:13px;line-height:1.4;color:#56626C;margin:0 0 12px}
+.post .q{font-family:var(--serif);font-weight:300;font-size:25px;line-height:1.25;margin:0}
+.post svg.logo{width:96px}
+.post.a svg.logo{color:#0E1A24}
+.post.b svg.logo{color:#F4F6F5}
+.homescreen{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center;width:100%}
+.phone{width:252px;aspect-ratio:9/19;background:#0E1A24;border-radius:40px;padding:9px;flex:none}
+.screen{height:100%;border-radius:32px;background:#E9E1D8;padding:48px 16px 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:min-content;gap:18px 10px;position:relative}
+.screen .app{display:grid;justify-items:center;gap:6px}
+.screen .ph{width:44px;height:44px;border-radius:11px;background:#D7DDE0}
+.screen .ph.d{background:#56626C}.screen .ph.n{background:#1C2731}.screen .ph.w{background:#F4F6F5}
+.screen .bar{width:30px;height:5px;border-radius:3px;background:#C9C2B8}
+.screen .app svg{width:44px;height:44px}
+.screen .lab{font-size:13px;line-height:1;color:#0E1A24;font-weight:500}
+.screen .dock{position:absolute;left:12px;right:12px;bottom:14px;height:64px;border-radius:22px;background:#D7DDE0}
+.ladder{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.ladder figure{margin:0;text-align:center;font-size:13px;color:var(--muted)}
+.ladder svg{margin:0 auto 8px}
+
+/* ---------- navn ---------- */
+.arch td:nth-child(2){font-weight:600}
+.arch td:nth-child(3){font-style:italic;color:var(--muted)}
+@media (max-width:640px){
+.arch thead,.letter thead{display:none}
+.arch tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.arch td,.letter td{border:0;padding:0}
+.arch td:nth-child(1){grid-column:1 / -1;font-size:13px;color:var(--muted)}
+.arch td:nth-child(4){grid-column:1 / -1;margin-top:4px}
+.roles th:nth-child(3),.roles td:nth-child(3){display:none}
+.letter tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid #D7DDE0}
+.letter td:nth-child(3){grid-column:1 / -1;color:#0E1A24}
+}
+.tag{font-size:13px;color:var(--muted);font-style:normal;white-space:nowrap}
+.legal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.legal div{border-top:1px solid var(--text);padding-top:16px}
+.legal h4{font-size:18px;margin-bottom:8px}
+.legal p,.legal li{font-size:15px;line-height:1.55;color:var(--muted)}
+.legal ul{list-style:none;display:grid;gap:6px}
+.legal .status-box{grid-column:1 / -1;border:0;padding:clamp(24px,4vw,40px);border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 48px;align-items:start}
+.legal .status-box h4{font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.01em}
+.legal .status-box p{color:var(--text);font-size:17px}
+.legal .status-box div{border:0;padding:0}
+.legal ul + .note{margin-top:12px}
+@media (max-width:1020px){.legal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.legal{grid-template-columns:minmax(0,1fr)}.legal .status-box{grid-template-columns:minmax(0,1fr)}}
+.writing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;list-style:none;margin-top:32px}
+.writing li{border-top:1px solid var(--line);padding:12px 0;font-size:16px}
+.writing li span{color:var(--muted);display:block;font-size:15px}
+@media (max-width:760px){.writing{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- footer ---------- */
+footer{padding-block:clamp(56px,8vw,96px) 40px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:32px 56px;align-items:end}
+.foot-grid svg{width:200px;color:#F4F6F5}
+.foot-grid .tl{font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.015em;line-height:1.08;margin:28px 0 0}
+.foot-grid p{color:#A6ABAE;font-size:15px}
+@media (max-width:760px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .draw .reveal{stroke-dashoffset:0}
+  .draw .sig{transform:none}
+  .pr.drawing .pr-t{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="k-sym" viewBox="0 0 120 120">
+      <path d="M62.5121 12.0658A48 48 0 1 1 57.4879 12.0658" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.6 3.42655" stroke-dashoffset="3.31327"/>
+      <rect x="58.25" y="8" width="3.5" height="26" fill="#19B3A1"/>
+    </symbol>
+    <symbol id="k-sml" viewBox="0 0 120 120">
+      <path d="M72.1645 14.6015A47 47 0 1 1 47.8355 14.6015" fill="none" stroke="currentColor" stroke-width="12" stroke-dasharray="7 17.60914" stroke-dashoffset="15.80457"/>
+      <rect x="55.5" y="7" width="9" height="32" fill="#19B3A1"/>
+    </symbol>
+    <symbol id="k-sml-mono" viewBox="0 0 120 120">
+      <path d="M72.1645 14.6015A47 47 0 1 1 47.8355 14.6015" fill="none" stroke="currentColor" stroke-width="12" stroke-dasharray="7 17.60914" stroke-dashoffset="15.80457"/>
+      <rect x="55.5" y="7" width="9" height="32" fill="currentColor"/>
+    </symbol>
+    <symbol id="k-word" viewBox="0 0 685.5 223">
+      <g fill="currentColor">
+        <path d="M0 220V2H38V130.32L107.83 65.2L130.95 89.99L76.85 140.44L131.66 197.21L106.2 221.8L38 151.18V220Z"/>
+        <path d="M153 220H191V140.2Q191 119.3 201.75 109.65Q212.5 100 234.5 100Q238.4 100 241.1 100.15Q243.8 100.3 245.3 100.9V65.2Q242.6 64 236.3 64Q218.1 64 205.3 74.2Q195.38 82.11 189.9 95.61V67H153Z"/>
+        <path d="M270 220H308V67H270ZM268.4 41.8H309.6V0H268.4Z"/>
+        <path d="M351 220H389V137.6Q389 124.8 394.25 115.3Q399.5 105.8 408.85 100.4Q418.2 95 430.2 95Q444.1 95 451.3 102.1Q458.5 109.2 458.5 123.4V220H496.5V115.5Q496.5 92.1 482.65 78.05Q468.8 64 443.8 64Q422.8 64 407.75 74Q395.26 82.3 387.9 95.35V67H351Z"/>
+        <path d="M606 64A79.5 79.5 0 1 1 606 223A79.5 79.5 0 1 1 606 64ZM606 98.8A44.7 44.7 0 1 0 606 188.2A44.7 44.7 0 1 0 606 98.8Z"/>
+      </g>
+    </symbol>
+    <symbol id="k-hor" viewBox="0 0 1125.3 294.3">
+      <use href="#k-sym" x="-22.6385" y="-22.6385" width="339.577" height="339.577"/>
+      <use href="#k-word" x="439.8" y="36.15" width="685.5" height="223"/>
+    </symbol>
+    <symbol id="k-stk" viewBox="0 0 685.5 729.75">
+      <use href="#k-sym" x="91.2115" y="-33.5385" width="503.077" height="503.077"/>
+      <use href="#k-word" x="0" y="506.75" width="685.5" height="223"/>
+    </symbol>
+    <symbol id="k-icon" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" rx="229" fill="#0E1A24"/>
+      <use href="#k-sym" x="98.4615" y="98.4615" width="827.077" height="827.077" style="color:#F4F6F5"/>
+    </symbol>
+    <symbol id="k-icon-s" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" rx="229" fill="#0E1A24"/>
+      <use href="#k-sml" x="106.26" y="106.26" width="811.47" height="811.47" style="color:#F4F6F5"/>
+    </symbol>
+    <symbol id="no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 18.4L18.4 5.6" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="st-q" viewBox="0 0 24 24"><path d="M4 12h16" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="st-w" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 5a7 7 0 0 0 0 14z" fill="currentColor"/></symbol>
+    <symbol id="st-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.75" fill="currentColor"/></symbol>
+    <symbol id="st-s" viewBox="0 0 24 24"><rect x="10.75" y="3" width="2.5" height="18" fill="#19B3A1"/></symbol>
+  </defs>
+</svg>
+
+<header class="deep topbar" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Krino – til toppen av merkevareboka">
+      <svg viewBox="0 0 1125.3 294.3" aria-hidden="true"><use href="#k-hor"/></svg>
+    </a>
+    <p class="topmeta" style="margin:0">Merkevarebok <span class="mono">v1.0</span><span class="d"> · <span class="mono">12.12.2026</span></span></p>
+  </div>
+</header>
+
+<nav class="secnav" aria-label="Seksjoner i merkevareboka">
+  <div class="scroll">
+    <a class="home" href="#top" aria-label="Til toppen"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#k-sml"/></svg></a>
+    <a href="#merkevaren" data-sec="merkevaren">Merkevaren</a>
+    <a href="#logo" data-sec="logo">Logo</a>
+    <a href="#farger" data-sec="farger">Farger</a>
+    <a href="#typografi" data-sec="typografi">Typografi</a>
+    <a href="#grafikk" data-sec="grafikk">Grafisk system</a>
+    <a href="#tone" data-sec="tone">Tone of voice</a>
+    <a href="#bilder" data-sec="bilder">Bildespråk</a>
+    <a href="#i-bruk" data-sec="i-bruk">I bruk</a>
+    <a href="#navn" data-sec="navn">Navn og varemerke</a>
+  </div>
+</nav>
+
+<main>
+<section class="deep hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Krino merkevarebok</p>
+      <h1 id="hero-title">Mer signal.<br>Mindre støy.</h1>
+      <p class="hero-lead">Slik ser, høres og oppfører Krino seg – fra skiltet på fasaden til én setning i appen. Boka er skrevet for designere, trykkerier og byråer som skal lage noe med navnet vårt på.</p>
+      <dl class="hero-meta">
+        <div><dt>Versjon</dt><dd class="mono">1.0 · 12.12.2026</dd></div>
+        <div><dt>Bygger på</dt><dd>Brandplattform v1.0 og founder-beslutninger v1.0</dd></div>
+        <div><dt>Trykk</dt><dd>Venter på formell varemerkeklarering</dd></div>
+      </dl>
+    </div>
+    <figure class="hero-fig">
+      <svg class="draw" viewBox="0 0 120 120" role="img" aria-label="Måleringen: 60 målestreker i en ring og én turkis signalstrek klokka 12">
+        <mask id="hr-m" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+          <path class="reveal" d="M60 12A48 48 0 1 1 59.999 12" fill="none" stroke="#fff" stroke-width="12" pathLength="1"/>
+        </mask>
+        <path mask="url(#hr-m)" d="M62.5121 12.0658A48 48 0 1 1 57.4879 12.0658" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.6 3.42655" stroke-dashoffset="3.31327"/>
+        <rect class="sig" x="58.25" y="8" width="3.5" height="26" fill="#19B3A1"/>
+      </svg>
+      <figcaption>Måleringen: 60 målestreker og én signalstrek klokka 12. Sentrum er tomt – det er plassen til mennesket.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= MERKEVAREN ================= -->
+<section id="merkevaren" class="sec" aria-labelledby="h-merkevaren">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-merkevaren">Merkevaren på én side</h2>
+      <p>Alt annet i denne boka springer ut av disse linjene. Er du i tvil om et valg, gå tilbake hit.</p>
+    </div>
+    <div class="op">
+      <div class="op-name">
+        <svg viewBox="0 0 685.5 223" role="img" aria-label="Ordmerket krino"><use href="#k-word"/></svg>
+        <p class="op-ety">Fra gresk <i>krínō</i>: å skille, sile, vurdere. Samme rot som i <i>kriterium</i>.</p>
+        <p class="small muted">Skrives «krino» i logoen og «Krino» i løpende tekst. Navnet er strategien: vi er de som siler bort støyen.</p>
+      </div>
+      <dl class="op-list">
+        <div class="op-row"><dt>Slagord</dt><dd><p class="op-tag">Mer signal. Mindre støy.</p><p class="en">More signal. Less noise.</p></dd></div>
+        <div class="op-row"><dt>Løfte</dt><dd><p>Vi måler det som kan endre en beslutning. En lege forteller deg samme dag hva som betyr noe, og hva som ikke gjør det.</p></dd></div>
+        <div class="op-row"><dt>Kategoriord</dt><dd><p><b>Kroppsmåling.</b> En legeledet kroppsmåling – en ny norsk kategori mellom fastlegen og wellness. Vi sier aldri «skanning», «screening», «longevity» eller «biohacking».</p></dd></div>
+        <div class="op-row"><dt>Posisjonering</dt><dd><p>For travle, helsebevisste mennesker mellom 30 og 65 år, og for arbeidsgivere som tar helse på alvor, er Krino den legeledede kroppsmålingen som setter et presist nullpunkt for kroppen og følger endringene over tid. Wellness-tester og trendklinikker måler alt som kan måles og selger mer testing. Krino skiller signal fra støy. Du får maks tre prioriteringer fra en lege samme dag, et ærlig svar på hva målingene ikke kan si, og et samarbeid med fastlegen i stedet for konkurranse.</p></dd></div>
+        <div class="op-row"><dt>Plassen vi eier</dt><dd><p>Medisinsk dømmekraft med nordisk ro. Andre eier «teknologi og skala». Vi eier «den som vet hva som betyr noe».</p></dd></div>
+        <div class="op-row"><dt>Misjon</dt><dd><p>Vi gir mennesker et presist nullpunkt for egen helse og en lege som skiller det som betyr noe fra det som ikke gjør det. Det skal skje tidlig, rolig og i samspill med fastlegen.</p><p class="en">We give people a precise baseline for their health, and a doctor who separates what matters from what doesn’t. Early, calmly, and together with their GP.</p></dd></div>
+        <div class="op-row"><dt>Visjon</dt><dd><p>Et Norden der ingen oppdager for sent det som kunne vært sett i tide, og der ingen blir testet mer enn de trenger.</p><p class="en">A Nordic region where no one finds out too late what could have been seen in time, and no one is tested more than they need.</p></dd></div>
+        <div class="op-row"><dt>Personlighet</dt><dd><p>Vi snakker som en dyktig lege med god tid: presis, rolig, ærlig og varm – aldri kumpete og aldri søt.</p></dd></div>
+        <div class="op-row"><dt>Målgrupper</dt><dd><ul><li><b>Travle og nysgjerrige</b>, 35–55 år, Oslo vest og Bærum. Vil ha et seriøst bilde av helsen uten hype.</li><li><b>De med god grunn</b>, 45–65 år. Familiehistorie, mange føflekker eller diabetes i familien. Vil ha ro og en plan.</li><li><b>Arbeidsgivere og HR</b> som vil gi et helsetilbud med faglig tyngde, ikke et frynsegode.</li></ul></dd></div>
+        <div class="op-row"><dt>Produktet</dt><dd><p><b>Krino Kroppsmåling</b>: omtrent 45 minutter med målinger av hud, hjerte og kar, kropp, øye og blod, og 20 minutter med lege i Signalrommet samme dag. Én totalpris, <span class="mono">4 490</span> kr, med oppfølging i 12 måneder. Første klinikk åpner på Majorstuen i Oslo <span class="mono">01.11.2027</span>. Senere Bergen, København, Helsinki og Dublin.</p></dd></div>
+        <div class="op-row"><dt>Signaturopplevelsen</dt><dd><p><b>Signalrommet</b>, <b>Nullpunktkortet</b>, <b>Fastlegebrevet</b> og <b>Bursdagstimen</b>. Lyset dempes, ringen din tegner seg, nesten alt blir stille, og maks tre signaler lyser opp.</p></dd></div>
+      </dl>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Verdier</h3><p>Slik tar vi beslutninger – i rommet, i appen og i reklamen.</p></div>
+      <div class="values">
+        <div><h4>Presisjon</h4><p>Kalibrerte, CE-merkede instrumenter og samme protokoll hver gang. Tall vises med enhet, referanseområde og forklaring.</p></div>
+        <div><h4>Dømmekraft</h4><p>En lege tolker alt, og vi gir maks tre signaler per besøk. Vi måler bare det som kan endre en beslutning.</p></div>
+        <div><h4>Ærlighet</h4><p>Vi sier hva vi ikke kan finne. Én totalpris, ingen tilleggstester i rommet, og vi sier fra når du ikke trenger mer.</p></div>
+        <div><h4>Ro</h4><p>Aldri frykt, nedtelling eller «før det er for sent». Alvorlige funn formidles ansikt til ansikt, aldri bare i appen.</p></div>
+        <div><h4>Kontinuitet</h4><p>Grunnlinjen din blir rikere for hvert år, og fastlegen din får de samme tallene.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="deep rules">
+  <div class="wrap">
+    <h3>Sju regler som aldri brytes</h3>
+    <ul>
+      <li><b>Ingen rødfarge.</b><span>Ikke i appen, rapporten, kampanjene eller klinikken. Status vises med ord og ikon.</span></li>
+      <li><b>Krino Signal er et signal.</b><span>Bare grafisk på lys bunn, 1–5 % av flaten og ett signal per flate.</span></li>
+      <li><b>Ringen står stille.</b><span>Den roteres aldri, spinner aldri og brukes aldri som lastesirkel.</span></li>
+      <li><b>Kroppsmåling, ikke skanning.</b><span>Ordlisten i tone of voice gjelder all tekst, også interne skisser.</span></li>
+      <li><b>Ingen frykt.</b><span>Ingen nedtellinger, ingen alarmord og ingen kundehistorier om «funnet i tide».</span></li>
+      <li><b>Ingen tall uten kilde.</b><span>Medisinsk direktør godkjenner all ekstern tekst (helsepersonelloven § 13).</span></li>
+      <li><b>Ingenting trykkes ennå.</b><span>Skilt, kort, uniformer og kampanjer venter til varemerkeklareringen er ferdig.</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= LOGO ================= -->
+<section id="logo" class="sec" aria-labelledby="h-logo">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-logo">Logo: Måleringen</h2>
+      <p>Skalaen på et presisjonsinstrument: 60 målestreker for de mange målingene, og én signalstrek klokka 12 for det ene som betyr noe. Sammen med ordmerket «krino» er dette hele logoen.</p>
+    </div>
+
+    <div class="construct">
+      <svg viewBox="0 0 520 520" role="img" aria-label="Konstruksjonstegning av Måleringen med mål: lerret 120 ganger 120, målestreker fra radius 44 til 52, signalstrek 3,5 ganger 26 som går inn til radius 26, 6 grader mellom strekene">
+        <rect class="cn-g" x="68" y="68" width="384" height="384" stroke-dasharray="4 6"/>
+        <circle class="cn-l" cx="260" cy="260" r="166.4" stroke-dasharray="3 5"/>
+        <circle class="cn-l" cx="260" cy="260" r="140.8" stroke-dasharray="3 5"/>
+        <circle class="cn-l" cx="260" cy="260" r="83.2" stroke-dasharray="3 5"/>
+        <path class="cn-l" d="M260 260L401.2 387.1M260 260L387.1 401.2"/>
+        <path class="cn-l" d="M395.3 381.8A182 182 0 0 1 381.8 395.3"/>
+        <use href="#k-sym" x="68" y="68" width="384" height="384" style="color:var(--text)"/>
+        <circle cx="260" cy="260" r="2.5" style="fill:var(--muted)"/>
+        <path class="cn-l" d="M260 260H426.4"/>
+        <text class="cn-t" x="434" y="252">r 52</text>
+        <text class="cn-t" x="392" y="290" text-anchor="end">r 44</text>
+        <text class="cn-t" x="402" y="418">6°</text>
+        <text class="cn-t" x="246" y="184" text-anchor="end">r 26</text>
+        <text class="cn-t" x="292" y="62">3,5 × 26</text>
+        <path class="cn-l" d="M288 56L266 80"/>
+        <text class="cn-t" x="84" y="270" text-anchor="end">1,6</text>
+        <text class="cn-t" x="68" y="490">viewBox 120 × 120</text>
+      </svg>
+      <div>
+        <ul class="spec">
+          <li><b>Lerret</b>viewBox <span class="mono">0 0 120 120</span>, sentrum <span class="mono">(60, 60)</span>, med 8 enheter luft rundt ringen.</li>
+          <li><b>Målestrekene</b>60 posisjoner, én per 6°, fra radius 44 til 52. Hver strek er 1,6 enheter bred med rette ender. Polarnatt, eller Isbre på mørk bunn.</li>
+          <li><b>Nullpunktstreken</b>Ett rektangel i Krino Signal <span class="mono">#19B3A1</span>: <span class="mono">x 58,25 · y 8 · 3,5 × 26</span>. Går fra radius 52 inn til 26 – tre ganger så lang som de andre – og peker mot sentrum.</li>
+          <li><b>Sentrum</b>er tomt. Det er plassen til mennesket. Vi legger aldri tall, ikon eller bilde inni ringen.</li>
+        </ul>
+        <pre><code>&lt;circle cx="60" cy="60" r="48" fill="none" stroke-width="8"
+  stroke-dasharray="1.6 3.42655" stroke-dashoffset="0.8"
+  transform="rotate(-90 60 60)"/&gt;
+&lt;rect x="58.25" y="8" width="3.5" height="26" fill="#19B3A1"/&gt;</code></pre>
+        <p class="note">Produksjonsfilene bruker samme mål på en åpen bue fra 3° til 357°, så det ikke ligger en skjult strek under nullpunktstreken når skiltet skjæres eller graveres. Visuelt er de identiske. Bruk alltid filene.</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Oppsett og filer</h3><p>Ordmerket er «krino» i Instrument Sans SemiBold, sporing +1 %, gjort om til kurver. «o» er en geometrisk sirkel som gjentar ringen, og armene i «k» er kuttet vinkelrett, som målestrekene. Ordmerket er alltid Polarnatt eller Isbre – aldri Krino Signal, og aldri satt med levende tekst.</p></div>
+      <div class="lockups">
+        <figure class="lk lk-wide"><div class="lk-art f-isbre edge"><svg viewBox="0 0 1125.3 294.3" style="width:min(100%,380px)" role="img" aria-label="Liggende logo"><use href="#k-hor"/></svg></div><figcaption><b>Liggende logo – hovedlogo</b><span>Nettside, app-topp og dokumenter. Symbolets diameter er 1,35 × ordmerkets høyde, og avstanden er lik bredden på «n».</span><code>krino-logo-horizontal.svg</code></figcaption></figure>
+        <figure class="lk lk-wide"><div class="lk-art f-natt"><svg viewBox="0 0 1125.3 294.3" style="width:min(100%,380px)" role="img" aria-label="Liggende logo, invers"><use href="#k-hor"/></svg></div><figcaption><b>Liggende logo, invers</b><span>På Polarnatt eller en rolig, mørk fotoflate. Nullpunktstreken er alltid Krino Signal.</span><code>krino-logo-horizontal-inverse.svg</code></figcaption></figure>
+        <figure class="lk"><div class="lk-art f-sand"><svg viewBox="0 0 685.5 729.75" style="width:min(62%,180px)" role="img" aria-label="Stående logo"><use href="#k-stk"/></svg></div><figcaption><b>Stående logo</b><span>Kvadratiske flater, profilbilder, fasade og Nullpunktkortet.</span><code>krino-logo-stacked.svg</code></figcaption></figure>
+        <figure class="lk"><div class="lk-art f-isbre edge"><svg viewBox="0 0 120 120" style="width:min(60%,160px)" role="img" aria-label="Symbolet Måleringen"><use href="#k-sym"/></svg></div><figcaption><b>Symbol</b><span>Alene på lys bunn, fra 48 px.</span><code>krino-symbol.svg</code></figcaption></figure>
+        <figure class="lk"><div class="lk-art f-natt"><svg viewBox="0 0 120 120" style="width:min(60%,160px)" role="img" aria-label="Symbolet Måleringen, invers"><use href="#k-sym"/></svg></div><figcaption><b>Symbol, invers</b><span>Isbre-streker på mørk bunn, fra 48 px.</span><code>krino-symbol-inverse.svg</code></figcaption></figure>
+        <figure class="lk"><div class="lk-art f-white edge"><svg viewBox="0 0 685.5 223" style="width:min(80%,220px)" role="img" aria-label="Ordmerket"><use href="#k-word"/></svg></div><figcaption><b>Ordmerke</b><span>Når symbolet står i nærheten, eller der det er trangt.</span><code>krino-wordmark.svg</code></figcaption></figure>
+        <figure class="lk"><div class="lk-art f-isbre edge" style="display:flex;gap:18px;align-items:flex-end;justify-content:center;flex-wrap:wrap">
+          <svg viewBox="0 0 120 120" width="48" height="48" role="img" aria-label="Liten versjon, 48 piksler"><use href="#k-sml"/></svg>
+          <svg viewBox="0 0 120 120" width="32" height="32" role="img" aria-label="Liten versjon, 32 piksler"><use href="#k-sml"/></svg>
+          <svg viewBox="0 0 120 120" width="24" height="24" role="img" aria-label="Liten versjon, 24 piksler"><use href="#k-sml"/></svg>
+          <svg viewBox="0 0 120 120" width="16" height="16" role="img" aria-label="Liten versjon, 16 piksler"><use href="#k-sml"/></svg>
+        </div><figcaption><b>Liten versjon, 12 streker</b><span>Under 48 px, ned til 16 px: favicon, små ikoner, navneskilt.</span><code>krino-symbol-small.svg · favicon.svg</code></figcaption></figure>
+        <figure class="lk"><div class="lk-art f-sand"><svg viewBox="0 0 1024 1024" style="width:min(56%,144px)" role="img" aria-label="App-ikon"><use href="#k-icon"/></svg></div><figcaption><b>App-ikon</b><span>Symbolet i Isbre fyller 70 %. Til butikkene eksporteres flaten uten avrunding.</span><code>krino-app-icon.svg</code></figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Frisone og minste størrelse</h3><p>Frisonen måles fra figurens ytterkant, ikke fra filkanten. Ingen tekst, bildekant eller annen grafikk skal stå innenfor.</p></div>
+      <div class="clear">
+        <figure>
+          <svg viewBox="-147.15 -147.15 1419.6 588.6" role="img" aria-label="Liggende logo med frisone lik symbolets radius på alle sider">
+            <rect x="-147.15" y="-147.15" width="1419.6" height="588.6" style="fill:var(--band)"/>
+            <rect x="0" y="0" width="1125.3" height="294.3" style="fill:var(--bg)"/>
+            <rect x="-147.15" y="-147.15" width="1419.6" height="588.6" fill="none" style="stroke:var(--line-strong)" stroke-width="2" stroke-dasharray="10 10"/>
+            <use href="#k-hor" x="0" y="0" width="1125.3" height="294.3" style="color:var(--text)"/>
+            <circle cx="-73.6" cy="147.15" r="73.6" fill="none" style="stroke:var(--line-strong)" stroke-width="2"/>
+            <path d="M-147.15 147.15H0" style="stroke:var(--line-strong)" stroke-width="2"/>
+            <text x="-73.6" y="125" text-anchor="middle" style="fill:var(--muted);font:400 54px var(--mono)">x</text>
+            <text x="562" y="-50" text-anchor="middle" style="fill:var(--muted);font:400 54px var(--mono)">x</text>
+            <path d="M562 -147.15V0" style="stroke:var(--line-strong)" stroke-width="2"/>
+          </svg>
+          <figcaption><b>Liggende:</b> x = symbolets radius = 0,675 × ordmerkets høyde ≈ 13 % av logoens bredde.</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="-147.15 -147.15 979.8 1024.05" role="img" aria-label="Stående logo med frisone på alle sider" style="width:min(100%,300px)">
+            <rect x="-147.15" y="-147.15" width="979.8" height="1024.05" style="fill:var(--band)"/>
+            <rect x="0" y="0" width="685.5" height="729.75" style="fill:var(--bg)"/>
+            <rect x="-147.15" y="-147.15" width="979.8" height="1024.05" fill="none" style="stroke:var(--line-strong)" stroke-width="2" stroke-dasharray="10 10"/>
+            <use href="#k-stk" x="0" y="0" width="685.5" height="729.75" style="color:var(--text)"/>
+          </svg>
+          <figcaption><b>Stående:</b> samme absolutte mål ved samme ordmerkestørrelse, ≈ 21 % av logoens bredde (forslag).</figcaption>
+        </figure>
+      </div>
+      <div class="sizes-row" style="margin-top:48px">
+        <figure><svg viewBox="0 0 1125.3 294.3" width="96" height="25.1" role="img" aria-label="Liggende logo, 96 piksler"><use href="#k-hor"/></svg><figcaption><b>96 px · 24 mm</b>Liggende, absolutt minimum</figcaption></figure>
+        <figure><svg viewBox="0 0 1125.3 294.3" width="184" height="48.1" role="img" aria-label="Liggende logo, 184 piksler"><use href="#k-hor"/></svg><figcaption><b>184 px</b>Anbefalt på skjerm – ringen er da 48 px</figcaption></figure>
+        <figure><svg viewBox="0 0 685.5 729.75" width="76" height="81" role="img" aria-label="Stående logo, 76 piksler"><use href="#k-stk"/></svg><figcaption><b>76 px</b>Stående, minimum</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" width="48" height="48" role="img" aria-label="Symbol, 48 piksler"><use href="#k-sym"/></svg><figcaption><b>48 px</b>Symbol, 60 streker</figcaption></figure>
+        <figure><svg viewBox="0 0 120 120" width="16" height="16" role="img" aria-label="Liten versjon, 16 piksler"><use href="#k-sml"/></svg><figcaption><b>16 px</b>Liten versjon, 12 streker</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Bakgrunner</h3><p>Logoen står på Isbre, hvitt, Sand eller Polarnatt. Aldri på Krino Signal, Signal dyp, Rav eller urolige bilder – da forsvinner nullpunktstreken, eller signalet mister betydningen.</p></div>
+      <div class="bgs">
+        <figure><div class="lk-art f-isbre edge"><svg viewBox="0 0 1125.3 294.3" role="img" aria-label="Logo på Isbre"><use href="#k-hor"/></svg></div><figcaption>Isbre – standard</figcaption></figure>
+        <figure><div class="lk-art f-white edge"><svg viewBox="0 0 1125.3 294.3" role="img" aria-label="Logo på hvitt"><use href="#k-hor"/></svg></div><figcaption>Hvitt – papir og skjema</figcaption></figure>
+        <figure><div class="lk-art f-sand"><svg viewBox="0 0 1125.3 294.3" role="img" aria-label="Logo på Sand"><use href="#k-hor"/></svg></div><figcaption>Sand – <span class="mono">13,6:1</span></figcaption></figure>
+        <figure><div class="lk-art f-natt"><svg viewBox="0 0 1125.3 294.3" role="img" aria-label="Logo på Polarnatt"><use href="#k-hor"/></svg></div><figcaption>Polarnatt – invers</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Ikke gjør</h3><p>Ringen er et måleinstrument. Den skal se lik ut overalt, ellers slutter den å bety noe.</p></div>
+      <div class="donts grid g4 keep2">
+        <figure><div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><g transform="rotate(38 80 60)"><use href="#k-sym" x="36" y="16" width="88" height="88"/></g></svg></div><figcaption><svg aria-hidden="true"><use href="#no"/></svg>Ikke roter ringen. Nullpunktstreken står alltid klokka 12.</figcaption></figure>
+        <figure><div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#k-sym" x="36" y="16" width="88" height="88" style="color:#19B3A1"/></svg></div><figcaption><svg aria-hidden="true"><use href="#no"/></svg>Ikke farg målestrekene. Signalfargen hører bare til nullpunktstreken.</figcaption></figure>
+        <figure><div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><defs><linearGradient id="dg-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1A24"/><stop offset="1" stop-color="#19B3A1"/></linearGradient><filter id="dg-f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter></defs><g transform="translate(36 16) scale(.7333)"><circle cx="60" cy="60" r="48" fill="none" stroke="#19B3A1" stroke-width="10" opacity=".55" filter="url(#dg-f)"/><path d="M62.5121 12.0658A48 48 0 1 1 57.4879 12.0658" fill="none" stroke="url(#dg-g)" stroke-width="8" stroke-dasharray="1.6 3.42655" stroke-dashoffset="3.31327"/><rect x="58.25" y="8" width="3.5" height="26" fill="#19B3A1"/></g></svg></div><figcaption><svg aria-hidden="true"><use href="#no"/></svg>Ingen gradienter, glød eller skygger.</figcaption></figure>
+        <figure><div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><g transform="translate(44 24) scale(.6)" stroke="#0E1A24" stroke-width="12"><line x1="60" y1="19" x2="60" y2="7" stroke-opacity="1"/><line x1="80.5" y1="24.49" x2="86.5" y2="14.1" stroke-opacity="0.93"/><line x1="95.51" y1="39.5" x2="105.9" y2="33.5" stroke-opacity="0.85"/><line x1="101" y1="60" x2="113" y2="60" stroke-opacity="0.78"/><line x1="95.51" y1="80.5" x2="105.9" y2="86.5" stroke-opacity="0.7"/><line x1="80.5" y1="95.51" x2="86.5" y2="105.9" stroke-opacity="0.63"/><line x1="60" y1="101" x2="60" y2="113" stroke-opacity="0.55"/><line x1="39.5" y1="95.51" x2="33.5" y2="105.9" stroke-opacity="0.47"/><line x1="24.49" y1="80.5" x2="14.1" y2="86.5" stroke-opacity="0.4"/><line x1="19" y1="60" x2="7" y2="60" stroke-opacity="0.33"/><line x1="24.49" y1="39.5" x2="14.1" y2="33.5" stroke-opacity="0.25"/><line x1="39.5" y1="24.49" x2="33.5" y2="14.1" stroke-opacity="0.18"/></g></svg></div><figcaption><svg aria-hidden="true"><use href="#no"/></svg>Ikke bruk ringen som lastesirkel. Den spinner, pulserer og looper aldri.</figcaption></figure>
+        <figure><div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#k-sym" x="36" y="16" width="88" height="88"/><path d="M50 62h18l5-12 7 24 6-16 4 4h20" fill="none" stroke="#0E1A24" stroke-width="2.2"/></svg></div><figcaption><svg aria-hidden="true"><use href="#no"/></svg>Ingen kors, hjerter, EKG-kurver, stetoskop eller DNA-spiraler.</figcaption></figure>
+        <figure><div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#k-sym" x="36" y="16" width="88" height="88"/><text x="80" y="71" text-anchor="middle" style="font:600 28px var(--sans)" fill="#0E1A24">86</text></svg></div><figcaption><svg aria-hidden="true"><use href="#no"/></svg>Ikke fyll sentrum med tall, score, ikon eller bilde.</figcaption></figure>
+        <figure><div class="art"><svg viewBox="0 0 160 120" aria-hidden="true"><g transform="translate(80 60) scale(1.45 .78) translate(-80 -60)"><use href="#k-sym" x="36" y="16" width="88" height="88"/></g></svg></div><figcaption><svg aria-hidden="true"><use href="#no"/></svg>Ikke strekk, forvreng eller endre avstanden til ordmerket.</figcaption></figure>
+        <figure><div class="art" style="background:#19B3A1"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#k-sym" x="36" y="16" width="88" height="88"/></svg></div><figcaption><svg aria-hidden="true"><use href="#no"/></svg>Ikke plasser logoen på Krino Signal, Signal dyp eller Rav.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Bevegelse</h3><p>Ringen kan tegne seg én gang – aldri mer.</p></div>
+      <div class="motion">
+        <div class="lk-art f-natt" style="border-radius:16px">
+          <svg id="logo-anim" class="draw" viewBox="0 0 120 120" role="img" aria-label="Måleringen som tegner seg med klokka">
+            <mask id="la-m" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+              <path class="reveal" d="M60 12A48 48 0 1 1 59.999 12" fill="none" stroke="#fff" stroke-width="12" pathLength="1"/>
+            </mask>
+            <path mask="url(#la-m)" d="M62.5121 12.0658A48 48 0 1 1 57.4879 12.0658" fill="none" stroke="#F4F6F5" stroke-width="8" stroke-dasharray="1.6 3.42655" stroke-dashoffset="3.31327"/>
+            <rect class="sig" x="58.25" y="8" width="3.5" height="26" fill="#19B3A1"/>
+          </svg>
+        </div>
+        <div>
+          <ul class="spec">
+            <li><b>Med klokka, 600 ms</b>Strekene tegnes fra klokka 12 med en rolig ease-out. Nullpunktstreken kommer sist og vokser innover mot sentrum.</li>
+            <li><b>Én gang</b>Animasjonen kjøres én gang ved første visning – aldri i loop, aldri som venteindikator.</li>
+            <li><b>Redusert bevegelse</b>Er «redusert bevegelse» slått på i systemet, vises ringen ferdig tegnet.</li>
+            <li><b>Teknikk</b>Animer en maske over strekene, ikke <span class="mono">stroke-dashoffset</span> på selve strekene. Da vandrer mønsteret rundt, og ringen blir en lastesirkel.</li>
+          </ul>
+          <p style="margin-top:20px"><button class="btn ghost" id="replay-logo" type="button">Tegn ringen på nytt</button></p>
+          <p class="note" id="replay-note" hidden>Redusert bevegelse er slått på i nettleseren din, så ringen vises ferdig tegnet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FARGER ================= -->
+<section id="farger" class="sec bt" aria-labelledby="h-farger">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-farger">Farger</h2>
+      <p>Nordisk vinterlys: papirhvit Isbre, dyp Polarnatt og varm Sand. Krino Signal er det ene som lyser – så lite at det betyr noe når det gjør det.</p>
+    </div>
+  </div>
+  <div class="swatches" role="list" aria-label="Fargepaletten">
+    <div class="sw edge" role="listitem" style="background:#0E1A24;color:#F4F6F5"><b>Polarnatt</b><span>#0E1A24</span><span class="rgb">RGB 14 26 36</span></div>
+    <div class="sw sw-isbre" role="listitem" style="background:#F4F6F5;color:#0E1A24"><b>Isbre</b><span>#F4F6F5</span><span class="rgb">RGB 244 246 245</span></div>
+    <div class="sw" role="listitem" style="background:#19B3A1;color:#0E1A24"><b>Krino Signal</b><span>#19B3A1</span><span class="rgb">RGB 25 179 161</span></div>
+    <div class="sw" role="listitem" style="background:#0A7A6E;color:#FFFFFF"><b>Signal dyp</b><span>#0A7A6E</span><span class="rgb">RGB 10 122 110</span></div>
+    <div class="sw" role="listitem" style="background:#56626C;color:#FFFFFF"><b>Grafitt</b><span>#56626C</span><span class="rgb">RGB 86 98 108</span></div>
+    <div class="sw" role="listitem" style="background:#D7DDE0;color:#0E1A24"><b>Hårlinje</b><span>#D7DDE0</span><span class="rgb">RGB 215 221 224</span></div>
+    <div class="sw" role="listitem" style="background:#E9E1D8;color:#0E1A24"><b>Sand</b><span>#E9E1D8</span><span class="rgb">RGB 233 225 216</span></div>
+    <div class="sw" role="listitem" style="background:#8A5E17;color:#FFFFFF"><b>Rav</b><span>#8A5E17</span><span class="rgb">RGB 138 94 23</span></div>
+  </div>
+  <div class="wrap">
+    <div class="sub" style="margin-top:56px">
+      <div class="sub-head"><h3>Roller</h3><p>Hver farge har én jobb. CMYK, Pantone og RAL er ikke fastsatt ennå – de avtales med trykkeri og skiltleverandør etter varemerkeklareringen. Ikke anslå dem.</p></div>
+      <div class="tablewrap">
+        <table class="roles">
+          <thead><tr><th scope="col">Farge</th><th scope="col">Hex</th><th scope="col">RGB</th><th scope="col">Rolle</th></tr></thead>
+          <tbody>
+            <tr><td><span class="chip" style="background:#0E1A24"></span>Polarnatt</td><td class="mono">#0E1A24</td><td class="mono">14 26 36</td><td>Primær mørk: logo, all brødtekst, mørk modus, uniformer og tekstil.</td></tr>
+            <tr><td><span class="chip" style="background:#F4F6F5"></span>Isbre</td><td class="mono">#F4F6F5</td><td class="mono">244 246 245</td><td>Primær lys bakgrunn: papirhvit med kjølig undertone. Vegger og skjermflater, omtrent 60 %.</td></tr>
+            <tr><td><span class="chip" style="background:#19B3A1"></span>Krino Signal</td><td class="mono">#19B3A1</td><td class="mono">25 179 161</td><td>Signaturaksent: nullpunktstreken, de tre signalene og aktive tilstander. 1–5 % av flaten, ett signal per flate. <b>Bare grafisk på lys bunn.</b></td></tr>
+            <tr><td><span class="chip" style="background:#0A7A6E"></span>Signal dyp</td><td class="mono">#0A7A6E</td><td class="mono">10 122 110</td><td>Signalfargen som tekst: lenker, primærknapper og uthevede tall på lys bunn.</td></tr>
+            <tr><td><span class="chip" style="background:#56626C"></span>Grafitt</td><td class="mono">#56626C</td><td class="mono">86 98 108</td><td>Sekundær tekst, ikoner og status «stille».</td></tr>
+            <tr><td><span class="chip" style="background:#D7DDE0"></span>Hårlinje</td><td class="mono">#D7DDE0</td><td class="mono">215 221 224</td><td>Rutenett, skillelinjer, referanseområder og skalastreker. Aldri tekst.</td></tr>
+            <tr><td><span class="chip" style="background:#E9E1D8"></span>Sand</td><td class="mono">#E9E1D8</td><td class="mono">233 225 216</td><td>Varm sekundærflate: trykk, ulltekstiler, lounge, Krino Bedrift. Gjør presisjonen menneskelig.</td></tr>
+            <tr><td><span class="chip" style="background:#8A5E17"></span>Rav</td><td class="mono">#8A5E17</td><td class="mono">138 94 23</td><td>Status «følg med» og «bør undersøkes», alltid med tekst og ikon. Varm og rolig, ikke alarmerende.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Proporsjoner</h3><p>En typisk Krino-flate er mest Isbre, holdt sammen av Polarnatt, med et lite, presist signal.</p></div>
+      <div class="prop" role="img" aria-label="Fordeling: Isbre omtrent 60 prosent, Polarnatt 25, Sand 8, Grafitt og Hårlinje 5, Krino Signal 2 prosent">
+        <span style="width:60%;background:#F4F6F5"></span><span style="width:25%;background:#0E1A24"></span><span style="width:8%;background:#E9E1D8"></span><span style="width:5%;background:#56626C"></span><span style="width:2%;background:#19B3A1"></span>
+      </div>
+      <ul class="prop-legend">
+        <li><span class="chip" style="background:#F4F6F5"></span>Isbre <b>≈ 60 %</b></li>
+        <li><span class="chip" style="background:#0E1A24"></span>Polarnatt <b>≈ 25 %</b></li>
+        <li><span class="chip" style="background:#E9E1D8"></span>Sand <b>≈ 8 %</b></li>
+        <li><span class="chip" style="background:#56626C"></span>Grafitt og Hårlinje <b>≈ 5 %</b></li>
+        <li><span class="chip" style="background:#19B3A1"></span>Krino Signal <b>1–5 %</b></li>
+      </ul>
+      <p class="note" style="margin-top:12px">Isbre (≈ 60 %) og Krino Signal (1–5 %) er fastsatt i brandplattformen. Resten er en anbefaling. Signal dyp og Rav følger funksjonen – lenker, knapper og status – og telles ikke.</p>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Kontrast</h3><p>Beregnet etter WCAG 2.1. Normal tekst trenger 4,5:1, stor tekst og grafikk 3:1.</p></div>
+      <div class="pairs">
+        <figure class="pair"><div class="sample edge" style="background:#F4F6F5;color:#0E1A24">Blodtrykk 128/82</div><figcaption><b>16,2:1</b>AAA<span>Polarnatt på Isbre – all tekst</span></figcaption></figure>
+        <figure class="pair"><div class="sample" style="background:#0E1A24;color:#F4F6F5">Blodtrykk 128/82</div><figcaption><b>16,2:1</b>AAA<span>Isbre på Polarnatt – mørk modus</span></figcaption></figure>
+        <figure class="pair"><div class="sample" style="background:#E9E1D8;color:#0E1A24">Blodtrykk 128/82</div><figcaption><b>13,6:1</b>AAA<span>Polarnatt på Sand</span></figcaption></figure>
+        <figure class="pair"><div class="sample" style="background:#0A7A6E;color:#FFFFFF">Bestill kroppsmåling</div><figcaption><b>5,2:1</b>AA<span>Hvit på Signal dyp – knappetekst</span></figcaption></figure>
+        <figure class="pair"><div class="sample edge" style="background:#F4F6F5;color:#0A7A6E;text-decoration:underline;text-underline-offset:.2em">Les mer om prisen</div><figcaption><b>4,8:1</b>AA<span>Signal dyp på Isbre – lenker</span></figcaption></figure>
+        <figure class="pair"><div class="sample edge" style="background:#F4F6F5;color:#56626C">Innenfor normalen</div><figcaption><b>5,8:1</b>AA<span>Grafitt på Isbre – sekundærtekst</span></figcaption></figure>
+        <figure class="pair"><div class="sample edge" style="background:#F4F6F5;color:#8A5E17">Følg med</div><figcaption><b>5,2:1</b>AA<span>Rav på Isbre – status</span></figcaption></figure>
+        <figure class="pair"><div class="sample" style="background:#0E1A24;color:#19B3A1">3 signaler</div><figcaption><b>6,7:1</b>AA<span>Krino Signal på Polarnatt</span></figcaption></figure>
+        <figure class="pair"><div class="sample edge" style="background:#F4F6F5" aria-hidden="true"><svg viewBox="0 0 120 40" width="120" height="40"><rect x="8" y="6" width="4" height="28" fill="#19B3A1"/><rect x="24" y="6" width="4" height="28" fill="#56626C"/><rect x="40" y="6" width="4" height="28" fill="#56626C"/><rect x="56" y="6" width="4" height="28" fill="#56626C"/></svg></div><figcaption><b>2,4:1</b>Bare grafikk<span>Krino Signal på Isbre – aldri tekst</span></figcaption></figure>
+        <figure class="pair"><div class="sample" style="background:#E9E1D8;color:#8A5E17;font-size:26px;font-weight:600">Følg med</div><figcaption><b>4,4:1</b>Stor tekst<span>Rav på Sand – bare 24 px og større</span></figcaption></figure>
+        <figure class="pair"><div class="sample" style="background:#E9E1D8;color:#0A7A6E;font-size:26px;font-weight:600">Bestill</div><figcaption><b>4,0:1</b>Stor tekst<span>Signal dyp på Sand – lenker på Sand settes i Polarnatt med understrek</span></figcaption></figure>
+        <figure class="pair"><div class="sample" style="background:#0E1A24;color:#A6ABAE">Innenfor normalen</div><figcaption><b>7,6:1</b>AAA<span>Grafitt lys på Polarnatt – Grafitt selv gir bare 2,8:1</span></figcaption></figure>
+      </div>
+
+      <div class="checker" style="margin-top:40px">
+        <div>
+          <h4 style="font-size:20px;margin-bottom:8px">Sjekk et fargepar</h4>
+          <p class="small muted">Velg tekstfarge og bakgrunn fra paletten.</p>
+          <div class="field"><label for="cc-fg">Tekst</label><select id="cc-fg"></select></div>
+          <div class="field"><label for="cc-bg">Bakgrunn</label><select id="cc-bg"></select></div>
+        </div>
+        <div class="cc-out" aria-live="polite">
+          <div class="cc-sample" id="cc-sample"><span class="big">Mer signal.</span><span class="sm">Blodtrykket ditt er 128/82 mmHg.</span></div>
+          <div><span class="cc-ratio" id="cc-ratio">16,2:1</span></div>
+          <p style="margin:0" id="cc-verdict"></p>
+          <p class="note" style="margin:0" id="cc-note"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Ingen rødfarge</h3><p>Status vises alltid med ord og ikon – aldri bare farge (WCAG 1.4.1).</p></div>
+      <div class="nored">
+        <div>
+          <p class="stmt">Rødt betyr alarm. Vi har ingen alarmer.</p>
+          <p>Vi bruker ingen rødfarge i app, rapport, kampanjer eller klinikk – heller ikke som «feil» i skjemaer. Alvor formidles med ord, et rolig ikon og en lege som sitter ved siden av deg. Rav er varm og rolig, og den sier «se på dette», ikke «nå er det farlig».</p>
+          <p class="note">I mørk modus brukes de lyse variantene Grafitt lys <span class="mono">#A6ABAE</span> og Rav lys <span class="mono">#B49B70</span>, fordi Grafitt (2,8:1) og Rav (3,1:1) er for svake som tekst på Polarnatt. De er avledet av paletten, ikke nye merkefarger, og godkjennes av designansvarlig.</p>
+        </div>
+        <div class="grid g2">
+          <div class="status st-light"><ul>
+            <li><svg aria-hidden="true" style="color:var(--q)"><use href="#st-q"/></svg><div><b style="color:#56626C">Innenfor normalen</b><span>Stille · Grafitt · tynn strek</span></div></li>
+            <li><svg aria-hidden="true" style="color:var(--w)"><use href="#st-w"/></svg><div><b style="color:#8A5E17">Følg med</b><span>Rav · halvfylt sirkel</span></div></li>
+            <li><svg aria-hidden="true" style="color:var(--w)"><use href="#st-x"/></svg><div><b style="color:#8A5E17">Bør undersøkes</b><span>Rav · fylt sirkel · legen sier det først</span></div></li>
+            <li><svg aria-hidden="true"><use href="#st-s"/></svg><div><b>Signal</b><span>Krino Signal · maks tre · legens prioritering</span></div></li>
+          </ul></div>
+          <div class="status st-dark"><ul>
+            <li><svg aria-hidden="true" style="color:var(--q)"><use href="#st-q"/></svg><div><b style="color:#A6ABAE">Innenfor normalen</b><span>Grafitt lys</span></div></li>
+            <li><svg aria-hidden="true" style="color:var(--w)"><use href="#st-w"/></svg><div><b style="color:#B49B70">Følg med</b><span>Rav lys</span></div></li>
+            <li><svg aria-hidden="true" style="color:var(--w)"><use href="#st-x"/></svg><div><b style="color:#B49B70">Bør undersøkes</b><span>Rav lys · legen sier det først</span></div></li>
+            <li><svg aria-hidden="true"><use href="#st-s"/></svg><div><b>Signal</b><span>Krino Signal · <span class="mono">6,7:1</span></span></div></li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TYPOGRAFI ================= -->
+<section id="typografi" class="sec warm" aria-labelledby="h-typografi">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-typografi">Typografi</h2>
+      <p>Tre gratis skrifter med æ, ø og å. Én for å snakke, én for å måle og én for å ta seg tid.</p>
+    </div>
+
+    <div>
+      <div class="spec-row">
+        <div><p class="glyph">Aa</p><h3>Instrument Sans</h3><p class="meta">Overskrifter, brødtekst og grensesnitt. 400, 500 og 600. Setningsstil. SIL Open Font License 1.1.</p></div>
+        <div>
+          <p class="ts-sample">Samme dag forteller en lege deg hva som betyr noe.</p>
+          <ul class="weights">
+            <li style="font-weight:400"><span>Regular 400</span>Ta med spørsmålene dine, så tar vi med målingene.</li>
+            <li style="font-weight:500"><span>Medium 500</span>Bestill kroppsmåling</li>
+            <li style="font-weight:600"><span>SemiBold 600</span>Signalrommet</li>
+          </ul>
+          <p class="charset">ABCDEFGHIJKLMNOPQRSTUVWXYZ ÆØÅ<br>abcdefghijklmnopqrstuvwxyz æøå<br>0123456789 « » – , . : ; ? !</p>
+        </div>
+      </div>
+      <div class="spec-row">
+        <div><p class="glyph mono" style="letter-spacing:-.04em">0,1</p><h3>IBM Plex Mono</h3><p class="meta">Måleverdier, enheter, datoer og dataetiketter. 400 og 500, alltid med tabellsifre. Aldri som pynt eller overtittel.</p></div>
+        <div>
+          <p class="num-big">128/82<small>mmHg</small></p>
+          <div class="mono-stack" aria-label="Eksempel på måleverdier">
+            <span class="lab">HbA1c</span><span>36</span><span class="u">mmol/mol</span>
+            <span class="lab">Gripestyrke</span><span>41,5</span><span class="u">kg</span>
+            <span class="lab">Pulsbølgehastighet</span><span>7,2</span><span class="u">m/s</span>
+            <span class="lab">Neste måling</span><span>19.11.2028</span><span class="u">kl. 08.15</span>
+          </div>
+        </div>
+      </div>
+      <div class="spec-row">
+        <div><p class="glyph serif" style="font-weight:300">Aa</p><h3>Newsreader</h3><p class="meta">Redaksjonell aksent: Fastlegebrevet, Nullpunktkortet, lange artikler og sitater fra legene. Light 300 og Regular 400. Sparsomt.</p></div>
+        <div>
+          <p class="quote">Det meste vi finner, er ufarlig. Det er nettopp derfor det er verdt å se.</p>
+          <p class="small muted">Newsreader gir tidsskrift-alvor og varme. Brukes aldri i knapper, skjema eller tall.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Skala</h3><p>8-punkts rutenett. Størrelse/linjehøyde i piksler. Store titler har −1 % sporing.</p></div>
+      <div class="scale">
+        <div class="scale-row"><div class="k"><b>H1</b><span class="mono">56/60 · 600 · −1 %</span></div><div style="font-size:clamp(40px,5vw,56px);line-height:1.07;font-weight:600;letter-spacing:-.01em">Mer signal.</div></div>
+        <div class="scale-row"><div class="k"><b>H2</b><span class="mono">36/42 · 600 · −1 %</span></div><div style="font-size:36px;line-height:42px;font-weight:600;letter-spacing:-.01em">Hva vi ikke gjør</div></div>
+        <div class="scale-row"><div class="k"><b>H3</b><span class="mono">24/30 · 600</span></div><div style="font-size:24px;line-height:30px;font-weight:600">Tre signaler</div></div>
+        <div class="scale-row"><div class="k"><b>Brødtekst</b><span class="mono">17/26 · 400</span></div><div style="font-size:17px;line-height:26px;max-width:36em">På omtrent én time måler vi hjerte, blodårer, hud, blod og kroppssammensetning.</div></div>
+        <div class="scale-row"><div class="k"><b>Etikett</b><span class="mono">13/18 · Plex Mono</span></div><div class="mono" style="font-size:13px;line-height:18px">19.11.2027 · 45 min · ref. 3,0–5,0</div></div>
+        <div class="scale-row"><div class="k"><b>Måleverdi</b><span class="mono">48/52 · Plex Mono 500</span></div><div class="num-big" style="margin:0">138/86<small>mmHg</small></div></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Regler</h3><p>Typografien skal se ut som en god lege snakker: rolig, tydelig, uten rop.</p></div>
+      <div class="trules">
+        <div class="trule"><h4>Setningsstil</h4><p>Bare første ord og egennavn får stor forbokstav – også i knapper og titler.</p><dl class="ex"><dt>Slik</dt><dd>Bestill kroppsmåling</dd><dt>Ikke</dt><dd class="no">Bestill Kroppsmåling</dd><dt>Ikke</dt><dd class="no">BESTILL NÅ</dd></dl></div>
+        <div class="trule"><h4>Tabellsifre for verdier</h4><p>Alle måleverdier står i Plex Mono med tabellsifre, så tallene stiller seg under hverandre.</p><div class="tab-demo" aria-hidden="true"><div class="tn">111,1<br>  8,9<br> 40,0</div><div class="pn">111,1<br>8,9<br>40,0</div></div><p class="note" style="margin-top:8px">Venstre: tabellsifre. Høyre: proporsjonale.</p></div>
+        <div class="trule"><h4>Enheten etter verdien</h4><p>Verdi i Polarnatt, enhet i Grafitt med mellomrom. Referanseområdet vises når det hjelper.</p><dl class="ex"><dt>Slik</dt><dd><span class="mono">138/86</span> <span class="muted mono">mmHg</span></dd><dt>Ikke</dt><dd class="no">BT: 138/86mmHg!!</dd></dl></div>
+        <div class="trule"><h4>Norske tall og datoer</h4><p>Mellomrom som tusenskille, desimalkomma, dato med punktum, klokkeslett med punktum.</p><dl class="ex"><dt>Slik</dt><dd class="mono">4 490 kr · 1,2 mm · 19.11.2027 · kl. 07.30</dd><dt>EN</dt><dd class="mono">NOK 4,490 · 1.2 mm · 19 Nov 2027</dd></dl></div>
+        <div class="trule"><h4>Ingen overtitler</h4><p>Vi bruker ikke sperrede versaler eller monospace-etiketter over overskrifter. Overskriften skal klare seg selv.</p><dl class="ex"><dt>Slik</dt><dd>Hva vi måler</dd><dt>Ikke</dt><dd class="no">MODUL 01 / HVA VI MÅLER</dd></dl></div>
+        <div class="trule"><h4>Selvhostet i produksjon</h4><p>Fontene ligger på våre egne servere av hensyn til personvern (GDPR). Denne siden henter dem fra Google Fonts bare som forhåndsvisning.</p><pre style="margin:4px 0 0;font-size:13px">--font-sans: "Instrument Sans", system-ui, sans-serif;
+--font-mono: "IBM Plex Mono", ui-monospace, monospace;
+--font-serif: "Newsreader", Georgia, serif;</pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GRAFISK SYSTEM ================= -->
+<section id="grafikk" class="sec" aria-labelledby="h-grafikk" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-grafikk">Grafisk system</h2>
+      <p>To grep bærer alt: Grunnlinjen, som viser deg mot ditt eget nullpunkt, og Måleringen, som viser hele kroppen på én gang. Ingen helsescore, ingen hjul.</p>
+    </div>
+    <p class="note" style="margin:-32px 0 40px">Eksempeldata – fiktiv person.</p>
+    <div class="gl">
+      <div>
+        <h3 style="font-size:clamp(24px,2.5vw,30px);margin-bottom:14px">Grunnlinjen</h3>
+        <p>En hårlinje står for ditt nullpunkt – målingen fra første besøk. Alle grafer viser utviklingen mot din egen grunnlinje.</p>
+        <p class="muted">Normalområdet er et lyst felt i Hårlinje. Besøkene er punkter på linjen, og dagens besøk er i Krino Signal. Etiketter og verdier står i Plex Mono. I klinikken går Grunnlinjen som en 12 mm aluminiumsstripe i gulvet fra inngangen til Signalrommet.</p>
+      </div>
+      <div class="card">
+        <svg class="chart" viewBox="0 0 400 250" role="img" aria-label="Overtrykk ved tre besøk: 131 millimeter kvikksølv i 2027, som er nullpunktet, 134 i 2028 og 138 i 2029. Normalområdet er markert som et lyst felt.">
+          <rect class="ch-band" x="40" y="94" width="350" height="96"/>
+          <path class="ch-base" d="M40 90.8H390"/>
+          <path class="ch-line" d="M90 90.8L210 81.2L330 68.4"/>
+          <circle class="ch-dot" cx="90" cy="90.8" r="5.5"/>
+          <circle class="ch-dot" cx="210" cy="81.2" r="5.5"/>
+          <circle class="ch-now" cx="330" cy="68.4" r="7"/>
+          <text class="ch-v" x="90" y="72" text-anchor="middle">131</text>
+          <text class="ch-v" x="210" y="62" text-anchor="middle">134</text>
+          <text class="ch-v" x="330" y="48" text-anchor="middle">138</text>
+          <text class="ch-l" x="48" y="114">Ditt nullpunkt</text>
+          <text class="ch-l" x="48" y="180">Normalområde</text>
+          <text class="ch-t" x="90" y="222" text-anchor="middle">2027</text>
+          <text class="ch-t" x="210" y="222" text-anchor="middle">2028</text>
+          <text class="ch-t" x="330" y="222" text-anchor="middle">2029</text>
+          <text class="ch-t" x="390" y="246" text-anchor="end">Overtrykk, mmHg</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="deep ringband" aria-labelledby="h-ring">
+    <div class="wrap">
+      <div class="rb-grid">
+        <div>
+          <h3 id="h-ring">Måleringen som data</h3>
+          <p style="color:#D7DDE0">Logoen blir personlig i Signalrommet. Ringen genereres automatisk fra måledataene, og legen godkjenner de tre signalene.</p>
+          <ul class="rb-rules">
+            <li><b>60 posisjoner, 60 nøkkelmål.</b> Alltid samme rekkefølge med klokka fra klokka 12: hjerte og kar, blod, kropp, hud, øye og lunge. Samme mål står på samme sted hvert år.</li>
+            <li><b>Lengden er posisjonen.</b> Lengden på hver strek viser hvor du ligger mot normalområdet og mot ditt eget nullpunkt. Kort betyr midt i normalen. Den stiplede sirkelen er grensen for normalen.</li>
+            <li><b>Nesten alt blir stille.</b> Stille streker legger seg i Grafitt. Rav markerer «følg med».</li>
+            <li><b>Maks tre signaler.</b> Bare legens tre prioriteringer lyser i Krino Signal. Et signal kan også være en positiv endring.</li>
+            <li><b>Neste år tegnes oppå.</b> Fjorårets ring vises som prikker, så utviklingen blir synlig.</li>
+            <li><b>Sentrum er tomt</b>, som i logoen. Ingen score og ingen prosent.</li>
+          </ul>
+        </div>
+        <div class="ring-stage">
+          <div class="controls">
+            <fieldset class="seg">
+              <legend>Eksempel</legend>
+              <input type="radio" name="ex" id="ex-tre" value="tre" checked><label for="ex-tre">Tre signaler</label>
+              <input type="radio" name="ex" id="ex-stille" value="stille"><label for="ex-stille">Alt stille</label>
+            </fieldset>
+            <label class="check" for="prev-toggle"><input type="checkbox" id="prev-toggle"> Vis fjoråret som prikker</label>
+          </div>
+          <div id="ring-host"></div>
+          <ol class="steps" id="ring-steps" aria-label="Slik tegner ringen seg i Signalrommet">
+            <li>Ringen tegner seg</li><li>Det blir stille</li><li id="step3">Tre signaler lyser</li>
+          </ol>
+          <div class="legend" id="ring-legend"></div>
+          <ul class="siglist" id="ring-list"></ul>
+          <p class="advice" id="ring-advice"></p>
+          <p style="margin:8px 0 0"><button class="btn ghost" type="button" id="ring-play">Tegn ringen på nytt</button></p>
+          <p class="note" style="color:#A6ABAE;margin:0">Eksempeldata – fiktiv person. Ringen viser bare det legen har godkjent.</p>
+        </div>
+      </div>
+      <ol class="room-steps" aria-label="Signalrommet, steg for steg">
+        <li><b>Grunnlinjen</b>Du følger aluminiumsstripen i gulvet. Legen er der allerede og setter seg ved siden av deg.</li>
+        <li><b>Blåtimen</b>Lyset dempes. Ringen din tegner seg på veggen, strek for strek med klokka.</li>
+        <li><b>Det blir stille</b>Nesten alle strekene legger seg i Grafitt. «Alt dette er stille.»</li>
+        <li><b>Tre signaler</b>Maks tre streker lyser opp. «Dette er de tre tingene som betyr noe for deg i dag.»</li>
+        <li><b>Dagslyset</b>Lyset kommer tilbake. Dere blir enige om ett hovedråd for året, og legen sier hva målingene ikke kan si.</li>
+        <li><b>Nullpunktkortet</b>Du går hjem med ringen preget på et A6-kort. Verdiene ligger bare i appen.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:clamp(72px,10vw,136px)">
+    <div class="sub">
+      <div class="sub-head"><h3>Ikoner</h3><p>Linjeikoner med 1,5 px strek og rette ender, tegnet på et rutenett på 24 px. Ingen fylte flater, unntatt små punkter og statusikonet «bør undersøkes».</p></div>
+      <div class="icons">
+        <figure class="gridded"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 4h24M0 8h24M0 12h24M0 16h24M0 20h24M4 0v24M8 0v24M12 0v24M16 0v24M20 0v24" style="stroke:var(--line)" stroke-width=".25"/><path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 3-6.5 6-10.5z"/></svg></div><figcaption>24 px-rutenett</figcaption></figure>
+        <figure><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.75" y="4.75" width="14.5" height="14.5" rx="3"/><circle class="dotf" cx="9" cy="10" r="1.1"/><circle class="dotf" cx="15" cy="9" r="1.1"/><circle class="dotf" cx="12.5" cy="15" r="1.1"/></svg></div><figcaption>Hud</figcaption></figure>
+        <figure><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4-5"/><path d="M4 17h16"/></svg></div><figcaption>Hjerte og kar</figcaption></figure>
+        <figure><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="2.25"/><path d="M12 8.5v7M7 10.75h10M9 20.5l3-5 3 5"/></svg></div><figcaption>Kropp</figcaption></figure>
+        <figure><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.75"/></svg></div><figcaption>Øye</figcaption></figure>
+        <figure><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 4 6 7.2 6 10.5a6 6 0 0 1-12 0c0-3.3 3-6.5 6-10.5z"/></svg></div><figcaption>Blod</figcaption></figure>
+        <figure><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 16h16.5"/><circle class="dotf" cx="7" cy="16" r="1.5"/><circle class="dotf" cx="12" cy="13.5" r="1.5"/><circle class="dotf" cx="17" cy="11" r="1.5"/></svg></div><figcaption>Grunnlinjen</figcaption></figure>
+        <figure><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.75" y="6.75" width="16.5" height="10.5" rx="1.5"/><path d="M4.25 7.5L12 13l7.75-5.5"/></svg></div><figcaption>Fastlegebrevet</figcaption></figure>
+        <figure><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.75" y="5.75" width="14.5" height="13.5" rx="2"/><path d="M4.75 9.75h14.5M8.5 3.5v4M15.5 3.5v4"/></svg></div><figcaption>Bursdagstimen</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Rutenett, avstand og form</h3><p>8-punkts rutenett med 4 px som halvsteg i tett grensesnitt. Tre radier. Hårlinjer på 1 px. Flate felt som går helt ut til kanten.</p></div>
+      <div class="grid g2" style="gap:40px 56px">
+        <ul class="space" aria-label="Avstandsskala">
+          <li><span>4 · 0,5</span><i style="width:4px"></i></li>
+          <li><span>8 · 1</span><i style="width:8px"></i></li>
+          <li><span>16 · 2</span><i style="width:16px"></i></li>
+          <li><span>24 · 3</span><i style="width:24px"></i></li>
+          <li><span>32 · 4</span><i style="width:32px"></i></li>
+          <li><span>48 · 6</span><i style="width:48px"></i></li>
+          <li><span>64 · 8</span><i style="width:64px"></i></li>
+          <li><span>96 · 12</span><i style="width:96px"></i></li>
+          <li><span>128 · 16</span><i style="width:128px"></i></li>
+        </ul>
+        <div>
+          <div class="radii">
+            <figure><div style="border-radius:4px"></div><span class="mono">4 px</span> felt og merkelapper</figure>
+            <figure><div style="border-radius:8px"></div><span class="mono">8 px</span> knapper og kort</figure>
+            <figure><div style="border-radius:16px"></div><span class="mono">16 px</span> store flater og ark</figure>
+          </div>
+          <p class="small muted" style="margin-top:24px">Linjelengde for brødtekst er maks 66 tegn. Kort, knapper og bilder har aldri skygge, gradient eller farget kantstrek.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TONE ================= -->
+<section id="tone" class="sec bt" aria-labelledby="h-tone">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-tone">Tone of voice</h2>
+      <p>Vi skriver slik en dyktig lege snakker når hun har god tid: kort, presist og vennlig. Alt skal kunne sies høyt i Signalrommet.</p>
+    </div>
+    <p class="note" style="margin:-32px 0 40px">Navn og verdier i eksemplene er fiktive.</p>
+
+    <div class="persona">
+      <blockquote>«Vi snakker som en dyktig lege med god tid.»</blockquote>
+      <ul>
+        <li><b>Presis</b><span>tall med enhet og forklaring</span></li>
+        <li><b>Rolig</b><span>aldri alarm, aldri hast</span></li>
+        <li><b>Ærlig</b><span>vi sier hva vi ikke vet</span></li>
+        <li><b>Varm</b><span>men aldri kumpete eller søt</span></li>
+      </ul>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Fem prinsipper</h3><p>Hver setning skal tåle at en lege leser den høyt – og at en skeptisk journalist leser den etterpå.</p></div>
+      <div class="princ">
+        <div class="princ-row"><h4>Presis, ikke teknisk</h4><div><span class="lbl">Slik</span><p class="say">«Blodtrykket ditt er 128/82. Det er litt over idealet, og veldig vanlig.»</p></div><div><span class="lbl">Ikke slik</span><p class="say-not">«Systolisk BT forhøyet iht. ESC-kategori.»</p></div></div>
+        <div class="princ-row"><h4>Rolig, aldri alarmerende</h4><div><span class="lbl">Slik</span><p class="say">«Jo tidligere, jo enklere.»</p></div><div><span class="lbl">Ikke slik</span><p class="say-not">«Ikke vent til det er for sent!»</p></div></div>
+        <div class="princ-row"><h4>Ærlig om usikkerhet</h4><div><span class="lbl">Slik</span><p class="say">«Dette kan vi måle. Dette kan vi ikke si sikkert. Her er hva vi anbefaler.»</p></div><div><span class="lbl">Ikke slik</span><p class="say-not">«Vi finner det legen din overser.»</p></div></div>
+        <div class="princ-row"><h4>Respekt for helsevesenet</h4><div><span class="lbl">Slik</span><p class="say">«Vi erstatter ikke fastlegen din. Vi gir dere bedre tall å snakke om.»</p></div><div><span class="lbl">Ikke slik</span><p class="say-not">«Slipp fastlegekøen.»</p></div></div>
+        <div class="princ-row"><h4>Varm, ikke søt</h4><div><span class="lbl">Slik</span><p class="say">«Hei, Kari. Vi gleder oss til å se deg på torsdag.»</p></div><div><span class="lbl">Ikke slik</span><p class="say-not">«Hei superhelt!» med muskel-emoji. Ingen emojier i medisinsk innhold.</p></div></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Ordliste</h3><p>Ordene former hvordan folk forstår oss – og hvordan tilsynet leser oss.</p></div>
+      <div class="tablewrap">
+        <table class="vocab">
+          <thead><tr><th scope="col">Vi sier</th><th scope="col">Vi sier aldri</th></tr></thead>
+          <tbody>
+            <tr><td>kroppsmåling, måling</td><td class="never">skanning, full body scan, «sjekk av alt»</td></tr>
+            <tr><td>helseundersøkelse med legesamtale</td><td class="never">screening, longevity</td></tr>
+            <tr><td>nullpunkt, grunnlinje</td><td class="never">baseline (i norsk tekst)</td></tr>
+            <tr><td>signal, stille, følg med, bør undersøkes</td><td class="never">avvik (i overskrifter), faresignal, alarm</td></tr>
+            <tr><td>lege, sykepleier, vert</td><td class="never">ekspert, coach, helseguru</td></tr>
+            <tr><td>innenfor normalen</td><td class="never">perfekt!, optimal</td></tr>
+            <tr><td>ta bedre valg, vite mer, i god tid</td><td class="never">optimalisere, biohacke, superhelse, revolusjonerende</td></tr>
+            <tr><td>ett hovedråd, maks tre signaler</td><td class="never">20 tips, «oppgrader for å vite mer»</td></tr>
+            <tr><td>skille, skjelne, lese tegnene, kriterium</td><td class="never">krise, krisis</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Mikrotekst</h3><p>Det er i de små setningene tilliten bygges – eller ryker.</p></div>
+      <div class="micro">
+        <div class="mc">
+          <h4>Booking</h4>
+          <span class="fake-btn" aria-hidden="true">Bestill kroppsmåling</span>
+          <div><p class="ctx">Etter bestilling</p><div class="bubble">Du er booket. Ta med spørsmålene dine, så tar vi med målingene.</div></div>
+          <div><p class="ctx">Dagen før</p><div class="bubble">Hei, Kari. Vi gleder oss til å se deg i morgen kl. <span class="mono">08.15</span> på Majorstuen. Du kan ta med én følgeperson uten ekstra kostnad.</div></div>
+        </div>
+        <div class="mc">
+          <h4>Resultat: alt stille</h4>
+          <div><p class="ctx">Legen i Signalrommet</p><div class="bubble">«Alt dette er stille.»</div></div>
+          <div><p class="ctx">I appen</p><div class="bubble">Stabilt siden sist. Ingen tiltak nødvendig. Vi ses om et år.</div></div>
+          <div><p class="ctx">Ett hovedråd for året</p><div class="bubble serif" style="font-size:19px">Fortsett som du gjør.</div></div>
+        </div>
+        <div class="mc">
+          <h4>Følg med</h4>
+          <div><p class="ctx">I appen, etter samtalen</p><div class="bubble">Én føflekk på venstre skulder har vokst <span class="mono">1,2</span> mm siden i fjor. Det er ikke alarmerende, men vi vil at en hudlege ser på den innen fire uker. Henvisningen er sendt, og du trenger ikke gjøre noe mer i dag.</div></div>
+          <p class="never-line">Aldri: <s>«Avvik funnet! Se resultatet ditt nå.»</s></p>
+        </div>
+        <div class="mc mc-wide">
+          <h4>Et alvorlig funn – alltid ansikt til ansikt</h4>
+          <ol>
+            <li>Legen sier det selv, i Signalrommet, med god tid – og med følgepersonen din til stede hvis du vil.</li>
+            <li>Vi ringer deg innen 48 timer.</li>
+            <li>Appen viser funnet først etter samtalen. Push-varsler har aldri innhold.</li>
+          </ol>
+          <div class="grid g2" style="gap:14px">
+            <div><p class="ctx">Legen</p><div class="bubble">«Jeg vil snakke med deg om én ting vi så i dag. Vi vet ikke ennå hva det er, og derfor vil jeg at en spesialist ser på det snart. Henvisningen er allerede sendt.»</div></div>
+            <div><p class="ctx">I appen, etter samtalen</p><div class="bubble">Som du og legen snakket om i dag: Henvisningen til spesialist er sendt etter de nasjonale retningslinjene. Vi ringer deg innen 48 timer, og du kan alltid ringe oss før det.</div></div>
+          </div>
+          <div class="grid g2" style="gap:14px">
+            <div><p class="ctx">Push-varsel</p><div class="bubble">Du har en ny melding fra Krino.</div></div>
+            <p class="never-line" style="align-self:end">Aldri: <s>«Unormalt funn – kontakt lege umiddelbart.»</s></p>
+          </div>
+        </div>
+        <div class="mc">
+          <h4>Når vi sier nei</h4>
+          <div class="bubble">Vi tilbyr ikke helkropps-MR uten medisinsk grunn. Det gir oftere falske funn enn nyttige svar.</div>
+          <div><p class="ctx">Feilmelding</p><div class="bubble">Vi fikk ikke hentet målingene dine akkurat nå. Ingenting er tapt. Prøv igjen om litt.</div></div>
+          <div><p class="ctx">Til arbeidsgivere</p><div class="bubble">Friske ansatte er ikke et frynsegode. Det er en investering med et målbart utgangspunkt. Ingen svar går til arbeidsgiver.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>English voice</h3><p>Same doctor, same calm. Short sentences, plain words, no hype. British spelling for Dublin and the rest of Europe (forslag).</p></div>
+      <div class="english">
+        <div>
+          <p class="op-tag" style="margin-bottom:16px">More signal. Less noise.</p>
+          <p class="small"><b>Say:</b> body measurement, baseline, signal, quiet, keep an eye on, should be examined, doctor, nurse, host.</p>
+          <p class="small muted"><b style="color:var(--text)">Never say:</b> scan, full-body scan, screening, biohacking, optimise, longevity, superhealth, revolutionary, before it’s too late.</p>
+          <p class="small muted">Product names: Krino Baseline, Krino Skin Check, Krino for Work, Signal Room, Baseline Card, GP Letter.</p>
+        </div>
+        <ul class="lines" lang="en">
+          <li><span>Button</span>Book your baseline.</li>
+          <li><span>Result</span>Your blood pressure is 128/82, slightly above ideal and very common. Here are the three things that matter today.</li>
+          <li><span>All quiet</span>Stable since last time. Nothing to do. See you in a year.</li>
+          <li><span>Promise</span>We don’t promise you’ll live longer. We help you know more about your body, and act on what matters.</li>
+          <li><span>For work</span>Healthy employees aren’t a perk. No results go to your employer.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Rammene</h3><p>All ekstern tekst skal være forsvarlig, nøktern og saklig (helsepersonelloven § 13).</p></div>
+      <div class="grid g3">
+        <div class="trule" style="background:var(--surface);border:1px solid var(--line)"><h4>Godkjenning</h4><p>Medisinsk direktør – spesialist i allmennmedisin, ansettes 2027 – godkjenner all kampanjetekst, nettside og app-tekst før publisering.</p></div>
+        <div class="trule" style="background:var(--surface);border:1px solid var(--line)"><h4>Tall med kilde</h4><p>Vi presenterer aldri statistikk uten kilde og år, for eksempel: <span class="mono">3 097</span> nye tilfeller av føflekkreft i 2025 – Kreftregisteret, Cancer in Norway 2025.</p></div>
+        <div class="trule" style="background:var(--surface);border:1px solid var(--line)"><h4>Ingen løfter</h4><p>Vi lover aldri helsegevinst, og vi bruker ingen kundehistorier om «funnet i tide», ingen nedtellinger og ingen rabatter som lokker til unødvendige tester.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BILDER ================= -->
+<section id="bilder" class="sec warm" aria-labelledby="h-bilder">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-bilder">Bildespråk og illustrasjon</h2>
+      <p>Ekte mennesker i nordisk vinduslys, instrumenter som presisjonsobjekter og data som lys i mørket. Aldri sci-fi, aldri frykt.</p>
+    </div>
+
+    <div class="photo">
+      <div>
+        <h4>Slik fotograferer vi</h4>
+        <ul>
+          <li>Ekte nordmenn mellom 30 og 70 år, med ulik hudfarge, kroppsform og alder.</li>
+          <li>Mykt nordlys fra vindu, rolig blikk og ingen påklistrede smil.</li>
+          <li>Vi retusjerer aldri hud. Fregner, føflekker, rynker og arr vises med respekt.</li>
+          <li>Dokumentarisk fra klinikken: lege og gjest side om side.</li>
+          <li>Instrumentene som presisjonsobjekter, i Braun- og Leica-ånd.</li>
+          <li>Data som bilde: konturer i Isbre på Polarnatt, hudkart som anonymiserte lyspunkter.</li>
+        </ul>
+      </div>
+      <div class="avoid">
+        <h4>Det viser vi aldri</h4>
+        <ul>
+          <li>Blått sci-fi-lys, hologrammer og DNA-spiraler.</li>
+          <li>Nærbilder av mistenkelige føflekker og før-og-etter-bilder.</li>
+          <li>Treningskropper og stockbilder av lege med stetoskop.</li>
+          <li>Sykehussenger, sprøyter og alt som spiller på frykt.</li>
+          <li>Ansikter eller kropper fra ekte kunder uten skriftlig samtykke.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="shots" aria-label="Bildeliste for første fotografering (forslag)">
+      <div class="shot"><span class="frame">4:5 · vinduslys</span><div><b>Side om side</b><p>Lege og gjest ved det runde askebordet, sett bakfra, mot visningsveggen.</p></div></div>
+      <div class="shot"><span class="frame">3:2 · 4000 K</span><div><b>Instrumentet</b><p>Dermatoskopet på lys ask, mye luft rundt, ingen hender.</p></div></div>
+      <div class="shot"><span class="frame">4:5 · dempet</span><div><b>Garderoben</b><p>Morgenkåpe i Polarnatt på knagg, telefonhyllen, gulvvarme i terrasso.</p></div></div>
+      <div class="shot"><span class="frame">16:9 · lavt</span><div><b>Grunnlinjen</b><p>Aluminiumsstripen i gulvet og en fot på vei mot Signalrommet.</p></div></div>
+    </div>
+    <p class="note" style="margin-top:12px">Bildelisten er et forslag til første fotografering, når klinikken står ferdig høsten 2027.</p>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Illustrasjon</h3><p>Til vi har ekte bilder – og der foto ikke kan vise det vi mener – tegner vi. Prinsippene er forslag og godkjennes sammen med den første illustrasjonsserien.</p></div>
+      <ul class="iprinc">
+        <li><b>Flate felt</b>Bare paletten. Ingen gradienter, skygger eller glød.</li>
+        <li><b>Lys som form</b>Lys tegnes som flater og streker, aldri som stråler.</li>
+        <li><b>Rolige silhuetter</b>Mennesker uten ansiktstrekk – aldri syke, aldri redde.</li>
+        <li><b>Ett signal</b>Krino Signal brukes én gang per illustrasjon.</li>
+        <li><b>Sann arkitektur</b>Rommene tegnes slik de faktisk bygges.</li>
+      </ul>
+      <div class="illus">
+        <figure class="big">
+          <svg viewBox="0 0 640 400" role="img" aria-label="Illustrasjon av Signalrommet: tre personer sitter på samme side av et rundt bord i lys ask og ser sammen på en stor vegg der en personlig målering med tre signaler vises. Lyset er dempet.">
+            <rect width="640" height="400" fill="#0E1A24"/>
+            <rect x="0" y="318" width="640" height="82" fill="#1C2731"/>
+            <rect x="104" y="30" width="432" height="232" fill="#253039"/>
+            <circle cx="320" cy="146" r="69" fill="none" stroke="#37424A" stroke-width="1" stroke-dasharray="2 4"/>
+            <path d="M320 100L320 92.19M324.81 100.25L326.59 83.3M329.56 101.01L332.05 89.33M338.71 103.98L345.11 89.6M343 106.16L347.8 97.86M347.04 108.79L352.98 100.6M350.78 111.82L360.01 101.56M354.18 115.22L359.55 110.39M357.21 118.96L369.71 109.88M359.84 123L373 115.4M362.02 127.29L373.39 122.23M363.75 131.79L372.59 128.91M364.99 136.44L379.09 133.44M365.75 141.19L383.13 139.36M366 146L375.42 146M365.75 150.81L380.3 152.34M364.99 155.56L381.41 159.05M363.75 160.21L373.33 163.33M362.02 164.71L368.97 167.8M359.84 169L368.64 174.08M357.21 173.04L365.83 179.3M354.18 176.78L367.44 188.72M347.04 183.21L355.15 194.37M343 185.84L348.35 195.1M338.71 188.02L343.17 198.05M334.21 189.75L338.64 203.36M329.56 190.99L331.96 202.28M324.81 191.75L325.7 200.27M320 192L320 203.89M315.19 191.75L313.88 204.26M310.44 190.99L307.33 205.61M305.79 189.75L302.9 198.62M301.29 188.02L295.6 200.81M297 185.84L288.61 200.38M292.96 183.21L285.56 193.41M285.82 176.78L278.61 183.27M282.79 173.04L268.29 183.57M280.16 169L266.02 177.16M277.98 164.71L269.54 168.46M276.25 160.21L263.4 164.39M275.01 155.56L260.27 158.7M274.25 150.81L260.57 152.25M274 146L262.41 146M274.25 141.19L263.14 140.02M276.25 131.79L260.04 126.52M277.98 127.29L263.73 120.95M280.16 123L270.77 117.58M282.79 118.96L269.04 108.97M285.82 115.22L279.74 109.75M289.22 111.82L279.92 101.48M292.96 108.79L285.51 98.53M297 106.16L290.62 95.12M301.29 103.98L294.94 89.71M305.79 102.25L300.92 87.28M310.44 101.01L307.71 88.18M315.19 100.25L313.99 88.81" stroke="#6A7278" stroke-width="2.4" fill="none"/>
+            <path d="M350.78 180.18L367.01 198.21" stroke="#B49B70" stroke-width="2.6" fill="none"/>
+            <path d="M334.21 102.25L342.43 76.95M289.22 180.18L281.78 188.45M275.01 136.44L247.23 130.53" stroke="#19B3A1" stroke-width="2.8" fill="none"/>
+            <rect x="302" y="320" width="36" height="80" fill="#37424A"/>
+            <ellipse cx="320" cy="311" rx="196" ry="38" fill="#56626C"/>
+            <ellipse cx="320" cy="303" rx="196" ry="38" fill="#E9E1D8"/>
+            <g fill="#0E1A24">
+              <circle cx="206" cy="318" r="23"/><path d="M152 400c0-40 22-62 54-62s54 22 54 62z"/>
+              <circle cx="320" cy="312" r="24"/><circle cx="320" cy="285" r="10"/><path d="M264 400c0-42 23-64 56-64s56 22 56 64z"/>
+              <circle cx="434" cy="318" r="23"/><path d="M380 400c0-40 22-62 54-62s54 22 54 62z"/>
+            </g>
+            <g fill="#37424A">
+              <rect x="166" y="356" width="80" height="44" rx="10"/>
+              <rect x="280" y="356" width="80" height="44" rx="10"/>
+              <rect x="394" y="356" width="80" height="44" rx="10"/>
+            </g>
+          </svg>
+          <figcaption><b>Signalrommet</b><span>Alle sitter på samme side av det runde bordet og ser på veggen sammen – gjest, lege og følgeperson. Lyset er dempet, nesten alt er stille, og tre streker lyser.</span></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 640 400" role="img" aria-label="Illustrasjon av Målerommet: et rundt, lyst rom med en lysring med 60 innfelte streker under taket, en kamerasøyle, en måleplattform på gulvet, en dør i lys ask og en morgenkåpe på knagg. En liten turkis lampe sitter midt på bakveggen.">
+            <rect width="640" height="400" fill="#F4F6F5"/>
+            <ellipse cx="320" cy="40" rx="380" ry="96" fill="#D7DDE0"/>
+            <ellipse cx="320" cy="58" rx="250" ry="44" fill="none" stroke="#FFFFFF" stroke-width="15"/>
+            <path d="M345.4 15.47L346.86 13.02M370.52 16.17L373.43 13.76M395.09 17.33L399.42 14.98M418.84 18.93L424.53 16.68M441.5 20.96L448.5 18.83M462.83 23.4L471.06 21.41M482.6 26.22L491.97 24.39M500.58 29.38L510.99 27.73M516.59 32.86L527.92 31.41M530.44 36.62L542.57 35.38M541.99 40.6L554.78 39.6M551.11 44.78L564.42 44.02M557.69 49.11L571.38 48.6M561.67 53.53L575.59 53.27M563 58L577 58M561.67 62.47L575.59 62.73M557.69 66.89L571.38 67.4M551.11 71.22L564.42 71.98M541.99 75.4L554.78 76.4M530.44 79.38L542.57 80.62M516.59 83.14L527.92 84.59M500.58 86.62L510.99 88.27M482.6 89.78L491.97 91.61M462.83 92.6L471.06 94.59M441.5 95.04L448.5 97.17M418.84 97.07L424.53 99.32M395.09 98.67L399.42 101.02M370.52 99.83L373.43 102.24M345.4 100.53L346.86 102.98M320 100.77L320 103.23M294.6 100.53L293.14 102.98M269.48 99.83L266.57 102.24M244.91 98.67L240.58 101.02M221.16 97.07L215.47 99.32M198.5 95.04L191.5 97.17M177.17 92.6L168.94 94.59M157.4 89.78L148.03 91.61M139.42 86.62L129.01 88.27M123.41 83.14L112.08 84.59M109.56 79.38L97.43 80.62M98.01 75.4L85.22 76.4M88.89 71.22L75.58 71.98M82.31 66.89L68.62 67.4M78.33 62.47L64.41 62.73M77 58L63 58M78.33 53.53L64.41 53.27M82.31 49.11L68.62 48.6M88.89 44.78L75.58 44.02M98.01 40.6L85.22 39.6M109.56 36.62L97.43 35.38M123.41 32.86L112.08 31.41M139.42 29.38L129.01 27.73M157.4 26.22L148.03 24.39M177.17 23.4L168.94 21.41M198.5 20.96L191.5 18.83M221.16 18.93L215.47 16.68M244.91 17.33L240.58 14.98M269.48 16.17L266.57 13.76M294.6 15.47L293.14 13.02M320 16.46L320 12.77" stroke="#56626C" stroke-width="2.2" fill="none"/>
+            <ellipse cx="320" cy="398" rx="380" ry="92" fill="#D7DDE0"/>
+            <g fill="#FFFFFF"><circle cx="120" cy="352" r="2"/><circle cx="210" cy="372" r="1.6"/><circle cx="470" cy="360" r="2"/><circle cx="540" cy="384" r="1.6"/><circle cx="330" cy="386" r="1.8"/><circle cx="60" cy="384" r="1.6"/></g>
+            <g fill="#56626C" opacity=".45"><circle cx="160" cy="380" r="1.5"/><circle cx="420" cy="380" r="1.5"/><circle cx="270" cy="360" r="1.4"/><circle cx="590" cy="356" r="1.5"/></g>
+            <rect x="318" y="182" width="4" height="18" fill="#19B3A1"/>
+            <rect x="40" y="150" width="76" height="176" fill="#E9E1D8" stroke="#D7DDE0" stroke-width="3"/>
+            <rect x="102" y="234" width="4" height="20" fill="#56626C"/>
+            <use href="#k-sml-mono" x="64" y="172" width="28" height="28" style="color:#56626C"/>
+            <circle cx="150" cy="168" r="3" fill="#56626C"/>
+            <path d="M150 170c-8 2-16 6-18 14l-6 116h48l-6-116c-2-8-10-12-18-14z" fill="#0E1A24"/>
+            <ellipse cx="290" cy="340" rx="64" ry="13" fill="#FFFFFF" stroke="#D7DDE0" stroke-width="2"/>
+            <ellipse cx="278" cy="338" rx="6" ry="3" fill="#D7DDE0"/><ellipse cx="302" cy="338" rx="6" ry="3" fill="#D7DDE0"/>
+            <rect x="404" y="150" width="12" height="176" fill="#56626C"/>
+            <ellipse cx="410" cy="327" rx="26" ry="6" fill="#56626C"/>
+            <rect x="380" y="214" width="46" height="28" rx="4" fill="#0E1A24"/>
+            <circle cx="388" cy="228" r="6" fill="#37424A"/>
+            <rect x="478" y="284" width="124" height="10" fill="#E9E1D8" stroke="#56626C" stroke-width="1.5"/>
+            <path d="M490 294v34M590 294v34" stroke="#56626C" stroke-width="3"/>
+          </svg>
+          <figcaption><b>Målerommet</b><span>Rundt og hvitt, 4000 K. Lysringen under taket har 60 innfelte streker, og én liten signallampe klokka 12 er det du ser på under målingen.</span></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 640 400" role="img" aria-label="Illustrasjon av hudkartet: to mørke silhuetter, forfra og bakfra, der hver føflekk er et lite lyspunkt. Ett punkt på venstre skulderblad har en tynn ring i rav fordi det har endret seg.">
+            <rect width="640" height="400" fill="#E9E1D8"/>
+            <g transform="translate(138 10) scale(.86)">
+              <ellipse cx="100" cy="33" rx="20" ry="25" fill="#0E1A24"/><path d="M107 55C109.67 57.33 106.17 65.33 109 69C111.83 72.67 118.17 74 124 77C129.83 80 139 82.67 144 87C149 91.33 151.33 93.83 154 103C156.67 112.17 157.83 127.5 160 142C162.17 156.5 164.33 174.33 167 190C169.67 205.67 173.33 225 176 236C178.67 247 182.67 250.33 183 256C183.33 261.67 180.5 269 178 270C175.5 271 171 267 168 262C165 257 162.67 251.33 160 240C157.33 228.67 154.33 209 152 194C149.67 179 148.17 161.33 146 150C143.83 138.67 140.83 124.33 139 126C137.17 127.67 136.33 147.67 135 160C133.67 172.33 130.5 187.33 131 200C131.5 212.67 136.17 225.67 138 236C139.83 246.33 141.83 248.33 142 262C142.17 275.67 140.33 303 139 318C137.67 333 135.33 338.67 134 352C132.67 365.33 131.17 387 131 398C130.83 409 131.67 413 133 418C134.33 423 140.5 425.5 139 428C137.5 430.5 128.33 433 124 433C119.67 433 115.17 432.83 113 428C110.83 423.17 111.67 416.67 111 404C110.33 391.33 110 369.33 109 352C108 334.67 106.5 312.67 105 300C103.5 287.33 101.67 276 100 276C98.33 276 96.5 287.33 95 300C93.5 312.67 92 334.67 91 352C90 369.33 89.67 391.33 89 404C88.33 416.67 89.17 423.17 87 428C84.83 432.83 80.33 433 76 433C71.67 433 62.5 430.5 61 428C59.5 425.5 65.67 423 67 418C68.33 413 69.17 409 69 398C68.83 387 67.33 365.33 66 352C64.67 338.67 62.33 333 61 318C59.67 303 57.83 275.67 58 262C58.17 248.33 60.17 246.33 62 236C63.83 225.67 68.5 212.67 69 200C69.5 187.33 66.33 172.33 65 160C63.67 147.67 62.83 127.67 61 126C59.17 124.33 56.17 138.67 54 150C51.83 161.33 50.33 179 48 194C45.67 209 42.67 228.67 40 240C37.33 251.33 35 257 32 262C29 267 24.5 271 22 270C19.5 269 16.67 261.67 17 256C17.33 250.33 21.33 247 24 236C26.67 225 30.33 205.67 33 190C35.67 174.33 37.83 156.5 40 142C42.17 127.5 43.33 112.17 46 103C48.67 93.83 51 91.33 56 87C61 82.67 70.17 80 76 77C81.83 74 88.17 72.67 91 69C93.83 65.33 90.33 57.33 93 55C95.67 52.67 104.33 52.67 107 55Z" fill="#0E1A24"/>
+              <g fill="#F4F6F5"><circle cx="61.52" cy="91.69" r="2.57"/><circle cx="112.72" cy="233.18" r="1.61"/><circle cx="131.93" cy="325.44" r="1.64"/><circle cx="80.27" cy="337.43" r="1.97"/><circle cx="85.63" cy="198.79" r="1.68"/><circle cx="78.68" cy="124.13" r="1.68"/><circle cx="131.23" cy="336.66" r="1.4"/><circle cx="106.41" cy="218.86" r="1.33"/><circle cx="120.93" cy="401.18" r="2.21"/><circle cx="106.32" cy="118.58" r="1.47"/><circle cx="84.75" cy="291.27" r="1.74"/><circle cx="65.67" cy="309.49" r="2.5"/><circle cx="75.22" cy="255.48" r="2.14"/><circle cx="167.01" cy="220.5" r="2.14"/><circle cx="100.61" cy="152.89" r="1.31"/><circle cx="133.7" cy="126.31" r="1.82"/><circle cx="89.87" cy="274.4" r="2.33"/><circle cx="132.14" cy="237.2" r="1.98"/><circle cx="83.43" cy="157.72" r="1.87"/><circle cx="122.08" cy="129.79" r="1.3"/><circle cx="73.94" cy="376.71" r="2.58"/><circle cx="67.82" cy="131.06" r="1.83"/><circle cx="107.87" cy="196.01" r="2.33"/><circle cx="128.9" cy="349.41" r="1.84"/><circle cx="70.4" cy="158.27" r="2.37"/><circle cx="116.72" cy="188.5" r="2"/><circle cx="169.33" cy="243.47" r="1.87"/><circle cx="131.59" cy="300.08" r="1.51"/><circle cx="109.9" cy="173.38" r="1.42"/><circle cx="93.75" cy="93.59" r="2.24"/><circle cx="96.74" cy="258.45" r="1.81"/><circle cx="132.74" cy="262.96" r="2.45"/><circle cx="73.23" cy="170.42" r="1.98"/><circle cx="171.44" cy="255.54" r="2.48"/></g>
+            </g>
+            <g transform="translate(330 10) scale(.86)">
+              <ellipse cx="100" cy="33" rx="20" ry="25" fill="#0E1A24"/><path d="M107 55C109.67 57.33 106.17 65.33 109 69C111.83 72.67 118.17 74 124 77C129.83 80 139 82.67 144 87C149 91.33 151.33 93.83 154 103C156.67 112.17 157.83 127.5 160 142C162.17 156.5 164.33 174.33 167 190C169.67 205.67 173.33 225 176 236C178.67 247 182.67 250.33 183 256C183.33 261.67 180.5 269 178 270C175.5 271 171 267 168 262C165 257 162.67 251.33 160 240C157.33 228.67 154.33 209 152 194C149.67 179 148.17 161.33 146 150C143.83 138.67 140.83 124.33 139 126C137.17 127.67 136.33 147.67 135 160C133.67 172.33 130.5 187.33 131 200C131.5 212.67 136.17 225.67 138 236C139.83 246.33 141.83 248.33 142 262C142.17 275.67 140.33 303 139 318C137.67 333 135.33 338.67 134 352C132.67 365.33 131.17 387 131 398C130.83 409 131.67 413 133 418C134.33 423 140.5 425.5 139 428C137.5 430.5 128.33 433 124 433C119.67 433 115.17 432.83 113 428C110.83 423.17 111.67 416.67 111 404C110.33 391.33 110 369.33 109 352C108 334.67 106.5 312.67 105 300C103.5 287.33 101.67 276 100 276C98.33 276 96.5 287.33 95 300C93.5 312.67 92 334.67 91 352C90 369.33 89.67 391.33 89 404C88.33 416.67 89.17 423.17 87 428C84.83 432.83 80.33 433 76 433C71.67 433 62.5 430.5 61 428C59.5 425.5 65.67 423 67 418C68.33 413 69.17 409 69 398C68.83 387 67.33 365.33 66 352C64.67 338.67 62.33 333 61 318C59.67 303 57.83 275.67 58 262C58.17 248.33 60.17 246.33 62 236C63.83 225.67 68.5 212.67 69 200C69.5 187.33 66.33 172.33 65 160C63.67 147.67 62.83 127.67 61 126C59.17 124.33 56.17 138.67 54 150C51.83 161.33 50.33 179 48 194C45.67 209 42.67 228.67 40 240C37.33 251.33 35 257 32 262C29 267 24.5 271 22 270C19.5 269 16.67 261.67 17 256C17.33 250.33 21.33 247 24 236C26.67 225 30.33 205.67 33 190C35.67 174.33 37.83 156.5 40 142C42.17 127.5 43.33 112.17 46 103C48.67 93.83 51 91.33 56 87C61 82.67 70.17 80 76 77C81.83 74 88.17 72.67 91 69C93.83 65.33 90.33 57.33 93 55C95.67 52.67 104.33 52.67 107 55Z" fill="#0E1A24"/>
+              <g fill="#F4F6F5"><circle cx="118.83" cy="334.93" r="2.58"/><circle cx="129.07" cy="255.39" r="2.37"/><circle cx="74.79" cy="240.58" r="2.05"/><circle cx="111.73" cy="271.82" r="1.41"/><circle cx="120.71" cy="138.3" r="1.4"/><circle cx="78.19" cy="282.84" r="1.67"/><circle cx="81.39" cy="378.53" r="1.65"/><circle cx="121.75" cy="124.01" r="1.64"/><circle cx="124.12" cy="207.11" r="1.56"/><circle cx="89.16" cy="106.02" r="2.2"/><circle cx="102.47" cy="234.45" r="1.49"/><circle cx="84.09" cy="268.9" r="1.33"/><circle cx="117.75" cy="391.14" r="1.5"/><circle cx="116.23" cy="102.04" r="1.34"/><circle cx="117.16" cy="253.89" r="2.12"/><circle cx="120.05" cy="285.26" r="2.01"/><circle cx="129.64" cy="163.31" r="1.56"/><circle cx="86.96" cy="90.24" r="2.49"/><circle cx="84.93" cy="155.79" r="1.42"/><circle cx="99.94" cy="99.73" r="1.78"/><circle cx="76.26" cy="389.74" r="2.26"/><circle cx="99.2" cy="74.6" r="2.41"/><circle cx="117.31" cy="170.41" r="2.36"/><circle cx="102.1" cy="197.72" r="2.03"/><circle cx="69.14" cy="135.59" r="1.41"/><circle cx="83.94" cy="212.04" r="2.36"/><circle cx="132.21" cy="111.86" r="1.93"/><circle cx="126.68" cy="296.51" r="1.61"/><circle cx="102.23" cy="148.44" r="2.33"/><circle cx="84.56" cy="138.83" r="1.42"/><circle cx="103.17" cy="248.91" r="2.32"/><circle cx="93.42" cy="181.32" r="1.81"/><circle cx="80.84" cy="228.3" r="1.9"/><circle cx="75.55" cy="362" r="2.36"/><circle cx="121.69" cy="379.45" r="1.33"/><circle cx="81.18" cy="252.03" r="2.16"/><circle cx="125.85" cy="369.14" r="1.35"/><circle cx="155.23" cy="148.25" r="2.43"/><circle cx="135.71" cy="97.48" r="2.03"/><circle cx="158.56" cy="201.27" r="2.1"/><circle cx="98.23" cy="170.66" r="1.71"/><circle cx="86.01" cy="349.21" r="1.31"/></g>
+              <circle cx="84.56" cy="138.83" r="8" fill="none" stroke="#B49B70" stroke-width="2"/>
+            </g>
+            <path d="M80 386H560" stroke="#56626C" stroke-width="1"/>
+          </svg>
+          <figcaption><b>Hudkartet</b><span>En mørk silhuett der hver føflekk er et lyspunkt i Isbre. Et punkt som har endret seg, får en tynn ring i Rav – her den lyse varianten, fordi den står på mørk bunn.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= I BRUK ================= -->
+<section id="i-bruk" class="sec" aria-labelledby="h-ibruk">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-ibruk">Merkevaren i bruk</h2>
+      <p>Fra gatebildet til fastlegens innboks. Ingenting av dette trykkes før varemerkeklareringen er ferdig.</p>
+    </div>
+    <p class="note" style="margin:-32px 0 40px">Eksempeldata – fiktiv person (Kari Nordmann).</p>
+
+    <div class="use">
+      <div class="stage flush facade">
+        <svg viewBox="0 0 640 400" role="img" aria-label="Fasade: bygård med pusset fasade i sand og mørk steinsokkel. Ved inngangen sitter Måleringen i børstet aluminium med én bakbelyst turkis signalstrek. Ingen butikkvindu og ingen plakater.">
+          <rect width="640" height="400" fill="#E9E1D8"/>
+          <g fill="#1C2731" stroke="#F4F6F5" stroke-width="4">
+            <rect x="52" y="28" width="64" height="86"/><rect x="172" y="28" width="64" height="86"/><rect x="292" y="28" width="64" height="86"/><rect x="412" y="28" width="64" height="86"/><rect x="532" y="28" width="64" height="86"/>
+            <rect x="52" y="140" width="64" height="86"/><rect x="172" y="140" width="64" height="86"/><rect x="292" y="140" width="64" height="86"/><rect x="412" y="140" width="64" height="86"/><rect x="532" y="140" width="64" height="86"/>
+          </g>
+          <path d="M84 28v86M204 28v86M324 28v86M444 28v86M564 28v86M84 140v86M204 140v86M324 140v86M444 140v86M564 140v86M52 56h64M172 56h64M292 56h64M412 56h64M532 56h64M52 168h64M172 168h64M292 168h64M412 168h64M532 168h64" stroke="#F4F6F5" stroke-width="3"/>
+          <rect x="0" y="238" width="640" height="12" fill="#D7DDE0"/>
+          <rect x="0" y="250" width="640" height="130" fill="#0E1A24"/>
+          <path d="M0 316H640" stroke="#1C2731" stroke-width="1.5"/>
+          <rect x="300" y="262" width="76" height="20" fill="#253039"/>
+          <rect x="300" y="286" width="76" height="94" fill="#E9E1D8"/>
+          <path d="M338 286v94" stroke="#56626C" stroke-width="2"/>
+          <rect x="328" y="326" width="4" height="18" fill="#56626C"/><rect x="344" y="326" width="4" height="18" fill="#56626C"/>
+          <rect x="430" y="274" width="170" height="80" fill="#37424A" stroke="#56626C" stroke-width="3"/>
+          <use href="#k-sym" x="134" y="262" width="108" height="108" style="color:#D7DDE0"/>
+          <rect x="0" y="380" width="640" height="20" fill="#D7DDE0"/>
+          <path d="M0 380H640" stroke="#56626C" stroke-width="2"/>
+        </svg>
+      </div>
+      <div>
+        <h3>Fasaden</h3>
+        <p>Måleringen i børstet aluminium med én bakbelyst signalstrek – vårt kjennetegn i gatebildet. Ingen butikkfront, ingen kampanjeplakater.</p>
+        <dl>
+          <dt>Materiale</dt><dd>Børstet aluminium, strekene skåret som flater (ikke strek med stiplet mønster)</dd>
+          <dt>Lys</dt><dd>Bare nullpunktstreken er bakbelyst, i Krino Signal. Ingen glød på resten</dd>
+          <dt>Mål</dt><dd>Avklares med skiltleverandør og i skiltsøknaden til Plan- og bygningsetaten</dd>
+          <dt>Inne</dt><dd>Kontrastrik skilting med Måleringen på dørene (TEK17)</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="use">
+      <div class="stage">
+        <div class="a6" aria-label="Nullpunktkortet, forside">
+          <div id="card-ring"></div>
+          <h4>Ditt nullpunkt</h4>
+          <p class="date">Kroppsmåling 19.11.2027</p>
+          <ul aria-label="Tre signaler"><li>Blodtrykk</li><li>Føflekk, venstre skulderblad</li><li>Gripestyrke</li></ul>
+          <div class="sign"><span>Legens signatur</span><span>Krino Majorstuen</span></div>
+        </div>
+        <div class="a6 back" aria-label="Nullpunktkortet, bakside">
+          <p class="ety">Krino kommer fra gresk <i>krínō</i>: å skille, sile, vurdere.</p>
+          <p>Verdiene dine finner du bare i Krino-appen. Ringen uten verdier kan du dele med hvem du vil.</p>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px"><svg class="logo" viewBox="0 0 1125.3 294.3" role="img" aria-label="Krino"><use href="#k-hor"/></svg><span class="mono" style="font-size:13px;color:#56626C">krino.no</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>Nullpunktkortet</h3>
+        <p>Du går hjem med ringen din på et kort. Den samme ringen ligger i appen. Ringen uten verdier kan deles åpent – verdiene vises bare i appen. Slik er personvernet innebygd.</p>
+        <dl>
+          <dt>Format</dt><dd class="mono">A6 · 105 × 148 mm</dd>
+          <dt>Papir</dt><dd>Ubestrøket bomullspapir. Gramvekt avtales med trykkeriet</dd>
+          <dt>Ringen</dt><dd>Preget inn. De tre signalstrekene trykkes i Krino Signal</dd>
+          <dt>Tekst</dt><dd>Tittel i Newsreader, dato og signaler i Plex Mono, aldri verdier</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="use">
+      <div class="stage">
+        <article class="letter" aria-label="Fastlegebrevet, eksempel">
+          <div class="lh">
+            <svg viewBox="0 0 1125.3 294.3" role="img" aria-label="Krino"><use href="#k-hor"/></svg>
+            <div>Krino Helse AS · Majorstuen, Oslo<br>Sendt via Norsk helsenett</div>
+          </div>
+          <h4>Sammendrag fra Krino Kroppsmåling</h4>
+          <p class="meta">19.11.2027 · Kari Nordmann, f. 1983 · Fastlege: fra Fastlegeregisteret</p>
+          <p>Kari har samtykket til at du får dette sammendraget. Vi ber ikke om noe fra deg: oppfølgingen under gjør vi selv, og den er inkludert i hennes kroppsmåling.</p>
+          <div class="tw"><table>
+            <thead><tr><th scope="col">Signal</th><th scope="col">Funn</th><th scope="col">Vår oppfølging</th></tr></thead>
+            <tbody>
+              <tr><td>Blodtrykk<br><span class="st"><svg aria-hidden="true"><use href="#st-w"/></svg>Følg med</span></td><td class="val">138/86 mmHg</td><td>Hjemmemåling i sju dager, så videosamtale med vår lege</td></tr>
+              <tr><td>Føflekk, venstre skulderblad<br><span class="st q"><svg aria-hidden="true"><use href="#st-q"/></svg>Stille</span></td><td class="val">5,3 mm</td><td>Vurdert av hudlege 22.11.2027. Ny kontroll om tre måneder</td></tr>
+              <tr><td>Vitamin D<br><span class="st"><svg aria-hidden="true"><use href="#st-w"/></svg>Følg med</span></td><td class="val">42 nmol/L</td><td>Råd om tilskudd i vinterhalvåret</td></tr>
+            </tbody>
+          </table></div>
+          <p>Øvrige <span class="mono">57</span> av <span class="mono">60</span> nøkkelmål var innenfor normalen. Strukturerte verdier ligger vedlagt. Vi har ikke brukt stråling, ultralyd eller genetiske tester.</p>
+          <p class="sig">Lege, Krino Helse AS – navn og HPR-nummer settes inn fra journalsystemet</p>
+        </article>
+      </div>
+      <div>
+        <h3>Fastlegebrevet</h3>
+        <p>Med kundens samtykke får fastlegen et ryddig, strukturert sammendrag via Norsk helsenett samme dag. Fastlegen får informasjon – men ingen jobb.</p>
+        <dl>
+          <dt>Kanal</dt><dd>Norsk helsenett, elektronisk</dd>
+          <dt>Skrift</dt><dd>Newsreader i løpende tekst, Instrument Sans i titler og tabell, Plex Mono i verdier</dd>
+          <dt>Status</dt><dd>Ord og ikon, aldri bare farge. Ingen rødfarge</dd>
+          <dt>Innhold</dt><dd>De tre signalene, hva vi følger opp selv, og hva vi ikke har undersøkt</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="use">
+      <div class="stage flush">
+        <div class="knit">
+          <div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#k-sml-mono"/></svg><b>Lege</b><span>Fornavn</span></div>
+          <div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#k-sml-mono"/></svg><b>Sykepleier</b><span>Fornavn</span></div>
+          <div class="badge"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#k-sml-mono"/></svg><b>Vert</b><span>Fornavn</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>Uniform og navneskilt</h3>
+        <p>Polarnatt i strikk og bomull. Navneskiltet er gravert i aluminium med tittel og fornavn, så gjesten alltid vet hvem som er lege.</p>
+        <dl>
+          <dt>Symbol</dt><dd>Liten versjon med 12 streker, under 48 px</dd>
+          <dt>Gravering</dt><dd>Enfarget: nullpunktstreken får samme farge, men beholder plass og lengde</dd>
+          <dt>Titler</dt><dd>Lege, Sykepleier, Bioingeniør, Vert, Klinikksjef</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="use">
+      <div class="stage on-sand">
+        <div class="sheet" aria-label="Tilbudsark for Krino Bedrift">
+          <div class="sheet-top"><svg viewBox="0 0 1125.3 294.3" role="img" aria-label="Krino"><use href="#k-hor"/></svg><span>Krino Bedrift</span></div>
+          <div class="sheet-body">
+            <h4>Ingen svar går til arbeidsgiver.</h4>
+            <p>Friske ansatte er ikke et frynsegode. Det er en investering med et målbart utgangspunkt. Hver ansatt får den samme kroppsmålingen med lege og oppfølging i 12 måneder.</p>
+            <table>
+              <tbody>
+                <tr><td>10–49 ansatte</td><td class="p">3 890 kr</td></tr>
+                <tr><td>50–249 ansatte</td><td class="p">3 590 kr</td></tr>
+                <tr><td>250 ansatte eller flere</td><td class="p">3 290 kr</td></tr>
+              </tbody>
+            </table>
+            <ul>
+              <li>Pris per ansatt. Helsetjenester er fritatt for mva, så prisen er sluttpris.</li>
+              <li>Arbeidsgiver får bare et anonymisert sammendrag, og først ved 20 deltakere eller flere.</li>
+              <li>Timer helst på hverdager kl. <span class="mono">07.30–11.00</span>.</li>
+            </ul>
+            <p class="foot">krino.no/bedrift · Krino Helse AS (under stiftelse)</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Krino Bedrift</h3>
+        <p>Eget tilbudsark i Sand og Polarnatt. Budskapet er alltid det samme: ingen individdata går til arbeidsgiver.</p>
+        <dl>
+          <dt>Format</dt><dd>A4, digitalt og trykt</dd>
+          <dt>Farger</dt><dd>Sand flate, Polarnatt topp og tekst. Lenker i Polarnatt med understrek</dd>
+          <dt>Tall</dt><dd>Plex Mono, høyrejustert</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="use">
+      <div class="stage">
+        <div class="posts">
+          <div class="post a" aria-label="Innlegg i sosiale medier, mal med statistikk">
+            <span class="who">Medisinsk direktør forklarer</span>
+            <div>
+              <p class="stat">3 097</p>
+              <p class="t">nye tilfeller av føflekkreft i Norge i 2025.</p>
+              <p class="s">De fleste føflekker er ufarlige. Det som hjelper, er at noen ser systematisk etter og sammenligner over tid.</p>
+            </div>
+            <div><p class="src">Kilde: Kreftregisteret (FHI), Cancer in Norway 2025. Invasiv føflekkreft.</p><svg class="logo" viewBox="0 0 1125.3 294.3" role="img" aria-label="Krino"><use href="#k-hor"/></svg></div>
+          </div>
+          <div class="post b" aria-label="Innlegg i sosiale medier, mal med sitat">
+            <span class="who">Hva vi ikke lover</span>
+            <p class="q">Vi lover ikke at du lever lenger. Vi hjelper deg å vite mer om kroppen din, og å gjøre noe med det som betyr noe.</p>
+            <svg class="logo" viewBox="0 0 1125.3 294.3" role="img" aria-label="Krino"><use href="#k-hor"/></svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Sosiale medier</h3>
+        <p>Legene forklarer én ting om gangen. Innholdet er nøkternt, kilden står i bildet, og alt godkjennes av medisinsk direktør.</p>
+        <dl>
+          <dt>Format</dt><dd class="mono">4:5 · 1080 × 1350 px</dd>
+          <dt>Maler</dt><dd>Tall med kilde på Isbre, sitat i Newsreader på Polarnatt</dd>
+          <dt>Aldri</dt><dd>Kundehistorier om «funnet i tide», nedtellinger, rabatter</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="use">
+      <div class="stage">
+        <div class="homescreen">
+          <div class="phone" role="img" aria-label="Hjemskjerm på en telefon med Krino-ikonet blant andre app-ikoner">
+            <div class="screen">
+              <div class="app"><span class="ph"></span><span class="bar"></span></div>
+              <div class="app"><span class="ph d"></span><span class="bar"></span></div>
+              <div class="app"><span class="ph w"></span><span class="bar"></span></div>
+              <div class="app"><span class="ph"></span><span class="bar"></span></div>
+              <div class="app"><span class="ph w"></span><span class="bar"></span></div>
+              <div class="app"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#k-icon-s"/></svg><span class="lab">Krino</span></div>
+              <div class="app"><span class="ph n"></span><span class="bar"></span></div>
+              <div class="app"><span class="ph"></span><span class="bar"></span></div>
+              <div class="app"><span class="ph d"></span><span class="bar"></span></div>
+              <div class="app"><span class="ph w"></span><span class="bar"></span></div>
+              <div class="app"><span class="ph"></span><span class="bar"></span></div>
+              <div class="app"><span class="ph n"></span><span class="bar"></span></div>
+              <div class="dock"></div>
+            </div>
+          </div>
+          <div class="ladder" aria-label="App-ikonet i ulike størrelser">
+            <figure><svg viewBox="0 0 1024 1024" width="120" height="120" role="img" aria-label="App-ikon 120 piksler, 60 streker"><use href="#k-icon"/></svg><span class="mono">120 px</span><br>60 streker</figure>
+            <figure><svg viewBox="0 0 1024 1024" width="60" height="60" role="img" aria-label="App-ikon 60 piksler, 12 streker"><use href="#k-icon-s"/></svg><span class="mono">60 px</span><br>12 streker</figure>
+            <figure><svg viewBox="0 0 1024 1024" width="40" height="40" role="img" aria-label="App-ikon 40 piksler, 12 streker"><use href="#k-icon-s"/></svg><span class="mono">40 px</span><br>12 streker</figure>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>App-ikonet</h3>
+        <p>Måleringen i Isbre på Polarnatt, signalstreken i Krino Signal. Ikonet er det mørkeste og roligste på hjemskjermen – og derfor lett å finne.</p>
+        <dl>
+          <dt>Fyll</dt><dd>Ringens ytre diameter er 70 % av ikonet</dd>
+          <dt>Små størrelser</dt><dd>Under ca. 70 px blir ringen mindre enn 48 px – da brukes 12-strekversjonen</dd>
+          <dt>Eksport</dt><dd>Til App Store og Google Play uten hjørneradius; systemet legger på masken</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NAVN ================= -->
+<section id="navn" class="sec warm" aria-labelledby="h-navn">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-navn">Navnearkitektur og varemerke</h2>
+      <p>Ett hovedmerke og beskrivende undernavn. Vi lager ingen undermerker med egne navn.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="arch">
+        <thead><tr><th scope="col">Nivå</th><th scope="col">Norsk</th><th scope="col">Engelsk</th><th scope="col">Innhold</th></tr></thead>
+        <tbody>
+          <tr><td>Hovedmerke</td><td>Krino</td><td>Krino</td><td>Klinikker, app og selskap.</td></tr>
+          <tr><td>Hovedprodukt</td><td>Krino Kroppsmåling</td><td>Krino Baseline</td><td>Omtrent 45 minutter målinger og 20 minutter legesamtale samme dag. Første besøk setter nullpunktet, deretter anbefales ett besøk i året.</td></tr>
+          <tr><td>Medlemskap</td><td>Krino Medlem</td><td>Krino Membership <span class="tag">forslag</span></td><td>Ny måling hvert år med Bursdagstimen. Fornyes bare med uttrykkelig samtykke.</td></tr>
+          <tr><td>For to</td><td>Krino Sammen</td><td>Krino Together <span class="tag">forslag</span></td><td>To personer samme dag.</td></tr>
+          <tr><td>Oppfølging</td><td>Krino Hud</td><td>Krino Skin Check</td><td>Kort, ny måling av føflekker legen har bedt oss følge med på. Bare etter legens anbefaling, aldri som salg.</td></tr>
+          <tr><td>Bedrift</td><td>Krino Bedrift</td><td>Krino for Work</td><td>Avtaler med arbeidsgivere. Bare anonymisert sammendrag ved 20 deltakere eller flere.</td></tr>
+          <tr><td>App</td><td>Krino-appen</td><td>Krino app</td><td>Ringen din, Tre signaler, Grunnlinjen, Hudkartet, Hva vi ikke vet og deling med fastlegen.</td></tr>
+          <tr><td>Steder</td><td>Grunnlinjen, Målerommet, Signalrommet</td><td>The Baseline, Measuring Room, Signal Room</td><td>Stedene i klinikken.</td></tr>
+          <tr><td>Gjenstander</td><td>Nullpunktkortet, Fastlegebrevet</td><td>Baseline Card, GP Letter</td><td>Det du tar med hjem, og det fastlegen får.</td></tr>
+          <tr><td>Ritual</td><td>Bursdagstimen</td><td>Birthday visit <span class="tag">forslag</span></td><td>Neste måling foreslås i uken rundt bursdagen. Ingen automatisk fornyelse.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="writing">
+      <li>«Krino» i løpende tekst<span>«krino» bare i logoen, «KRINO» bare i varemerkeregistre.</span></li>
+      <li>Krinos, Krino-appen<span>Genitiv uten apostrof, bindestrek i sammensetninger.</span></li>
+      <li>Krino Kroppsmåling – og en kroppsmåling<span>Stor forbokstav i produktnavnet, liten i løpende tekst.</span></li>
+      <li>Undernavn beskriver<span>Nye tilbud får beskrivende navn under Krino, aldri egne merkenavn.</span></li>
+    </ul>
+
+    <div class="sub">
+      <div class="sub-head"><h3>Juridisk og varemerke</h3><p>Dette er merkevarestrategi og en første juridisk vurdering, ikke juridisk rådgivning.</p></div>
+      <div class="legal">
+        <div class="status-box">
+          <h4>Status: formell varemerkeklarering er ikke ferdig.</h4>
+          <div>
+            <p>Krino er ikke registrert som varemerke ennå. En varemerkefullmektig gjør full klarering av KRINO som ordmerke og Måleringen som figurmerke. Vi trykker ingenting – skilt, kort, uniformer eller kampanjer – før klareringen er grønn. Digitale prototyper kan bruke filene nå.</p>
+            <p class="note" style="margin:0">Blir klareringen rød i klasse 44 eller 9 i Norge eller EU, bytter vi til reservenavnet Lenge.</p>
+          </div>
+        </div>
+        <div><h4>Søknadsplan</h4><ul><li>Januar 2027: Patentstyret, klasse 44, 9, 42 og 10. Klasse 35 vurderes av fullmektigen.</li><li>Innen seks måneder: Madrid-søknad for EU, Storbritannia og Sveits.</li><li>Før en eventuell USA-lansering: egen klarering.</li></ul></div>
+        <div><h4>Kjente forhold</h4><ul><li>Ingen konflikter funnet i norske registre for helse.</li><li>USA: en KRINO-søknad i klasse 9 og 42 (serienr. 99539685) og et amerikansk selskap ved navn Krino Health. Får betydning først ved lansering i USA.</li><li>Lenge registreres defensivt som reserve.</li></ul></div>
+        <div><h4>® og ™</h4><ul><li>Bruk ikke ® før merket er registrert.</li><li>Vi bruker heller ikke ™ i kundekommunikasjon (forslag).</li></ul></div>
+        <div><h4>Selskaper</h4><ul><li>Krino Group AS – toppholding.</li><li>Krino Tech AS – eier IP, merkevare, app og plattform, og lisensierer til driftsselskapene.</li><li>Krino Helse AS – driftsselskap og behandlingsansvarlig i Norge. Avsender på alt kundemateriell i Norge.</li><li>Senere: Krino Danmark ApS, Krino Suomi Oy, Krino Ireland Ltd.</li></ul><p class="note">Til selskapet er registrert: «Krino Helse AS (under stiftelse)». Selskapsstrukturen følger founder-beslutningene, som gjelder foran brandplattformen 11.4.</p></div>
+        <div><h4>Domener</h4><ul><li><span class="mono">krino.no</span> – Norge</li><li><span class="mono">krino.health</span> – internasjonalt og e-post</li><li>Vern: <span class="mono">krinohelse.no</span>, <span class="mono">krino.clinic</span>, <span class="mono">krino.fi</span>, <span class="mono">krino.is</span>, <span class="mono">lenge.no</span></li><li><span class="mono">krino.com</span> forsøkes kjøpt via megler.</li></ul></div>
+        <div><h4>Fonter og godkjenning</h4><ul><li>Instrument Sans, IBM Plex Mono og Newsreader: SIL Open Font License 1.1, selvhostet.</li><li>All ekstern tekst godkjennes av medisinsk direktør.</li><li>Merkevareansvar: markedssjef (ansettes mars 2027), til da founder og CEO.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="deep">
+  <div class="wrap foot-grid">
+    <div>
+      <svg viewBox="0 0 1125.3 294.3" role="img" aria-label="Krino"><use href="#k-hor"/></svg>
+      <p class="tl">Mer signal. Mindre støy.</p>
+    </div>
+    <div>
+      <p>Krino merkevarebok <span class="mono">v1.0 · 12.12.2026</span>. Bygger på brandplattform v1.0 og founder-beslutninger v1.0, som er styrende ved uenighet.</p>
+      <p>Logofiler og designtokens: <span class="mono">brand/assets/</span>. Fargene for trykk (CMYK, Pantone, RAL) fastsettes etter varemerkeklareringen.</p>
+      <p style="margin:0">Denne siden henter fontene fra Google Fonts som forhåndsvisning. I produksjon selvhostes de.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- section links (plain hashes) ---------- */
+  const SECTIONS = ['merkevaren', 'logo', 'farger', 'typografi', 'grafikk', 'tone', 'bilder', 'i-bruk', 'navn'];
+  const navLinks = $$('.secnav a[data-sec]');
+  const strip = $('.secnav .scroll');
+  let current = '';
+  function setActive(id) {
+    if (id === current) return;
+    current = id;
+    navLinks.forEach(a => {
+      if (a.dataset.sec === id) {
+        a.setAttribute('aria-current', 'true');
+        const left = a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2;
+        strip.scrollTo({ left: Math.max(0, left), behavior: 'auto' });
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  }
+  function show(hash, smooth) {
+    const id = (hash || '').replace(/^#/, '');
+    const behavior = smooth && !reduce.matches ? 'smooth' : 'auto';
+    if (id === 'top') { window.scrollTo({ top: 0, behavior }); setActive(''); return; }
+    if (!SECTIONS.includes(id)) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior, block: 'start' });
+    setActive(id);
+  }
+  window.addEventListener('hashchange', () => show(location.hash, true));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    if (h.length < 2) return;
+    e.preventDefault();
+    try { history.pushState(null, '', h); } catch (err) { /* sandbox: ignore */ }
+    show(h, true);
+  });
+  window.addEventListener('popstate', () => show(location.hash || '#top', false));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    SECTIONS.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  if (location.hash) {
+    requestAnimationFrame(() => show(location.hash, false));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => show(location.hash, false));
+  }
+
+  /* ---------- logo drawing replay ---------- */
+  function replay(svg) {
+    if (!svg) return;
+    svg.classList.remove('draw');
+    void svg.getBoundingClientRect();
+    svg.classList.add('draw');
+  }
+  const replayBtn = $('#replay-logo');
+  const replayNote = $('#replay-note');
+  replayBtn.addEventListener('click', () => {
+    replayNote.hidden = !reduce.matches;
+    replay($('#logo-anim'));
+  });
+
+  /* ---------- the personal ring ---------- */
+  const MODULES = [['Hjerte og kar', 12], ['Blod', 21], ['Kropp', 10], ['Hud', 10], ['Øye', 4], ['Lunge', 3]];
+  const EXAMPLES = {
+    tre: {
+      seed: 46,
+      special: { 3: { k: 's', p: 1.2, prev: 1.06 }, 23: { k: 'w', p: 1.07, prev: 1.12 }, 37: { k: 's', p: 0.34, prev: 0.5 }, 47: { k: 's', p: 1.3, prev: 0.86 } },
+      legend: [['#6A7278', '56 stille'], ['#19B3A1', '3 signaler'], ['#B49B70', '1 følg med']],
+      list: [
+        ['#19B3A1', 'Blodtrykk', '138/86', 'mmHg', 'Hjerte og kar · litt over idealet, og veldig vanlig'],
+        ['#19B3A1', 'Føflekk, venstre skulderblad', '5,3', 'mm', 'Hud · vokst 1,2 mm siden i fjor, vurdert av hudlege'],
+        ['#19B3A1', 'Gripestyrke', '41', 'kg', 'Kropp · positiv endring siden nullpunktet'],
+        ['#B49B70', 'Vitamin D', '42', 'nmol/L', 'Blod · følg med, ikke et signal i dag']
+      ],
+      step3: 'Tre signaler lyser',
+      advice: 'Ett hovedråd: mål blodtrykket hjemme i sju dager i januar.',
+      label: 'Personlig målering, eksempel: 60 nøkkelmål. 56 stille, tre signaler – blodtrykk, føflekk og gripestyrke – og ett følg med: vitamin D.'
+    },
+    stille: {
+      seed: 11,
+      special: {},
+      legend: [['#6A7278', '60 stille'], ['#19B3A1', 'ingen signaler']],
+      list: [],
+      step3: 'Ingen signaler i dag',
+      advice: 'Ett hovedråd: fortsett som du gjør.',
+      label: 'Personlig målering, eksempel: alle 60 nøkkelmål er stille. Ingen signaler.'
+    }
+  };
+  function rng(seed) {
+    return () => {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function ticks(ex) {
+    const r = rng(ex.seed);
+    const out = [];
+    let i = 0;
+    MODULES.forEach(([m, n]) => {
+      for (let j = 0; j < n; j++, i++) {
+        const s = ex.special[i];
+        const p = s ? s.p : 0.12 + r() * 0.58;
+        const prev = s ? s.prev : Math.max(0.06, Math.min(0.85, p + (r() - 0.5) * 0.16));
+        out.push({ m, k: s ? s.k : 'q', p, prev });
+      }
+    });
+    return out;
+  }
+  const n2 = v => v.toFixed(2);
+  function ringMarkup(ts, o) {
+    const { size, cx, cy, r0, base, k, labels, label, cls } = o;
+    const pt = (r, a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+    let q = '', prev = '', arcs = '', labs = '';
+    ts.forEach((t, i) => {
+      const a = i * 6 * Math.PI / 180;
+      const [x1, y1] = pt(r0, a);
+      const [x2, y2] = pt(r0 + base + t.p * k, a);
+      q += `<line class="pr-t ${t.k}" style="--i:${i}" x1="${n2(x1)}" y1="${n2(y1)}" x2="${n2(x2)}" y2="${n2(y2)}"/>`;
+      const [px, py] = pt(r0 + base + t.prev * k, a);
+      prev += `<circle class="pr-prev" cx="${n2(px)}" cy="${n2(py)}" r="2.6"/>`;
+    });
+    if (labels) {
+      let start = 0;
+      const ra = r0 + base + k + 18, rl = ra + 22;
+      MODULES.forEach(([m, n]) => {
+        const a0 = (start * 6 - 2.2) * Math.PI / 180, a1 = ((start + n - 1) * 6 + 2.2) * Math.PI / 180;
+        const [ax, ay] = pt(ra, a0), [bx, by] = pt(ra, a1);
+        arcs += `<path class="pr-arc" d="M${n2(ax)} ${n2(ay)}A${ra} ${ra} 0 ${n * 6 > 180 ? 1 : 0} 1 ${n2(bx)} ${n2(by)}"/>`;
+        const am = ((start + (n - 1) / 2) * 6) * Math.PI / 180;
+        const [lx, ly] = pt(rl, am);
+        const s = Math.sin(am);
+        const anchor = s > 0.2 ? 'start' : s < -0.2 ? 'end' : 'middle';
+        labs += `<text class="pr-lab" x="${n2(lx)}" y="${n2(ly + 6)}" text-anchor="${anchor}">${m}</text>`;
+        start += n;
+      });
+    }
+    const norm = labels ? `<circle class="pr-norm" cx="${cx}" cy="${cy}" r="${r0 + base + k}"/>` : '';
+    return `<svg class="pr ${cls || ''}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${label}">${arcs}${labs}${norm}<g>${q}</g><g>${prev}</g></svg>`;
+  }
+
+  const host = $('#ring-host');
+  const stepsEl = $$('#ring-steps li');
+  const legendEl = $('#ring-legend');
+  const listEl = $('#ring-list');
+  const adviceEl = $('#ring-advice');
+  const prevToggle = $('#prev-toggle');
+  let timers = [];
+  let currentEx = 'tre';
+  function step(n) { stepsEl.forEach((li, i) => { if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }); }
+  function renderRing(name) {
+    currentEx = name;
+    const ex = EXAMPLES[name];
+    host.innerHTML = ringMarkup(ticks(ex), { size: 480, cx: 240, cy: 240, r0: 104, base: 10, k: 36, labels: true, label: ex.label, cls: 'p2' });
+    const svg = host.firstElementChild;
+    svg.classList.toggle('show-prev', prevToggle.checked);
+    $('#step3').textContent = ex.step3;
+    legendEl.innerHTML = ex.legend.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('');
+    listEl.innerHTML = ex.list.map(([c, n, v, u, d]) => `<li><span class="n"><span class="mark" style="background:${c}"></span>${n}</span><span class="v">${v}<small>${u}</small></span><span class="d">${d}</span></li>`).join('');
+    listEl.hidden = ex.list.length === 0;
+    adviceEl.textContent = ex.list.length ? ex.advice : '«Alt dette er stille.» ' + ex.advice;
+    return svg;
+  }
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    const svg = host.firstElementChild;
+    if (!svg) return;
+    if (reduce.matches) { svg.setAttribute('class', 'pr p2' + (prevToggle.checked ? ' show-prev' : '')); step(2); return; }
+    svg.setAttribute('class', 'pr drawing p0' + (prevToggle.checked ? ' show-prev' : ''));
+    step(0);
+    timers.push(setTimeout(() => { svg.classList.remove('p0'); svg.classList.add('p1'); step(1); }, 900));
+    timers.push(setTimeout(() => { svg.classList.add('p2'); svg.classList.remove('drawing'); step(2); }, 1800));
+  }
+  $$('input[name="ex"]').forEach(r => r.addEventListener('change', () => { if (r.checked) { renderRing(r.value); play(); } }));
+  prevToggle.addEventListener('change', () => { const svg = host.firstElementChild; if (svg) svg.classList.toggle('show-prev', prevToggle.checked); });
+  $('#ring-play').addEventListener('click', play);
+  renderRing('tre');
+  step(2);
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    let played = false;
+    const ro = new IntersectionObserver(es => {
+      es.forEach(en => { if (en.isIntersecting && !played) { played = true; play(); ro.disconnect(); } });
+    }, { threshold: 0.45 });
+    ro.observe(host);
+  }
+
+  /* Nullpunktkortet: the same ring, printed (no values, no labels) */
+  const cardTicks = ticks(EXAMPLES.tre).map(t => ({ ...t, k: t.k === 'w' ? 'q' : t.k }));
+  $('#card-ring').innerHTML = ringMarkup(cardTicks, { size: 300, cx: 150, cy: 150, r0: 70, base: 8, k: 46, labels: false, label: 'Personlig målering preget på kortet, med tre signaler', cls: 'p2' });
+
+  /* ---------- contrast checker ---------- */
+  const COLORS = [['Polarnatt', '#0E1A24'], ['Isbre', '#F4F6F5'], ['Krino Signal', '#19B3A1'], ['Signal dyp', '#0A7A6E'], ['Grafitt', '#56626C'], ['Hårlinje', '#D7DDE0'], ['Sand', '#E9E1D8'], ['Rav', '#8A5E17'], ['Hvit', '#FFFFFF']];
+  const fgSel = $('#cc-fg'), bgSel = $('#cc-bg');
+  const opts = COLORS.map(([n, h], i) => `<option value="${i}">${n} ${h}</option>`).join('');
+  fgSel.innerHTML = opts; bgSel.innerHTML = opts;
+  fgSel.value = '0'; bgSel.value = '1';
+  const lum = h => {
+    const c = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const LIGHT = ['Isbre', 'Hvit', 'Sand', 'Hårlinje'];
+  function check() {
+    const [fn, fh] = COLORS[+fgSel.value], [bn, bh] = COLORS[+bgSel.value];
+    const r = ratio(fh, bh);
+    const sample = $('#cc-sample');
+    sample.style.background = bh; sample.style.color = fh;
+    $('#cc-ratio').textContent = (Math.floor(r * 10) / 10).toFixed(1).replace('.', ',') + ':1';
+    let v;
+    if (fn === bn) v = 'Velg to ulike farger.';
+    else if (r >= 7) v = 'AAA – fungerer for all tekst.';
+    else if (r >= 4.5) v = 'AA – fungerer for all tekst.';
+    else if (r >= 3) v = 'Bare stor tekst (24 px, eller 19 px halvfet) og grafikk.';
+    else v = 'Ikke tekst. Bare dekor.';
+    $('#cc-verdict').textContent = v;
+    let note = '';
+    if (fn === 'Krino Signal' && LIGHT.includes(bn)) note = 'Krino Signal er bare grafikk på lys bunn. Bruk Signal dyp for tekst.';
+    else if (fn === 'Hårlinje') note = 'Hårlinje brukes aldri som tekst.';
+    else if (fn === 'Rav') note = 'Rav er bare for status «følg med» og «bør undersøkes», alltid med ikon.';
+    else if (fn === 'Signal dyp' && bn === 'Sand') note = 'På Sand settes lenker i Polarnatt med understrek.';
+    else if (bn === 'Krino Signal' || bn === 'Rav') note = 'Krino Signal og Rav brukes ikke som store bakgrunnsflater.';
+    $('#cc-note').textContent = note;
+  }
+  fgSel.addEventListener('change', check);
+  bgSel.addEventListener('change', check);
+  check();
+}
+</script>
+</body>
+</html>

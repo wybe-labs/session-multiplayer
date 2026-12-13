@@ -1,0 +1,27 @@
+Kapital - runder, verdsettelse (indikativ) og eiertabell;;;;;;
+Beløp og datoer fra Forutsetninger §14 (BESLUTNINGER §9). Pre-money er forutsetninger, ikke avtalte vilkår. Broen konverterer i seed med rabatt.;;;;;;
+Runde;Dato;Beløp (MNOK);Pre-money (MNOK);Post-money (MNOK);Andel til nye investorer;Kilde / grunnlag
+Bro (konvertibel, konverterer i seed);2027-01-01;10;;;;"BESLUTNINGER §9; rabatt inp_BroRabatt"
+Seed (transje 1 + 2);2027-02-01;81;130;223.5;0.4183;"BESLUTNINGER §9 (45 + 30; transje 2 økt til 36 i modellen); post-money inkl. konvertert bro"
+Series A;2028-12-01;270;700;970;0.2784;BESLUTNINGER §9 (EUR 25 m)
+Series B;2030-05-01;650;2250;2900;0.2241;BESLUTNINGER §9 (EUR 60 m)
+Sum egenkapital;;1011;;;;
+Innovasjon Norge oppstartslån;2027-04-01;2;;;;notat 09 §2.1
+Leasing (IT og felles utstyr, trukket 2027-31);;13.2096;;;;"BESLUTNINGER §5; Månedlig"
+Venturelån (trukket ved behov 2029-31);2029-01-01;0;;;;"BESLUTNINGER §9 (≈ 90 MNOK inkl. leasing); ramme inp_VDRamme"
+Eiertabell (fullt utvannet, indikativ);;;;;;
+Eier;Før bro;Etter seed;Etter Series A;Etter Series B;Verdi etter B (MNOK);Merknad
+Gründere;1;0.4817;0.322;0.2498;724.4694;
+Opsjonsprogram (ESOP);0;0.1;0.12;0.0931;270;10 % etter seed, fylles opp til 12 % i Series A (oppdrag)
+Bro-investorer;0;0.0559;0.0374;0.029;84.1233;Konverterer til seed-pris minus rabatt
+Seed-investorer;0;0.3624;0.2423;0.188;545.1187;
+Series A-investorer;0;0;0.2784;0.216;626.2887;
+Series B-investorer;0;0;0;0.2241;650;
+Sum (skal være 100 %);1;1;1;1;2900;
+Nøkkeltall kapital;;;;;;
+Laveste kontantbeholdning 2027-31 (MNOK);;9.2776;;;;
+Måned for laveste kontantbeholdning;;2027-01-01;;;;
+Kontanter ved utgangen av 2031 (MNOK);;605.739;;;;
+Største akkumulerte kontantbehov før finansiering, 2027-31 (MNOK);;-441.793;;;;
+Måned for største akkumulerte kontantbehov;;2031-12-01;;;;
+Venturelån trukket totalt (MNOK);;0;;;;

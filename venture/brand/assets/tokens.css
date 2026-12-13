@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Krino – designtokens v1.0 (12.12.2026)
+   Kilde: brand/brandplattform.md, kapittel 7. Ved avvik gjelder brandplattformen.
+
+   Bruk:  <link rel="stylesheet" href="/brand/assets/tokens.css">
+   Fonter lastes separat. Produksjon: selvhostet (brandplattform 7.2, GDPR).
+   Prototyper kan bruke Google Fonts-lenken i README.md.
+
+   Lys/mørk: semantiske farger bruker light-dark() og følger brukerens
+   systemvalg. Tving tema med <html data-theme="light|dark">.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- 1. Palett (låst) --------------------------------------------------- */
+  --krino-polarnatt:   #0E1A24; /* primær mørk: logo, brødtekst, mørk modus      */
+  --krino-isbre:       #F4F6F5; /* primær lys bakgrunn                          */
+  --krino-signal:      #19B3A1; /* KUN grafikk på lys bunn (2,4:1); 1–5 % av flaten */
+  --krino-signal-dyp:  #0A7A6E; /* lenker, knapper, uthevede tall på lys bunn (4,8:1) */
+  --krino-grafitt:     #56626C; /* sekundær tekst, ikoner, status «stille» (5,8:1) */
+  --krino-harlinje:    #D7DDE0; /* rutenett, skillelinjer, referanseområder – aldri tekst */
+  --krino-sand:        #E9E1D8; /* varm sekundærflate (print, bedrift, bak foto)  */
+  --krino-rav:         #8A5E17; /* status «følg med» / «bør undersøkes» (5,2:1)   */
+  --krino-hvit:        #FFFFFF; /* nøytral, ikke merkefarge: knappetekst på Signal dyp (5,2:1), kort i lys modus */
+
+  /* Avledede toner for mørk modus. Blandet av paletten, ikke nye merkefarger.
+     Skal godkjennes av designansvarlig før lansering.                           */
+  --krino-polarnatt-hevet: #1C2731; /* Polarnatt + 6 % Isbre: kort/ark i mørk modus      */
+  --krino-polarnatt-felt:  #253039; /* Polarnatt + 10 % Isbre: referansefelt i grafer     */
+  --krino-linje-mork:      #37424A; /* Polarnatt + 18 % Isbre: skillelinjer (dekor)       */
+  --krino-kant-mork:       #6A7278; /* Polarnatt + 40 % Isbre: feltkanter, 3,6:1          */
+  --krino-grafitt-lys:     #A6ABAE; /* 66 % Isbre + Polarnatt: sekundærtekst, 7,6:1       */
+  --krino-rav-lys:         #B49B70; /* 60 % Rav + 40 % Isbre: «følg med» i mørk modus, 6,6:1 */
+
+  /* --- 2. Semantiske farger (lys, mørk) ----------------------------------- */
+  --color-bg:              light-dark(var(--krino-isbre),     var(--krino-polarnatt));
+  --color-surface:         light-dark(var(--krino-hvit),      var(--krino-polarnatt-hevet));
+  --color-surface-warm:    light-dark(var(--krino-sand),      var(--krino-polarnatt-hevet));
+  --color-surface-inverse: light-dark(var(--krino-polarnatt), var(--krino-isbre));
+
+  --color-text:            light-dark(var(--krino-polarnatt), var(--krino-isbre));      /* 16,2:1 */
+  --color-text-muted:      light-dark(var(--krino-grafitt),   var(--krino-grafitt-lys)); /* 5,8 / 7,6 */
+  --color-text-inverse:    light-dark(var(--krino-isbre),     var(--krino-polarnatt));
+
+  --color-link:            light-dark(var(--krino-signal-dyp), var(--krino-signal));     /* 4,8 / 6,7 */
+  --color-accent:          light-dark(var(--krino-signal-dyp), var(--krino-signal));
+  --color-on-accent:       light-dark(var(--krino-hvit),       var(--krino-polarnatt));  /* 5,2 / 6,7 */
+  --color-focus:           light-dark(var(--krino-signal-dyp), var(--krino-signal));
+
+  --color-signal:          var(--krino-signal);   /* grafisk: nullpunktstreken, de tre signalene, aktiv tilstand */
+  --color-line:            light-dark(var(--krino-harlinje), var(--krino-linje-mork)); /* hårlinjer, rutenett */
+  --color-border:          light-dark(var(--krino-grafitt),  var(--krino-kant-mork));  /* skjemafelt, ≥ 3:1 */
+  --color-reference-band:  light-dark(var(--krino-harlinje), var(--krino-polarnatt-felt)); /* normalområde i grafer */
+
+  /* Status (alltid med tekst + ikon, aldri bare farge – WCAG 1.4.1). Ingen rødfarge. */
+  --color-status-quiet:    light-dark(var(--krino-grafitt), var(--krino-grafitt-lys)); /* «Innenfor normalen» */
+  --color-status-watch:    light-dark(var(--krino-rav),     var(--krino-rav-lys));     /* «Følg med», «Bør undersøkes» */
+  --color-status-signal:   var(--krino-signal);                                        /* maks tre per besøk */
+
+  /* Logo: ordmerke og målestreker følger teksten; nullpunktstreken er alltid Signal. */
+  --color-logo:            light-dark(var(--krino-polarnatt), var(--krino-isbre));
+  --color-logo-signal:     var(--krino-signal);
+
+  /* --- 3. Typografi -------------------------------------------------------- */
+  --font-sans:  "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:  "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --font-serif: "Newsreader", Georgia, serif;
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+
+  /* Skala (8 pt): størrelse / linjehøyde. 1rem = 16px. */
+  --text-h1-size: 3.5rem;      --text-h1-line: 3.75rem;    /* 56/60, Instrument Sans 600, −1 % */
+  --text-h2-size: 2.25rem;     --text-h2-line: 2.625rem;   /* 36/42, Instrument Sans 600, −1 % */
+  --text-h3-size: 1.5rem;      --text-h3-line: 1.875rem;   /* 24/30, Instrument Sans 600       */
+  --text-body-size: 1.0625rem; --text-body-line: 1.625rem; /* 17/26, Instrument Sans 400       */
+  --text-label-size: 0.8125rem;--text-label-line: 1.125rem;/* 13/18, IBM Plex Mono 400/500     */
+  --text-metric-size: 3rem;    --text-metric-line: 3.25rem;/* 48/52, IBM Plex Mono 500, enhet i Grafitt */
+
+  --tracking-display: -0.01em;  /* H1 og H2 */
+  --tracking-body: 0;
+  --tracking-data-label: 0.06em; /* bare korte dataetiketter ved måleverdier i app/rapport – aldri som «eyebrow» over overskrifter */
+
+  --measure: 66ch; /* maks linjelengde for brødtekst */
+
+  /* --- 4. Avstand (8 pt-rutenett) ---------------------------------------- */
+  --space-0:   0;
+  --space-0-5: 0.25rem; /*   4px – halvsteg, bare i tett UI */
+  --space-1:   0.5rem;  /*   8px */
+  --space-2:   1rem;    /*  16px */
+  --space-3:   1.5rem;  /*  24px */
+  --space-4:   2rem;    /*  32px */
+  --space-5:   2.5rem;  /*  40px */
+  --space-6:   3rem;    /*  48px */
+  --space-8:   4rem;    /*  64px */
+  --space-10:  5rem;    /*  80px */
+  --space-12:  6rem;    /*  96px */
+  --space-16:  8rem;    /* 128px */
+
+  /* --- 5. Radius, linjer -------------------------------------------------- */
+  --radius-s:    4px;    /* felt, små knapper, merkelapper */
+  --radius-m:    8px;    /* knapper, kort */
+  --radius-l:    16px;   /* store flater, ark, app-kort */
+  --radius-full: 9999px; /* statusprikker */
+
+  --line-hair:  1px;     /* hårlinje, grunnlinjen */
+  --line-icon:  1.5px;   /* linjeikoner, 24 px rutenett, rette ender */
+  --focus-ring: 2px solid var(--color-focus);
+  --focus-offset: 2px;
+
+  /* --- 6. Bevegelse ------------------------------------------------------- */
+  --duration-ring-draw: 600ms; /* Måleringen tegnes med klokka, nullpunktstreken sist */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1); /* rolig ease-out (cubic) */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* --- 7. Logo ------------------------------------------------------------ */
+  --logo-symbol-min: 48px;     /* under dette: krino-symbol-small.svg (12 streker) */
+  --logo-horizontal-min: 96px; /* minste bredde liggende logo (24 mm på trykk); ringen er ≥ 48 px fra 184 px bredde */
+  --logo-stacked-min: 76px;    /* minste bredde stående logo (ringen 48 px) */
+}
+
+/* Tving tema */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* Redusert bevegelse: ingen tegneanimasjon, ingen overganger */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-ring-draw: 0ms;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}
+
+/* Reserve for nettlesere uten light-dark() (før Chrome 123 / Safari 17.5 / Firefox 120):
+   lyse verdier som standard, mørke ved systemvalg eller data-theme="dark". */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --color-bg: #F4F6F5;            --color-surface: #FFFFFF;        --color-surface-warm: #E9E1D8;
+    --color-surface-inverse: #0E1A24;
+    --color-text: #0E1A24;          --color-text-muted: #56626C;     --color-text-inverse: #F4F6F5;
+    --color-link: #0A7A6E;          --color-accent: #0A7A6E;         --color-on-accent: #FFFFFF;
+    --color-focus: #0A7A6E;         --color-line: #D7DDE0;           --color-border: #56626C;
+    --color-reference-band: #D7DDE0;
+    --color-status-quiet: #56626C;  --color-status-watch: #8A5E17;
+    --color-logo: #0E1A24;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-bg: #0E1A24;          --color-surface: #1C2731;        --color-surface-warm: #1C2731;
+      --color-surface-inverse: #F4F6F5;
+      --color-text: #F4F6F5;        --color-text-muted: #A6ABAE;     --color-text-inverse: #0E1A24;
+      --color-link: #19B3A1;        --color-accent: #19B3A1;         --color-on-accent: #0E1A24;
+      --color-focus: #19B3A1;       --color-line: #37424A;           --color-border: #6A7278;
+      --color-reference-band: #253039;
+      --color-status-quiet: #A6ABAE; --color-status-watch: #B49B70;
+      --color-logo: #F4F6F5;
+    }
+  }
+  :root[data-theme="dark"] {
+    --color-bg: #0E1A24;            --color-surface: #1C2731;        --color-surface-warm: #1C2731;
+    --color-surface-inverse: #F4F6F5;
+    --color-text: #F4F6F5;          --color-text-muted: #A6ABAE;     --color-text-inverse: #0E1A24;
+    --color-link: #19B3A1;          --color-accent: #19B3A1;         --color-on-accent: #0E1A24;
+    --color-focus: #19B3A1;         --color-line: #37424A;           --color-border: #6A7278;
+    --color-reference-band: #253039;
+    --color-status-quiet: #A6ABAE;  --color-status-watch: #B49B70;
+    --color-logo: #F4F6F5;
+  }
+}
+
+/* --- Valgfrie typografiklasser (kan fjernes om dere bare vil ha variablene) --- */
+.krino-h1, .krino-h2, .krino-h3 { font-family: var(--font-sans); font-weight: var(--weight-semibold); color: var(--color-text); margin: 0; }
+.krino-h1 { font-size: var(--text-h1-size); line-height: var(--text-h1-line); letter-spacing: var(--tracking-display); }
+.krino-h2 { font-size: var(--text-h2-size); line-height: var(--text-h2-line); letter-spacing: var(--tracking-display); }
+.krino-h3 { font-size: var(--text-h3-size); line-height: var(--text-h3-line); }
+.krino-body { font-family: var(--font-sans); font-size: var(--text-body-size); line-height: var(--text-body-line); font-weight: var(--weight-regular); max-width: var(--measure); }
+.krino-label { font-family: var(--font-mono); font-size: var(--text-label-size); line-height: var(--text-label-line); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+.krino-metric { font-family: var(--font-mono); font-size: var(--text-metric-size); line-height: var(--text-metric-line); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; color: var(--color-text); }
+.krino-metric .unit { font-size: var(--text-body-size); font-weight: var(--weight-regular); color: var(--color-text-muted); margin-inline-start: 0.25em; }
+.krino-editorial { font-family: var(--font-serif); font-weight: 300; }

@@ -1,0 +1,17 @@
+Kontroller (alle skal vise OK);;;;
+Kontroll;Verdi;Toleranse;Status;Forklaring
+Antall feilverdier (REF, VALUE, DIV/0, NAME m.fl.) i modellarkene;0;0;OK;Teller ISERROR i alle modellark
+Kontantavstemming: sum |kontanter - sum av kontantstrømmer| over 60 mnd;0;0;OK;Inngående + strømmer = utgående, uavhengig beregnet
+Balanse: sum |eiendeler - gjeld - egenkapital| over 60 mnd;0;0;OK;Kontanter + driftsmidler + garantier
+Årlig = Månedlig: omsetning;0;0;OK;SUMIFS-kontroll
+Årlig = Månedlig: konsern-EBITDA;0;0;OK;
+Årlig = Månedlig: netto kontantstrøm;0;0;OK;
+Årlig = Månedlig: målinger;0;0;OK;
+Kapasitet: minste ledige kapasitet i noen klinikk/måned (≥ 0);88.572;0;OK;Målinger overstiger aldri teoretisk kapasitet
+Etablering: sum poster = kumulativ kontantstrøm fra Månedlig;0;0;OK;
+Eiertabell summerer til 100 % etter Series B;0;0;OK;
+Laveste kontantbeholdning ≥ 0 (MNOK);9.2776;0;OK;Ingen måned med negative kontanter
+Laveste kontantbeholdning i måneder brenning (minste verdi over 60 mnd av kontanter / snitt brenning siste 6 mnd);3.1044;3;OK;Krav i oppdraget: ≥ ca. 3 måneders brenning
+  Måned med færrest måneder brenning;2028-11-01;;;
+  Kontanter i den måneden (MNOK);12.4078;;;
+Samlet status;;;ALT OK;

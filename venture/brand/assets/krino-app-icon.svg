@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Krino</title>
+  <!-- App-ikon, 1024 × 1024 (brandplattform 7.3): Måleringen i Isbre på Polarnatt,
+       nullpunktstreken i Krino Signal. Ringens ytre diameter = 70 % av ikonet (716,8 px).
+       Avrundet hjørne rx 229 (≈ 22,4 %) er for presentasjon og nettside. Til App Store / Google Play
+       eksporteres flaten uten avrunding (fjern rx) – operativsystemet legger på sin egen maske.
+       Ved ikonstørrelser under ca. 70 px (ringen under 48 px): bruk 12-strekversjonen (krino-symbol-small.svg). -->
+  <rect width="1024" height="1024" rx="229" fill="#0E1A24"/>
+  <!-- Mastersymbolet (viewBox 120) skalert 716,8 / 104 = 6,892308 og sentrert -->
+  <g transform="translate(98.4615 98.4615) scale(6.892308)">
+    <path d="M62.5121 12.0658A48 48 0 1 1 57.4879 12.0658" fill="none" stroke="#F4F6F5" stroke-width="8"
+          stroke-dasharray="1.6 3.42655" stroke-dashoffset="3.31327"/>
+    <rect x="58.25" y="8" width="3.5" height="26" fill="#19B3A1"/>
+  </g>
+</svg>

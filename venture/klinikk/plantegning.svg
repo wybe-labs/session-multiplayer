@@ -1,0 +1,977 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="1600" height="1040" role="img" aria-labelledby="pl-title pl-desc" lang="nb">
+<title id="pl-title">Krino Majorstuen – plantegning 3. etasje (test-fit), BRA 567,0 m²</title>
+<desc id="pl-desc">Skjematisk plantegning av første Krino-klinikk i Oscars gate 20: ankomst og lounge, prøvetaking, felles målestasjon, fire runde målesuiter med egen garderobe og én forberedt suite, tre Signalrom, fleksrom, stillerom, toaletter og personalsone. Grunnlinjen i aluminium går fra inngangen til Signalrommene. Kundeflyt er vist med nummererte piler, personalsoner med skravur.</desc>
+<style><![CDATA[@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap');
+svg{--pl-sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--pl-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;}
+
+.pl-bg{fill:var(--pl-bg,#F4F6F5)}
+.pl-paper,.pl-gap{fill:var(--pl-paper,#FFFFFF)}
+.pl-room{fill:var(--pl-paper,#FFFFFF)}
+.pl-warm{fill:var(--pl-warm,#E9E1D8);fill-opacity:var(--pl-warm-op,.6)}
+.pl-ctx{fill:var(--pl-ctx,#D7DDE0);fill-opacity:var(--pl-ctx-op,.55)}
+.pl-ctxline{fill:none;stroke:var(--pl-muted,#56626C);stroke-width:.8}
+.pl-hatch{fill:url(#pl-hatch)}
+.pl-hatchline{stroke:var(--pl-hatch,#C3CBD0);stroke-width:1}
+.pl-wall-int{fill:none;stroke:var(--pl-ink,#0E1A24);stroke-width:3.2;stroke-linecap:square}
+.pl-wall-ac{fill:none;stroke:var(--pl-ink,#0E1A24);stroke-width:6.4;stroke-linecap:square}
+.pl-wall-ext{fill:none;stroke:var(--pl-ink,#0E1A24);stroke-width:10}
+.pl-round{fill:none;stroke:var(--pl-ink,#0E1A24);stroke-width:2.6}
+.pl-prep{stroke-dasharray:6 4;stroke:var(--pl-muted,#56626C)}
+.pl-wfrm{stroke:var(--pl-ink,#0E1A24);stroke-width:1}
+.pl-glass{stroke:var(--pl-muted,#56626C);stroke-width:1}
+.pl-leaf{stroke:var(--pl-ink,#0E1A24);stroke-width:1.6}
+.pl-swing{fill:none;stroke:var(--pl-muted,#56626C);stroke-width:.75}
+.pl-furn{fill:var(--pl-paper,#FFFFFF);stroke:var(--pl-muted,#56626C);stroke-width:.85}
+.pl-wood{fill:var(--pl-warm,#E9E1D8)}
+.pl-eq{fill:var(--pl-line,#D7DDE0)}
+.pl-thin{stroke:var(--pl-muted,#56626C);stroke-width:.6}
+.pl-host{fill:var(--pl-paper,#FFFFFF);stroke:var(--pl-ink,#0E1A24);stroke-width:1.2}
+.pl-curtain{stroke:var(--pl-muted,#56626C);stroke-width:1;stroke-dasharray:2 2}
+.pl-hatchwin{fill:var(--pl-line,#D7DDE0);stroke:var(--pl-ink,#0E1A24);stroke-width:.8}
+.pl-display{fill:var(--pl-ink,#0E1A24)}
+.pl-cup{fill:url(#pl-hatch);stroke:var(--pl-muted,#56626C);stroke-width:.6}
+.pl-ring{fill:none;stroke:var(--pl-muted,#56626C);stroke-width:5}
+.pl-signal-dot{fill:var(--pl-signal,#19B3A1)}
+.pl-pos{fill:none;stroke:var(--pl-muted,#56626C);stroke-width:.8;stroke-dasharray:2 2}
+.pl-cam{fill:var(--pl-muted,#56626C)}
+.pl-ringsym-c{fill:none;stroke:var(--pl-muted,#56626C);stroke-width:4;stroke-dasharray:.9 1.6}
+.pl-gl{fill:var(--pl-line,#D7DDE0);stroke:var(--pl-muted,#56626C);stroke-width:.7}
+.pl-gltick{stroke:var(--pl-muted,#56626C);stroke-width:.9}
+.pl-glend{fill:var(--pl-paper,#FFFFFF);stroke:var(--pl-muted,#56626C);stroke-width:1.2}
+.pl-turn{fill:none;stroke:var(--pl-deep,#0A7A6E);stroke-width:.9;stroke-dasharray:3 2.5}
+.pl-flow{fill:none;stroke:var(--pl-signal,#19B3A1);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.pl-sflow{fill:none;stroke:var(--pl-muted,#56626C);stroke-width:1.3;stroke-dasharray:5 3;stroke-linejoin:round}
+.pl-arrc{fill:var(--pl-signal,#19B3A1)}
+.pl-arrs{fill:var(--pl-muted,#56626C)}
+.pl-badge{fill:var(--pl-deep,#0A7A6E)}
+.pl-badget{fill:#FFFFFF;font:600 10.5px var(--pl-sans);text-anchor:middle}
+.pl-t{fill:var(--pl-ink,#0E1A24);font-family:var(--pl-sans);paint-order:stroke;stroke:var(--pl-halo,#FFFFFF);stroke-width:3px;stroke-linejoin:round}
+.pl-tn{font-weight:600}
+.pl-tl{font-size:13px}.pl-tm{font-size:11.5px}.pl-ts{font-size:10px}.pl-txs{font-size:9px}
+.pl-num{fill:var(--pl-muted,#56626C);font-family:var(--pl-mono);font-weight:500}
+.pl-a{fill:var(--pl-muted,#56626C);font-family:var(--pl-mono);font-variant-numeric:tabular-nums}
+.pl-sub{fill:var(--pl-muted,#56626C)}
+.pl-tag{fill:var(--pl-muted,#56626C);font:500 9.5px var(--pl-sans);paint-order:stroke;stroke:var(--pl-halo,#FFFFFF);stroke-width:3px}
+.pl-h{fill:var(--pl-ink,#0E1A24);font:600 15px var(--pl-sans)}
+.pl-h2{fill:var(--pl-ink,#0E1A24);font:600 12.5px var(--pl-sans)}
+.pl-p{fill:var(--pl-ink,#0E1A24);font:400 11px var(--pl-sans)}
+.pl-pm{fill:var(--pl-muted,#56626C);font:400 10.5px var(--pl-sans)}
+.pl-mono{fill:var(--pl-ink,#0E1A24);font:400 11px var(--pl-mono);font-variant-numeric:tabular-nums}
+.pl-monom{fill:var(--pl-muted,#56626C);font:400 10.5px var(--pl-mono);font-variant-numeric:tabular-nums}
+.pl-monob{fill:var(--pl-ink,#0E1A24);font:500 12px var(--pl-mono);font-variant-numeric:tabular-nums}
+.pl-dim{stroke:var(--pl-muted,#56626C);stroke-width:.8;fill:none}
+.pl-rule{stroke:var(--pl-line,#D7DDE0);stroke-width:1}
+.pl-rule2{stroke:var(--pl-ink,#0E1A24);stroke-width:1}
+.pl-sb1{fill:var(--pl-ink,#0E1A24)}.pl-sb0{fill:var(--pl-paper,#FFFFFF);stroke:var(--pl-ink,#0E1A24);stroke-width:1}
+.pl-logo-ring{fill:none;stroke:var(--pl-ink,#0E1A24)}
+.pl-logo-sig{fill:var(--pl-signal,#19B3A1)}
+.pl-word{fill:var(--pl-ink,#0E1A24);font:600 26px var(--pl-sans);letter-spacing:.01em}
+.pl-north{fill:var(--pl-ink,#0E1A24)}
+]]></style>
+<defs><pattern id="pl-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="pl-hatchline"/></pattern><marker id="pl-arr-c" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0 0 L10 5 L0 10 z" class="pl-arrc"/></marker><marker id="pl-arr-s" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0 0 L10 5 L0 10 z" class="pl-arrs"/></marker></defs>
+<rect x="0" y="0" width="1600" height="1040" class="pl-bg"/>
+<g transform="translate(40 26) scale(0.48)"><circle cx="60" cy="60" r="48" class="pl-logo-ring" stroke-width="8" stroke-dasharray="1.6 3.42655" stroke-dashoffset="0.8" transform="rotate(-90 60 60)"/><rect x="58.25" y="8" width="3.5" height="26" class="pl-logo-sig"/></g>
+<text x="108" y="66" class="pl-word">krino</text>
+<text x="210" y="50" class="pl-h">Klinikk Majorstuen – plantegning 3. etasje (test-fit)</text>
+<text x="210" y="70" class="pl-pm">Oscars gate 20, Oslo · BRA 567,0 m² · Rev. A · 12.12.2026 · Skjematisk, ikke for bygging</text>
+<g transform="translate(1250 70)"><circle r="22" class="pl-dim"/><path d="M0 -18 L7 10 L0 5 L-7 10 Z" class="pl-north"/><text x="0" y="-27" class="pl-h2" text-anchor="middle">N</text></g>
+<text x="1250" y="112" class="pl-pm" text-anchor="middle">nordpil antatt</text>
+<rect x="64" y="282" width="96" height="355.2" class="pl-ctx"/>
+<rect x="70.4" y="355.6" width="54.4" height="57.6" class="pl-ctxline"/>
+<text x="97.6" y="387.6" class="pl-pm" text-anchor="middle">Heis</text>
+<rect x="70.4" y="426" width="62.4" height="115.2" class="pl-ctxline"/>
+<line x1="70.4" y1="434.86" x2="132.8" y2="434.86" class="pl-ctxline"/>
+<line x1="70.4" y1="443.73" x2="132.8" y2="443.73" class="pl-ctxline"/>
+<line x1="70.4" y1="452.59" x2="132.8" y2="452.59" class="pl-ctxline"/>
+<line x1="70.4" y1="461.46" x2="132.8" y2="461.46" class="pl-ctxline"/>
+<line x1="70.4" y1="470.32" x2="132.8" y2="470.32" class="pl-ctxline"/>
+<line x1="70.4" y1="479.18" x2="132.8" y2="479.18" class="pl-ctxline"/>
+<line x1="70.4" y1="488.05" x2="132.8" y2="488.05" class="pl-ctxline"/>
+<line x1="70.4" y1="496.91" x2="132.8" y2="496.91" class="pl-ctxline"/>
+<line x1="70.4" y1="505.78" x2="132.8" y2="505.78" class="pl-ctxline"/>
+<line x1="70.4" y1="514.64" x2="132.8" y2="514.64" class="pl-ctxline"/>
+<line x1="70.4" y1="523.5" x2="132.8" y2="523.5" class="pl-ctxline"/>
+<line x1="70.4" y1="532.37" x2="132.8" y2="532.37" class="pl-ctxline"/>
+<text x="112" y="619.6" class="pl-pm" text-anchor="middle">Felles trapperom</text>
+<text x="112" y="630.8" class="pl-pm" text-anchor="middle">(utleier)</text>
+<rect x="1168" y="371.6" width="57.6" height="153.6" class="pl-ctx"/>
+<line x1="1174.4" y1="381.2" x2="1219.2" y2="381.2" class="pl-ctxline"/>
+<line x1="1174.4" y1="390.8" x2="1219.2" y2="390.8" class="pl-ctxline"/>
+<line x1="1174.4" y1="400.4" x2="1219.2" y2="400.4" class="pl-ctxline"/>
+<line x1="1174.4" y1="410" x2="1219.2" y2="410" class="pl-ctxline"/>
+<line x1="1174.4" y1="419.6" x2="1219.2" y2="419.6" class="pl-ctxline"/>
+<line x1="1174.4" y1="429.2" x2="1219.2" y2="429.2" class="pl-ctxline"/>
+<line x1="1174.4" y1="438.8" x2="1219.2" y2="438.8" class="pl-ctxline"/>
+<line x1="1174.4" y1="448.4" x2="1219.2" y2="448.4" class="pl-ctxline"/>
+<line x1="1174.4" y1="458" x2="1219.2" y2="458" class="pl-ctxline"/>
+<line x1="1174.4" y1="467.6" x2="1219.2" y2="467.6" class="pl-ctxline"/>
+<line x1="1174.4" y1="477.2" x2="1219.2" y2="477.2" class="pl-ctxline"/>
+<line x1="1174.4" y1="486.8" x2="1219.2" y2="486.8" class="pl-ctxline"/>
+<line x1="1174.4" y1="496.4" x2="1219.2" y2="496.4" class="pl-ctxline"/>
+<line x1="1174.4" y1="506" x2="1219.2" y2="506" class="pl-ctxline"/>
+<text x="1196.8" y="448.4" class="pl-tag" text-anchor="middle" transform="rotate(-90 1196.8 448.4)">Rømningstrapp (forutsatt)</text>
+<text x="160" y="156" class="pl-pm">Gatefasade – Oscars gate (orientering antatt)</text>
+<text x="160" y="772" class="pl-pm">Gårdsfasade – stille side</text>
+<text x="112" y="554" class="pl-tag" text-anchor="middle">Inngang</text>
+<polygon points="326.4,461.2 400,461.2 400,746 160,746 160,538 326.4,538" class="pl-room"/>
+<polygon points="326.4,461.2 400,461.2 400,746 160,746 160,538 326.4,538" class="pl-warm"/>
+<polygon points="246.4,346 400,346 400,461.2 246.4,461.2" class="pl-room"/>
+<polygon points="400,608.4 572.8,608.4 572.8,746 400,746" class="pl-room"/>
+<polygon points="400,346 544,346 544,550.8 400,550.8" class="pl-room"/>
+<polygon points="544,346 688,346 688,550.8 544,550.8" class="pl-room"/>
+<polygon points="688,346 832,346 832,550.8 688,550.8" class="pl-room"/>
+<polygon points="832,346 976,346 976,550.8 832,550.8" class="pl-room"/>
+<polygon points="976,346 1120,346 1120,550.8 976,550.8" class="pl-room"/>
+<polygon points="697.6,608.4 825.6,608.4 825.6,746 697.6,746" class="pl-room"/>
+<polygon points="697.6,608.4 825.6,608.4 825.6,746 697.6,746" class="pl-warm"/>
+<polygon points="825.6,608.4 953.6,608.4 953.6,746 825.6,746" class="pl-room"/>
+<polygon points="825.6,608.4 953.6,608.4 953.6,746 825.6,746" class="pl-warm"/>
+<polygon points="953.6,608.4 1081.6,608.4 1081.6,746 953.6,746" class="pl-room"/>
+<polygon points="953.6,608.4 1081.6,608.4 1081.6,746 953.6,746" class="pl-warm"/>
+<polygon points="572.8,608.4 697.6,608.4 697.6,746 572.8,746" class="pl-room"/>
+<polygon points="1081.6,608.4 1168,608.4 1168,746 1081.6,746" class="pl-room"/>
+<polygon points="1081.6,608.4 1168,608.4 1168,746 1081.6,746" class="pl-warm"/>
+<polygon points="160,461.2 243.2,461.2 243.2,538 160,538" class="pl-room"/>
+<polygon points="243.2,461.2 284.8,461.2 284.8,538 243.2,538" class="pl-room"/>
+<polygon points="284.8,461.2 326.4,461.2 326.4,538 284.8,538" class="pl-room"/>
+<polygon points="160,346 246.4,346 246.4,461.2 160,461.2" class="pl-room"/>
+<polygon points="160,346 246.4,346 246.4,461.2 160,461.2" class="pl-hatch"/>
+<polygon points="880,170 960,170 960,298 880,298" class="pl-room"/>
+<polygon points="880,170 960,170 960,298 880,298" class="pl-hatch"/>
+<polygon points="288,234 400,234 400,298 288,298" class="pl-room"/>
+<polygon points="288,234 400,234 400,298 288,298" class="pl-hatch"/>
+<polygon points="640,170 880,170 880,298 640,298" class="pl-room"/>
+<polygon points="640,170 880,170 880,298 640,298" class="pl-hatch"/>
+<polygon points="160,170 288,170 288,298 160,298" class="pl-room"/>
+<polygon points="160,170 288,170 288,298 160,298" class="pl-hatch"/>
+<polygon points="288,170 400,170 400,234 288,234" class="pl-room"/>
+<polygon points="288,170 400,170 400,234 288,234" class="pl-hatch"/>
+<polygon points="400,170 544,170 544,298 400,298" class="pl-room"/>
+<polygon points="400,170 544,170 544,298 400,298" class="pl-hatch"/>
+<polygon points="544,170 640,170 640,298 544,298" class="pl-room"/>
+<polygon points="544,170 640,170 640,298 544,298" class="pl-hatch"/>
+<polygon points="960,170 1024,170 1024,298 960,298" class="pl-room"/>
+<polygon points="960,170 1024,170 1024,298 960,298" class="pl-hatch"/>
+<polygon points="1024,170 1168,170 1168,298 1024,298" class="pl-room"/>
+<polygon points="1024,170 1168,170 1168,298 1024,298" class="pl-hatch"/>
+<polygon points="400,550.8 1168,550.8 1168,608.4 400,608.4" class="pl-room"/>
+<polygon points="160,298 1168,298 1168,346 160,346" class="pl-room"/>
+<polygon points="160,298 1168,298 1168,346 160,346" class="pl-hatch"/>
+<polygon points="1120,346 1168,346 1168,550.8 1120,550.8" class="pl-room"/>
+<polygon points="1120,346 1168,346 1168,550.8 1120,550.8" class="pl-hatch"/>
+<rect x="160" y="577.6" width="851.2" height="4" class="pl-gl"/>
+<line x1="160" y1="576.08" x2="160" y2="583.12" class="pl-gltick"/>
+<line x1="192" y1="576.08" x2="192" y2="583.12" class="pl-gltick"/>
+<line x1="224" y1="576.08" x2="224" y2="583.12" class="pl-gltick"/>
+<line x1="256" y1="576.08" x2="256" y2="583.12" class="pl-gltick"/>
+<line x1="288" y1="576.08" x2="288" y2="583.12" class="pl-gltick"/>
+<line x1="320" y1="576.08" x2="320" y2="583.12" class="pl-gltick"/>
+<line x1="352" y1="576.08" x2="352" y2="583.12" class="pl-gltick"/>
+<line x1="384" y1="576.08" x2="384" y2="583.12" class="pl-gltick"/>
+<line x1="416" y1="576.08" x2="416" y2="583.12" class="pl-gltick"/>
+<line x1="448" y1="576.08" x2="448" y2="583.12" class="pl-gltick"/>
+<line x1="480" y1="576.08" x2="480" y2="583.12" class="pl-gltick"/>
+<line x1="512" y1="576.08" x2="512" y2="583.12" class="pl-gltick"/>
+<line x1="544" y1="576.08" x2="544" y2="583.12" class="pl-gltick"/>
+<line x1="576" y1="576.08" x2="576" y2="583.12" class="pl-gltick"/>
+<line x1="608" y1="576.08" x2="608" y2="583.12" class="pl-gltick"/>
+<line x1="640" y1="576.08" x2="640" y2="583.12" class="pl-gltick"/>
+<line x1="672" y1="576.08" x2="672" y2="583.12" class="pl-gltick"/>
+<line x1="704" y1="576.08" x2="704" y2="583.12" class="pl-gltick"/>
+<line x1="736" y1="576.08" x2="736" y2="583.12" class="pl-gltick"/>
+<line x1="768" y1="576.08" x2="768" y2="583.12" class="pl-gltick"/>
+<line x1="800" y1="576.08" x2="800" y2="583.12" class="pl-gltick"/>
+<line x1="832" y1="576.08" x2="832" y2="583.12" class="pl-gltick"/>
+<line x1="864" y1="576.08" x2="864" y2="583.12" class="pl-gltick"/>
+<line x1="896" y1="576.08" x2="896" y2="583.12" class="pl-gltick"/>
+<line x1="928" y1="576.08" x2="928" y2="583.12" class="pl-gltick"/>
+<line x1="960" y1="576.08" x2="960" y2="583.12" class="pl-gltick"/>
+<line x1="992" y1="576.08" x2="992" y2="583.12" class="pl-gltick"/>
+<circle cx="1011.2" cy="579.6" r="4.2" class="pl-glend"/>
+<rect x="176" y="723.6" width="208" height="15.36" class="pl-furn pl-wood"/>
+<circle cx="209.6" cy="674" r="10.88" class="pl-furn"/>
+<circle cx="264" cy="674" r="10.88" class="pl-furn"/>
+<rect x="173.44" y="663.44" width="21.12" height="21.12" class="pl-furn"/>
+<line x1="175.68" y1="663.44" x2="175.68" y2="684.56" class="pl-furn"/>
+<rect x="226.24" y="663.44" width="21.12" height="21.12" class="pl-furn"/>
+<line x1="245.12" y1="663.44" x2="245.12" y2="684.56" class="pl-furn"/>
+<rect x="280.64" y="663.44" width="21.12" height="21.12" class="pl-furn"/>
+<line x1="299.52" y1="663.44" x2="299.52" y2="684.56" class="pl-furn"/>
+<circle cx="340.8" cy="674" r="10.88" class="pl-furn"/>
+<rect x="304.64" y="689.04" width="21.12" height="21.12" class="pl-furn"/>
+<line x1="304.64" y1="707.92" x2="325.76" y2="707.92" class="pl-furn"/>
+<rect x="357.44" y="663.44" width="21.12" height="21.12" class="pl-furn"/>
+<line x1="376.32" y1="663.44" x2="376.32" y2="684.56" class="pl-furn"/>
+<circle cx="201.6" cy="622.8" r="9.6" class="pl-furn pl-host"/>
+<rect x="381.44" y="467.6" width="16" height="67.2" class="pl-furn pl-wood"/>
+<line x1="332.8" y1="471.44" x2="376" y2="471.44" class="pl-furn"/>
+<line x1="336" y1="468.24" x2="336" y2="474.64" class="pl-thin"/>
+<line x1="342.4" y1="468.24" x2="342.4" y2="474.64" class="pl-thin"/>
+<line x1="348.8" y1="468.24" x2="348.8" y2="474.64" class="pl-thin"/>
+<line x1="355.2" y1="468.24" x2="355.2" y2="474.64" class="pl-thin"/>
+<line x1="361.6" y1="468.24" x2="361.6" y2="474.64" class="pl-thin"/>
+<line x1="368" y1="468.24" x2="368" y2="474.64" class="pl-thin"/>
+<line x1="374.4" y1="468.24" x2="374.4" y2="474.64" class="pl-thin"/>
+<g class="pl-ringsym" transform="translate(394.24 701.2)"><circle r="12.16" class="pl-ringsym-c"/></g>
+<rect x="257.6" y="379.6" width="22.4" height="32" class="pl-furn pl-eq"/>
+<rect x="369.6" y="379.6" width="22.4" height="32" class="pl-furn pl-eq"/>
+<rect x="283.2" y="390.8" width="16" height="12.8" class="pl-furn"/>
+<rect x="352" y="390.8" width="14.4" height="12.8" class="pl-furn"/>
+<rect x="300.8" y="349.2" width="19.2" height="12.8" class="pl-furn"/>
+<ellipse cx="310.4" cy="355.6" rx="6.14" ry="3.84" class="pl-furn"/>
+<line x1="324.8" y1="354" x2="324.8" y2="427.6" class="pl-curtain"/>
+<rect x="243.84" y="392.4" width="5.12" height="16" class="pl-hatchwin"/>
+<rect x="163.2" y="350.8" width="19.2" height="105.6" class="pl-furn"/>
+<rect x="182.4" y="437.2" width="60.8" height="19.2" class="pl-furn"/>
+<rect x="164.8" y="376.4" width="16" height="16" class="pl-furn"/>
+<ellipse cx="172.8" cy="384.4" rx="5.12" ry="4.8" class="pl-furn"/>
+<rect x="222.4" y="350.8" width="19.2" height="19.2" class="pl-furn pl-eq"/>
+<rect x="165.76" y="410" width="14.08" height="12.8" class="pl-furn pl-eq"/>
+<rect x="165.76" y="426" width="14.08" height="12.8" class="pl-furn pl-eq"/>
+<circle cx="208" cy="446.8" r="6.4" class="pl-furn pl-eq"/>
+<rect x="161.6" y="482" width="5.44" height="12.8" class="pl-furn"/>
+<ellipse cx="175.36" cy="488.4" rx="8.32" ry="5.76" class="pl-furn"/>
+<rect x="214.4" y="462.8" width="19.2" height="12.8" class="pl-furn"/>
+<ellipse cx="224" cy="469.2" rx="6.14" ry="3.84" class="pl-furn"/>
+<line x1="164.8" y1="501.2" x2="184" y2="501.2" class="pl-thin"/>
+<rect x="257.6" y="462.8" width="12.8" height="5.44" class="pl-furn"/>
+<ellipse cx="264" cy="476.56" rx="5.76" ry="8.32" class="pl-furn"/>
+<rect x="299.2" y="462.8" width="12.8" height="5.44" class="pl-furn"/>
+<ellipse cx="305.6" cy="476.56" rx="5.76" ry="8.32" class="pl-furn"/>
+<rect x="272" y="488.4" width="11.2" height="16" class="pl-furn"/>
+<ellipse cx="277.6" cy="496.4" rx="3.58" ry="4.8" class="pl-furn"/>
+<rect x="313.6" y="488.4" width="11.2" height="16" class="pl-furn"/>
+<ellipse cx="319.2" cy="496.4" rx="3.58" ry="4.8" class="pl-furn"/>
+<rect x="163.2" y="179.6" width="16" height="110.4" class="pl-furn"/>
+<line x1="163.2" y1="193.36" x2="179.2" y2="193.36" class="pl-thin"/>
+<line x1="163.2" y1="207.12" x2="179.2" y2="207.12" class="pl-thin"/>
+<line x1="163.2" y1="220.88" x2="179.2" y2="220.88" class="pl-thin"/>
+<line x1="163.2" y1="234.64" x2="179.2" y2="234.64" class="pl-thin"/>
+<line x1="163.2" y1="248.4" x2="179.2" y2="248.4" class="pl-thin"/>
+<line x1="163.2" y1="262.16" x2="179.2" y2="262.16" class="pl-thin"/>
+<line x1="163.2" y1="275.92" x2="179.2" y2="275.92" class="pl-thin"/>
+<line x1="163.2" y1="289.68" x2="179.2" y2="289.68" class="pl-thin"/>
+<rect x="268.8" y="240.4" width="16" height="51.2" class="pl-furn"/>
+<line x1="268.8" y1="253.2" x2="284.8" y2="253.2" class="pl-thin"/>
+<line x1="268.8" y1="266" x2="284.8" y2="266" class="pl-thin"/>
+<line x1="268.8" y1="278.8" x2="284.8" y2="278.8" class="pl-thin"/>
+<rect x="206.4" y="235.6" width="35.2" height="12.8" class="pl-furn pl-wood"/>
+<rect x="321.6" y="171.6" width="12.8" height="5.44" class="pl-furn"/>
+<ellipse cx="328" cy="185.36" rx="5.76" ry="8.32" class="pl-furn"/>
+<rect x="344" y="172.56" width="16" height="11.84" class="pl-furn"/>
+<ellipse cx="352" cy="178.48" rx="5.12" ry="3.55" class="pl-furn"/>
+<rect x="368" y="172.56" width="29.44" height="29.44" class="pl-furn"/>
+<circle cx="382.72" cy="187.28" r="1.92" class="pl-furn"/>
+<rect x="292.8" y="238.8" width="19.2" height="19.2" class="pl-furn pl-eq"/>
+<rect x="315.2" y="238.8" width="19.2" height="19.2" class="pl-furn pl-eq"/>
+<rect x="371.2" y="237.2" width="24" height="14.4" class="pl-furn"/>
+<ellipse cx="383.2" cy="244.4" rx="7.68" ry="4.32" class="pl-furn"/>
+<rect x="406.4" y="176.4" width="131.2" height="20.8" class="pl-furn pl-wood"/>
+<circle cx="424" cy="211.6" r="7.68" class="pl-furn"/>
+<circle cx="457.6" cy="211.6" r="7.68" class="pl-furn"/>
+<circle cx="491.2" cy="211.6" r="7.68" class="pl-furn"/>
+<circle cx="523.2" cy="211.6" r="7.68" class="pl-furn"/>
+<rect x="552" y="176.4" width="48" height="20.8" class="pl-furn pl-wood"/>
+<circle cx="576" cy="211.6" r="7.68" class="pl-furn"/>
+<circle cx="619.2" cy="270.8" r="11.52" class="pl-furn"/>
+<rect x="643.2" y="176.4" width="19.84" height="86.4" class="pl-furn"/>
+<rect x="645.44" y="208.4" width="15.36" height="16" class="pl-furn"/>
+<ellipse cx="653.12" cy="216.4" rx="4.92" ry="4.8" class="pl-furn"/>
+<rect x="723.2" y="192.4" width="57.6" height="27.2" class="pl-furn pl-wood"/>
+<rect x="726.72" y="176.72" width="12.16" height="12.16" class="pl-furn"/>
+<line x1="726.72" y1="178.96" x2="738.88" y2="178.96" class="pl-furn"/>
+<rect x="726.72" y="223.12" width="12.16" height="12.16" class="pl-furn"/>
+<line x1="726.72" y1="233.04" x2="738.88" y2="233.04" class="pl-furn"/>
+<rect x="745.92" y="176.72" width="12.16" height="12.16" class="pl-furn"/>
+<line x1="745.92" y1="178.96" x2="758.08" y2="178.96" class="pl-furn"/>
+<rect x="745.92" y="223.12" width="12.16" height="12.16" class="pl-furn"/>
+<line x1="745.92" y1="233.04" x2="758.08" y2="233.04" class="pl-furn"/>
+<rect x="765.12" y="176.72" width="12.16" height="12.16" class="pl-furn"/>
+<line x1="765.12" y1="178.96" x2="777.28" y2="178.96" class="pl-furn"/>
+<rect x="765.12" y="223.12" width="12.16" height="12.16" class="pl-furn"/>
+<line x1="765.12" y1="233.04" x2="777.28" y2="233.04" class="pl-furn"/>
+<rect x="804.8" y="192.4" width="57.6" height="27.2" class="pl-furn pl-wood"/>
+<rect x="808.32" y="176.72" width="12.16" height="12.16" class="pl-furn"/>
+<line x1="808.32" y1="178.96" x2="820.48" y2="178.96" class="pl-furn"/>
+<rect x="808.32" y="223.12" width="12.16" height="12.16" class="pl-furn"/>
+<line x1="808.32" y1="233.04" x2="820.48" y2="233.04" class="pl-furn"/>
+<rect x="827.52" y="176.72" width="12.16" height="12.16" class="pl-furn"/>
+<line x1="827.52" y1="178.96" x2="839.68" y2="178.96" class="pl-furn"/>
+<rect x="827.52" y="223.12" width="12.16" height="12.16" class="pl-furn"/>
+<line x1="827.52" y1="233.04" x2="839.68" y2="233.04" class="pl-furn"/>
+<rect x="846.72" y="176.72" width="12.16" height="12.16" class="pl-furn"/>
+<line x1="846.72" y1="178.96" x2="858.88" y2="178.96" class="pl-furn"/>
+<rect x="846.72" y="223.12" width="12.16" height="12.16" class="pl-furn"/>
+<line x1="846.72" y1="233.04" x2="858.88" y2="233.04" class="pl-furn"/>
+<rect x="883.2" y="176.4" width="12.8" height="89.6" class="pl-furn"/>
+<rect x="944" y="176.4" width="12.8" height="89.6" class="pl-furn"/>
+<rect x="966.4" y="179.6" width="19.2" height="32" class="pl-furn pl-eq"/>
+<rect x="995.2" y="179.6" width="22.4" height="25.6" class="pl-furn pl-eq"/>
+<rect x="1028.8" y="176.4" width="134.4" height="14.4" class="pl-furn"/>
+<rect x="1147.2" y="190.8" width="16" height="94.4" class="pl-furn"/>
+<rect x="408" y="720.4" width="19.2" height="19.2" class="pl-furn pl-eq"/>
+<rect x="435.2" y="712.4" width="22.4" height="27.2" class="pl-furn pl-eq"/>
+<rect x="403.84" y="664.4" width="12.8" height="38.4" class="pl-furn pl-wood"/>
+<rect x="467.2" y="722" width="38.4" height="17.6" class="pl-furn"/>
+<circle cx="486.4" cy="709.2" r="7.36" class="pl-furn"/>
+<rect x="452.8" y="610.96" width="19.2" height="12.8" class="pl-furn"/>
+<ellipse cx="462.4" cy="617.36" rx="6.14" ry="3.84" class="pl-furn"/>
+<line x1="512" y1="683.6" x2="570.24" y2="683.6" class="pl-curtain"/>
+<line x1="512" y1="683.6" x2="512" y2="743.44" class="pl-curtain"/>
+<rect x="523.2" y="722" width="38.4" height="17.6" class="pl-furn"/>
+<circle cx="542.4" cy="709.2" r="7.36" class="pl-furn"/>
+<rect x="670.4" y="632.4" width="22.4" height="64" class="pl-furn pl-eq"/>
+<rect x="579.2" y="714" width="48" height="19.2" class="pl-furn pl-wood"/>
+<circle cx="603.2" cy="701.2" r="7.36" class="pl-furn"/>
+<rect x="639.36" y="716.56" width="14.08" height="14.08" class="pl-furn"/>
+<line x1="639.36" y1="728.4" x2="653.44" y2="728.4" class="pl-furn"/>
+<rect x="632" y="611.6" width="19.2" height="12.8" class="pl-furn"/>
+<ellipse cx="641.6" cy="618" rx="6.14" ry="3.84" class="pl-furn"/>
+<circle cx="772.8" cy="682" r="17.6" class="pl-furn pl-wood"/>
+<rect x="738.88" y="654.16" width="14.72" height="14.72" class="pl-furn"/>
+<line x1="741.12" y1="654.16" x2="741.12" y2="668.88" class="pl-furn"/>
+<rect x="734.4" y="674.64" width="14.72" height="14.72" class="pl-furn"/>
+<line x1="736.64" y1="674.64" x2="736.64" y2="689.36" class="pl-furn"/>
+<rect x="738.88" y="695.12" width="14.72" height="14.72" class="pl-furn"/>
+<line x1="741.12" y1="695.12" x2="741.12" y2="709.84" class="pl-furn"/>
+<rect x="820.48" y="650" width="3.52" height="64" class="pl-display"/>
+<rect x="785.6" y="611.6" width="19.2" height="12.8" class="pl-furn"/>
+<ellipse cx="795.2" cy="618" rx="6.14" ry="3.84" class="pl-furn"/>
+<circle cx="900.8" cy="682" r="17.6" class="pl-furn pl-wood"/>
+<rect x="866.88" y="654.16" width="14.72" height="14.72" class="pl-furn"/>
+<line x1="869.12" y1="654.16" x2="869.12" y2="668.88" class="pl-furn"/>
+<rect x="862.4" y="674.64" width="14.72" height="14.72" class="pl-furn"/>
+<line x1="864.64" y1="674.64" x2="864.64" y2="689.36" class="pl-furn"/>
+<rect x="866.88" y="695.12" width="14.72" height="14.72" class="pl-furn"/>
+<line x1="869.12" y1="695.12" x2="869.12" y2="709.84" class="pl-furn"/>
+<rect x="948.48" y="650" width="3.52" height="64" class="pl-display"/>
+<rect x="913.6" y="611.6" width="19.2" height="12.8" class="pl-furn"/>
+<ellipse cx="923.2" cy="618" rx="6.14" ry="3.84" class="pl-furn"/>
+<circle cx="1028.8" cy="682" r="17.6" class="pl-furn pl-wood"/>
+<rect x="994.88" y="654.16" width="14.72" height="14.72" class="pl-furn"/>
+<line x1="997.12" y1="654.16" x2="997.12" y2="668.88" class="pl-furn"/>
+<rect x="990.4" y="674.64" width="14.72" height="14.72" class="pl-furn"/>
+<line x1="992.64" y1="674.64" x2="992.64" y2="689.36" class="pl-furn"/>
+<rect x="994.88" y="695.12" width="14.72" height="14.72" class="pl-furn"/>
+<line x1="997.12" y1="695.12" x2="997.12" y2="709.84" class="pl-furn"/>
+<rect x="1076.48" y="650" width="3.52" height="64" class="pl-display"/>
+<rect x="1041.6" y="611.6" width="19.2" height="12.8" class="pl-furn"/>
+<ellipse cx="1051.2" cy="618" rx="6.14" ry="3.84" class="pl-furn"/>
+<rect x="1112" y="698" width="25.6" height="25.6" class="pl-furn"/>
+<line x1="1112" y1="721.36" x2="1137.6" y2="721.36" class="pl-furn"/>
+<circle cx="1099.2" cy="728.4" r="6.4" class="pl-furn"/>
+<polygon points="326.4,461.2 400,461.2 400,746 160,746 160,538 326.4,538" class="pl-wall-int"/>
+<polygon points="246.4,346 400,346 400,461.2 246.4,461.2" class="pl-wall-int"/>
+<polygon points="400,608.4 572.8,608.4 572.8,746 400,746" class="pl-wall-int"/>
+<polygon points="400,346 544,346 544,550.8 400,550.8" class="pl-wall-int"/>
+<polygon points="544,346 688,346 688,550.8 544,550.8" class="pl-wall-int"/>
+<polygon points="688,346 832,346 832,550.8 688,550.8" class="pl-wall-int"/>
+<polygon points="832,346 976,346 976,550.8 832,550.8" class="pl-wall-int"/>
+<polygon points="976,346 1120,346 1120,550.8 976,550.8" class="pl-wall-int"/>
+<polygon points="697.6,608.4 825.6,608.4 825.6,746 697.6,746" class="pl-wall-int"/>
+<polygon points="825.6,608.4 953.6,608.4 953.6,746 825.6,746" class="pl-wall-int"/>
+<polygon points="953.6,608.4 1081.6,608.4 1081.6,746 953.6,746" class="pl-wall-int"/>
+<polygon points="572.8,608.4 697.6,608.4 697.6,746 572.8,746" class="pl-wall-int"/>
+<polygon points="1081.6,608.4 1168,608.4 1168,746 1081.6,746" class="pl-wall-int"/>
+<polygon points="160,461.2 243.2,461.2 243.2,538 160,538" class="pl-wall-int"/>
+<polygon points="243.2,461.2 284.8,461.2 284.8,538 243.2,538" class="pl-wall-int"/>
+<polygon points="284.8,461.2 326.4,461.2 326.4,538 284.8,538" class="pl-wall-int"/>
+<polygon points="160,346 246.4,346 246.4,461.2 160,461.2" class="pl-wall-int"/>
+<polygon points="880,170 960,170 960,298 880,298" class="pl-wall-int"/>
+<polygon points="288,234 400,234 400,298 288,298" class="pl-wall-int"/>
+<polygon points="640,170 880,170 880,298 640,298" class="pl-wall-int"/>
+<polygon points="160,170 288,170 288,298 160,298" class="pl-wall-int"/>
+<polygon points="288,170 400,170 400,234 288,234" class="pl-wall-int"/>
+<polygon points="400,170 544,170 544,298 400,298" class="pl-wall-int"/>
+<polygon points="544,170 640,170 640,298 544,298" class="pl-wall-int"/>
+<polygon points="960,170 1024,170 1024,298 960,298" class="pl-wall-int"/>
+<polygon points="1024,170 1168,170 1168,298 1024,298" class="pl-wall-int"/>
+<line x1="572.8" y1="608.4" x2="572.8" y2="746" class="pl-wall-ac"/>
+<line x1="697.6" y1="608.4" x2="697.6" y2="746" class="pl-wall-ac"/>
+<line x1="825.6" y1="608.4" x2="825.6" y2="746" class="pl-wall-ac"/>
+<line x1="953.6" y1="608.4" x2="953.6" y2="746" class="pl-wall-ac"/>
+<line x1="1081.6" y1="608.4" x2="1081.6" y2="746" class="pl-wall-ac"/>
+<line x1="572.8" y1="608.4" x2="1168" y2="608.4" class="pl-wall-ac"/>
+<rect x="160" y="170" width="1008" height="576" class="pl-wall-ext"/>
+<rect x="201.6" y="164.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="201.6" y1="165" x2="246.4" y2="165" class="pl-wfrm"/>
+<line x1="201.6" y1="170" x2="246.4" y2="170" class="pl-glass"/>
+<line x1="201.6" y1="175" x2="246.4" y2="175" class="pl-wfrm"/>
+<line x1="201.6" y1="165" x2="201.6" y2="175" class="pl-wfrm"/>
+<line x1="246.4" y1="165" x2="246.4" y2="175" class="pl-wfrm"/>
+<rect x="328" y="164.5" width="32" height="11" class="pl-gap"/>
+<line x1="328" y1="165" x2="360" y2="165" class="pl-wfrm"/>
+<line x1="328" y1="170" x2="360" y2="170" class="pl-glass"/>
+<line x1="328" y1="175" x2="360" y2="175" class="pl-wfrm"/>
+<line x1="328" y1="165" x2="328" y2="175" class="pl-wfrm"/>
+<line x1="360" y1="165" x2="360" y2="175" class="pl-wfrm"/>
+<rect x="414.4" y="164.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="414.4" y1="165" x2="459.2" y2="165" class="pl-wfrm"/>
+<line x1="414.4" y1="170" x2="459.2" y2="170" class="pl-glass"/>
+<line x1="414.4" y1="175" x2="459.2" y2="175" class="pl-wfrm"/>
+<line x1="414.4" y1="165" x2="414.4" y2="175" class="pl-wfrm"/>
+<line x1="459.2" y1="165" x2="459.2" y2="175" class="pl-wfrm"/>
+<rect x="484.8" y="164.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="484.8" y1="165" x2="529.6" y2="165" class="pl-wfrm"/>
+<line x1="484.8" y1="170" x2="529.6" y2="170" class="pl-glass"/>
+<line x1="484.8" y1="175" x2="529.6" y2="175" class="pl-wfrm"/>
+<line x1="484.8" y1="165" x2="484.8" y2="175" class="pl-wfrm"/>
+<line x1="529.6" y1="165" x2="529.6" y2="175" class="pl-wfrm"/>
+<rect x="569.6" y="164.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="569.6" y1="165" x2="614.4" y2="165" class="pl-wfrm"/>
+<line x1="569.6" y1="170" x2="614.4" y2="170" class="pl-glass"/>
+<line x1="569.6" y1="175" x2="614.4" y2="175" class="pl-wfrm"/>
+<line x1="569.6" y1="165" x2="569.6" y2="175" class="pl-wfrm"/>
+<line x1="614.4" y1="165" x2="614.4" y2="175" class="pl-wfrm"/>
+<rect x="665.6" y="164.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="665.6" y1="165" x2="710.4" y2="165" class="pl-wfrm"/>
+<line x1="665.6" y1="170" x2="710.4" y2="170" class="pl-glass"/>
+<line x1="665.6" y1="175" x2="710.4" y2="175" class="pl-wfrm"/>
+<line x1="665.6" y1="165" x2="665.6" y2="175" class="pl-wfrm"/>
+<line x1="710.4" y1="165" x2="710.4" y2="175" class="pl-wfrm"/>
+<rect x="737.6" y="164.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="737.6" y1="165" x2="782.4" y2="165" class="pl-wfrm"/>
+<line x1="737.6" y1="170" x2="782.4" y2="170" class="pl-glass"/>
+<line x1="737.6" y1="175" x2="782.4" y2="175" class="pl-wfrm"/>
+<line x1="737.6" y1="165" x2="737.6" y2="175" class="pl-wfrm"/>
+<line x1="782.4" y1="165" x2="782.4" y2="175" class="pl-wfrm"/>
+<rect x="809.6" y="164.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="809.6" y1="165" x2="854.4" y2="165" class="pl-wfrm"/>
+<line x1="809.6" y1="170" x2="854.4" y2="170" class="pl-glass"/>
+<line x1="809.6" y1="175" x2="854.4" y2="175" class="pl-wfrm"/>
+<line x1="809.6" y1="165" x2="809.6" y2="175" class="pl-wfrm"/>
+<line x1="854.4" y1="165" x2="854.4" y2="175" class="pl-wfrm"/>
+<rect x="900.8" y="164.5" width="38.4" height="11" class="pl-gap"/>
+<line x1="900.8" y1="165" x2="939.2" y2="165" class="pl-wfrm"/>
+<line x1="900.8" y1="170" x2="939.2" y2="170" class="pl-glass"/>
+<line x1="900.8" y1="175" x2="939.2" y2="175" class="pl-wfrm"/>
+<line x1="900.8" y1="165" x2="900.8" y2="175" class="pl-wfrm"/>
+<line x1="939.2" y1="165" x2="939.2" y2="175" class="pl-wfrm"/>
+<rect x="1073.6" y="164.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="1073.6" y1="165" x2="1118.4" y2="165" class="pl-wfrm"/>
+<line x1="1073.6" y1="170" x2="1118.4" y2="170" class="pl-glass"/>
+<line x1="1073.6" y1="175" x2="1118.4" y2="175" class="pl-wfrm"/>
+<line x1="1073.6" y1="165" x2="1073.6" y2="175" class="pl-wfrm"/>
+<line x1="1118.4" y1="165" x2="1118.4" y2="175" class="pl-wfrm"/>
+<rect x="177.6" y="740.5" width="57.6" height="11" class="pl-gap"/>
+<line x1="177.6" y1="741" x2="235.2" y2="741" class="pl-wfrm"/>
+<line x1="177.6" y1="746" x2="235.2" y2="746" class="pl-glass"/>
+<line x1="177.6" y1="751" x2="235.2" y2="751" class="pl-wfrm"/>
+<line x1="177.6" y1="741" x2="177.6" y2="751" class="pl-wfrm"/>
+<line x1="235.2" y1="741" x2="235.2" y2="751" class="pl-wfrm"/>
+<rect x="251.2" y="740.5" width="57.6" height="11" class="pl-gap"/>
+<line x1="251.2" y1="741" x2="308.8" y2="741" class="pl-wfrm"/>
+<line x1="251.2" y1="746" x2="308.8" y2="746" class="pl-glass"/>
+<line x1="251.2" y1="751" x2="308.8" y2="751" class="pl-wfrm"/>
+<line x1="251.2" y1="741" x2="251.2" y2="751" class="pl-wfrm"/>
+<line x1="308.8" y1="741" x2="308.8" y2="751" class="pl-wfrm"/>
+<rect x="324.8" y="740.5" width="57.6" height="11" class="pl-gap"/>
+<line x1="324.8" y1="741" x2="382.4" y2="741" class="pl-wfrm"/>
+<line x1="324.8" y1="746" x2="382.4" y2="746" class="pl-glass"/>
+<line x1="324.8" y1="751" x2="382.4" y2="751" class="pl-wfrm"/>
+<line x1="324.8" y1="741" x2="324.8" y2="751" class="pl-wfrm"/>
+<line x1="382.4" y1="741" x2="382.4" y2="751" class="pl-wfrm"/>
+<rect x="425.6" y="740.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="425.6" y1="741" x2="470.4" y2="741" class="pl-wfrm"/>
+<line x1="425.6" y1="746" x2="470.4" y2="746" class="pl-glass"/>
+<line x1="425.6" y1="751" x2="470.4" y2="751" class="pl-wfrm"/>
+<line x1="425.6" y1="741" x2="425.6" y2="751" class="pl-wfrm"/>
+<line x1="470.4" y1="741" x2="470.4" y2="751" class="pl-wfrm"/>
+<rect x="508.8" y="740.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="508.8" y1="741" x2="553.6" y2="741" class="pl-wfrm"/>
+<line x1="508.8" y1="746" x2="553.6" y2="746" class="pl-glass"/>
+<line x1="508.8" y1="751" x2="553.6" y2="751" class="pl-wfrm"/>
+<line x1="508.8" y1="741" x2="508.8" y2="751" class="pl-wfrm"/>
+<line x1="553.6" y1="741" x2="553.6" y2="751" class="pl-wfrm"/>
+<rect x="612.8" y="740.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="612.8" y1="741" x2="657.6" y2="741" class="pl-wfrm"/>
+<line x1="612.8" y1="746" x2="657.6" y2="746" class="pl-glass"/>
+<line x1="612.8" y1="751" x2="657.6" y2="751" class="pl-wfrm"/>
+<line x1="612.8" y1="741" x2="612.8" y2="751" class="pl-wfrm"/>
+<line x1="657.6" y1="741" x2="657.6" y2="751" class="pl-wfrm"/>
+<rect x="739.2" y="740.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="739.2" y1="741" x2="784" y2="741" class="pl-wfrm"/>
+<line x1="739.2" y1="746" x2="784" y2="746" class="pl-glass"/>
+<line x1="739.2" y1="751" x2="784" y2="751" class="pl-wfrm"/>
+<line x1="739.2" y1="741" x2="739.2" y2="751" class="pl-wfrm"/>
+<line x1="784" y1="741" x2="784" y2="751" class="pl-wfrm"/>
+<rect x="867.2" y="740.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="867.2" y1="741" x2="912" y2="741" class="pl-wfrm"/>
+<line x1="867.2" y1="746" x2="912" y2="746" class="pl-glass"/>
+<line x1="867.2" y1="751" x2="912" y2="751" class="pl-wfrm"/>
+<line x1="867.2" y1="741" x2="867.2" y2="751" class="pl-wfrm"/>
+<line x1="912" y1="741" x2="912" y2="751" class="pl-wfrm"/>
+<rect x="995.2" y="740.5" width="44.8" height="11" class="pl-gap"/>
+<line x1="995.2" y1="741" x2="1040" y2="741" class="pl-wfrm"/>
+<line x1="995.2" y1="746" x2="1040" y2="746" class="pl-glass"/>
+<line x1="995.2" y1="751" x2="1040" y2="751" class="pl-wfrm"/>
+<line x1="995.2" y1="741" x2="995.2" y2="751" class="pl-wfrm"/>
+<line x1="1040" y1="741" x2="1040" y2="751" class="pl-wfrm"/>
+<rect x="1105.6" y="740.5" width="38.4" height="11" class="pl-gap"/>
+<line x1="1105.6" y1="741" x2="1144" y2="741" class="pl-wfrm"/>
+<line x1="1105.6" y1="746" x2="1144" y2="746" class="pl-glass"/>
+<line x1="1105.6" y1="751" x2="1144" y2="751" class="pl-wfrm"/>
+<line x1="1105.6" y1="741" x2="1105.6" y2="751" class="pl-wfrm"/>
+<line x1="1144" y1="741" x2="1144" y2="751" class="pl-wfrm"/>
+<path d="M451.2 488.3 A67.2 67.2 0 1 1 505.6 366.2" class="pl-round"/>
+<path d="M534.4 399.46 A67.2 67.2 0 0 1 483.2 490.66" class="pl-round"/>
+<line x1="451.2" y1="488.3" x2="451.2" y2="499.6" class="pl-wall-int"/>
+<line x1="483.2" y1="490.66" x2="483.2" y2="499.6" class="pl-wall-int"/>
+<line x1="400" y1="499.6" x2="451.2" y2="499.6" class="pl-wall-int"/>
+<line x1="483.2" y1="499.6" x2="492.8" y2="499.6" class="pl-wall-int"/>
+<line x1="492.8" y1="499.6" x2="492.8" y2="550.8" class="pl-wall-int"/>
+<rect x="495.36" y="503.44" width="46.08" height="44.8" class="pl-cup"/>
+<rect x="479.36" y="503.44" width="10.88" height="43.52" class="pl-furn pl-wood"/>
+<circle cx="472" cy="424.4" r="56" class="pl-ring" stroke-dasharray="1.3 4.56" stroke-dashoffset="0.65" transform="rotate(-90 472 424.4)"/>
+<circle cx="472" cy="368.4" r="3.4" class="pl-signal-dot"/>
+<rect x="422.4" y="381.2" width="64" height="20.8" class="pl-furn pl-eq"/>
+<circle cx="436.8" cy="464.4" r="9.6" class="pl-pos"/>
+<rect x="500.16" y="457.36" width="14.08" height="14.08" class="pl-furn pl-eq"/>
+<path d="M500.16 464.4 l-7.04 -4.48 l0 8.96 z" class="pl-cam"/>
+<rect x="408" y="413.84" width="11.84" height="19.2" class="pl-furn"/>
+<path d="M588.8 485.85 A67.2 67.2 0 1 1 649.6 366.2" class="pl-round"/>
+<path d="M678.4 399.46 A67.2 67.2 0 0 1 617.6 491.58" class="pl-round"/>
+<line x1="588.8" y1="485.85" x2="588.8" y2="499.6" class="pl-wall-int"/>
+<line x1="617.6" y1="491.58" x2="617.6" y2="499.6" class="pl-wall-int"/>
+<line x1="544" y1="499.6" x2="588.8" y2="499.6" class="pl-wall-int"/>
+<line x1="617.6" y1="499.6" x2="627.2" y2="499.6" class="pl-wall-int"/>
+<line x1="627.2" y1="499.6" x2="627.2" y2="550.8" class="pl-wall-int"/>
+<rect x="629.76" y="503.44" width="55.68" height="44.8" class="pl-cup"/>
+<rect x="613.76" y="503.44" width="10.88" height="43.52" class="pl-furn pl-wood"/>
+<circle cx="616" cy="424.4" r="56" class="pl-ring" stroke-dasharray="1.3 4.56" stroke-dashoffset="0.65" transform="rotate(-90 616 424.4)"/>
+<circle cx="616" cy="368.4" r="3.4" class="pl-signal-dot"/>
+<rect x="566.4" y="381.2" width="64" height="20.8" class="pl-furn pl-eq"/>
+<circle cx="580.8" cy="464.4" r="9.6" class="pl-pos"/>
+<rect x="644.16" y="457.36" width="14.08" height="14.08" class="pl-furn pl-eq"/>
+<path d="M644.16 464.4 l-7.04 -4.48 l0 8.96 z" class="pl-cam"/>
+<rect x="552" y="413.84" width="11.84" height="19.2" class="pl-furn"/>
+<path d="M732.8 485.85 A67.2 67.2 0 1 1 793.6 366.2" class="pl-round"/>
+<path d="M822.4 399.46 A67.2 67.2 0 0 1 761.6 491.58" class="pl-round"/>
+<line x1="732.8" y1="485.85" x2="732.8" y2="499.6" class="pl-wall-int"/>
+<line x1="761.6" y1="491.58" x2="761.6" y2="499.6" class="pl-wall-int"/>
+<line x1="688" y1="499.6" x2="732.8" y2="499.6" class="pl-wall-int"/>
+<line x1="761.6" y1="499.6" x2="771.2" y2="499.6" class="pl-wall-int"/>
+<line x1="771.2" y1="499.6" x2="771.2" y2="550.8" class="pl-wall-int"/>
+<rect x="773.76" y="503.44" width="55.68" height="44.8" class="pl-cup"/>
+<rect x="757.76" y="503.44" width="10.88" height="43.52" class="pl-furn pl-wood"/>
+<circle cx="760" cy="424.4" r="56" class="pl-ring" stroke-dasharray="1.3 4.56" stroke-dashoffset="0.65" transform="rotate(-90 760 424.4)"/>
+<circle cx="760" cy="368.4" r="3.4" class="pl-signal-dot"/>
+<rect x="710.4" y="381.2" width="64" height="20.8" class="pl-furn pl-eq"/>
+<circle cx="724.8" cy="464.4" r="9.6" class="pl-pos"/>
+<rect x="788.16" y="457.36" width="14.08" height="14.08" class="pl-furn pl-eq"/>
+<path d="M788.16 464.4 l-7.04 -4.48 l0 8.96 z" class="pl-cam"/>
+<rect x="696" y="413.84" width="11.84" height="19.2" class="pl-furn"/>
+<path d="M876.8 485.85 A67.2 67.2 0 1 1 937.6 366.2" class="pl-round"/>
+<path d="M966.4 399.46 A67.2 67.2 0 0 1 905.6 491.58" class="pl-round"/>
+<line x1="876.8" y1="485.85" x2="876.8" y2="499.6" class="pl-wall-int"/>
+<line x1="905.6" y1="491.58" x2="905.6" y2="499.6" class="pl-wall-int"/>
+<line x1="832" y1="499.6" x2="876.8" y2="499.6" class="pl-wall-int"/>
+<line x1="905.6" y1="499.6" x2="915.2" y2="499.6" class="pl-wall-int"/>
+<line x1="915.2" y1="499.6" x2="915.2" y2="550.8" class="pl-wall-int"/>
+<rect x="917.76" y="503.44" width="55.68" height="44.8" class="pl-cup"/>
+<rect x="901.76" y="503.44" width="10.88" height="43.52" class="pl-furn pl-wood"/>
+<circle cx="904" cy="424.4" r="56" class="pl-ring" stroke-dasharray="1.3 4.56" stroke-dashoffset="0.65" transform="rotate(-90 904 424.4)"/>
+<circle cx="904" cy="368.4" r="3.4" class="pl-signal-dot"/>
+<rect x="854.4" y="381.2" width="64" height="20.8" class="pl-furn pl-eq"/>
+<circle cx="868.8" cy="464.4" r="9.6" class="pl-pos"/>
+<rect x="932.16" y="457.36" width="14.08" height="14.08" class="pl-furn pl-eq"/>
+<path d="M932.16 464.4 l-7.04 -4.48 l0 8.96 z" class="pl-cam"/>
+<rect x="840" y="413.84" width="11.84" height="19.2" class="pl-furn"/>
+<path d="M1020.8 485.85 A67.2 67.2 0 1 1 1081.6 366.2" class="pl-round pl-prep"/>
+<path d="M1110.4 399.46 A67.2 67.2 0 0 1 1049.6 491.58" class="pl-round pl-prep"/>
+<line x1="1020.8" y1="485.85" x2="1020.8" y2="499.6" class="pl-wall-int pl-prep"/>
+<line x1="1049.6" y1="491.58" x2="1049.6" y2="499.6" class="pl-wall-int pl-prep"/>
+<line x1="976" y1="499.6" x2="1020.8" y2="499.6" class="pl-wall-int pl-prep"/>
+<line x1="1049.6" y1="499.6" x2="1059.2" y2="499.6" class="pl-wall-int pl-prep"/>
+<line x1="1059.2" y1="499.6" x2="1059.2" y2="550.8" class="pl-wall-int pl-prep"/>
+<rect x="1061.76" y="503.44" width="55.68" height="44.8" class="pl-cup"/>
+<rect x="1045.76" y="503.44" width="10.88" height="43.52" class="pl-furn pl-wood"/>
+<rect x="1019.2" y="386" width="57.6" height="25.6" class="pl-furn pl-wood"/>
+<rect x="1019.52" y="371.6" width="12.16" height="10.88" class="pl-furn"/>
+<rect x="1019.52" y="415.12" width="12.16" height="10.88" class="pl-furn"/>
+<rect x="1038.72" y="371.6" width="12.16" height="10.88" class="pl-furn"/>
+<rect x="1038.72" y="415.12" width="12.16" height="10.88" class="pl-furn"/>
+<rect x="1057.92" y="371.6" width="12.16" height="10.88" class="pl-furn"/>
+<rect x="1057.92" y="415.12" width="12.16" height="10.88" class="pl-furn"/>
+<rect x="153.5" y="561" width="13" height="37.2" class="pl-gap"/>
+<rect x="153.5" y="305" width="13" height="30.8" class="pl-gap"/>
+<rect x="234.2" y="294.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="284.9" y="188.2" width="6.2" height="27.6" class="pl-gap"/>
+<rect x="365.4" y="294.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="189.4" y="342.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="349.4" y="342.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="333.4" y="458.1" width="30.8" height="6.2" class="pl-gap"/>
+<rect x="205.4" y="534.9" width="30.8" height="6.2" class="pl-gap"/>
+<rect x="250.2" y="534.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="291.8" y="534.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="396.9" y="553" width="6.2" height="53.2" class="pl-gap"/>
+<rect x="416.6" y="294.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="555.8" y="294.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="672.6" y="294.9" width="30.8" height="6.2" class="pl-gap"/>
+<rect x="906.2" y="294.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="971.8" y="294.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="1037.4" y="294.9" width="30.8" height="6.2" class="pl-gap"/>
+<rect x="410.2" y="547.7" width="30.8" height="6.2" class="pl-gap"/>
+<rect x="451.8" y="496.5" width="30.8" height="6.2" class="pl-gap"/>
+<rect x="506.2" y="342.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="554.2" y="547.7" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="589.4" y="496.5" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="650.2" y="342.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="698.2" y="547.7" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="733.4" y="496.5" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="794.2" y="342.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="842.2" y="547.7" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="877.4" y="496.5" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="938.2" y="342.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="986.2" y="547.7" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="1021.4" y="496.5" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="1082.2" y="342.9" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="396.9" y="618.6" width="6.2" height="30.8" class="pl-gap"/>
+<rect x="535" y="605.3" width="27.6" height="6.2" class="pl-gap"/>
+<rect x="586.2" y="603.7" width="30.8" height="9.4" class="pl-gap"/>
+<rect x="711" y="603.7" width="30.8" height="9.4" class="pl-gap"/>
+<rect x="839" y="603.7" width="30.8" height="9.4" class="pl-gap"/>
+<rect x="967" y="603.7" width="30.8" height="9.4" class="pl-gap"/>
+<rect x="1095" y="603.7" width="27.6" height="9.4" class="pl-gap"/>
+<rect x="1122.2" y="342.9" width="43.6" height="6.2" class="pl-gap"/>
+<rect x="1123.8" y="547.7" width="30.8" height="6.2" class="pl-gap"/>
+<rect x="1161.5" y="426.6" width="13" height="30.8" class="pl-gap"/>
+<line x1="160" y1="560.4" x2="140.8" y2="560.4" class="pl-leaf"/>
+<path d="M140.8 560.4 A19.2 19.2 0 0 0 160 579.6" class="pl-swing"/>
+<line x1="160" y1="598.8" x2="140.8" y2="598.8" class="pl-leaf"/>
+<path d="M140.8 598.8 A19.2 19.2 0 0 1 160 579.6" class="pl-swing"/>
+<line x1="160" y1="304.4" x2="128" y2="304.4" class="pl-leaf"/>
+<path d="M128 304.4 A32 32 0 0 0 160 336.4" class="pl-swing"/>
+<line x1="262.4" y1="298" x2="262.4" y2="269.2" class="pl-leaf"/>
+<path d="M262.4 269.2 A28.8 28.8 0 0 0 233.6 298" class="pl-swing"/>
+<line x1="288" y1="187.6" x2="259.2" y2="187.6" class="pl-leaf"/>
+<path d="M259.2 187.6 A28.8 28.8 0 0 0 288 216.4" class="pl-swing"/>
+<line x1="393.6" y1="298" x2="393.6" y2="269.2" class="pl-leaf"/>
+<path d="M393.6 269.2 A28.8 28.8 0 0 0 364.8 298" class="pl-swing"/>
+<line x1="188.8" y1="346" x2="188.8" y2="374.8" class="pl-leaf"/>
+<path d="M188.8 374.8 A28.8 28.8 0 0 0 217.6 346" class="pl-swing"/>
+<line x1="377.6" y1="346" x2="377.6" y2="374.8" class="pl-leaf"/>
+<path d="M377.6 374.8 A28.8 28.8 0 0 1 348.8 346" class="pl-swing"/>
+<line x1="332.8" y1="461.2" x2="332.8" y2="429.2" class="pl-leaf"/>
+<path d="M332.8 429.2 A32 32 0 0 1 364.8 461.2" class="pl-swing"/>
+<line x1="236.8" y1="538" x2="236.8" y2="570" class="pl-leaf"/>
+<path d="M236.8 570 A32 32 0 0 1 204.8 538" class="pl-swing"/>
+<line x1="278.4" y1="538" x2="278.4" y2="566.8" class="pl-leaf"/>
+<path d="M278.4 566.8 A28.8 28.8 0 0 1 249.6 538" class="pl-swing"/>
+<line x1="320" y1="538" x2="320" y2="566.8" class="pl-leaf"/>
+<path d="M320 566.8 A28.8 28.8 0 0 1 291.2 538" class="pl-swing"/>
+<line x1="416" y1="298" x2="416" y2="269.2" class="pl-leaf"/>
+<path d="M416 269.2 A28.8 28.8 0 0 1 444.8 298" class="pl-swing"/>
+<line x1="555.2" y1="298" x2="555.2" y2="269.2" class="pl-leaf"/>
+<path d="M555.2 269.2 A28.8 28.8 0 0 1 584 298" class="pl-swing"/>
+<line x1="672" y1="298" x2="672" y2="266" class="pl-leaf"/>
+<path d="M672 266 A32 32 0 0 1 704 298" class="pl-swing"/>
+<line x1="934.4" y1="298" x2="934.4" y2="269.2" class="pl-leaf"/>
+<path d="M934.4 269.2 A28.8 28.8 0 0 0 905.6 298" class="pl-swing"/>
+<line x1="971.2" y1="298" x2="971.2" y2="269.2" class="pl-leaf"/>
+<path d="M971.2 269.2 A28.8 28.8 0 0 1 1000 298" class="pl-swing"/>
+<line x1="1036.8" y1="298" x2="1036.8" y2="266" class="pl-leaf"/>
+<path d="M1036.8 266 A32 32 0 0 1 1068.8 298" class="pl-swing"/>
+<line x1="409.6" y1="550.8" x2="409.6" y2="518.8" class="pl-leaf"/>
+<path d="M409.6 518.8 A32 32 0 0 1 441.6 550.8" class="pl-swing"/>
+<line x1="483.2" y1="499.6" x2="483.2" y2="467.6" class="pl-leaf"/>
+<path d="M483.2 467.6 A32 32 0 0 0 451.2 499.6" class="pl-swing"/>
+<line x1="534.4" y1="346" x2="534.4" y2="374.8" class="pl-leaf"/>
+<path d="M534.4 374.8 A28.8 28.8 0 0 1 505.6 346" class="pl-swing"/>
+<line x1="553.6" y1="550.8" x2="553.6" y2="522" class="pl-leaf"/>
+<path d="M553.6 522 A28.8 28.8 0 0 1 582.4 550.8" class="pl-swing"/>
+<line x1="617.6" y1="499.6" x2="617.6" y2="470.8" class="pl-leaf"/>
+<path d="M617.6 470.8 A28.8 28.8 0 0 0 588.8 499.6" class="pl-swing"/>
+<line x1="678.4" y1="346" x2="678.4" y2="374.8" class="pl-leaf"/>
+<path d="M678.4 374.8 A28.8 28.8 0 0 1 649.6 346" class="pl-swing"/>
+<line x1="697.6" y1="550.8" x2="697.6" y2="522" class="pl-leaf"/>
+<path d="M697.6 522 A28.8 28.8 0 0 1 726.4 550.8" class="pl-swing"/>
+<line x1="761.6" y1="499.6" x2="761.6" y2="470.8" class="pl-leaf"/>
+<path d="M761.6 470.8 A28.8 28.8 0 0 0 732.8 499.6" class="pl-swing"/>
+<line x1="822.4" y1="346" x2="822.4" y2="374.8" class="pl-leaf"/>
+<path d="M822.4 374.8 A28.8 28.8 0 0 1 793.6 346" class="pl-swing"/>
+<line x1="841.6" y1="550.8" x2="841.6" y2="522" class="pl-leaf"/>
+<path d="M841.6 522 A28.8 28.8 0 0 1 870.4 550.8" class="pl-swing"/>
+<line x1="905.6" y1="499.6" x2="905.6" y2="470.8" class="pl-leaf"/>
+<path d="M905.6 470.8 A28.8 28.8 0 0 0 876.8 499.6" class="pl-swing"/>
+<line x1="966.4" y1="346" x2="966.4" y2="374.8" class="pl-leaf"/>
+<path d="M966.4 374.8 A28.8 28.8 0 0 1 937.6 346" class="pl-swing"/>
+<line x1="985.6" y1="550.8" x2="985.6" y2="522" class="pl-leaf"/>
+<path d="M985.6 522 A28.8 28.8 0 0 1 1014.4 550.8" class="pl-swing"/>
+<line x1="1049.6" y1="499.6" x2="1049.6" y2="470.8" class="pl-leaf"/>
+<path d="M1049.6 470.8 A28.8 28.8 0 0 0 1020.8 499.6" class="pl-swing"/>
+<line x1="1110.4" y1="346" x2="1110.4" y2="374.8" class="pl-leaf"/>
+<path d="M1110.4 374.8 A28.8 28.8 0 0 1 1081.6 346" class="pl-swing"/>
+<line x1="400" y1="618" x2="432" y2="618" class="pl-leaf"/>
+<path d="M432 618 A32 32 0 0 1 400 650" class="pl-swing"/>
+<line x1="563.2" y1="608.4" x2="563.2" y2="637.2" class="pl-leaf"/>
+<path d="M563.2 637.2 A28.8 28.8 0 0 1 534.4 608.4" class="pl-swing"/>
+<line x1="585.6" y1="608.4" x2="585.6" y2="640.4" class="pl-leaf"/>
+<path d="M585.6 640.4 A32 32 0 0 0 617.6 608.4" class="pl-swing"/>
+<line x1="710.4" y1="608.4" x2="710.4" y2="640.4" class="pl-leaf"/>
+<path d="M710.4 640.4 A32 32 0 0 0 742.4 608.4" class="pl-swing"/>
+<line x1="838.4" y1="608.4" x2="838.4" y2="640.4" class="pl-leaf"/>
+<path d="M838.4 640.4 A32 32 0 0 0 870.4 608.4" class="pl-swing"/>
+<line x1="966.4" y1="608.4" x2="966.4" y2="640.4" class="pl-leaf"/>
+<path d="M966.4 640.4 A32 32 0 0 0 998.4 608.4" class="pl-swing"/>
+<line x1="1094.4" y1="608.4" x2="1094.4" y2="637.2" class="pl-leaf"/>
+<path d="M1094.4 637.2 A28.8 28.8 0 0 0 1123.2 608.4" class="pl-swing"/>
+<line x1="1155.2" y1="550.8" x2="1155.2" y2="582.8" class="pl-leaf"/>
+<path d="M1155.2 582.8 A32 32 0 0 1 1123.2 550.8" class="pl-swing"/>
+<line x1="1168" y1="426" x2="1200" y2="426" class="pl-leaf"/>
+<path d="M1200 426 A32 32 0 0 1 1168 458" class="pl-swing"/>
+<circle cx="209.6" cy="514" r="24" class="pl-turn"/>
+<circle cx="446.4" cy="525.2" r="24" class="pl-turn"/>
+<circle cx="192" cy="322" r="24" class="pl-turn"/>
+<circle cx="1144" cy="579.6" r="24" class="pl-turn"/>
+<circle cx="371.2" cy="635.6" r="24" class="pl-turn"/>
+<circle cx="769.6" cy="635.6" r="24" class="pl-turn"/>
+<circle cx="1144" cy="397.2" r="24" class="pl-turn"/>
+<path d="M99.2 587.6 L188.8 587.6" class="pl-flow" marker-end="url(#pl-arr-c)"/>
+<path d="M216 603.6 L348.8 565.2 L348.8 475.6" class="pl-flow" marker-end="url(#pl-arr-c)"/>
+<path d="M360 480.4 L371.2 563.6 L380.8 634 L427.2 634" class="pl-flow" marker-end="url(#pl-arr-c)"/>
+<path d="M548.8 624.4 L548.8 568.4 L568 568.4 L568 530" class="pl-flow" marker-end="url(#pl-arr-c)"/>
+<path d="M587.2 538 L587.2 566.8 L854.4 566.8 L854.4 629.2" class="pl-flow" marker-end="url(#pl-arr-c)"/>
+<path d="M872 627.6 L872 594.96 L384 594.96 L198.4 594.96 L99.2 594.96" class="pl-flow" marker-end="url(#pl-arr-c)"/>
+<path d="M430.4 285.2 L430.4 310.16 L1132.16 310.16 L1132.16 602 L982.4 602 L982.4 629.2" class="pl-sflow" marker-end="url(#pl-arr-s)"/>
+<path d="M691.2 328.4 L798.4 328.4 L798.4 373.2" class="pl-sflow" marker-end="url(#pl-arr-s)"/>
+<path d="M920 283.6 L920 328.4 L945.6 328.4 L945.6 368.4" class="pl-sflow" marker-end="url(#pl-arr-s)"/>
+<path d="M257.6 400.4 L232 400.4" class="pl-sflow" marker-end="url(#pl-arr-s)"/>
+<path d="M203.2 341.2 L203.2 328.4 L108.8 328.4" class="pl-sflow" marker-end="url(#pl-arr-s)"/>
+<circle cx="81.6" cy="587.6" r="8.5" class="pl-badge"/>
+<text x="81.6" y="591.4" class="pl-badget">1</text>
+<circle cx="296" cy="560.4" r="8.5" class="pl-badge"/>
+<text x="296" y="564.2" class="pl-badget">2</text>
+<circle cx="393.6" cy="621.2" r="8.5" class="pl-badge"/>
+<text x="393.6" y="625" class="pl-badget">3</text>
+<circle cx="536" cy="571.6" r="8.5" class="pl-badge"/>
+<text x="536" y="575.4" class="pl-badget">4</text>
+<circle cx="704" cy="557.84" r="8.5" class="pl-badge"/>
+<text x="704" y="561.64" class="pl-badget">5</text>
+<circle cx="646.4" cy="603.6" r="8.5" class="pl-badge"/>
+<text x="646.4" y="607.4" class="pl-badget">6</text>
+<text x="448" y="306" class="pl-tag" text-anchor="start">Lege</text>
+<text x="692.8" y="340.56" class="pl-tag" text-anchor="start">Sykepleier</text>
+<text x="948.8" y="340.56" class="pl-tag" text-anchor="start">Rent</text>
+<text x="155.2" y="321.04" class="pl-tag" text-anchor="end">Prøver til Fürst</text>
+<text x="595.2" y="588.36" class="pl-tag">Grunnlinjen – aluminium, strek per meter</text>
+<text x="201.6" y="640.8" class="pl-tag" text-anchor="middle">Vert</text>
+<text x="387.84" y="542.8" class="pl-tag" text-anchor="end">Kaffe</text>
+<text x="231.04" y="388.24" class="pl-tag" text-anchor="middle">Luke</text>
+<text x="815.36" y="682" class="pl-tag" text-anchor="middle" transform="rotate(-90 815.36 682)">Visningsvegg</text>
+<text class="pl-t pl-tl" text-anchor="middle"><tspan x="286.4" y="633.82"><tspan class="pl-num">01</tspan> <tspan class="pl-tn">Ankomst og lounge</tspan></tspan><tspan x="286.4" y="649.68"><tspan class="pl-a">54,3 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="288" y="428.5"><tspan class="pl-num">02</tspan> <tspan class="pl-tn">Prøvetaking</tspan></tspan><tspan x="288" y="440.7"><tspan class="pl-sub">2 plasser</tspan></tspan><tspan x="288" y="452.9"><tspan class="pl-a">17,3 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="478.4" y="654.1"><tspan class="pl-num">03</tspan> <tspan class="pl-tn">Felles målestasjon</tspan></tspan><tspan x="478.4" y="666.3"><tspan class="pl-sub">kropp · grip · spiro · øye</tspan></tspan><tspan x="478.4" y="678.5"><tspan class="pl-a">23,2 m²</tspan></tspan></text>
+<text class="pl-t pl-tm" text-anchor="middle"><tspan x="472" y="423.01"><tspan class="pl-num">04</tspan> <tspan class="pl-tn">Målesuite 1 (UU)</tspan></tspan><tspan x="472" y="437.04"><tspan class="pl-a">28,8 m²</tspan></tspan></text>
+<text class="pl-t pl-tm" text-anchor="middle"><tspan x="616" y="423.01"><tspan class="pl-num">05</tspan> <tspan class="pl-tn">Målesuite 2</tspan></tspan><tspan x="616" y="437.04"><tspan class="pl-a">28,8 m²</tspan></tspan></text>
+<text class="pl-t pl-tm" text-anchor="middle"><tspan x="760" y="423.01"><tspan class="pl-num">06</tspan> <tspan class="pl-tn">Målesuite 3</tspan></tspan><tspan x="760" y="437.04"><tspan class="pl-a">28,8 m²</tspan></tspan></text>
+<text class="pl-t pl-tm" text-anchor="middle"><tspan x="904" y="423.01"><tspan class="pl-num">07</tspan> <tspan class="pl-tn">Målesuite 4</tspan></tspan><tspan x="904" y="437.04"><tspan class="pl-a">28,8 m²</tspan></tspan></text>
+<text class="pl-t pl-tm" text-anchor="middle"><tspan x="1048" y="440"><tspan class="pl-num">08</tspan> <tspan class="pl-tn">Suite 5 (forberedt)</tspan></tspan><tspan x="1048" y="454.02"><tspan class="pl-sub">fleks/B2B-møte til 2029</tspan></tspan><tspan x="1048" y="468.06"><tspan class="pl-a">28,8 m²</tspan></tspan></text>
+<text class="pl-t pl-tm" text-anchor="middle"><tspan x="761.6" y="720.61"><tspan class="pl-num">09</tspan> <tspan class="pl-tn">Signalrom 1</tspan></tspan><tspan x="761.6" y="734.64"><tspan class="pl-a">17,2 m²</tspan></tspan></text>
+<text class="pl-t pl-tm" text-anchor="middle"><tspan x="889.6" y="720.61"><tspan class="pl-num">10</tspan> <tspan class="pl-tn">Signalrom 2</tspan></tspan><tspan x="889.6" y="734.64"><tspan class="pl-a">17,2 m²</tspan></tspan></text>
+<text class="pl-t pl-tm" text-anchor="middle"><tspan x="1017.6" y="720.61"><tspan class="pl-num">11</tspan> <tspan class="pl-tn">Signalrom 3</tspan></tspan><tspan x="1017.6" y="734.64"><tspan class="pl-a">17,2 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="619.2" y="654.1"><tspan class="pl-num">12</tspan> <tspan class="pl-tn">Fleksrom</tspan></tspan><tspan x="619.2" y="666.3"><tspan class="pl-sub">hudlege · B2B · gjentak</tspan></tspan><tspan x="619.2" y="678.5"><tspan class="pl-a">16,8 m²</tspan></tspan></text>
+<text class="pl-t pl-tm" text-anchor="middle"><tspan x="1124.8" y="650.21"><tspan class="pl-num">13</tspan> <tspan class="pl-tn">Stillerom</tspan></tspan><tspan x="1124.8" y="664.24"><tspan class="pl-a">11,6 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="211.2" y="517.8"><tspan class="pl-num">14</tspan> <tspan class="pl-tn">UU-WC</tspan></tspan><tspan x="211.2" y="530"><tspan class="pl-a">6,2 m²</tspan></tspan></text>
+<text class="pl-t pl-txs" text-anchor="middle"><tspan x="262.4" y="518.06"><tspan class="pl-num">15</tspan> <tspan class="pl-tn">WC 1</tspan></tspan><tspan x="262.4" y="529.04"><tspan class="pl-a">3,1 m²</tspan></tspan></text>
+<text class="pl-t pl-txs" text-anchor="middle"><tspan x="304" y="518.06"><tspan class="pl-num">16</tspan> <tspan class="pl-tn">WC 2</tspan></tspan><tspan x="304" y="529.04"><tspan class="pl-a">3,1 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="209.6" y="417"><tspan class="pl-num">17</tspan> <tspan class="pl-tn">Lab</tspan></tspan><tspan x="209.6" y="429.2"><tspan class="pl-a">9,7 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="920" y="217.3"><tspan class="pl-num">18</tspan> <tspan class="pl-tn">Rent</tspan></tspan><tspan x="920" y="229.5"><tspan class="pl-sub">lager · tøy</tspan></tspan><tspan x="920" y="241.7"><tspan class="pl-a">10,0 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="324.8" y="273"><tspan class="pl-num">19</tspan> <tspan class="pl-tn">Urent</tspan></tspan><tspan x="324.8" y="285.2"><tspan class="pl-a">7,0 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="793.6" y="249.3"><tspan class="pl-num">20</tspan> <tspan class="pl-tn">Personalrom</tspan></tspan><tspan x="793.6" y="261.5"><tspan class="pl-sub">med tekjøkken</tspan></tspan><tspan x="793.6" y="273.7"><tspan class="pl-a">30,0 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="225.6" y="194.9"><tspan class="pl-num">21</tspan> <tspan class="pl-tn">Garderobe</tspan></tspan><tspan x="225.6" y="207.1"><tspan class="pl-sub">personal, 24 skap</tspan></tspan><tspan x="225.6" y="219.3"><tspan class="pl-a">16,0 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="329.6" y="213.8"><tspan class="pl-num">22</tspan> <tspan class="pl-tn">WC/dusj</tspan></tspan><tspan x="329.6" y="226"><tspan class="pl-a">7,0 m²</tspan></tspan></text>
+<text class="pl-t pl-tm" text-anchor="middle"><tspan x="472" y="235.19"><tspan class="pl-num">23</tspan> <tspan class="pl-tn">Arbeidsrom lege</tspan></tspan><tspan x="472" y="249.22"><tspan class="pl-sub">4 plasser</tspan></tspan><tspan x="472" y="263.25"><tspan class="pl-a">18,0 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="587.2" y="231.7"><tspan class="pl-num">24</tspan> <tspan class="pl-tn">Kontor</tspan></tspan><tspan x="587.2" y="243.9"><tspan class="pl-sub">klinikkledelse</tspan></tspan><tspan x="587.2" y="256.1"><tspan class="pl-a">12,0 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="992" y="233.3"><tspan class="pl-num">25</tspan> <tspan class="pl-tn">Teknisk</tspan></tspan><tspan x="992" y="245.5"><tspan class="pl-sub">server · UPS</tspan></tspan><tspan x="992" y="257.7"><tspan class="pl-a">8,0 m²</tspan></tspan></text>
+<text class="pl-t pl-tm" text-anchor="middle"><tspan x="1088" y="240.61"><tspan class="pl-num">26</tspan> <tspan class="pl-tn">Lager</tspan></tspan><tspan x="1088" y="254.64"><tspan class="pl-a">18,0 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="1068.8" y="570.9"><tspan class="pl-tn">K1 Kundekorridor</tspan></tspan><tspan x="1068.8" y="583.1"><tspan class="pl-sub">fri bredde 1,8 m</tspan></tspan><tspan x="1068.8" y="595.3"><tspan class="pl-a">43,2 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="588.8" y="332.86"><tspan class="pl-tn">K2 Personalkorridor</tspan> <tspan class="pl-sub">· fri bredde 1,5 m</tspan> <tspan class="pl-a">· 47,3 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle" transform="rotate(-90 1152 448.4)"><tspan x="1152" y="451.9"><tspan class="pl-tn">K3 Tverrforbindelse</tspan> <tspan class="pl-a">· 9,6 m²</tspan></tspan></text>
+<text x="452.8" y="541.84" class="pl-tag" text-anchor="middle">Garderobe UU</text>
+<text x="592" y="541.84" class="pl-tag" text-anchor="middle">Garderobe</text>
+<text x="736" y="541.84" class="pl-tag" text-anchor="middle">Garderobe</text>
+<text x="880" y="541.84" class="pl-tag" text-anchor="middle">Garderobe</text>
+<text x="1024" y="541.84" class="pl-tag" text-anchor="middle">Garderobe</text>
+<line x1="160" y1="126" x2="1168" y2="126" class="pl-dim"/>
+<line x1="160" y1="120" x2="160" y2="132" class="pl-dim"/>
+<line x1="156" y1="130" x2="164" y2="122" class="pl-rule2"/>
+<line x1="1168" y1="120" x2="1168" y2="132" class="pl-dim"/>
+<line x1="1164" y1="130" x2="1172" y2="122" class="pl-rule2"/>
+<text x="664" y="120" class="pl-monob" text-anchor="middle">31,5 m</text>
+<line x1="36" y1="170" x2="36" y2="746" class="pl-dim"/>
+<line x1="30" y1="170" x2="42" y2="170" class="pl-dim"/>
+<line x1="32" y1="174" x2="40" y2="166" class="pl-rule2"/>
+<line x1="30" y1="746" x2="42" y2="746" class="pl-dim"/>
+<line x1="32" y1="750" x2="40" y2="742" class="pl-rule2"/>
+<text x="28" y="458" class="pl-monob" text-anchor="middle" transform="rotate(-90 28 458)">18,0 m</text>
+<line x1="1247.6" y1="170" x2="1247.6" y2="746" class="pl-dim"/>
+<line x1="1243.6" y1="174" x2="1251.6" y2="166" class="pl-rule2"/>
+<line x1="1243.6" y1="302" x2="1251.6" y2="294" class="pl-rule2"/>
+<line x1="1243.6" y1="350" x2="1251.6" y2="342" class="pl-rule2"/>
+<line x1="1243.6" y1="554.8" x2="1251.6" y2="546.8" class="pl-rule2"/>
+<line x1="1243.6" y1="612.4" x2="1251.6" y2="604.4" class="pl-rule2"/>
+<line x1="1243.6" y1="750" x2="1251.6" y2="742" class="pl-rule2"/>
+<text x="1255.6" y="238" class="pl-monom">4,0</text>
+<text x="1255.6" y="326" class="pl-monom">1,5</text>
+<text x="1255.6" y="452.4" class="pl-monom">6,4</text>
+<text x="1255.6" y="583.6" class="pl-monom">1,8</text>
+<text x="1255.6" y="681.2" class="pl-monom">4,3</text>
+<text x="1318" y="160" class="pl-h">Arealoppstilling</text>
+<text x="1318" y="176" class="pl-pm">BRA per rom, målt til senter vegg (m²)</text>
+<text x="1318" y="206" class="pl-h2">Kundesone</text>
+<line x1="1318" y1="210" x2="1580" y2="210" class="pl-rule"/>
+<text x="1318" y="224" class="pl-monom">01</text>
+<text x="1344" y="224" class="pl-p">Ankomst og lounge</text>
+<text x="1580" y="224" class="pl-mono" text-anchor="end">54,3</text>
+<text x="1318" y="238" class="pl-monom">02</text>
+<text x="1344" y="238" class="pl-p">Prøvetaking</text>
+<text x="1580" y="238" class="pl-mono" text-anchor="end">17,3</text>
+<text x="1318" y="252" class="pl-monom">03</text>
+<text x="1344" y="252" class="pl-p">Felles målestasjon</text>
+<text x="1580" y="252" class="pl-mono" text-anchor="end">23,2</text>
+<text x="1318" y="266" class="pl-monom">04</text>
+<text x="1344" y="266" class="pl-p">Målesuite 1 (UU)</text>
+<text x="1580" y="266" class="pl-mono" text-anchor="end">28,8</text>
+<text x="1318" y="280" class="pl-monom">05</text>
+<text x="1344" y="280" class="pl-p">Målesuite 2</text>
+<text x="1580" y="280" class="pl-mono" text-anchor="end">28,8</text>
+<text x="1318" y="294" class="pl-monom">06</text>
+<text x="1344" y="294" class="pl-p">Målesuite 3</text>
+<text x="1580" y="294" class="pl-mono" text-anchor="end">28,8</text>
+<text x="1318" y="308" class="pl-monom">07</text>
+<text x="1344" y="308" class="pl-p">Målesuite 4</text>
+<text x="1580" y="308" class="pl-mono" text-anchor="end">28,8</text>
+<text x="1318" y="322" class="pl-monom">08</text>
+<text x="1344" y="322" class="pl-p">Suite 5 (forberedt)</text>
+<text x="1580" y="322" class="pl-mono" text-anchor="end">28,8</text>
+<text x="1318" y="336" class="pl-monom">09</text>
+<text x="1344" y="336" class="pl-p">Signalrom 1</text>
+<text x="1580" y="336" class="pl-mono" text-anchor="end">17,2</text>
+<text x="1318" y="350" class="pl-monom">10</text>
+<text x="1344" y="350" class="pl-p">Signalrom 2</text>
+<text x="1580" y="350" class="pl-mono" text-anchor="end">17,2</text>
+<text x="1318" y="364" class="pl-monom">11</text>
+<text x="1344" y="364" class="pl-p">Signalrom 3</text>
+<text x="1580" y="364" class="pl-mono" text-anchor="end">17,2</text>
+<text x="1318" y="378" class="pl-monom">12</text>
+<text x="1344" y="378" class="pl-p">Fleksrom</text>
+<text x="1580" y="378" class="pl-mono" text-anchor="end">16,8</text>
+<text x="1318" y="392" class="pl-monom">13</text>
+<text x="1344" y="392" class="pl-p">Stillerom</text>
+<text x="1580" y="392" class="pl-mono" text-anchor="end">11,6</text>
+<text x="1318" y="406" class="pl-monom">14</text>
+<text x="1344" y="406" class="pl-p">UU-WC</text>
+<text x="1580" y="406" class="pl-mono" text-anchor="end">6,2</text>
+<text x="1318" y="420" class="pl-monom">15</text>
+<text x="1344" y="420" class="pl-p">WC 1</text>
+<text x="1580" y="420" class="pl-mono" text-anchor="end">3,1</text>
+<text x="1318" y="434" class="pl-monom">16</text>
+<text x="1344" y="434" class="pl-p">WC 2</text>
+<text x="1580" y="434" class="pl-mono" text-anchor="end">3,1</text>
+<line x1="1468" y1="440" x2="1580" y2="440" class="pl-rule"/>
+<text x="1344" y="453" class="pl-pm">Sum kundesone</text>
+<text x="1580" y="453" class="pl-monob" text-anchor="end">331,2</text>
+<text x="1318" y="473" class="pl-h2">Personal og støtte</text>
+<line x1="1318" y1="477" x2="1580" y2="477" class="pl-rule"/>
+<text x="1318" y="491" class="pl-monom">17</text>
+<text x="1344" y="491" class="pl-p">Lab og prøvebehandling</text>
+<text x="1580" y="491" class="pl-mono" text-anchor="end">9,7</text>
+<text x="1318" y="505" class="pl-monom">18</text>
+<text x="1344" y="505" class="pl-p">Rent lager og tøy</text>
+<text x="1580" y="505" class="pl-mono" text-anchor="end">10,0</text>
+<text x="1318" y="519" class="pl-monom">19</text>
+<text x="1344" y="519" class="pl-p">Urent, avfall og renhold</text>
+<text x="1580" y="519" class="pl-mono" text-anchor="end">7,0</text>
+<text x="1318" y="533" class="pl-monom">20</text>
+<text x="1344" y="533" class="pl-p">Personalrom med tekjøkken</text>
+<text x="1580" y="533" class="pl-mono" text-anchor="end">30,0</text>
+<text x="1318" y="547" class="pl-monom">21</text>
+<text x="1344" y="547" class="pl-p">Personalgarderobe</text>
+<text x="1580" y="547" class="pl-mono" text-anchor="end">16,0</text>
+<text x="1318" y="561" class="pl-monom">22</text>
+<text x="1344" y="561" class="pl-p">Personal-WC og dusj</text>
+<text x="1580" y="561" class="pl-mono" text-anchor="end">7,0</text>
+<text x="1318" y="575" class="pl-monom">23</text>
+<text x="1344" y="575" class="pl-p">Arbeidsrom lege</text>
+<text x="1580" y="575" class="pl-mono" text-anchor="end">18,0</text>
+<text x="1318" y="589" class="pl-monom">24</text>
+<text x="1344" y="589" class="pl-p">Kontor klinikkledelse</text>
+<text x="1580" y="589" class="pl-mono" text-anchor="end">12,0</text>
+<text x="1318" y="603" class="pl-monom">25</text>
+<text x="1344" y="603" class="pl-p">Teknisk rom (server, UPS)</text>
+<text x="1580" y="603" class="pl-mono" text-anchor="end">8,0</text>
+<text x="1318" y="617" class="pl-monom">26</text>
+<text x="1344" y="617" class="pl-p">Lager</text>
+<text x="1580" y="617" class="pl-mono" text-anchor="end">18,0</text>
+<line x1="1468" y1="623" x2="1580" y2="623" class="pl-rule"/>
+<text x="1344" y="636" class="pl-pm">Sum personal og støtte</text>
+<text x="1580" y="636" class="pl-monob" text-anchor="end">135,7</text>
+<text x="1318" y="656" class="pl-h2">Kommunikasjon</text>
+<line x1="1318" y1="660" x2="1580" y2="660" class="pl-rule"/>
+<text x="1318" y="674" class="pl-monom">K1</text>
+<text x="1344" y="674" class="pl-p">Kundekorridor (Grunnlinjen)</text>
+<text x="1580" y="674" class="pl-mono" text-anchor="end">43,2</text>
+<text x="1318" y="688" class="pl-monom">K2</text>
+<text x="1344" y="688" class="pl-p">Personalkorridor</text>
+<text x="1580" y="688" class="pl-mono" text-anchor="end">47,3</text>
+<text x="1318" y="702" class="pl-monom">K3</text>
+<text x="1344" y="702" class="pl-p">Tverrforbindelse og rømning</text>
+<text x="1580" y="702" class="pl-mono" text-anchor="end">9,6</text>
+<line x1="1468" y1="708" x2="1580" y2="708" class="pl-rule"/>
+<text x="1344" y="721" class="pl-pm">Sum kommunikasjon</text>
+<text x="1580" y="721" class="pl-monob" text-anchor="end">100,1</text>
+<line x1="1318" y1="733" x2="1580" y2="733" class="pl-rule2"/>
+<text x="1318" y="751" class="pl-h2">Sum BRA</text>
+<text x="1580" y="751" class="pl-monob" text-anchor="end">567,0 m²</text>
+<text x="1318" y="767" class="pl-pm">Kontroll: 31,5 m × 18,0 m = 567,0 m². Stemmer.</text>
+<text x="1318" y="781" class="pl-pm">Kommunikasjon 17,6 % av BRA (lounge ikke medregnet).</text>
+<text x="160" y="808" class="pl-h2">Målestokk</text>
+<rect x="160" y="820" width="32" height="7" class="pl-sb1"/>
+<rect x="192" y="820" width="32" height="7" class="pl-sb0"/>
+<rect x="224" y="820" width="32" height="7" class="pl-sb1"/>
+<rect x="256" y="820" width="32" height="7" class="pl-sb0"/>
+<rect x="288" y="820" width="32" height="7" class="pl-sb1"/>
+<rect x="320" y="820" width="160" height="7" class="pl-sb0"/>
+<text x="160" y="842" class="pl-monom" text-anchor="middle">0</text>
+<text x="192" y="842" class="pl-monom" text-anchor="middle">1</text>
+<text x="224" y="842" class="pl-monom" text-anchor="middle">2</text>
+<text x="320" y="842" class="pl-monom" text-anchor="middle">5</text>
+<text x="480" y="842" class="pl-monom" text-anchor="middle">10 m</text>
+<text x="160" y="862" class="pl-pm">Grafisk målestokk – gjelder i alle utskriftsformater.</text>
+<text x="531.2" y="808" class="pl-h2">Tegnforklaring</text>
+<rect x="531.2" y="817" width="24" height="12" class="pl-room" style="stroke:var(--pl-muted,#56626C);stroke-width:.8"/>
+<text x="563.2" y="827" class="pl-p">Kundesone</text>
+<rect x="531.2" y="836" width="24" height="12" class="pl-room" style="stroke:var(--pl-muted,#56626C);stroke-width:.8"/>
+<rect x="531.2" y="836" width="24" height="12" class="pl-warm"/>
+<text x="563.2" y="846" class="pl-p">Varm sone: lounge, Signalrom, stillerom (eik, ask, ull)</text>
+<rect x="531.2" y="855" width="24" height="12" class="pl-room" style="stroke:var(--pl-muted,#56626C);stroke-width:.8"/>
+<rect x="531.2" y="855" width="24" height="12" class="pl-hatch"/>
+<text x="563.2" y="865" class="pl-p">Personalsone – kun ansatte</text>
+<rect x="531.2" y="878" width="24" height="4" class="pl-gl"/>
+<line x1="535.2" y1="876.5" x2="535.2" y2="883.5" class="pl-gltick"/>
+<line x1="543.2" y1="876.5" x2="543.2" y2="883.5" class="pl-gltick"/>
+<line x1="551.2" y1="876.5" x2="551.2" y2="883.5" class="pl-gltick"/>
+<text x="563.2" y="884" class="pl-p">Grunnlinjen: aluminium i gulvet, strek per meter</text>
+<path d="M531.2 899 L553.2 899" class="pl-flow" marker-end="url(#pl-arr-c)"/>
+<text x="563.2" y="903" class="pl-p">Kundeflyt 1–6 (eksempel: suite 2, Signalrom 2)</text>
+<path d="M861.2 823 L883.2 823" class="pl-sflow" marker-end="url(#pl-arr-s)"/>
+<text x="893.2" y="827" class="pl-p">Personalflyt, prøver og rent</text>
+<line x1="861.2" y1="842" x2="885.2" y2="842" class="pl-wall-ac"/>
+<text x="893.2" y="846" class="pl-p">Lydvegg R′w ≥ 52 dB, lyddør Rw 40 dB</text>
+<circle cx="873.2" cy="861" r="7" class="pl-turn"/>
+<text x="893.2" y="865" class="pl-p">Snusirkel Ø 1,5 m (TEK17, universell utforming)</text>
+<circle cx="873.2" cy="880" r="7" class="pl-ring" style="stroke-width:3" stroke-dasharray="1 1.93"/>
+<circle cx="873.2" cy="873" r="2.2" class="pl-signal-dot"/>
+<text x="893.2" y="884" class="pl-p">Lysring med 60 streker og signallampe kl. 12</text>
+<line x1="861.2" y1="899" x2="885.2" y2="899" class="pl-round pl-prep"/>
+<text x="893.2" y="903" class="pl-p">Forberedt for suite 5 (2029)</text>
+<text x="1318" y="815" class="pl-h2">Forutsetninger</text>
+<text x="1318" y="832" class="pl-pm">Test-fit på antatt planform 31,5 × 18,0 m.</text>
+<text x="1318" y="846.5" class="pl-pm">Tilpasses målt plan, sjakter og søyler.</text>
+<text x="1318" y="861" class="pl-pm">Godkjent legekontor (BESLUTNINGER §5).</text>
+<text x="1318" y="875.5" class="pl-pm">Rømning og brannceller fastsettes av RIBr.</text>
+<text x="1318" y="890" class="pl-pm">Vinduer, heis og trapp er skjematiske.</text>
+<text x="1318" y="904.5" class="pl-pm">Grunnlag: research/03–05, brandplattform §8–9.</text>
+</svg>

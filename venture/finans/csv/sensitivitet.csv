@@ -1,0 +1,51 @@
+Sensitivitet;;;;;
+Tabell 1-4 er formelbaserte og regnes om når forutsetningene endres. Tabell 5 er statisk.;;;;;
+1. Oslo klinikk-EBITDA moden drift (MNOK) - listepris x utnyttelse (alle priser skaleres proporsjonalt med listeprisen);;;;;
+Listepris (kr) \ utnyttelse;0.6;0.7;0.8;0.85;0.9
+3990;-5.6684;-4.5851;-3.8972;-3.6321;-3.3671
+4490;-1.1719;0.6607;2.098;2.7378;3.3776
+4990;3.3245;5.9066;8.0933;9.1077;10.1222
+2. Oslo klinikk-EBITDA moden drift (MNOK) - labkost per panel x legeminutter per måling (utnyttelse som i aktivt scenario);;;;;
+Labkost (kr) \ legeminutter;20;25;30;35;
+450;5.8089;4.1962;2.5835;0.9708;
+550;4.3505;2.7378;1.1251;-0.4875;
+650;2.8921;1.2794;-0.3332;-1.9459;
+700;2.1629;0.5502;-1.0624;-2.6751;
+900;-0.7538;-2.3665;-3.9792;-5.5918;
+"3. Konsernets laveste kontantbeholdning (MNOK) ved forsinket Series A (driften uendret; ekskl. renteeffekt)";;;;;
+Forsinkelse Series A (mnd);Laveste kontanter (MNOK);Måned;;;
+0;9.2776;2027-01-01;;;
+3;-4.7751;2029-02-01;;;
+6;-28.9977;2029-05-01;;;
+Negativ verdi = finansieringsgap som må dekkes av bro/venturelån før runden.;;;;;
+4. Enkeltvariabler: Oslo klinikk-EBITDA moden drift (MNOK);;;;;
+Variabel;Lav;Høy;EBITDA lav;EBITDA høy;Basis
+Listepris (alle priser skaleres);3990;4990;-3.6321;9.1077;2.7378
+Labkost per panel (kr);450;900;4.1962;-2.3665;2.7378
+Legeminutter per måling;20;35;4.3505;-0.4875;2.7378
+CAC per ny kunde (kr);400;1200;5.2165;-1.3933;2.7378
+Utnyttelse moden drift;0.7;0.9;0.6607;3.3776;2.7378
+5. Scenarioer - statisk tabell, beregnet i Python ved omregning i LibreOffice (oppdateres når bygg_modell.py kjøres);;;;;
+Nøkkeltall;Base;Nedside;Oppside;;
+Åpning Oslo;2027-11-01;2028-02-01;2027-11-01;;
+Faste klinikker i drift ved utgangen av 2031;7;5;7;;
+Målinger 2028;8904.17;6587.5594;10487.73;;
+Målinger 2031;70294.2955;48496.5518;76966.384;;
+Omsetning 2028 (MNOK);37.9411;23.8471;44.6332;;
+Omsetning 2031 (MNOK);314.7049;194.3705;367.8149;;
+Klinikk-EBITDA 2029 (MNOK);-16.0322;-30.3919;-3.2211;;
+Klinikk-EBITDA 2031 (MNOK);-28.831;-73.5156;11.4089;;
+Konsern-EBITDA 2031 (MNOK);-87.0835;-127.2017;-47.9057;;
+Oslo klinikk-EBITDA moden drift (MNOK);2.7378;-9.2141;8.4454;;
+Oslo break-even (målinger/år);10376.8712;Ikke innen kapasitet;8317.9957;;
+Kontantbehov til åpning (MNOK);44.5836;49.6153;44.5836;;
+Kontantbehov til P90 (MNOK);53.1624;52.4465;51.9096;;
+Laveste kontanter (MNOK);9.2776;9.6609;9.2776;;
+Måned for laveste kontanter;2027-01-01;2027-01-01;2027-01-01;;
+Laveste kontanter før Series A (MNOK);9.2776;9.6609;9.2776;;
+Måned for laveste kontanter før Series A;2027-01-01;2027-01-01;2027-01-01;;
+Færrest måneder brenning i kassen;3.1044;2.7329;4.59;;
+Måned for færrest måneder brenning;2028-11-01;2028-11-01;2028-11-01;;
+Kontanter des. 2031 (MNOK);605.739;561.0578;689.312;;
+Venturelån trukket (MNOK);0;0;0;;
+Kontrollstatus;ALT OK;SJEKK;ALT OK;;

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 108 108" width="32" height="32">
+  <title>Krino</title>
+  <!-- Favicon: liten Måleringen (12 posisjoner), beskåret til 1 enhets marg slik at ringen fyller fanen.
+       Polarnatt-streker i lys nettleser, Isbre-streker i mørk nettleser. Nullpunktstreken er alltid Krino Signal. -->
+  <style>
+    .ring { stroke: #0E1A24; }
+    @media (prefers-color-scheme: dark) { .ring { stroke: #F4F6F5; } }
+  </style>
+  <path class="ring" d="M72.1645 14.6015A47 47 0 1 1 47.8355 14.6015" fill="none" stroke-width="12"
+        stroke-dasharray="7 17.60914" stroke-dashoffset="15.80457"/>
+  <rect x="55.5" y="7" width="9" height="32" fill="#19B3A1"/>
+</svg>

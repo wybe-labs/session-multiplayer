@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>Krino</title>
+  <!-- Måleringen, invers: målestreker i Isbre #F4F6F5 på transparent bunn.
+       For mørk bunn (Polarnatt #0E1A24 eller en rolig, mørk fotoflate). Fra 48 px.
+       Geometri som krino-symbol.svg. Nullpunktstreken er alltid Krino Signal #19B3A1 (6,7:1 på Polarnatt). -->
+  <path d="M62.5121 12.0658A48 48 0 1 1 57.4879 12.0658" fill="none" stroke="#F4F6F5" stroke-width="8"
+        stroke-dasharray="1.6 3.42655" stroke-dashoffset="3.31327"/>
+  <rect x="58.25" y="8" width="3.5" height="26" fill="#19B3A1"/>
+</svg>

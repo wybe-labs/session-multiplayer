@@ -1,12 +1,12 @@
-# Krino – founder-beslutninger v1.0
+# Krino – founder-beslutninger v1.1
 
-*Dato: 12.12.2026. Forfatter: founder & CEO. Dette dokumentet er styrende for alle andre leveranser (finansmodell, forretningsplan, nettside, app, brandbook, klinikkonsept, pitch). Der research-notatene (`research/01–12`) spriker, gjelder tallene her. Grunnlaget for hvert valg står i notatene; de viktigste korreksjonene kommer fra `research/08-oppfolging-1.md` og `research/09-oppfolging-2.md`.*
+*Dato: 12.12.2026 (v1.1 samme dag, etter første kjøring av finansmodellen; se §12). Forfatter: founder & CEO. Dette dokumentet er styrende for alle andre leveranser (finansmodell, forretningsplan, nettside, app, brandbook, klinikkonsept, pitch). Der research-notatene (`research/01–12`) spriker, gjelder tallene her. Grunnlaget for hvert valg står i notatene; de viktigste korreksjonene kommer fra `research/08-oppfolging-1.md` og `research/09-oppfolging-2.md`.*
 
 ---
 
 ## 0. Kort fortalt
 
-**Krino** er en legeledet kroppsmåling: en time der vi kartlegger hud, hjerte, blodårer, kropp, øyne og blod. Samme dag går en lege gjennom svarene med deg, og du får maks tre ting å følge opp og ett hovedråd for året. Første klinikk åpner i **Oslo (Majorstuen/Homansbyen) 1. november 2027**. Planen er åtte faste klinikker i fem land innen utgangen av 2031. Slagordet er **«Mer signal. Mindre støy.»**
+**Krino** er en legeledet kroppsmåling: en time der vi kartlegger hud, hjerte, blodårer, kropp, øyne og blod. Samme dag går en lege gjennom svarene med deg, og du får maks tre ting å følge opp og ett hovedråd for året. Første klinikk åpner i **Oslo (Majorstuen/Homansbyen) 1. november 2027**. Planen er sju faste klinikker og en pop-up-krets i fire land (Norge, Danmark, Finland og Irland) innen utgangen av 2031. Slagordet er **«Mer signal. Mindre støy.»**
 
 Vi kopierer formatet til Neko Health: én time, én pris, lege samme dag og en app. Vi vinner på det Neko får kritikk for:
 
@@ -45,7 +45,7 @@ Vi kopierer formatet til Neko Health: én time, én pris, lege samme dag og en a
 | **Blod (hurtig)** | HbA1c og lipidprofil med svar i samtalen | Abbott Afinion 2 (×2), Noklus-kvalitetssikret | Gir svar samme dag uten eget laboratorium (FOR-2000-12-01-1276) |
 | **Blod (panel)** | Ca. 33 analyser: lipider med ApoB og Lp(a), HbA1c, glukose, nyre (kreatinin/eGFR), lever (ALAT, GGT), jern (ferritin), TSH/FT4, vitamin D, B12, folat, CRP og full blodstatus. Svar i appen innen 48 timer | Fürst Medisinsk Laboratorium (oppdragsanalyser til full pris, ingen Helfo-refusjon) | Bare analyser med handlingskonsekvens. PSA tas bare etter samtale. Ingen tumormarkører |
 | **Lege** | 20 minutter i Signalrommet: Måleringen, maks tre signaler, ett hovedråd og NORRISK 2. Legen sier også hva målingene ikke kan si | Spesialist eller erfaren allmennlege | Vi er en helseundersøkelse med legesamtale, ikke screening |
-| **Inkludert i 12 måneder** | Hudlegevurdering av flaggede føflekker, ny kontroll av endrede lesjoner, legesamtale på telefon eller video ved avvik, og fastlegebrev via Norsk helsenett med samtykke | Eksterne hudleger (ca. 350 kr per sak, svar innen 48 t) | Vi rydder opp etter våre egne funn |
+| **Inkludert i 12 måneder** | Hudlegevurdering av flaggede føflekker, ny kontroll av endrede lesjoner, legesamtale på telefon eller video ved avvik, og fastlegebrev (epikrise) via Norsk helsenett. Brevet sendes som standard, og kunden kan reservere seg (hpl. §§ 26 og 29) | Eksterne hudleger (ca. 350 kr per sak, svar innen 48 t) | Vi rydder opp etter våre egne funn |
 
 **Kvalitetsløfter som skal måles og publiseres:**
 - andel henvist til spesialist
@@ -72,9 +72,11 @@ Vi kopierer formatet til Neko Health: én time, én pris, lege samme dag og en a
 | Krino Hud (ekstra kontroll) | 1 290 kr | Bare etter legens anbefaling, og når kontrollen ikke allerede er inkludert |
 | Hudlegetime / fjerning av føflekk med histologi | 1 490 / 1 690 kr | Bare når legen anbefaler det |
 | Gavekort | 4 490 kr | Fullpris. Ingen Black Friday og ingen «gratis test» |
+| **Ordinær pris fra 1.1.2029** | **4 990 kr** | Prissteg for nye kjøp. Alle segmentpriser over følger listeprisen (+11,1 %). Deretter KPI (3 %) fra 2030. Gjelder i Base; utløses bare hvis porten under er nådd |
 
-- **Snittpris i modellen:** ca. 4 040 kr per måling, pluss 200 kr i følgetjenester fra år 2.
-- **Prisport:** En betalingsvilje-studie (n ≈ 1 000) og en A/B-test av depositum på ventelisten gjennomføres før prisen låses 1.6.2027. Hvis konverteringen på 4 490 kr er under 80 % av konverteringen på 3 990 kr, går vi tilbake til 3 990 kr og strammer inn driften. Neste prissteg testes mot 4 990 kr i 2029.
+- **Snittpris i modellen:** ca. 4 040 kr per måling i 2028, pluss 200 kr i følgetjenester fra år 2. Realisert snittpris etter prissteget står i finansmodellen.
+- **Prisport:** En betalingsvilje-studie (n ≈ 1 000) og en A/B-test av depositum på ventelisten gjennomføres før prisen låses 1.6.2027. Testen har tre armer: 3 990 / 4 490 / 4 990 kr. Hvis konverteringen på 4 490 kr er under 80 % av konverteringen på 3 990 kr, går vi tilbake til 3 990 kr og strammer inn driften.
+- **Prissteget 2029 (Base):** Listeprisen løftes til 4 990 kr 1.1.2029 når etterspørselen er større enn kapasiteten. Porten måles i november 2028: konverteringen i 4 990-armen i 2027-testen var ≥ 85 % av 4 490-armen, Oslo har ≥ 60 % utnyttelse i oktober–november 2028, og NPS er ≥ 70. Medlemmer som allerede har betalt, beholder sin pris til fornyelse. Uten prissteget faller moden Oslo-EBITDA til omtrent en tredjedel (se §12), og utrullingen etter København settes da på vent.
 
 ---
 
@@ -83,14 +85,15 @@ Vi kopierer formatet til Neko Health: én time, én pris, lege samme dag og en a
 | Driver | Beslutning |
 |---|---|
 | Rom | 4 målesuiter med hver sin garderobe, en felles målestasjon (kropp og øye), 2 prøvetakingsplasser, 3 Signalrom (konsultasjon) og 1 fleksrom. Lokalet er forberedt for suite nr. 5 i 2029 |
-| Slot | **45 min per suite**: 5 min omkledning, 30 min målinger (sykepleier), 5 min påkledning og rengjøring, 5 min buffer. Kropp, øye og blodprøve tas parallelt på felles stasjon (bioingeniør eller helsesekretær, ca. 15 min). Legen bruker 20 min samtale og 5 min forberedelse og godkjenning, totalt **25 legeminutter** |
+| Slot | **45 min per suite**: 5 min omkledning, 30 min målinger (sykepleier), 5 min påkledning og rengjøring, 5 min buffer. Kropp, øye og blodprøve tas parallelt på felles stasjon (bioingeniør eller helsesekretær, ca. 15 min). Legen bruker 20 min samtale og 2 min forberedelse og godkjenning, totalt **22 legeminutter**. Forberedelsen er kort fordi legen ser de flaggede verdiene fortløpende under målingen, og plattformen ferdigstrukturerer signalrapporten (legen godkjenner alt) |
 | Åpningstid | Man–fre 07.30–20.00 og lør 09.00–16.00, søndag stengt (aml. §§ 10-10 og 10-11) |
 | Teoretisk kapasitet | ≈ **16 100 målinger/år** (4 suiter, 45-min slots, 49,5 uker) |
-| Opptrapping | 45 % / 75 % / 85 % av teoretisk i driftsår 1 / 2 / 3+. Juli har sesongfaktor 0,7 |
+| Opptrapping | Lineær månedlig opptrapping: 25 % av teoretisk i driftsmåned 1, 65 % i måned 12 og 85 % fra måned 24. Det gir snitt 45 % / 75 % / 85 % i driftsår 1 / 2 / 3+. Juli har sesongfaktor 0,7 |
 | Gjenkjøp | 45 % av førstegangskundene og 80 % av medlemmene kommer tilbake etter 12 måneder (vi bruker ikke Nekos PR-tall på 75 %) |
 | Kundemiks (nye) | 62 % privat liste/grunnlegger, 15 % Sammen, 15 % Bedrift (2027–28: 8 %), 8 % forsikring |
-| Variabel kost | **1 350 kr per måling**: lab 550, POC 250 (inkl. mva), forbruk/KI/sky 311, betaling 50 (Adyen), hudlege 88, inkludert oppfølging 100 |
-| Bemanning (Oslo, moden drift) | Ca. 19 FTE i klinikken: 8 sykepleiere, 3,6 leger (deltid og bistillinger), 3,6 verter, 2,5 bioingeniører/helsesekretærer og 1 klinikksjef. Minimumsbemanning ved åpning er 14,5 FTE. Bemanningen skaleres med bookingene |
+| Variabel kost | **1 300 kr per måling** (1 299): lab 500 (Fürst-mål; fallback 650), POC 250 (inkl. mva), forbruk/KI/sky 311, betaling 50 (Adyen), hudlege 88, inkludert oppfølging 100 |
+| Kundevert | Digital innsjekk med BankID i appen, betaling på forhånd og selvbetjente garderobeskap. Verten bruker **12 min per kunde** (velkomst, omvisning, te, utsjekk) |
+| Bemanning (Oslo, moden drift) | Ca. 17,5 FTE i klinikken med 4 suiter ved 85 %: ca. 7,7 sykepleiere, 3,3 leger (deltid og bistillinger), 3,0 verter, 2,6 bioingeniører/helsesekretærer og 1 klinikksjef (eksakte tall i finansmodellen). Minimumsbemanning ved åpning er 13,5 FTE i klinikken pluss medisinsk direktør (14,5). Bemanningen skaleres med bookingene |
 | Lønn (2027) | Lege 1,35 MNOK, medisinsk direktør 1,75 MNOK + opsjoner, sykepleier og bioingeniør 720 k, vert 520 k og klinikksjef 900 k. Sosiale kostnader og pensjon gir en faktor på 1,28 (5 % OTP + 10 % over 7,1G), og lønnsveksten er 4 % per år |
 | Leger | Ingen fastleger trekkes ut av ordningen. Vi bruker deltid og bistillinger, og vikarbyrå bare ved fravær (aml. § 14-12) |
 
@@ -128,7 +131,7 @@ Vi kopierer formatet til Neko Health: én time, én pris, lege samme dag og en a
 | CFO/COO | 2029 |
 | Country manager Danmark | 2029 |
 
-**År 1 (2028):** ca. 22,5 FTE, hvorav 14,5 i klinikken og 8 på hovedkontoret. **År 3:** ca. 37 FTE.
+**Ved åpning (des. 2027):** ca. 22,5 FTE, hvorav 14,5 i klinikken (inkl. medisinsk direktør) og 8 på hovedkontoret. Deretter følger antallet utrullingen; konsernets FTE per år står i finansmodellen (Base).
 
 ---
 
@@ -141,7 +144,7 @@ Vi kopierer formatet til Neko Health: én time, én pris, lege samme dag og en a
 | Jan. 2027 | Stifte Krino Helse AS. Søke varemerke. Avklaringsbrev til Helsedirektoratet om laboratorium. Anbud på utstyr og EPJ |
 | Feb. 2027 | Signere leie (15.02). **Seed tranche 1: 45 MNOK.** Be om bindende forhåndsuttalelse om mva og om skatt for B2B (BFU) |
 | Mars–apr. 2027 | Arkitektkonkurranse og konseptbok. Byggesak/tiltak. Starte appen. Betalingsvilje-studie |
-| Mai 2027 | **Seed tranche 2: 30 MNOK** (utløses av tillatelse og 10 000 på ventelisten). Byggestart med betalt sommerarbeid |
+| Mai 2027 | **Seed tranche 2: 36 MNOK** (utløses av tillatelse og 10 000 på ventelisten). Byggestart med betalt sommerarbeid |
 | 01.06.2027 | Prisen låses |
 | Sep. 2027 | Installere og teste utstyr. NPE, Helsenett-medlemskap, DPIA, Normen, pen-test og opplæring |
 | Okt. 2027 | Pilot med 400 målinger à 2 490 kr. Tidsstudien validerer 45-minutters slot |
@@ -156,18 +159,22 @@ Vi kopierer formatet til Neko Health: én time, én pris, lege samme dag og en a
 - Vi går dit Neko har skapt etterspørsel men ikke har klinikk.
 - Hver ny by må passere sin port, og vi styrer på tilbakebetaling per klinikk (≤ 36 mnd.) og capex.
 
-| År | Klinikk | Format | Capex inkl. mva | Port (må være oppfylt) |
-|---|---|---|---|---|
-| **2027 Q4** | **Oslo Majorstuen** | Flaggskip, 4→5 suiter | 25,1 MNOK + garanti | – |
-| 2028 H2 | Bergen og Stavanger | Pop-up, 3 mnd. hver, 2 suiter, gjenbrukbart sett | 5 | Oslo ≥ 60 % utnyttelse i 3 mnd. |
-| 2029 Q2 | Oslo Vika/Aker Brygge (B2B-tung) | Standard, 4 suiter | 21 | Oslo klinikk-EBITDA positiv i 2 kvartaler, ≥ 10 B2B-avtaler |
-| 2029 Q4 | Bergen (fast) | Standard | 21 | Pop-up ≥ 70 % belegg og ventelisteforhold ≥ 3:1 |
-| 2030 Q2 | **København** | Flaggskip DK | 30 | Bindende momsafgørelse. Basecase er 25 % moms, og prisen settes etter det |
-| 2030 Q4 | Helsinki | Standard | 22 | Lisens fra LVV/Valvira. Pilotavtale med forsikringsselskap |
-| 2031 Q1 | Trondheim | Standard | 21 | Pop-up-data |
-| 2031 Q3 | Dublin (engelsk test) | Standard | 24 | Ingen Neko-klinikk annonsert der, eller bedre B2B-avtaler enn Neko |
+Portene måles på **beslutningsdatoen**, det vil si når leien må signeres (8 måneder før åpning) eller når en runde signeres. Tersklene er satt slik at Base passerer med liten margin og Nedside ikke passerer. Hvis en port ikke er nådd, utsettes klinikken eller runden. Datoene flyttes da, ikke tersklene.
 
-- **Innen 2031:** 8 faste klinikker i 4 land og 1 pop-up-krets. Stavanger blir fast klinikk i 2032.
+| År | Klinikk | Format | Capex inkl. mva | Port (måles på beslutningsdatoen) |
+|---|---|---|---|---|
+| **2027 Q4** | **Oslo Majorstuen** | Flaggskip, 4 suiter, suite nr. 5 fra sep. 2029 | 25,1 MNOK + garanti 1,2 | – |
+| 2028 H2 | Pop-up-krets: Bergen (aug.–okt. 2028), Stavanger, Trondheim | Pop-up, 3 mnd. per opphold, 2 suiter, gjenbrukbart sett | 5 | Juni 2028: Oslo ≥ 45 % utnyttelse i snitt april–juni og ≥ 1 500 på venteliste i Bergen |
+| 2029 Q2 | Oslo Vika/Aker Brygge (B2B-tung) | Standard, 4 suiter | 21 | Aug. 2028 (leien signeres): Oslo ≥ 55 % utnyttelse og ≥ 5 signerte B2B-avtaler. Leien signeres med forbehold om Series A |
+| 2029 Q4 | Bergen (fast) | Standard | 21 | Mars 2029: pop-upen i Bergen hadde ≥ 65 % belegg og ventelisteforhold ≥ 3:1 |
+| 2030 Q2 | **København** | Flaggskip DK, pris **DKK 3 950 inkl. moms** | 30 | Sep. 2029: Oslo ≥ 80 % og Vika ≥ 35 % utnyttelse, Series B-prosess startet og bindende momsafgørelse foreligger (prisen holdes på DKK 3 950 også ved 25 % moms) |
+| 2030 Q4 | Helsinki | Standard | 22 | Mars 2030: lisens fra LVV/Valvira og pilotavtale med forsikringsselskap |
+| 2031 Q1 | Trondheim | Standard | 21 | Juni 2030: pop-up-oppholdene i Trondheim hadde ≥ 65 % belegg |
+| 2031 Q3 | Dublin (engelsk test) | Standard | 24 | Des. 2030: Series B lukket, og enten ingen Neko-klinikk annonsert i Dublin eller bedre B2B-avtaler enn Neko |
+
+**Kapitalportene** står i §9.
+
+- **Innen 2031:** 7 faste klinikker i 4 land og 1 pop-up-krets. Stavanger vurderes som fast klinikk i 2032, men ligger ikke i Base. Finansmodellen går til og med 2033 uten flere åpninger, slik at modenheten til de sju klinikkene vises.
 - **Tyskland, Zürich, Stockholm og London** vurderes på nytt i 2030 med Neko-data.
 - **Ett system for hele Europa:** én konseptbok, én CE-merket utstyrsliste, standard driftsprosedyrer, Krino Academy for opplæring, sentral hudlege-hub i Oslo som ren telemedisin (C-115/24), flerspråklig app (nb/en fra dag én, da/fi/sv klargjort) og EHDS-klar dataeksport.
 
@@ -178,11 +185,11 @@ Vi kopierer formatet til Neko Health: én time, én pris, lege samme dag og en a
 | Runde | Når | Beløp | Grunnlag |
 |---|---|---|---|
 | Bro (konvertibel) | Des. 2026–jan. 2027 | 10 MNOK | Founder, engler og nordiske helseengler |
-| **Seed** | Feb. og mai 2027 | **75 MNOK** (45 + 30) | Leie, tillatelse, medisinsk direktør, venteliste |
-| Ikke-utvannende | 2027 | Ca. 7 MNOK | Oppstartslån fra Innovasjon Norge (2 MNOK), SkatteFUNN for risikomotor (0,3–0,6 MNOK/år) og leasing (5,2 MNOK netto) |
-| **Series A** | Des. 2028 | **€25 m (≈ 270 MNOK)** | 9–12 måneder med Oslo-data: utnyttelse ≥ 65 %, NPS ≥ 70, gjenkjøp/forhåndsbetaling ≥ 50 %, CAC ≤ 800 kr, ≥ 10 B2B-avtaler, klinikk-EBITDA positiv |
-| **Series B** | 2030 Q2 | **€60 m (≈ 650 MNOK)** | 3 klinikker i drift med positiv klinikk-EBITDA, København signert |
-| Gjeld | 2029– | Venturelån og leasing ≈ 90 MNOK | Kontantstrømsbasert |
+| **Seed** | Feb. og mai 2027 | **81 MNOK** (45 + 36) | Leie, tillatelse, medisinsk direktør, venteliste. Tranche 2 er hevet fra 30 til 36 slik at kassen før Series A aldri er under 3 måneders brenning |
+| Ikke-utvannende | 2027– | Ca. 2,5 MNOK + leasing | Oppstartslån fra Innovasjon Norge (2 MNOK) og SkatteFUNN for risikomotor (0,3–0,6 MNOK/år). Leasing av IT og felles utstyr (24 % av utstyret, 60 mnd.) |
+| **Series A** | Des. 2028 (term sheet okt. 2028) | **€25 m (≈ 270 MNOK)** | Port i okt. 2028: Oslo ≥ 60 % utnyttelse i sep.–okt., klinikk-EBITDA ≥ −0,1 MNOK per måned i sep.–okt., NPS ≥ 70, ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time, CAC ≤ 800 kr og ≥ 10 B2B-avtaler |
+| **Series B** | Mai 2030 (term sheet mars 2030) | **€30 m (≈ 320 MNOK)** | Port i mars 2030: Oslo og Vika med positiv klinikk-EBITDA i feb.–mars, Bergen åpnet på plan og København-lokalet signert. Redusert fra €60 m: modellen viste at 650 MNOK ga over 600 MNOK ubrukt kasse i 2031 |
+| Gjeld | 2027– | Standby-fasilitet ≥ 30 MNOK avtales sammen med seed. Venturelån med ramme 80 MNOK fra 2029 trekkes bare hvis kassen ellers faller under 20 MNOK | Forsikring mot at Series A forsinkes 3–6 måneder |
 
 - **Investorer vi foretrekker:** Northzone, Kinnevik, EQT Ventures, Creandum, Alliance Venture, Investinor/Aleap og nordiske helseengler.
 - **Investorer vi unngår:** Nekos investorer (Lakestar, General Catalyst, Atomico, Lightspeed, O.G. Venture Partners) og Prima Materia.
@@ -208,10 +215,39 @@ Vi kopierer formatet til Neko Health: én time, én pris, lege samme dag og en a
 | Risiko | Tiltak |
 |---|---|
 | Tilsynet vurderer tjenesten som uforsvarlig, slik det skjedde i Austad-saken | Protokoll godkjent av medisinsk direktør, maks tre signaler, oppfølgingen inkludert, ingen tester uten handlingskonsekvens, og ekstern faglig revisjon før åpning |
-| Betalingsviljen for 4 490 kr er for lav | Prisporten 1.6.2027, med fallback til 3 990 kr og strammere drift |
-| Fürst er eneste private laboratorieleverandør | Fastprisavtale med mål ≤ 650 kr for panelet, sykehuslaboratorium som reserve og kort kontrakt |
+| Betalingsviljen for 4 490 kr er for lav, eller prissteget til 4 990 kr i 2029 holder ikke | Prisporten 1.6.2027 med tre armer (fallback 3 990 kr og strammere drift). Prissteget 2029 utløses bare når etterspørselen er større enn kapasiteten (§3). Uten prissteget settes utrullingen etter København på vent |
+| Fürst er eneste private laboratorieleverandør | Fastprisavtale med mål ≤ 500 kr for panelet (Helfo-takst for tilsvarende panel er ca. 372 kr), tak 650 kr, sykehuslaboratorium som reserve og kort kontrakt |
 | Legerekruttering | Fleksible deltidsstillinger og bistillinger, forskningssamarbeid og opsjoner til nøkkelpersoner |
 | Neko kommer til Oslo | Vi skal være først, med B2B-kontrakter, forsikringspartner og lokal tillit. Prisen vår inkluderer oppfølging som Neko ikke har i Norge |
 | Forsinket åpning (P90 feb. 2028) | Lokale med godkjent legekontor, betalt sommerarbeid og kapital dimensjonert til P90 |
 | Mva-reglene endres | Bindende forhåndsuttalelse. Basecase er fullt unntak uten fradrag |
-| En klinikk bærer ikke hovedkontoret | Det er forventet: HK bæres av 3–4 modne klinikker, og derfor er utrullingsplanen og kapitalen dimensjonert slik |
+| En klinikk bærer ikke hovedkontoret | Det er forventet. Hovedkontoret (inkl. Krino Tech) bæres først når de fleste av de sju klinikkene er modne. Året konsernet når EBITDA-balanse står i finansmodellen (Base). Kapitalen er dimensjonert til det punktet |
+
+---
+
+## 12. Endringslogg v1.1 (12.12.2026)
+
+Første kjøring av finansmodellen (`finans/`, v1.0) viste at planen ikke holdt med v1.0-driverne:
+- moden Oslo-klinikk ga bare 2,7 MNOK (4,6 %) i EBITDA, og tilbakebetalingen tok 110 måneder mot målet på ≤ 36
+- konsernet var i underskudd i alle scenarioer ut 2031
+- portene for pop-up, Series A og Series B ble ikke nådd på datoene, blant annet fordi opptrappingen var modellert som trappetrinn
+- Series B på 650 MNOK ga over 600 MNOK ubrukt kasse i 2031
+
+Som founder endrer jeg derfor følgende:
+
+| # | Endring | Fra → til | Hvorfor |
+|---|---|---|---|
+| 1 | Prisstige | Prissteg 2029 testes → **4 990 kr fra 1.1.2029 i Base**, med port (§3) | Den største enkeltspaken: moden Oslo-EBITDA øker med ca. 6 MNOK |
+| 2 | Legeminutter | 25 → **22** (20 samtale + 2 forberedelse) | Plattformen strukturerer rapporten, og legen ser flaggene under målingen. Samtalen er uendret |
+| 3 | Vertminutter | 20 → **12** | Digital innsjekk, forhåndsbetaling og selvbetjente skap |
+| 4 | Lab | 550 → **500 kr** (tak 650) | Helfo-takst ca. 372 kr for tilsvarende panel. Nedside er fortsatt 700 kr |
+| 5 | Opptrapping | Trappetrinn → **lineær per måned** (samme årssnitt) | Gjør portene målbare måned for måned |
+| 6 | Porter | Faste terskler → **målt på beslutningsdato, kalibrert mot Base** (§8–9) | En port Base ikke når, er ingen plan |
+| 7 | Seed | 75 (45 + 30) → **81 (45 + 36)** + standby ≥ 30 MNOK | Minst 3 måneders brenning før Series A |
+| 8 | Series B | €60 m → **€30 m (≈ 320 MNOK)** | Riktig dimensjonert; mindre utvanning |
+| 9 | København | Pris ikke satt → **DKK 3 950 inkl. moms** | Med 25 % moms og danske lønninger (×1,30) tapte DKK 3 450 penger varig |
+| 10 | Klinikktall | «8 i 5 land» → **7 faste + pop-up-krets i 4 land** | Samme som tabellen i §8 |
+| 11 | Fastlegebrev | «med samtykke» → **standard, med reservasjonsrett** | Hpl. § 26 (epikrise) og § 29 (pasienten kan motsette seg) |
+| 12 | Modellhorisont | 2027–2031 → **2027–2033** (ingen nye åpninger etter 2031) | Investorer må se når konsernet går i pluss |
+| 13 | Nedside | Utrulling uansett → **utrulling stopper når portene ikke nås** | Slik ville vi faktisk styrt |
+

@@ -1,0 +1,40 @@
+<!doctype html><html lang="nb"><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans)}
+  main{padding:var(--space-6);display:grid;gap:var(--space-3);width:900px}
+  .row{display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap}
+  .sw{width:120px;height:56px;border-radius:var(--radius-m);border:var(--line-hair) solid var(--color-line);display:flex;align-items:flex-end;padding:var(--space-1);box-sizing:border-box}
+  .card{background:var(--color-surface);border-radius:var(--radius-l);padding:var(--space-4);border:var(--line-hair) solid var(--color-line)}
+  .btn{background:var(--color-accent);color:var(--color-on-accent);border-radius:var(--radius-m);padding:var(--space-1) var(--space-3);font:600 var(--text-body-size)/var(--text-body-line) var(--font-sans);display:inline-block}
+  a{color:var(--color-link)}
+  .quiet{color:var(--color-status-quiet)} .watch{color:var(--color-status-watch)}
+  .tick{display:inline-block;width:3px;height:18px;background:var(--color-signal);vertical-align:middle;margin-right:6px}
+  img.logo{height:40px}
+</style>
+<main>
+  <div class="row"><img class="logo" id="logo" src="../krino-logo-horizontal.svg" alt="Krino"></div>
+  <h1 class="krino-h1">Mer signal. Mindre støy.</h1>
+  <h2 class="krino-h2">Hva vi måler</h2>
+  <h3 class="krino-h3">Hjerte og blodårer</h3>
+  <p class="krino-body">På omtrent én time måler vi hjerte, blodårer, hud, blod og kroppssammensetning. Samme dag forteller en lege deg hva som betyr noe, og hva som ikke gjør det. <a href="#">Les mer om målingene</a>.</p>
+  <div class="card">
+    <div class="krino-label">Blodtrykk · 12.12.2026</div>
+    <div class="krino-metric">128/82<span class="unit">mmHg</span></div>
+    <p class="krino-body"><span class="quiet">— Innenfor normalen</span> &nbsp; <span class="watch">◐ Følg med</span> &nbsp; <span class="tick"></span>Signal</p>
+    <span class="btn">Bestill kroppsmåling</span>
+  </div>
+  <p class="krino-body krino-editorial" style="font-size:1.375rem;line-height:2rem">«Det meste vi finner, er ufarlig. Det er nettopp derfor det er verdt å se.»</p>
+  <div class="row">
+    <div class="sw" style="background:var(--color-bg)"><span class="krino-label">bg</span></div>
+    <div class="sw" style="background:var(--color-surface)"><span class="krino-label">surface</span></div>
+    <div class="sw" style="background:var(--color-surface-warm)"><span class="krino-label">warm</span></div>
+    <div class="sw" style="background:var(--color-reference-band)"><span class="krino-label">ref.felt</span></div>
+    <div class="sw" style="background:var(--color-signal)"><span class="krino-label" style="color:#0E1A24">signal</span></div>
+    <div class="sw" style="background:var(--color-status-watch)"><span class="krino-label" style="color:var(--color-bg)">rav</span></div>
+  </div>
+</main>
+<script>if(matchMedia('(prefers-color-scheme: dark)').matches)document.getElementById('logo').src='../krino-logo-horizontal-inverse.svg'</script>
+</html>
