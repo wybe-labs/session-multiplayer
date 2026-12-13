@@ -3,28 +3,28 @@ Summert fra Månedlig (SUMIFS). «Til åpning» = alle måneder før åpningsmå
 Åpning Oslo (aktivt scenario);;2027-11-01;;;
 P90-måned;;2028-02-01;;;
 Post;Kilde i modellen;Til åpning (MNOK);Til P90 (MNOK);Referanse (MNOK);Referansekilde
-Ombygging netto etter TI;Capex;-16.5;-16.5;-16.5;BESLUTNINGER §5
-Medisinsk utstyr og IT (4 suiter);Capex;-7.4;-7.4;-7.4;BESLUTNINGER §5
-App og plattform (eksternt kjøp);Capex;-1.25;-1.25;-1.25;BESLUTNINGER §5
-Bankgaranti (6 mnd husleie, bundet);Garanti;-1.2;-1.2;-1.2;BESLUTNINGER §8
+Ombygging netto etter TI;Capex;-16.5;-16.5;-16.5;BESLUTNINGER v1.1 §5
+Medisinsk utstyr og IT (4 suiter);Capex;-7.4;-7.4;-7.4;BESLUTNINGER v1.1 §5
+App og plattform (eksternt kjøp);Capex;-1.25;-1.25;-1.25;BESLUTNINGER v1.1 §5
+Bankgaranti (6 mnd husleie, bundet);Garanti;-1.2;-1.2;-1.2;BESLUTNINGER v1.1 §8
 Lønn hovedkontor før åpning;HK;-9.1125;-13.6601;;
 Lønn klinikk før åpning (inkl. pilotmåneden);Klinikk;-2.3803;-7.5681;;
   Sum lønn før åpning (HK + klinikk);;-11.4928;-21.2282;-12.1;notat 08 §2.1 (jan.-okt.: 12,1)
 Andre personalkostnader (rekruttering, kurs);Klinikk;-1.2094;-1.2348;-1.2;notat 06 §10.5 (rekruttering 1,2)
-Markedsføring (venteliste, forhåndslansering, lansering);Klinikk/HK;-2.3333;-3.7679;-2.8;BESLUTNINGER §7 (2,8 for hele 2027)
+Markedsføring (venteliste, forhåndslansering, lansering);Klinikk/HK;-2.3333;-3.5335;-2.8;BESLUTNINGER v1.1 §7 (2,8 for hele 2027)
 Compliance-etablering (juridisk, DPIA, Normen, pen-test);Klinikk;-1.5;-1.5;-1.5;notat 08 §2.1
 Husleie (etter 5 mnd leiefritt);Klinikk;-0.659;-1.551;;
 Annen klinikkdrift (service, renhold, compliance);Klinikk;0;-1.2146;;
 HK annen drift (revisjon, verktøy, juridisk, reiser);HK;-1.4954;-2.2546;;
 FoU og regulatorisk program;FoU;0;-0.5833;;
-Omsetning (pilot og første driftsmåneder);Klinikk;0.996;10.3691;1;BESLUTNINGER §3 (400 x 2 490 kr)
-Variable kostnader;Klinikk;-0.5396;-3.8471;;
+Omsetning (pilot og første driftsmåneder);Klinikk;0.996;7.3798;1;BESLUTNINGER v1.1 §3 (400 x 2 490 kr)
+Variable kostnader;Klinikk;-0.5196;-2.6789;;
 Skatt og SkatteFUNN;Konsern;0;0;;
-A. Kontantbehov før finansiering (sum poster);;-44.5836;-53.1624;;
-Kontroll: kumulativ kontantstrøm før finansiering fra Månedlig;;-44.5836;-53.1624;0;Avvik (skal være 0)
-Leasing (ny finansiering minus avdrag) og renter;;2.619;2.7925;;
-B. Netto kontantbehov etter leasing (finansieres med egenkapital og lån);;-41.9646;-50.3699;;
+A. Kontantbehov før finansiering (sum poster);;-44.5636;-54.7491;;
+Kontroll: kumulativ kontantstrøm før finansiering fra Månedlig;;-44.5636;-54.7491;0;Avvik (skal være 0)
+Leasing (ny finansiering minus avdrag) og renter;;2.619;2.7874;;
+B. Netto kontantbehov etter leasing (finansieres med egenkapital og lån);;-41.9446;-51.9617;;
 Finansiering hentet i perioden (bro, seed, IN-lån);;93;93;;
-Kontantbeholdning ved periodens slutt (= finansiering + netto behov);;51.0354;42.6301;;
-Kontroll mot Månedlig (kontanter siste måned i perioden);;51.0354;42.6301;;
+Kontantbeholdning ved periodens slutt (= finansiering + netto behov);;51.0554;41.0383;;
+Kontroll mot Månedlig (kontanter siste måned i perioden);;51.0554;41.0383;;
 Lesing: Kontantbehov A er det founder må finansiere før første krone fra driften. Referansen (kolonne E) viser tallene i BESLUTNINGER og notat 08 for sammenligning.;;;;;

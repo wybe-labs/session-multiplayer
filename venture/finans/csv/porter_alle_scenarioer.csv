@@ -1,0 +1,28 @@
+port;beslutningsdato;modellert del;krav;verdi Base;verdi Nedside;verdi Oppside;status Base;status Nedside;status Oppside;operasjonelle deler
+Prisport før prislås (§3);2027-06-01;(samlet);;;;;ikke modellert;ikke modellert;ikke modellert;"Operasjonell – ikke modellert: betalingsvilje-studie (n ≈ 1 000) og A/B-test 3 990 / 4 490 / 4 990; konvertering 4 490 ≥ 80 % av 3 990, ellers 3 990 kr (Nedside)"
+Prissteg 4 990 kr fra 1.1.2029 (§3);2028-11-01;(samlet);;;;;OK;IKKE OK;OK;"Operasjonell – ikke modellert: konvertering i 4 990-armen ≥ 85 % av 4 490-armen (2027-testen); NPS ≥ 70"
+Prissteg 4 990 kr fra 1.1.2029 (§3);2028-11-01;Oslo utnyttelse ≥ 60 %, snitt okt.-nov. 2028;0.6;0.65;0.5032;0.72;OK;IKKE OK;OK;
+Pop-up-krets 2028 H2 (§8);2028-06-01;(samlet);;;;;OK;IKKE OK;OK;Operasjonell – ikke modellert: ≥ 1 500 på venteliste i Bergen
+Pop-up-krets 2028 H2 (§8);2028-06-01;Oslo utnyttelse ≥ 45 %, snitt apr.-juni 2028;0.45;0.4682;0.3232;0.5655;OK;IKKE OK;OK;
+Oslo Vika (§8, leien signeres);2028-08-01;(samlet);;;;;OK;IKKE OK;OK;"Operasjonell – ikke modellert: ≥ 5 signerte B2B-avtaler; leien signeres med forbehold om Series A"
+Oslo Vika (§8, leien signeres);2028-08-01;Oslo utnyttelse ≥ 55 %, aug. 2028;0.55;0.5773;0.4214;0.6582;OK;IKKE OK;OK;
+Bergen fast (§8);2029-03-01;(samlet);;;;;OK;IKKE OK;OK;Operasjonell – ikke modellert: ventelisteforhold ≥ 3:1
+Bergen fast (§8);2029-03-01;Pop-up Bergen belegg ≥ 65 % (opphold før beslutningsdato);0.65;0.7;0;0.8;OK;IKKE OK;OK;
+København (§8);2029-09-01;(samlet);;;;;OK;IKKE OK;OK;"Operasjonell – ikke modellert: Series B-prosess startet; bindende momsafgørelse (prisen holdes på DKK 3 950 også ved 25 % moms)"
+København (§8);2029-09-01;"Oslo utnyttelse ≥ 80 %, sep. 2029 (beslutningsmåneden; §8 angir ikke snittperiode)";0.8;0.8318;0.6995;0.8655;OK;IKKE OK;OK;
+København (§8);2029-09-01;Vika utnyttelse ≥ 35 %, sep. 2029 (beslutningsmåneden);0.35;0.3955;0;0.5036;OK;IKKE OK;OK;
+Helsinki (§8);2030-03-01;(samlet);;;;;ikke modellert;ikke modellert;ikke modellert;Operasjonell – ikke modellert: lisens fra LVV/Valvira og pilotavtale med forsikringsselskap
+Trondheim fast (§8);2030-06-01;(samlet);;;;;OK;IKKE OK;OK;-
+Trondheim fast (§8);2030-06-01;Pop-up Trondheim belegg ≥ 65 % (opphold før beslutningsdato);0.65;0.7;0;0.8;OK;IKKE OK;OK;
+Dublin (§8);2030-12-01;(samlet);;;;;OK;IKKE OK;OK;Operasjonell – ikke modellert: ingen Neko-klinikk annonsert i Dublin, eller bedre B2B-avtaler enn Neko
+Dublin (§8);2030-12-01;Series B lukket innen beslutningsdatoen (1 = ja);1;1;0;1;OK;IKKE OK;OK;
+Series A, term sheet okt. 2028 (§9);2028-10-01;(samlet);;;;;OK;IKKE OK;OK;"Operasjonell – ikke modellert: NPS ≥ 70; ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time; ≥ 10 B2B-avtaler"
+Series A, term sheet okt. 2028 (§9);2028-10-01;Oslo utnyttelse ≥ 60 %, snitt sep.-okt. 2028;0.6;0.6318;0.4705;0.7045;OK;IKKE OK;OK;
+Series A, term sheet okt. 2028 (§9);2028-10-01;Oslo klinikk-EBITDA ≥ -0,1 MNOK, sep. 2028;-0.1;-0.0825;-1.2292;0.1308;OK;IKKE OK;OK;
+Series A, term sheet okt. 2028 (§9);2028-10-01;Oslo klinikk-EBITDA ≥ -0,1 MNOK, okt. 2028;-0.1;0.0255;-1.1835;0.1942;OK;IKKE OK;OK;
+Series A, term sheet okt. 2028 (§9);2028-10-01;CAC ≤ 800 kr (input i modellen);800;700;1200;600;OK;IKKE OK;OK;
+Series B, term sheet mars 2030 (§9);2030-03-01;(samlet);;;;;OK;IKKE OK;OK;Operasjonell – ikke modellert: Bergen åpnet på plan (følger av tidsplanen) og København-lokalet signert
+Series B, term sheet mars 2030 (§9);2030-03-01;Oslo klinikk-EBITDA > 0, feb. 2030;0;1.2262;-0.7598;1.7866;OK;IKKE OK;OK;
+Series B, term sheet mars 2030 (§9);2030-03-01;Oslo klinikk-EBITDA > 0, mars 2030;0;1.2311;-0.7445;1.7893;OK;IKKE OK;OK;
+Series B, term sheet mars 2030 (§9);2030-03-01;Vika klinikk-EBITDA > 0, feb. 2030;0;0.0364;0;0.5398;OK;IKKE OK;OK;
+Series B, term sheet mars 2030 (§9);2030-03-01;Vika klinikk-EBITDA > 0, mars 2030;0;0.1341;0;0.6061;OK;IKKE OK;OK;

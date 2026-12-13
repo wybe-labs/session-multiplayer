@@ -1,49 +1,61 @@
-KRINO - finansmodell 2027-2031;;;;;;;
-Krino Kroppsmåling: legeledet kroppsmåling med lege samme dag og 12 mnd oppfølging. Første klinikk Oslo Majorstuen 1.11.2027.;;;;;;;
-Mer signal. Mindre støy.;;;;;;;
-Formål;Månedlig drifts-, kontantstrøm- og kapitalmodell for Krino Group (klinikker, hovedkontor, FoU og finansiering) jan. 2027 - des. 2031, bygget på founder-beslutningene i BESLUTNINGER.md og research-notatene 01-12.;;;;;;
-Velg scenario;Base;<- nedtrekksliste: Base / Nedside / Oppside. Alle ark regnes om.;;;;;
-Kontrollstatus;ALT OK;Se arket Kontroller;;;;;
-"Sammendrag per år (lenket til Årlig; MNOK der ikke annet er angitt)";;;;;;;
-Nøkkeltall;Enhet;2027;2028;2029;2030;2031;Sum
-Faste klinikker i drift (årsslutt);antall;1;1;3;5;7;
-Målinger;antall;1607.8;8904.17;20422.556;41817.0555;70294.2955;143045.877
-Utnyttelse (ekskl. pilot);%;0.45;0.5065;0.6201;0.6192;0.6521;
-Omsetning;MNOK;5.5159;37.9411;90.1105;185.8019;314.7049;634.0744
-Omsetning per måling;kr;3430.7063;4261.054;4412.3048;4443.2081;4476.9629;
-Klinikk-EBITDA;MNOK;-8.795;-7.4919;-16.0322;-30.3354;-28.831;-91.4856
-Klinikk-EBITDA-margin;%;-1.5945;-0.1975;-0.1779;-0.1633;-0.0916;
-Hovedkontor + FoU;MNOK;-13.152;-21.9867;-36.7589;-50.2446;-58.2525;-180.3947
-Konsern-EBITDA;MNOK;-21.947;-29.4786;-52.7911;-80.5801;-87.0835;-271.8803
-Capex;MNOK;-25.15;-10.8;-44.324;-57.126;-27.25;-164.65
-Kontantstrøm før finansiering;MNOK;-48.297;-41.2247;-98.3327;-140.005;-113.9335;-441.793
-Egenkapital hentet;MNOK;91;270;0;650;0;1011
-Kontanter ved årsslutt;MNOK;47.4154;277.442;186.0731;707.7967;605.739;
-FTE ved årsslutt;FTE;22.5;31.8903;69.1436;121.9464;147.7363;
-Nøkkeltall kapital og enhetsøkonomi;;;;;;;
-Kontantbehov før finansiering til åpning Oslo;MNOK;44.5836;;;;;
-Kontantbehov før finansiering til P90 (feb. 2028);MNOK;53.1624;;;;;
-Laveste kontantbeholdning 2027-31;MNOK;9.2776;;;;;
-Måned for laveste kontantbeholdning;;2027-01-01;;;;;
-Trangeste punkt: færrest måneder brenning i kassen;mnd;3.1044;;;;;
-Trangeste punkt: måned;;2028-11-01;;;;;
-Trangeste punkt: kontanter;MNOK;12.4078;;;;;
-Oslo: klinikk-EBITDA moden drift (analyseår i Oslo_enhet);MNOK;2.7378;;;;;
-Oslo: klinikk-EBITDA-margin moden drift;%;0.0456;;;;;
-Oslo: break-even for klinikken (målinger per år);målinger;10376.8712;;;;;
-Oslo: break-even som andel av teoretisk kapasitet;%;0.6444;;;;;
-Oslo: tilbakebetaling fra åpning (modell);mnd;Etter des. 2031;;;;;
-Slik bruker du modellen;;;;;;;
-1. Velg scenario i den gule cellen over. Alle ark regnes om automatisk.;;;;;;;
-"2. Endre globale forutsetninger i arket Forutsetninger (kolonne D-F per scenario; G er aktiv verdi).";;;;;;;
-3. Endre klinikkplan (datoer, suiter, capex, priser, indekser) i arket Klinikker. Datoer = 1. i måneden.;;;;;;;
-4. Månedlig har hele motoren (én blokk per klinikk, deretter konsern, finansiering og kontantstrøm). Blokkene kan foldes sammen (+/- i margen).;;;;;;;
-5. Årlig summerer Månedlig med SUMIFS. Oslo_enhet viser enhetsøkonomi og break-even. Etablering_Oslo viser kontantbehov til åpning og P90. Kapital viser runder og eiertabell. Sensitivitet har formelbaserte tabeller og en statisk scenariotabell.;;;;;;;
-6. Kontroller må vise ALT OK. Kjør bygg_modell.py for å bygge modellen på nytt og oppdatere CSV-uttrekk.;;;;;;;
-Fargekoder og konvensjoner;;;;;;;
-Blå tekst;Input (hardkodet forutsetning) - kan endres;;;;;;
-Svart tekst;Formel - skal ikke overskrives;;;;;;
-Gul celle;Scenariovelger;;;;;;
-Brun tekst;Statisk verdi beregnet i Python (scenariotabellen i Sensitivitet);;;;;;
-Fortegn;Inntekter og innbetalinger positive, kostnader og utbetalinger negative. Beløp i MNOK, priser i kr. Helsetjenester er mva-unntatt i Norge: kostnader inkl. ikke-fradragsberettiget mva.;;;;;;
-Kilder;Kolonnen «Kilde» viser BESLUTNINGER §x eller notat 0x §y. «Estimat» = egen vurdering.;;;;;;
+KRINO - finansmodell 2027-2033 (v1.1);;;;;;;;;
+Krino Kroppsmåling: legeledet kroppsmåling med lege samme dag og 12 mnd oppfølging. Første klinikk Oslo Majorstuen 1.11.2027.;;;;;;;;;
+Mer signal. Mindre støy.;;;;;;;;;
+Formål;Månedlig drifts-, kontantstrøm- og kapitalmodell for Krino Group (klinikker, hovedkontor, FoU og finansiering) jan. 2027 - des. 2033, bygget på founder-beslutningene i BESLUTNINGER.md v1.1 og research-notatene 01-12. Ingen nye klinikker åpner etter Dublin (aug. 2031).;;;;;;;;
+Velg scenario;Base;<- nedtrekksliste: Base / Nedside / Oppside. Alle ark regnes om.;;;;;;;
+Kontrollstatus;ALT OK;Se arket Kontroller;;;;;;;
+"Sammendrag per år (lenket til Årlig; MNOK der ikke annet er angitt)";;;;;;;;;
+Nøkkeltall;Enhet;2027;2028;2029;2030;2031;2032;2033;Sum
+Faste klinikker i drift (årsslutt);antall;1;1;3;5;7;7;7;
+Målinger;antall;1119.8;9111.57;19491.696;41222.9155;70418.7355;91021.4855;97487.4855;329873.688
+Utnyttelse (ekskl. pilot);%;0.2682;0.5183;0.5919;0.6104;0.6533;0.7679;0.8225;
+Omsetning;MNOK;3.6897;38.988;92.9066;200.8473;347.0728;457.302;498.3741;1639.1805
+Omsetning per måling;kr;3294.938;4278.9543;4766.4715;4872.225;4928.6992;5024.1104;5112.1858;
+Klinikk-EBITDA;MNOK;-9.9069;-6.21;-10.0493;-9.5773;10.6956;51.1913;65.7222;91.8655
+Klinikk-EBITDA-margin;%;-2.685;-0.1593;-0.1082;-0.0477;0.0308;0.1119;0.1319;
+Hovedkontor + FoU;MNOK;-13.152;-22.0076;-36.8149;-50.5455;-58.8998;-62.9904;-65.7711;-310.1814
+Konsern-EBITDA;MNOK;-23.0589;-28.2176;-46.8641;-60.1229;-48.2042;-11.7992;-0.049;-218.3159
+Capex;MNOK;-25.15;-10.8;-44.324;-57.126;-27.25;0;0;-164.65
+Kontantstrøm før finansiering;MNOK;-49.4089;-39.9638;-92.4057;-119.5478;-75.0542;-11.3992;0.351;-387.4286
+Egenkapital hentet;MNOK;91;270;0;320;0;0;0;681
+Kontanter ved årsslutt;MNOK;46.3025;277.5683;192.1735;400.7741;331.7163;322.9224;326.8782;
+FTE ved årsslutt;FTE;22.5;29.9862;67.2006;118.1369;142.7;152.4752;154.8436;
+Nøkkeltall kapital, lønnsomhet og enhetsøkonomi;;;;;;;;;
+Kontantbehov før finansiering til åpning Oslo;MNOK;44.5636;;;;;;;
+Kontantbehov før finansiering til P90 (feb. 2028);MNOK;54.7491;;;;;;;
+Laveste kontantbeholdning 2027-33;MNOK;9.2776;;;;;;;
+Måned for laveste kontantbeholdning;;2027-01-01;;;;;;;
+Trangeste punkt: færrest måneder brenning i kassen;mnd;3.3815;;;;;;;
+Trangeste punkt: måned;;2028-11-01;;;;;;;
+Trangeste punkt: kontanter;MNOK;12.5129;;;;;;;
+Største finansieringsbehov: dypeste akkumulerte kontantstrøm før finansiering;MNOK;-389.9307;;;;;;;
+Største finansieringsbehov: måned;;2033-07-01;;;;;;;
+Kontanter des. 2033;MNOK;326.8782;;;;;;;
+Venturelån trukket totalt;MNOK;0;;;;;;;
+Standby-fasilitet trukket totalt;MNOK;0;;;;;;;
+Første måned med positiv konsern-EBITDA;;2032-12-01;;;;;;;
+Konsern-EBITDA positiv i alle måneder fra og med;;2033-08-01;;;;;;;
+Første år med positiv konsern-EBITDA;år;ikke innen 2033;;;;;;;
+Første år med positiv klinikk-EBITDA (sum klinikker);år;2031;;;;;;;
+Oslo: klinikk-EBITDA moden drift (analyseår i Oslo_enhet);MNOK;9.454;;;;;;;
+Oslo: klinikk-EBITDA-margin moden drift;%;0.1461;;;;;;;
+Oslo: break-even for klinikken (målinger per år);målinger;8260.7206;;;;;;;
+Oslo: break-even som andel av teoretisk kapasitet;%;0.513;;;;;;;
+Oslo: enkel tilbakebetaling ved moden EBITDA (mål ≤ 36 mnd);mnd;31.9229;;;;;;;
+Oslo: tilbakebetaling fra åpning (modell);mnd;52;;;;;;;
+Oslo: tilbakebetalt i måned (modell);;2032-02-01;;;;;;;
+Porter: modellerte deler som ikke er oppfylt (se Klinikker);antall;0;;;;;;;
+Slik bruker du modellen;;;;;;;;;
+1. Velg scenario i den gule cellen over. Alle ark regnes om automatisk.;;;;;;;;;
+"2. Endre globale forutsetninger i arket Forutsetninger (kolonne D-F per scenario; G er aktiv verdi).";;;;;;;;;
+3. Endre klinikkplan (datoer, suiter, capex, priser, indekser, inkludering per scenario) i arket Klinikker. Datoer = 1. i måneden. Nederst i Klinikker står porttabellen (BESLUTNINGER v1.1 §3, §8 og §9).;;;;;;;;;
+4. Månedlig har hele motoren (én blokk per klinikk, deretter konsern, finansiering og kontantstrøm). Blokkene kan foldes sammen (+/- i margen).;;;;;;;;;
+5. Årlig summerer Månedlig med SUMIFS. Oslo_enhet viser enhetsøkonomi og break-even. Etablering_Oslo viser kontantbehov til åpning og P90. Kapital viser runder og eiertabell. Sensitivitet har formelbaserte tabeller og to statiske tabeller (prissteget for konsernet og scenarioene).;;;;;;;;;
+6. Kontroller må vise ALT OK (Nedside: SJEKK bare på kravet om 3 mnd brenning). Kjør bygg_modell.py for å bygge modellen på nytt og oppdatere CSV-uttrekk.;;;;;;;;;
+Fargekoder og konvensjoner;;;;;;;;;
+Blå tekst;Input (hardkodet forutsetning) - kan endres;;;;;;;;
+Svart tekst;Formel - skal ikke overskrives;;;;;;;;
+Gul celle;Scenariovelger;;;;;;;;
+Brun tekst;Statisk verdi beregnet i Python (tabell 6 og 7 i Sensitivitet);;;;;;;;
+Fortegn;Inntekter og innbetalinger positive, kostnader og utbetalinger negative. Beløp i MNOK, priser i kr. Helsetjenester er mva-unntatt i Norge: kostnader inkl. ikke-fradragsberettiget mva.;;;;;;;;
+Kilder;Kolonnen «Kilde» viser BESLUTNINGER v1.1 §x eller notat 0x §y. «Estimat» = egen vurdering.;;;;;;;;

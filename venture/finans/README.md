@@ -1,6 +1,6 @@
-# Krino finansmodell 2027–2031
+# Krino finansmodell 2027–2033 (v1.1)
 
-Arbeidsboken `Krino_finansmodell.xlsx` er en månedlig drifts-, kontantstrøm- og kapitalmodell for Krino Group. Den dekker klinikker, hovedkontor, FoU og finansiering fra januar 2027 til desember 2031. Alle tall i modellen er levende formler, og forutsetningene sporer til `BESLUTNINGER.md` eller research-notatene 01–12 (se kolonnen «Kilde» i arkene Forutsetninger og Klinikker).
+Arbeidsboken `Krino_finansmodell.xlsx` er en månedlig drifts-, kontantstrøm- og kapitalmodell for Krino Group. Den dekker klinikker, hovedkontor, FoU og finansiering fra januar 2027 til desember 2033 (84 måneder). Alle tall i modellen er levende formler. Forutsetningene sporer til `BESLUTNINGER.md` v1.1 (12.12.2026) eller research-notatene 01–12 (se kolonnen «Kilde» i arkene Forutsetninger og Klinikker). Modellen går til og med 2033 uten nye åpninger etter Dublin (aug. 2031), slik at modenheten til de sju klinikkene vises (BESLUTNINGER v1.1 §8 og §12 #12).
 
 Tallene i denne filen er hentet fra Base-scenariet etter omregning i LibreOffice 24.2. Beløp er i MNOK og løpende kroner med mindre noe annet står. Kostnader og utbetalinger er negative.
 
@@ -9,249 +9,426 @@ Tallene i denne filen er hentet fra Base-scenariet etter omregning i LibreOffice
 | Fil | Innhold |
 |---|---|
 | `Krino_finansmodell.xlsx` | Modellen. Ti ark: Forside, Forutsetninger, Klinikker, Månedlig, Årlig, Oslo_enhet, Etablering_Oslo, Kapital, Sensitivitet og Kontroller |
-| `bygg_modell.py` | Generatoren. Bygger arbeidsboken på nytt, kjører alle tre scenarioer i LibreOffice, fyller den statiske scenariotabellen og eksporterer CSV |
-| `csv/` | Uttrekk fra en omregnet kopi: årlig sammendrag, månedlig konsern, månedlig per klinikk, Oslo-enhetsøkonomi, etableringsbudsjett, kapital og eiertabell, sensitivitet, klinikkplan, kontroller og scenarioresultater (JSON) |
+| `bygg_modell.py` | Generatoren. Bygger arbeidsboken på nytt, kjører alle tre scenarioer og fem prisstegvarianter i LibreOffice, fyller de statiske tabellene og eksporterer CSV |
+| `csv/` | Uttrekk fra omregnede kopier: årlig sammendrag (Base og alle scenarioer), månedlig konsern, månedlig per klinikk, Oslo-enhetsøkonomi, etableringsbudsjett, kapital og eiertabell, sensitivitet, klinikkplan, porter for alle scenarioer, kontroller, Forside-sammendrag og resultater i JSON (`resultater_base.json`, `resultater_alle_scenarioer.json`, `scenarioresultater.json`, `varianter_prissteg.json`) |
 
 ## Slik bruker du modellen
 
 1. Åpne `Krino_finansmodell.xlsx` og velg scenario i den gule cellen på Forside (Base, Nedside eller Oppside). Alle ark regnes om.
-2. Globale forutsetninger ligger i Forutsetninger. Kolonne D–F holder verdiene per scenario, og kolonne G er aktiv verdi. Formlene bruker navngitte celler (for eksempel `inp_Listepris` og `inp_ABelop`).
-3. Klinikkplanen (åpningsdato, suiter, capex, lokal pris, lønns- og leieindeks, areal og bemanning før åpning) ligger i Klinikker, med én kolonne per klinikk.
-4. Månedlig er motoren. Den har én blokk per klinikk som ender i klinikk-EBITDA, og deretter konsern, finansiering, skatt, kontantstrøm og balanse. Blokkene kan foldes sammen.
+2. Globale forutsetninger ligger i Forutsetninger. Kolonne D–F holder verdiene per scenario, og kolonne G er aktiv verdi. Formlene bruker navngitte celler (for eksempel `inp_Listepris`, `inp_NyListe2029` og `inp_ABelop`). Hovedkontor- og FoU-tabellen har ett scenarioflagg per rolle (kolonne M–O, aktivt flagg i P), slik at utrullingsrollene kan slås av i Nedside.
+3. Klinikkplanen (åpningsdato, suiter, capex, lokal pris, lønns- og leieindeks, areal, bemanning før åpning og scenarioflagg) ligger i Klinikker, med én kolonne per klinikk. Pop-up-oppholdene og porttabellen ligger nederst i samme ark.
+4. Månedlig er motoren. Den har én blokk per klinikk som ender i klinikk-EBITDA, og deretter konsern, finansiering (inkludert venturelån og standby-fasilitet), skatt, kontantstrøm og balanse. Blokkene kan foldes sammen.
 5. Kontroller skal vise «ALT OK».
 6. Slik bygger du modellen på nytt: `python3 bygg_modell.py`. Det krever `openpyxl` og LibreOffice (`soffice`). Valget `--kun-bygg` hopper over LibreOffice, og `--recalc-skript <sti>` skriver bufrede verdier inn i filen.
 
-Fargekoder: blå tekst er input, svart er formel, gul celle er scenariovelgeren, og brun tekst er statiske tall fra Python (scenariotabellen i Sensitivitet).
+Fargekoder: blå tekst er input, svart er formel, gul celle er scenariovelgeren, og brun tekst er statiske tall fra Python (tabell 6 og 7 i Sensitivitet).
+
+## Endringer fra v1.0 til v1.1
+
+**Forutsetninger (BESLUTNINGER v1.1 §12):**
+
+| # | Endring | I modellen |
+|---|---|---|
+| 1 | Prissteg | `inp_NyListe2029` = 4 990 kr fra 1.1.2029 i Base, 5 290 i Oppside og 0 i Nedside (bare KPI). Alle segmentpriser skaleres med listeprisen |
+| 2 | Legeminutter | 22 (20 samtale + 2 forberedelse) |
+| 3 | Vertminutter | 12 per kunde |
+| 4 | Lab | 500 kr i Base og Oppside, 700 kr i Nedside. Variabel kost 1 299 kr per måling i 2027-kroner |
+| 5 | Opptrapping | Lineær per driftsmåned. `inp_Ramp12` = 2 × snitt år 2 − år 3 og `inp_RampStart` = 2 × snitt år 1 − `inp_Ramp12`. Base: 25 % i driftsmåned 1, 65 % i måned 12 og 85 % fra måned 24 (snitt 45 / 75 / 85 %). Nedside: 22,5 / 58,5 / 76,5 %. Oppside: 38 / 72 / 88 %. Pop-up bruker fortsatt `inp_PopupUtn` |
+| 6 | Porter | Porttabellen er bygget på nytt etter §3, §8 og §9, målt på beslutningsdatoen (se Porter) |
+| 7 | Seed og standby | Seed 81 (45 + 36) er nå besluttet. Standby-fasiliteten på 30 MNOK er modellert som siste skanse |
+| 8 | Series B | €30 m ≈ 320 MNOK, pre-money 2 250 |
+| 9 | København | Lokal listepris DKK 3 950 inkl. moms |
+| 12 | Horisont | 84 måneder til og med des. 2033. Hovedkontoret har 2031-nivå i 2032–33. FoU 2032–33: ISO/MDR 1,0 og sensor 2,0 MNOK per år. Pop-up-opphold i Stavanger i mars og sep. 2032 og 2033 |
+| 13 | Nedside | Portstyrt: bare Oslo Majorstuen (heller ikke pop-up), utrullingsrollene i HK og sensor-FoU slått av, innsideforlengelse på 100 MNOK i juni 2029 (pre-money 250) og ingen Series B. Venturelånet kan trekkes |
+
+Punkt 10 (klinikktall) var allerede fulgt i v1.0, og punkt 11 (fastlegebrev) har ingen økonomisk effekt i modellen.
+
+**Nytt i modellen:** standby-fasilitet i Månedlig og Kapital, dypeste akkumulerte kontantstrøm før finansiering, første måned og første år med positiv konsern-EBITDA, Oslo-tilbakebetaling som måned, nye nøkkeltall for 2032–33 på Forside og i scenariotabellen, sensitivitet for prissteget (tabell 3 og 6) og porttabell for alle scenarioer i `csv/porter_alle_scenarioer.csv`.
+
+**Effekt i Base:**
+
+| Nøkkeltall (Base) | v1.0 | v1.1 |
+|---|---|---|
+| Oslo klinikk-EBITDA ved moden drift | 2,7 (4,6 %) | **9,5 (14,6 %)** |
+| Oslo break-even (målinger per år) | 10 377 | 8 261 |
+| Oslo enkel tilbakebetaling | 110 mnd. | 31,9 mnd. |
+| Omsetning 2031 | 314,7 | 347,1 |
+| Klinikk-EBITDA 2031 | −28,8 | 10,7 |
+| Konsern-EBITDA 2031 | −87,1 | −48,2 |
+| Akkumulert kontantstrøm før finansiering 2027–2031 | −441,8 | −376,4 |
+| Egenkapital hentet | 1 011 | 681 |
+| Kontanter des. 2031 | 605,7 | 331,7 |
+| Trangeste punkt i måneder brenning (nov. 2028) | 3,1 | 3,4 |
+| Modellerte portdeler som ikke er nådd | pop-up, Series A og Series B | 0 av 16 |
 
 ## Årstabell (Base)
 
-| MNOK | 2027 | 2028 | 2029 | 2030 | 2031 |
-|---|---|---|---|---|---|
-| Faste klinikker i drift ved årsslutt | 1 | 1 | 3 | 5 | 7 |
-| Pop-up, aktive måneder | 0 | 5 | 7 | 6 | 6 |
-| Målinger | 1 608 | 8 904 | 20 423 | 41 817 | 70 294 |
-| Utnyttelse av teoretisk kapasitet (ekskl. pilot) | 45 % | 51 % | 62 % | 62 % | 65 % |
-| Andel gjentak av målinger | 0 % | 8 % | 19 % | 24 % | 31 % |
-| Omsetning | 5,5 | 37,9 | 90,1 | 185,8 | 314,7 |
-| Omsetning per måling (kr) | 3 431 | 4 261 | 4 412 | 4 443 | 4 477 |
-| Klinikk-EBITDA (sum klinikker) | −8,8 | −7,5 | −16,0 | −30,3 | −28,8 |
-| Hovedkontor + FoU | −13,2 | −22,0 | −36,8 | −50,2 | −58,3 |
-| **Konsern-EBITDA** | **−21,9** | **−29,5** | **−52,8** | **−80,6** | **−87,1** |
-| Årsresultat | −21,6 | −33,2 | −56,2 | −86,1 | −98,7 |
-| Capex | −25,2 | −10,8 | −44,3 | −57,1 | −27,3 |
-| Kontantstrøm før finansiering | −48,3 | −41,2 | −98,3 | −140,0 | −113,9 |
-| Egenkapital hentet | 91 | 270 | 0 | 650 | 0 |
-| **Kontanter ved årsslutt** | **47,4** | **277,4** | **186,1** | **707,8** | **605,7** |
-| FTE ved årsslutt (klinikk + HK) | 22,5 | 31,9 | 69,1 | 121,9 | 147,7 |
+| MNOK | 2027 | 2028 | 2029 | 2030 | 2031 | 2032 | 2033 |
+|---|---|---|---|---|---|---|---|
+| Faste klinikker i drift ved årsslutt | 1 | 1 | 3 | 5 | 7 | 7 | 7 |
+| Pop-up, aktive måneder | 0 | 5 | 7 | 6 | 6 | 6 | 6 |
+| Målinger | 1 120 | 9 112 | 19 492 | 41 223 | 70 419 | 91 021 | 97 487 |
+| Utnyttelse av teoretisk kapasitet (ekskl. pilot) | 27 % | 52 % | 59 % | 61 % | 65 % | 77 % | 82 % |
+| Andel gjentak av målinger | 0 % | 6 % | 20 % | 23 % | 30 % | 42 % | 55 % |
+| Omsetning | 3,7 | 39,0 | 92,9 | 200,8 | 347,1 | 457,3 | 498,4 |
+| Omsetning per måling (kr) | 3 295 | 4 279 | 4 766 | 4 872 | 4 929 | 5 024 | 5 112 |
+| Klinikk-EBITDA (sum klinikker) | −9,9 | −6,2 | −10,0 | −9,6 | 10,7 | 51,2 | 65,7 |
+| Hovedkontor + FoU | −13,2 | −22,0 | −36,8 | −50,5 | −58,9 | −63,0 | −65,8 |
+| **Konsern-EBITDA** | **−23,1** | **−28,2** | **−46,9** | **−60,1** | **−48,2** | **−11,8** | **−0,05** |
+| Årsresultat | −22,8 | −32,0 | −50,2 | −69,2 | −65,6 | −31,8 | −18,2 |
+| Capex | −25,2 | −10,8 | −44,3 | −57,1 | −27,3 | 0,0 | 0,0 |
+| Kontantstrøm før finansiering | −49,4 | −40,0 | −92,4 | −119,5 | −75,1 | −11,4 | 0,4 |
+| Egenkapital hentet | 91 | 270 | 0 | 320 | 0 | 0 | 0 |
+| **Kontanter ved årsslutt** | **46,3** | **277,6** | **192,2** | **400,8** | **331,7** | **322,9** | **326,9** |
+| FTE ved årsslutt (klinikk + HK) | 22,5 | 30,0 | 67,2 | 118,1 | 142,7 | 152,5 | 154,8 |
+| herav hovedkontor | 9,0 | 10,5 | 18,9 | 24,8 | 26,5 | 26,5 | 26,5 |
 
-**Klinikk-EBITDA per klinikk:**
+**Klinikk-EBITDA per klinikk (Base):**
 
-| MNOK | 2027 | 2028 | 2029 | 2030 | 2031 |
-|---|---|---|---|---|---|
-| Oslo Majorstuen | −8,8 | −5,8 | 2,0 | 5,5 | 6,2 |
-| Pop-up-krets | – | −1,7 | −2,2 | −1,8 | −1,9 |
-| Oslo Vika | – | – | −10,3 | −2,0 | 2,2 |
-| Bergen | – | – | −5,6 | −4,8 | 2,9 |
-| København | – | – | – | −16,8 | −11,3 |
-| Helsinki | – | – | – | −7,2 | −7,6 |
-| Trondheim | – | – | – | −3,2 | −7,6 |
-| Dublin | – | – | – | – | −11,6 |
+| MNOK | 2027 | 2028 | 2029 | 2030 | 2031 | 2032 | 2033 |
+|---|---|---|---|---|---|---|---|
+| Oslo Majorstuen | −9,9 | −4,6 | 8,9 | 14,5 | 15,4 | 15,8 | 16,1 |
+| Pop-up-krets | – | −1,6 | −1,5 | −1,2 | −1,3 | −1,3 | −1,3 |
+| Oslo Vika | – | – | −10,7 | 3,9 | 9,3 | 10,2 | 10,5 |
+| Bergen | – | – | −6,7 | −0,8 | 9,3 | 11,8 | 12,3 |
+| København | – | – | – | −14,6 | 1,2 | 6,0 | 6,7 |
+| Helsinki | – | – | – | −8,1 | −4,1 | 3,7 | 5,8 |
+| Trondheim | – | – | – | −3,2 | −6,1 | 7,9 | 11,8 |
+| Dublin | – | – | – | – | −12,9 | −2,9 | 3,8 |
+| **Sum** | **−9,9** | **−6,2** | **−10,0** | **−9,6** | **10,7** | **51,2** | **65,7** |
 
-Hovedkontoret består av lønn, landssjefer, annen drift og sentral merkevare. Det koster 13,2 / 18,5 / 32,8 / 47,2 / 55,3 MNOK i 2027–2031. FoU og regulatorisk program koster 0 / 3,5 / 4,0 / 3,0 / 3,0 MNOK. Konsernet når ikke break-even innen 2031. Det skyldes to ting: en moden Oslo-klinikk gir bare ca. 5 % klinikk-EBITDA, og hver ny klinikk bruker to driftsår på opptrappingen (45 / 75 / 85 %).
+Hovedkontoret består av lønn, landssjefer, annen drift og sentral merkevare. Det koster 13,2 / 18,5 / 32,8 / 47,5 / 55,9 / 60,0 / 62,8 MNOK i 2027–2033. FoU og regulatorisk program koster 0 / 3,5 / 4,0 / 3,0 / 3,0 / 3,0 / 3,0 MNOK. Oslo Majorstuen har suite nr. 5 fra september 2029, og derfor er klinikk-EBITDA 14,5 MNOK i 2030, mot 9,5 MNOK i enhetsanalysen med 4 suiter.
+
+### Break-even
+
+| | Base | Nedside | Oppside |
+|---|---|---|---|
+| Første måned med positiv konsern-EBITDA | des. 2032 | ikke innen 2033 | sep. 2031 |
+| Positiv konsern-EBITDA i alle måneder fra og med | aug. 2033 | ikke innen 2033 | aug. 2033 |
+| Første år med positiv konsern-EBITDA | ikke innen 2033 | ikke innen 2033 | 2032 |
+| Første år med positiv klinikk-EBITDA (sum klinikker) | 2031 | ikke innen 2033 | 2029 |
+| Konsern-EBITDA 2032 / 2033 | −11,8 / −0,05 | −38,8 / −40,2 | 27,2 / 38,4 |
+
+Base er i praksis i balanse i 2033: klinikk-EBITDA er 65,7 MNOK og hovedkontor + FoU koster 65,8 MNOK. Konsern-EBITDA er positiv i alle måneder i 2033 unntatt juli (−3,2 MNOK, sesongfaktor 0,7), og året ender på −0,05 MNOK. Konsernet når altså ikke et helt år med positiv EBITDA innen 2033 i Base.
 
 ## Oslo Majorstuen: enhetsøkonomi ved moden drift
 
-Arket Oslo_enhet regner på Oslo-standarden fra BESLUTNINGER §4: 4 suiter med 45-minutters slot, 16 104 målinger i teoretisk kapasitet og 85 % utnyttelse. Pris-, lønns- og kostnadsnivået er 2030 (driftsår 3). Andelen gjentak er 43 % og hentes fra modellens Oslo-klinikk i 2030.
+Arket Oslo_enhet regner på Oslo-standarden fra BESLUTNINGER v1.1 §4: 4 suiter med 45-minutters slot, 16 104 målinger i teoretisk kapasitet og 85 % utnyttelse. Med sesongfaktor 0,975 (juli 0,7) gir det 13 346 målinger i året. Pris-, lønns- og kostnadsnivået er 2030 (driftsår 3), med prisnivå 1,1447 (prissteget til 4 990 kr og KPI). Andelen gjentak er 44,2 % og hentes fra modellens Oslo-klinikk i 2030.
 
 | Per måling (kr, 2030-nivå) | Beløp |
 |---|---|
-| Realisert snittpris | 4 286 |
-| Følgetjenester netto (200 kr minus 40 % varekost) | 127 |
-| Variabel kostnad (1 350 kr i 2027 + KPI) | −1 474 |
-| **Dekningsbidrag** | **2 939** |
-| CAC (700 kr x 57 % nye kunder) | −433 |
-| Klinikklønn (18,4 FTE) | −1 782 |
+| Snittpris ny betalende kunde (miks) | 4 844 |
+| Medlemspris (gjentak) | 4 338 |
+| Realisert snittpris per måling | 4 620 |
+| Følgetjenester netto etter 40 % varekost | 137 |
+| Variabel kostnad (1 299 kr i 2027 + KPI) | −1 419 |
+| **Dekningsbidrag** | **3 338** |
+| CAC (700 kr + KPI, 55,8 % nye kunder) | −427 |
+| **Bidrag etter CAC** | **2 911** |
+| Klinikklønn (17,5 FTE) | −1 685 |
+| Kurs for leger | −8 |
 | Husleie inkl. mva-effekt | −216 |
 | Annen drift (service, renhold, compliance) | −294 |
-| **Klinikk-EBITDA per måling** | **205** |
+| **Klinikk-EBITDA per måling** | **708** |
+
+| Moden drift, 4 suiter (MNOK/år) | Beløp |
+|---|---|
+| Omsetning (målinger + følgetjenester) | 64,7 |
+| Variable kostnader inkl. varekost følgetjenester | −20,2 |
+| Markedsføring (CAC) | −5,7 |
+| Klinikklønn | −22,5 |
+| Kurs (leger) | −0,1 |
+| Husleie inkl. mva-effekt | −2,9 |
+| Annen klinikkdrift | −3,9 |
+| **Klinikk-EBITDA** | **9,5 (14,6 %)** |
+
+**Bemanning ved moden drift:** 7,7 sykepleiere, 3,3 leger, 3,0 verter, 2,6 bioingeniører/helsesekretærer og 1 klinikksjef, til sammen 17,5 FTE (17,49). Det stemmer med «ca. 17,5 FTE» i BESLUTNINGER v1.1 §4. Kontrollraden i Forutsetninger viser samme tall som årssnitt etter sesong.
 
 | Moden drift (MNOK/år) | 60 % | 70 % | 80 % | 85 % (Base) | 90 % |
 |---|---|---|---|---|---|
 | Målinger per år | 9 421 | 10 991 | 12 561 | 13 346 | 14 131 |
-| Klinikk-EBITDA, 4 suiter | −1,2 | 0,7 | 2,1 | **2,7** (4,6 %) | 3,4 |
-| Klinikk-EBITDA med suite nr. 5 | 1,0 | 2,6 | 4,2 | 5,0 | 5,8 |
+| Klinikk-EBITDA, 4 suiter | 2,9 | 5,9 | 8,3 | **9,5** | 10,6 |
+| Klinikk-EBITDA-margin | 6,4 % | 11,1 % | 13,6 % | 14,6 % | 15,5 % |
+| FTE i klinikken | 13,9 | 15,1 | 16,7 | 17,5 | 18,3 |
+| Klinikk-EBITDA med suite nr. 5 | 6,6 | 9,6 | 12,6 | 14,0 | 15,5 |
 
-- **Break-even for klinikken (før HK):** 10 377 målinger i året, ca. 865 i måneden. Det er 64 % av teoretisk kapasitet, på linje med founder-caset i notat 08 §2.6 (9 700, eller 67 % av 14 494).
-- **Tilbakebetaling:** Capex er 25,15 MNOK. Enkel tilbakebetaling på moden EBITDA tar 110 måneder. I modellen er akkumulert klinikk-EBITDA fratrukket capex ikke tilbakebetalt innen desember 2031. Målet i BESLUTNINGER §8 er ≤ 36 måneder.
-- I modellen har Oslo suite nr. 5 fra september 2029. Det gir en klinikk-EBITDA på 5,5 MNOK i 2030 og 6,2 MNOK i 2031.
+- **Break-even for klinikken (før HK):** 8 261 målinger i året, ca. 688 i måneden. Det er 51,3 % av teoretisk kapasitet.
+- **Enkel tilbakebetaling:** Capex er 25,15 MNOK. På moden EBITDA tar tilbakebetalingen 31,9 måneder, som er innenfor målet på ≤ 36 måneder i BESLUTNINGER v1.1 §8 (OK).
+- **Tilbakebetaling i modellen:** Akkumulert klinikk-EBITDA fra åpning, fratrukket capex, blir positiv i måned 52, det vil si **februar 2032**. Det er over målet på 36 måneder (IKKE OK). Forskjellen kommer av oppstartsåret, kostnadene før åpning og suite nr. 5. Målet er ikke endret.
+- I Nedside er moden Oslo-EBITDA −8,3 MNOK (−17,2 %), og klinikken når ikke break-even innen kapasiteten. I Oppside er den 14,6 MNOK (20,7 %), break-even er 7 443 målinger, enkel tilbakebetaling 20,7 måneder og tilbakebetaling i modellen januar 2031.
 
 ## Etableringsbudsjett Oslo (arket Etablering_Oslo, Base)
 
 | Post (MNOK) | Til åpning 1.11.2027 | Til P90 (t.o.m. feb. 2028) | Referanse |
 |---|---|---|---|
-| Ombygging netto etter TI | −16,50 | −16,50 | 16,5 (BESLUTNINGER §5) |
-| Medisinsk utstyr og IT | −7,40 | −7,40 | 7,4 (BESLUTNINGER §5) |
-| App og plattform, eksternt kjøp | −1,25 | −1,25 | 1,25 (BESLUTNINGER §5) |
-| Bankgaranti (6 mnd. husleie) | −1,20 | −1,20 | 1,2 (BESLUTNINGER §8) |
-| Lønn før åpning (HK 9,11 + klinikk 2,38) | −11,49 | −21,23 | 12,1 (notat 08 §2.1) |
+| Ombygging netto etter TI | −16,50 | −16,50 | 16,5 (BESLUTNINGER v1.1 §5) |
+| Medisinsk utstyr og IT (4 suiter) | −7,40 | −7,40 | 7,4 (BESLUTNINGER v1.1 §5) |
+| App og plattform, eksternt kjøp | −1,25 | −1,25 | 1,25 (BESLUTNINGER v1.1 §5) |
+| Bankgaranti (6 mnd. husleie) | −1,20 | −1,20 | 1,2 (BESLUTNINGER v1.1 §8) |
+| Lønn før åpning (til åpning: HK 9,11 + klinikk 2,38; til P90: HK 13,66 + klinikk 7,57) | −11,49 | −21,23 | 12,1 (notat 08 §2.1) |
 | Rekruttering og kurs | −1,21 | −1,23 | 1,2 (notat 06 §10.5) |
-| Markedsføring (venteliste og lansering) | −2,33 | −3,77 | 2,8 for hele 2027 (BESLUTNINGER §7) |
+| Markedsføring (venteliste og lansering) | −2,33 | −3,53 | 2,8 for hele 2027 (BESLUTNINGER v1.1 §7) |
 | Compliance-etablering | −1,50 | −1,50 | 1,5 (notat 08 §2.1) |
 | Husleie etter 5 mnd. leiefritt | −0,66 | −1,55 | |
 | Annen klinikkdrift | 0,00 | −1,21 | |
 | HK annen drift | −1,50 | −2,25 | |
-| FoU-program | 0,00 | −0,58 | |
-| Omsetning (pilot: 400 x 2 490 kr, deretter drift) | 1,00 | 10,37 | |
-| Variable kostnader | −0,54 | −3,85 | |
-| **A. Kontantbehov før finansiering** | **−44,58** | **−53,16** | 43,6 (notat 08 §2.6) |
+| FoU og regulatorisk program | 0,00 | −0,58 | |
+| Omsetning (pilot: 400 x 2 490 kr, deretter drift) | 1,00 | 7,38 | 1,0 (BESLUTNINGER v1.1 §3) |
+| Variable kostnader | −0,52 | −2,68 | |
+| **A. Kontantbehov før finansiering** | **−44,56** | **−54,75** | |
 | Leasing netto og renter | 2,62 | 2,79 | |
-| **B. Netto behov som må dekkes med egenkapital og lån** | **−41,96** | **−50,37** | |
+| **B. Netto behov som må dekkes med egenkapital og lån** | **−41,94** | **−51,96** | |
 | Bro, seed og IN-lån hentet i perioden | 93,0 | 93,0 | |
-| Kontanter ved periodens slutt | 51,0 | 42,6 | |
+| Kontanter ved periodens slutt | 51,06 | 41,04 | |
 
-I Nedside åpner Oslo 1.2.2028 (P90), og kontantbehovet til åpning blir da 49,6 MNOK.
+Til P90 er omsetningen lavere enn i v1.0 (7,38 mot 10,37 MNOK), fordi den lineære opptrappingen starter på 25 % i første driftsmåned. I Nedside åpner Oslo 1.2.2028 (P90), og kontantbehovet blir 49,5 MNOK til åpning og 52,7 MNOK til P90. I Oppside er tallene 44,6 og 53,2 MNOK.
 
 ## Finansiering og laveste kontantbeholdning
 
 | Kilde | Dato | MNOK | Pre-money (forutsetning) | Post-money |
 |---|---|---|---|---|
 | Bro (konvertibel, 20 % rabatt) | jan. 2027 | 10 | – | – |
-| Seed transje 1 / transje 2 | feb. / mai 2027 | 45 / **36** | 130 | 223,5 |
+| Seed transje 1 / transje 2 | feb. / mai 2027 | 45 / 36 | 130 | 223,5 |
 | Innovasjon Norge oppstartslån | apr. 2027 | 2 | – | – |
-| Leasing, IT og felles utstyr (60 mnd., 9 %) | ved hver utstyrsleveranse | 13,2 i sum 2027–31 | – | – |
+| Leasing, IT og felles utstyr (60 mnd., 9 %) | ved hver utstyrsleveranse | 13,2 i sum 2027–33 | – | – |
 | Series A (€25 m) | des. 2028 | 270 | 700 | 970 |
-| Series B (€60 m) | mai 2030 | 650 | 2 250 | 2 900 |
-| Venturelån (ramme 80, trekkes ved behov fra 2029) | – | 0 trukket | – | – |
+| Series B (€30 m) | mai 2030 | 320 | 2 250 | 2 570 |
+| **Sum egenkapital** | | **681** | | |
+| Venturelån (ramme 80, trekkes fra 2029 når kassen ellers < 20) | – | 0 trukket | – | – |
+| Standby-fasilitet (30, fra feb. 2027, siste skanse under 5) | – | 0 trukket | – | – |
 
-- **Laveste kontantbeholdning:** 9,3 MNOK i januar 2027, da bare broen er kommet inn. Det trangeste punktet målt i brenning er **november 2028**, rett før Series A: kontantene er da 12,4 MNOK, brenningen er 4,0 MNOK i måneden (snitt siste 6 mnd.), og det gir **3,1 måneder** i kassen.
-- **Justering mot BESLUTNINGER:** Seed transje 2 er økt fra 30 til 36 MNOK, slik at seed blir 81 MNOK i stedet for 75. Med 30 MNOK blir kontantene 6,7 MNOK i november 2028, altså 1,7 måneders brenning. Årsaken er at pop-upen (2028 H2, 5 MNOK utstyr), leiestart og garanti for Oslo Vika, B2B-salg, kvalitetsrolle og FoU kommer før Series A. 36 er det minste hele beløpet som gir minst 3 måneders brenning.
-- **Kontanter ved utgangen av 2031:** 605,7 MNOK. Series B dekker mer enn modellperioden, og venturelånet trekkes aldri i Base. Akkumulert kontantstrøm før finansiering 2027–2031 er −441,8 MNOK.
+- **Laveste kontantbeholdning:** 9,3 MNOK i januar 2027, da bare broen er kommet inn. Det er også laveste punkt før Series A.
+- **Trangeste punkt målt i brenning:** **november 2028**, rett før Series A. Kontantene er da 12,5 MNOK og brenningen 3,7 MNOK i måneden (snitt siste 6 mnd.), som gir **3,4 måneder** i kassen. Kravet i BESLUTNINGER v1.1 §9 er minst 3 måneder.
+- **Største finansieringsbehov:** Akkumulert kontantstrøm før finansiering er på sitt dypeste i juli 2033 med −389,9 MNOK. Den er −376,4 MNOK ved utgangen av 2031 og −387,4 MNOK ved utgangen av 2033.
+- **Kontanter:** 331,7 MNOK ved utgangen av 2031 og 326,9 MNOK ved utgangen av 2033. Verken venturelånet eller standby-fasiliteten trekkes i Base. Gjeld ved utgangen av 2033 (leasing og IN-lån) er 3,4 MNOK.
 
-**Eiertabell (fullt utvannet, indikativ):**
+| Laveste kontanter og brenning | Base | Nedside | Oppside |
+|---|---|---|---|
+| Laveste kontantbeholdning (MNOK) | 9,3 (jan. 2027) | 5,0 (juli 2033) | 9,3 (jan. 2027) |
+| Laveste kontanter før Series A / forlengelse | 9,3 (jan. 2027) | 9,7 (jan. 2027) | 9,3 (jan. 2027) |
+| Færrest måneder brenning | 3,4 (nov. 2028) | **1,5 (juli 2033)** | 4,9 (nov. 2028) |
+| Kontanter / brenning i den måneden | 12,5 / −3,7 | 5,0 / −3,4 | 16,8 / −3,4 |
+| Dypeste akk. kontantstrøm før finansiering | −389,9 (juli 2033) | −270,9 (des. 2033) | −300,7 (aug. 2031) |
+| Venturelån / standby trukket | 0 / 0 | 80,0 / 22,3 | 0 / 0 |
+
+**Eiertabell (fullt utvannet, indikativ, Base):**
 
 | Eier | Etter seed | Etter Series A | Etter Series B |
 |---|---|---|---|
-| Gründere | 48,2 % | 32,2 % | 25,0 % |
-| ESOP (10 % etter seed, fylt opp til 12 % i A) | 10,0 % | 12,0 % | 9,3 % |
-| Bro-investorer | 5,6 % | 3,7 % | 2,9 % |
-| Seed-investorer | 36,2 % | 24,2 % | 18,8 % |
-| Series A | – | 27,8 % | 21,6 % |
-| Series B | – | – | 22,4 % |
+| Gründere | 48,2 % | 32,2 % | 28,2 % |
+| ESOP (10 % etter seed, fylt opp til 12 % i A) | 10,0 % | 12,0 % | 10,5 % |
+| Bro-investorer | 5,6 % | 3,7 % | 3,3 % |
+| Seed-investorer | 36,2 % | 24,2 % | 21,2 % |
+| Series A | – | 27,8 % | 24,4 % |
+| Series B | – | – | 12,5 % |
+
+Med Series B på €30 m i stedet for €60 m eier gründerne 28,2 % etter B, og gründerandelen er verdt 724,5 MNOK på post-money 2 570 (indikativt).
+
+**Nedside:** Innsideforlengelsen på 100 MNOK i juni 2029 tas inn på pre-money 250 og post-money 350, altså 28,6 % til investorene i forlengelsen. Etter den eier gründerne 31,8 %, ESOP 12,0 %, bro-investorene 3,7 % og seed-investorene 23,9 %. Egenkapitalen blir 191 MNOK. Venturelånet trekkes med 22,8 MNOK i 2029, 0,5 i 2031, 44,4 i 2032 og 12,3 i 2033, og rammen på 80 MNOK er brukt opp i april 2033. Standby-fasiliteten trekkes deretter med 22,3 MNOK i juli–desember 2033. Gjelden ved utgangen av 2033 er 102,3 MNOK.
 
 ## Scenarioer
 
-Scenariotabellen ligger som statisk tabell i Sensitivitet, beregnet i Python/LibreOffice.
+Scenariotabellen ligger som statisk tabell 7 i Sensitivitet, beregnet i Python/LibreOffice.
 
 | Nøkkeltall | Base | Nedside | Oppside |
 |---|---|---|---|
 | Åpning Oslo | nov. 2027 | feb. 2028 | nov. 2027 |
-| Faste klinikker ved utgangen av 2031 | 7 | 5 | 7 |
-| Målinger 2028 / 2031 | 8 904 / 70 294 | 6 588 / 48 497 | 10 488 / 76 966 |
-| Omsetning 2028 / 2031 | 37,9 / 314,7 | 23,9 / 194,4 | 44,6 / 367,8 |
-| Klinikk-EBITDA 2029 / 2031 | −16,0 / −28,8 | −30,4 / −73,5 | −3,2 / 11,4 |
-| Konsern-EBITDA 2031 | −87,1 | −127,2 | −47,9 |
-| Oslo klinikk-EBITDA, moden drift | 2,7 | −9,2 | 8,5 |
-| Oslo break-even (målinger per år) | 10 377 | ikke innen kapasiteten | 8 318 |
-| Kontantbehov til åpning / til P90 | 44,6 / 53,2 | 49,6 / 52,5 | 44,6 / 51,9 |
-| Trangeste punkt (mnd. brenning, nov. 2028) | 3,1 | **2,7** | 4,6 |
-| Kontanter des. 2031 | 605,7 | 561,1 | 689,3 |
+| Faste klinikker ved utgangen av 2033 | 7 | 1 | 7 |
+| Målinger 2028 / 2031 / 2033 | 9 112 / 70 419 / 97 487 | 5 981 / 12 012 / 12 012 | 10 676 / 77 072 / 101 182 |
+| Omsetning 2028 / 2031 / 2033 | 39,0 / 347,1 / 498,4 | 21,8 / 49,0 / 51,6 | 45,6 / 398,3 / 545,0 |
+| Klinikk-EBITDA 2029 / 2031 / 2033 | −10,0 / 10,7 / 65,7 | −10,6 / −7,2 / −7,3 | 2,7 / 49,6 / 105,1 |
+| Konsern-EBITDA 2031 / 2032 / 2033 | −48,2 / −11,8 / −0,05 | −37,9 / −38,8 / −40,2 | −10,3 / 27,2 / 38,4 |
+| Første måned med positiv konsern-EBITDA | des. 2032 | ikke innen 2033 | sep. 2031 |
+| Første år med positiv konsern-EBITDA | ikke innen 2033 | ikke innen 2033 | 2032 |
+| Oslo klinikk-EBITDA, moden drift | 9,5 (14,6 %) | −8,3 (−17,2 %) | 14,6 (20,7 %) |
+| Oslo break-even (målinger per år) | 8 261 | ikke innen kapasiteten | 7 443 |
+| Oslo tilbakebetaling enkel / i modellen | 31,9 mnd. / feb. 2032 | ingen / ikke innen des. 2033 | 20,7 mnd. / jan. 2031 |
+| Kontantbehov til åpning / til P90 | 44,6 / 54,7 | 49,5 / 52,7 | 44,6 / 53,2 |
+| Færrest måneder brenning | 3,4 (nov. 2028) | **1,5 (juli 2033)** | 4,9 (nov. 2028) |
+| Dypeste akk. kontantstrøm før finansiering | −389,9 (juli 2033) | −270,9 (des. 2033) | −300,7 (aug. 2031) |
+| Egenkapital / venturelån / standby | 681 / 0 / 0 | 191 / 80,0 / 22,3 | 681 / 0 / 0 |
+| Kontanter des. 2031 / des. 2033 | 331,7 / 326,9 | 20,0 / 5,0 | 413,4 / 490,9 |
+| Modellerte portdeler som ikke er nådd | 0 | 16 av 16 | 0 |
 | Kontrollstatus | ALT OK | SJEKK (bare kravet om 3 mnd. brenning) | ALT OK |
 
-- **Nedside:**
-  - Priser: 3 990 kr (fallback ved prisporten). De øvrige prisene følger notat 08 §2.1: medlem 3 390, grunnlegger 3 290, Sammen 7 190, B2B 3 200 og forsikring 3 400.
-  - **Volum −10 %** gjennom opptrappingen (40,5 / 67,5 / 76,5 %) og pop-up-utnyttelsen (63 %).
+| Nedside / Oppside (MNOK) | 2027 | 2028 | 2029 | 2030 | 2031 | 2032 | 2033 |
+|---|---|---|---|---|---|---|---|
+| Nedside: omsetning | 0,0 | 21,8 | 41,1 | 48,3 | 49,0 | 50,2 | 51,6 |
+| Nedside: konsern-EBITDA | −20,0 | −37,1 | −36,2 | −36,8 | −37,9 | −38,8 | −40,2 |
+| Nedside: kontanter ved årsslutt | 52,6 | 13,1 | 98,7 | 60,1 | 20,0 | 20,0 | 5,0 |
+| Oppside: omsetning | 5,0 | 45,6 | 109,5 | 234,6 | 398,3 | 506,8 | 545,0 |
+| Oppside: konsern-EBITDA | −22,2 | −24,6 | −34,4 | −35,2 | −10,3 | 27,2 | 38,4 |
+| Oppside: kontanter ved årsslutt | 47,1 | 282,1 | 209,4 | 443,4 | 413,4 | 445,7 | 490,9 |
+
+- **Base:** BESLUTNINGER v1.1 slik den står, med prissteg til 4 990 kr fra 1.1.2029, lineær opptrapping 25 → 65 → 85 % og alle åpninger på datoene i §8.
+- **Nedside (portstyrt, §12 #13):**
+  - Priser: 3 990 kr (fallback ved prisporten) og ingen prissteg, bare KPI. De øvrige prisene følger notat 08 §2.1: medlem 3 390, grunnlegger 3 290, Sammen 7 190, B2B 3 200 og forsikring 3 400.
+  - Volum −10 % (lineær opptrapping 22,5 → 58,5 → 76,5 %).
   - Kostnader: lab 700 kr og CAC 1 200 kr.
-  - Tidsplan: 3 måneders forsinkelse på alle åpninger og pop-up-opphold.
-  - Utrulling: Trondheim og Dublin utgår, og suite nr. 5 bygges ikke.
+  - Tidsplan: Oslo åpner 1.2.2028 (P90), og suite nr. 5 bygges ikke.
+  - Utrulling: Portene nås ikke (se Porter), så bare Oslo Majorstuen er med. Pop-up, Vika, Bergen, København, Helsinki, Trondheim og Dublin utgår.
+  - Hovedkontor: Growth, B2B ut over første selger, CFO/COO, People/HR, utrullingsleder, hudlege-hub og Krino Academy er slått av. Sensor-FoU er slått av, mens ISO/MDR beholdes.
+  - Kapital: innsideforlengelse på 100 MNOK i juni 2029 i stedet for Series A, og ingen Series B. Venturelånet og deretter standby-fasiliteten trekkes.
 - **Oppside:**
-  - Opptrapping 55 / 80 / 88 % og pop-up-utnyttelse 80 %.
+  - Opptrapping 55 / 80 / 88 % i snitt (lineær 38 → 72 → 88 %) og pop-up-utnyttelse 80 %.
   - B2B 20 % av nye kunder fra 2029.
-  - Listepris 4 990 kr fra 2029, med alle segmentpriser skalert +11,1 %, deretter KPI.
+  - Listepris 5 290 kr fra 1.1.2029, med alle segmentpriser skalert likt, deretter KPI.
   - CAC 600 kr.
 
-## Sensitivitet (formelbaserte tabeller i arket Sensitivitet)
+## Porter (BESLUTNINGER v1.1 §3, §8 og §9)
 
-**Oslo klinikk-EBITDA, moden drift (MNOK), listepris x utnyttelse:**
+Porttabellen ligger nederst i Klinikker. Hver port måles på beslutningsdatoen i BESLUTNINGER v1.1. Utnyttelse er målraden før sesong i Månedlig («Utnyttelse (mål, andel av teoretisk)»), altså den lineære opptrappingen per driftsmåned. Pop-up-belegg er samme rad for pop-up-oppholdene før beslutningsdatoen. Portene er informative: Base og Oppside følger datoene i §8 og §9, og Nedside er portstyrt ved konstruksjon. Ingen terskel er endret.
 
-| Listepris | 60 % | 70 % | 80 % | 85 % | 90 % |
+| Port (beslutningsdato) | Modellert del | Krav | Base | Nedside | Oppside |
 |---|---|---|---|---|---|
-| 3 990 | −5,7 | −4,6 | −3,9 | −3,6 | −3,4 |
-| 4 490 | −1,2 | 0,7 | 2,1 | 2,7 | 3,4 |
-| 4 990 | 3,3 | 5,9 | 8,1 | 9,1 | 10,1 |
+| Prisport før prislås (juni 2027, §3) | – | – | ikke modellert | ikke modellert | ikke modellert |
+| Prissteg 4 990 kr (nov. 2028, §3) | Oslo utnyttelse, snitt okt.–nov. 2028 | ≥ 60 % | 65,0 % OK | 50,3 % IKKE OK | 72,0 % OK |
+| Pop-up-krets 2028 H2 (juni 2028, §8) | Oslo utnyttelse, snitt apr.–juni 2028 | ≥ 45 % | 46,8 % OK | 32,3 % IKKE OK | 56,5 % OK |
+| Oslo Vika (aug. 2028, §8) | Oslo utnyttelse, aug. 2028 | ≥ 55 % | 57,7 % OK | 42,1 % IKKE OK | 65,8 % OK |
+| Bergen fast (mars 2029, §8) | Pop-up Bergen, belegg | ≥ 65 % | 70 % OK | 0 IKKE OK | 80 % OK |
+| København (sep. 2029, §8) | Oslo utnyttelse, sep. 2029 | ≥ 80 % | 83,2 % OK | 70,0 % IKKE OK | 86,5 % OK |
+| | Vika utnyttelse, sep. 2029 | ≥ 35 % | 39,5 % OK | 0 IKKE OK | 50,4 % OK |
+| Helsinki (mars 2030, §8) | – | – | ikke modellert | ikke modellert | ikke modellert |
+| Trondheim fast (juni 2030, §8) | Pop-up Trondheim, belegg | ≥ 65 % | 70 % OK | 0 IKKE OK | 80 % OK |
+| Dublin (des. 2030, §8) | Series B lukket | ja | ja OK | nei IKKE OK | ja OK |
+| Series A (term sheet okt. 2028, §9) | Oslo utnyttelse, snitt sep.–okt. 2028 | ≥ 60 % | 63,2 % OK | 47,0 % IKKE OK | 70,5 % OK |
+| | Oslo klinikk-EBITDA, sep. 2028 (MNOK) | ≥ −0,1 | −0,08 OK | −1,23 IKKE OK | 0,13 OK |
+| | Oslo klinikk-EBITDA, okt. 2028 (MNOK) | ≥ −0,1 | 0,03 OK | −1,18 IKKE OK | 0,19 OK |
+| | CAC (input i modellen) | ≤ 800 kr | 700 OK | 1 200 IKKE OK | 600 OK |
+| Series B (term sheet mars 2030, §9) | Oslo klinikk-EBITDA, feb. / mars 2030 (MNOK) | > 0 | 1,23 / 1,23 OK | −0,76 / −0,74 IKKE OK | 1,79 / 1,79 OK |
+| | Vika klinikk-EBITDA, feb. / mars 2030 (MNOK) | > 0 | 0,04 / 0,13 OK | 0 / 0 IKKE OK | 0,54 / 0,61 OK |
 
-**Oslo klinikk-EBITDA, moden drift (MNOK), labkost x legeminutter:**
+Base og Oppside passerer alle 16 modellerte portdeler. Nedside passerer ingen. Marginene i Base er små, slik §8 sier: Oslo-EBITDA i september 2028 er −0,08 MNOK mot kravet −0,1, pop-up-porten gir 46,8 % mot 45 %, og Vika har 0,04 MNOK i februar 2030.
 
-| Lab (kr) | 20 min | 25 min | 30 min | 35 min |
-|---|---|---|---|---|
-| 450 | 5,8 | 4,2 | 2,6 | 1,0 |
-| 550 | 4,4 | 2,7 | 1,1 | −0,5 |
-| 650 | 2,9 | 1,3 | −0,3 | −2,0 |
-| 700 | 2,2 | 0,6 | −1,1 | −2,7 |
-| 900 | −0,8 | −2,4 | −4,0 | −5,6 |
+**Operasjonelle deler (operasjonell – ikke modellert):**
+- Prisport (§3): betalingsvilje-studie (n ≈ 1 000) og A/B-test 3 990 / 4 490 / 4 990 kr. Konverteringen på 4 490 må være ≥ 80 % av 3 990, ellers 3 990 kr (Nedside).
+- Prissteg (§3): konverteringen i 4 990-armen ≥ 85 % av 4 490-armen og NPS ≥ 70.
+- Pop-up (§8): ≥ 1 500 på venteliste i Bergen.
+- Vika (§8): ≥ 5 signerte B2B-avtaler. Leien signeres med forbehold om Series A.
+- Bergen fast (§8): ventelisteforhold ≥ 3:1.
+- København (§8): Series B-prosess startet og bindende momsafgørelse (prisen holdes på DKK 3 950 også ved 25 % moms).
+- Helsinki (§8): lisens fra LVV/Valvira og pilotavtale med forsikringsselskap.
+- Dublin (§8): ingen Neko-klinikk annonsert i Dublin, eller bedre B2B-avtaler enn Neko.
+- Series A (§9): NPS ≥ 70, ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time, og ≥ 10 B2B-avtaler.
+- Series B (§9): Bergen åpnet på plan (følger av tidsplanen) og København-lokalet signert.
 
-**Forsinket Series A, med driften uendret:**
+## Sensitivitet (arket Sensitivitet, Base)
 
-| Forsinkelse | Laveste kontanter (MNOK) | Måned |
+Tabell 1–5 er formelbaserte. Tabell 6 og 7 er statiske kjøringer (brun tekst).
+
+**1. Oslo klinikk-EBITDA, moden drift (MNOK), listepris 2029 x utnyttelse:**
+
+| Listepris 2029 (kr) | 60 % | 70 % | 80 % | 85 % | 90 % | Merknad |
+|---|---|---|---|---|---|---|
+| 3 990 | −6,1 | −4,6 | −3,7 | −3,3 | −2,8 | Prisport-fallback (Nedside-pris) |
+| 4 490 | −1,6 | 0,7 | 2,3 | 3,1 | 3,9 | Uten prissteg og uten KPI i 2029 |
+| 4 624,7 | −0,4 | 2,1 | 3,9 | 4,8 | 5,7 | Uten prissteg (4 490 + KPI fra 2029) |
+| 4 990 | 2,9 | 5,9 | 8,3 | **9,5** | 10,6 | Med prissteg (Base) |
+| 5 290 | 5,6 | 9,1 | 11,9 | 13,3 | 14,7 | Oppside |
+
+**2. Oslo klinikk-EBITDA, moden drift (MNOK), labkost x legeminutter:**
+
+| Lab (kr) | 20 min | 22 min | 25 min | 30 min | 35 min |
+|---|---|---|---|---|---|
+| 450 | 10,8 | 10,2 | 9,2 | 7,6 | 6,0 |
+| 500 | 10,1 | **9,5** | 8,5 | 6,9 | 5,3 |
+| 650 | 7,9 | 7,3 | 6,3 | 4,7 | 3,1 |
+| 700 | 7,2 | 6,5 | 5,6 | 4,0 | 2,3 |
+| 900 | 4,3 | 3,6 | 2,7 | 1,0 | −0,6 |
+
+**3. Oslo klinikk-EBITDA, moden drift (MNOK), med og uten prissteget x labkost:**
+
+| Lab (kr) | Uten prissteg (4 624,7) | Med prissteg (4 990) | Effekt av prissteget | Margin uten | Margin med |
+|---|---|---|---|---|---|
+| 450 | 5,5 | 10,2 | 4,6 | 9,2 % | 15,7 % |
+| 500 | 4,8 | **9,5** | 4,6 | 8,0 % | 14,6 % |
+| 650 | 2,6 | 7,3 | 4,6 | 4,4 % | 11,2 % |
+| 700 | 1,9 | 6,5 | 4,6 | 3,1 % | 10,1 % |
+
+**4. Forsinket Series A, med driften uendret (laveste kontanter, MNOK):**
+
+| Forsinkelse | Laveste kontanter | Måned |
 |---|---|---|
 | 0 mnd. | 9,3 | jan. 2027 |
-| 3 mnd. | **−4,8** | feb. 2029 |
-| 6 mnd. | **−29,0** | mai 2029 |
+| 3 mnd. | **−3,8** | feb. 2029 |
+| 6 mnd. | **−27,0** | mai 2029 |
 
-**Enkeltvariabler (Oslo klinikk-EBITDA ved moden drift, Base 2,7 MNOK):** CAC 400 / 1 200 kr gir 5,2 / −1,4 MNOK, og utnyttelse 70 / 90 % gir 0,7 / 3,4 MNOK.
+Gapet ved 6 måneders forsinkelse (27,0 MNOK) er mindre enn standby-fasiliteten på 30 MNOK. Tabellen regner uten standby og uten renteeffekt.
+
+**5. Enkeltvariabler (Oslo klinikk-EBITDA ved moden drift, Base 9,5 MNOK):**
+
+| Variabel | Lav / høy | EBITDA lav / høy |
+|---|---|---|
+| Listepris 2029 (uten prissteg / Oppside) | 4 624,7 / 5 290 kr | 4,8 / 13,3 |
+| Labkost per panel | 450 / 900 kr | 10,2 / 3,6 |
+| Legeminutter per måling | 20 / 30 | 10,1 / 6,9 |
+| CAC per ny kunde | 400 / 1 200 kr | 11,9 / 5,4 |
+| Utnyttelse moden drift | 70 / 90 % | 5,9 / 10,6 |
+
+**6. Prissteget 2029 for konsernet (statiske kjøringer):**
+
+| Variant | Konsern-EBITDA 2031 / 2032 / 2033 | Første år positiv konsern-EBITDA | Klinikk-EBITDA 2033 | Kontanter des. 2033 | Oslo moden EBITDA | Færrest mnd. brenning | Dypeste akk. kontantstrøm før fin. |
+|---|---|---|---|---|---|---|---|
+| Base med prissteg (4 990) | −48,2 / −11,8 / −0,05 | ikke innen 2033 | 65,7 | 326,9 | 9,5 | 3,4 | −389,9 |
+| Base uten prissteg (4 490 + KPI) | −72,7 / −44,0 / −35,1 | ikke innen 2033 | 29,9 | 210,2 | 4,8 | 3,4 | −500,0 |
+| Oppside med prissteg (5 290) | −10,3 / 27,2 / 38,4 | 2032 | 105,1 | 490,9 | 14,6 | 4,9 | −300,7 |
+| Oppside uten prissteg (4 490 + KPI) | −58,7 / −34,1 / −27,5 | ikke innen 2033 | 37,9 | 265,4 | 5,9 | 4,9 | −447,7 |
+| Base, København DKK 3 950 som pris ved åpning | −54,8 / −20,2 / −8,6 | ikke innen 2033 | 57,0 | 300,1 | 9,5 | 3,4 | −413,4 |
+
+«Uten prissteg» betyr `inp_NyListe2029` = 0, med alt annet likt, også full utrulling. I den siste varianten er lokalprisen satt til ca. DKK 3 453, slik at prisen ved åpning i mai 2030 blir DKK 3 950.
 
 ## Nøkkelrisikoer i tall
 
-1. **Tynn klinikkmargin.** En moden Oslo-klinikk gir 2,7 MNOK (4,6 %) med 4 suiter. Hver krone per måling utgjør ca. 13 000 kr i året. Prisen er den største spaken: 3 990 kr gir −3,6 MNOK og 4 990 kr gir +9,1 MNOK.
-2. **Lab og legetid.** Lab på 900 kr gir −2,4 MNOK, og 35 legeminutter gir −0,5 MNOK. Med 20 legeminutter og lab på 450 kr blir resultatet +5,8 MNOK.
-3. **Porter som ikke nås med trappetrinns-opptrapping:**
-   - Pop-up-porten (Oslo ≥ 60 % i 3 mnd.) gir 41 % i mai–juli 2028.
-   - Series A-KPI-ene gir 55 % utnyttelse mot kravet på 65 %, og Oslo-EBITDA i kvartalet før runden er −0,9 MNOK.
-   - Series B-porten (3 klinikker med positiv EBITDA) gir 1 klinikk i februar–april 2030.
-   - Modellen følger datoene i BESLUTNINGER §8 og §9, ikke portene. Portene vises i Klinikker.
-4. **Series A er kritisk.** Tre måneders forsinkelse gir et finansieringsgap på 4,8 MNOK, og seks måneders forsinkelse gir 29,0 MNOK. Venturelån forutsetter i praksis at Series A er hentet (notat 12 §6.4).
-5. **Nedside.** Oslo går ikke i null innen kapasiteten (−9,2 MNOK ved moden drift). Kassen har 2,7 måneders brenning i november 2028, og konsern-EBITDA i 2031 blir −127 MNOK.
-6. **Utrullingen er dyr.** København (25 % moms på tjenesten og lønnsindeks 1,30) har −16,8 / −11,3 MNOK i klinikk-EBITDA de to første årene. Nye klinikker gir samlet negativ klinikk-EBITDA i hele perioden. Det trengs 442 MNOK før finansiering i 2027–2031.
-7. **Bemanning.** FTE ved årsslutt er 147,7 i 2031. BESLUTNINGER §6 («år 3 ca. 37 FTE») gjelder én klinikk og stemmer ikke med utrullingsplanen i §8.
+1. **Prissteget bærer planen.** Uten prissteget faller moden Oslo-EBITDA fra 9,5 til 4,8 MNOK. Konsern-EBITDA i 2033 blir −35,1 MNOK i stedet for −0,05, kontantene ved utgangen av 2033 blir 210,2 MNOK i stedet for 326,9, og det dypeste finansieringsbehovet øker fra 389,9 til 500,0 MNOK.
+2. **Break-even kommer sent.** Base har første positive måned i desember 2032 og ender 2033 på −0,05 MNOK, fordi juli gir −3,2 MNOK. Klinikkene (65,7 MNOK i 2033) dekker akkurat hovedkontor og FoU (65,8 MNOK).
+3. **Små marginer i portene.** Oslo-EBITDA i september 2028 er −0,08 MNOK mot kravet −0,1, og Vika har 0,04 MNOK i februar 2030. En litt tregere opptrapping flytter Series A, Vika og København.
+4. **Series A er kritisk.** Tre måneders forsinkelse gir et gap på 3,8 MNOK, og seks måneders forsinkelse gir 27,0 MNOK. Standby-fasiliteten på 30 MNOK dekker begge.
+5. **Nedside.** Én klinikk på 3 990 kr bærer ikke hovedkontoret. Konsern-EBITDA ligger på −36 til −40 MNOK hvert år fra 2028. Venturelånet er brukt opp i april 2033, standby-fasiliteten trekkes med 22,3 MNOK, og kassen er 5,0 MNOK (1,5 måneders brenning) fra juli 2033. Selskapet må restruktureres eller kutte hovedkontoret lenge før det.
+6. **København-prisen.** DKK 3 950 er lagt inn som prisnivå 2027–28 og følger prissteget og KPI, slik at prisen ved åpning blir ca. DKK 4 522. Hvis DKK 3 950 skal være prisen ved åpning, faller konsern-EBITDA i 2033 til −8,6 MNOK.
+7. **Lab og legetid.** Lab på 700 kr gir 6,5 MNOK og 900 kr gir 3,6 MNOK. Med 30 legeminutter blir resultatet 6,9 MNOK.
+8. **Tilbakebetaling i modellen.** Oslo er tilbakebetalt i februar 2032, 52 måneder etter åpning, mot målet på ≤ 36 måneder. Den enkle beregningen på moden EBITDA (31,9 måneder) er innenfor målet.
+9. **Utrullingen.** Hver ny klinikk taper penger det første året: Vika −10,7 MNOK (2029), København −14,6 MNOK (2030) og Dublin −12,9 MNOK (2031).
 
-## Avvik og presiseringer mot BESLUTNINGER
+## Avvik og tillegg mot BESLUTNINGER v1.1
 
-1. **Seed transje 2 er 36 MNOK, ikke 30** (seed 81 MNOK). Begrunnelsen står under Finansiering.
-2. **Suite nr. 5 i Oslo fra september 2029** gjelder i Base og Oppside, i tråd med «flaggskip 4→5 suiter» i §8. Capex er 1,5 MNOK (estimat: notat 05 §4 pluss ombygging).
-3. **Antall klinikker.** Innledningen sier «åtte faste klinikker i fem land», og §8 sier «8 faste klinikker i 4 land og 1 pop-up-krets». Selve tabellen i §8 har 7 faste klinikker og en pop-up-krets i 4 land (Norge, Danmark, Finland og Irland). Modellen følger tabellen.
-4. **Leasing.** Bare IT og felles utstyr leases (§5), dvs. 24 % av utstyrskostnaden: 1,8 MNOK for Oslo og 13,2 MNOK i sum 2027–2031. §9 bruker «leasing 5,2 MNOK netto» (notat 09).
-5. **Venturelån** er modellert som en ramme på 80 MNOK som trekkes automatisk når kassen ellers ville falt under 20 MNOK fra 2029. Rammen brukes ikke i Base, mot «ca. 90 MNOK» i §9.
-6. **Lønnsindekser:** Danmark 1,30, Finland 0,85 og Irland 1,05, fra sykepleier- og legelønnen i notat 10 §3.5. Leieindeksene kommer fra notat 03, notat 09 §5.1 og notat 10 §3.5.
-7. **Bemanning:**
-   - Skifttillegg på 7 % (notat 06 §5.1) og vikarbuffer på 3 % (notat 08) er lagt til.
-   - Medisinsk direktør ligger i HK. Minimumsbemanningen i klinikken er 13,5 FTE, og 13,5 + medisinsk direktør gir 14,5 som i §4.
-   - HK koster 13,2 MNOK i 2027, mot referansen på 10,6 i notat 08. Differansen er medisinsk direktør (1,5) og HK-drift per årsverk.
-   - Disse rollene er lagt til fra 2029 som estimater: prosjektleder for utrulling, sentral hudlege-hub, Krino Academy og landssjefer.
-8. **Priser:**
-   - KPI +3 % per år fra 2029 (notat 08 §2.1).
-   - Grunnleggerprisens sluttdato flyttes like mye som åpningen (30.04.2028 i Nedside).
-   - Danmark, Finland og Irland prises med DKK 3 450, €359 og €399. Inntekten i Danmark føres netto etter 25 % moms, med fradrag for inngående moms.
-9. **Pop-up:**
-   - Åpningstiden er 44 % av Oslos, som tilsvarer 3 dager i uka i leid legekontor.
-   - Husleien er 0,35 MNOK per år i aktive måneder og driften 1,7 MNOK per år, etter notat 09 §5.2 variant F.
-   - Det er to opphold à 3 måneder i året.
-10. **Estimater som ikke står i BESLUTNINGER:**
-    - Sentralt merkevarebudsjett på 2 % av omsetningen fra 2028.
-    - CAC på 700 kr i Base (midtpunktet i 600–800).
-    - Regulatorisk program (ISO 13485 / MDR) på 2,5 / 2,5 / 1,0 / 1,0 MNOK fra 2028 (notat 11 §2.2).
-    - Renter: 2 % på innskudd og 12 % på venturelån.
-11. **Series B på 650 MNOK** gir 606 MNOK i kassen ved utgangen av 2031. Beløpet er ikke endret, men runden kan bli mindre eller komme senere hvis portene ikke nås.
+1. **Standby-fasiliteten er modellert** som en ramme på 30 MNOK fra februar 2027 (avtalt med seed, §9). Den trekkes bare når kassen etter venturelånet ellers ville falt under 5 MNOK, og har 12 % rente uten avdrag. §9 angir ikke vilkårene. Fasiliteten brukes bare i Nedside (22,3 MNOK i juli–desember 2033). Uten den ville Nedside gått tom for penger i 2033.
+2. **Venturelånet** er en ramme på 80 MNOK som trekkes automatisk når kassen ellers ville falt under 20 MNOK fra 2029. Det har 12 % rente og ingen avdrag til og med 2033. Rammen brukes ikke i Base og Oppside, men trekkes fullt (80 MNOK) i Nedside.
+3. **København DKK 3 950** er lagt inn som lokal listepris på prisnivå 2027–28, på samme måte som de andre lokale prisene. Den følger prissteget og KPI, og prisen ved åpning i mai 2030 blir derfor ca. DKK 4 522 (3 950 x prisnivå 1,1447). Hvis §8 («prisen holdes på DKK 3 950») betyr prisen ved åpning, må lokalprisen være ca. DKK 3 453. Det gir konsern-EBITDA i 2033 på −8,6 MNOK i stedet for −0,05 (variant i tabell 6).
+4. **Effekten av prissteget.** §3 sier at moden Oslo-EBITDA faller til «omtrent en tredjedel» uten prissteget. Modellen gir 4,8 MNOK, omtrent halvparten av 9,5, når prisen uten prissteget følger KPI fra 2029 (4 624,7 kr, slik Nedside-mekanikken gjør). Omtrent en tredjedel (3,1 MNOK) får man bare når prisen holdes flat på 4 490 kr i 2029. Den sammenligningen gir også «ca. 6 MNOK» i §12 #1 (9,5 − 3,1 = 6,4).
+5. **Konsernet går ikke i pluss for et helt år innen 2033 i Base** (−0,05 MNOK i 2033). Første positive måned er desember 2032, og konsern-EBITDA er positiv i alle måneder fra august 2033.
+6. **Tilbakebetaling per klinikk.** Oslo er tilbakebetalt i modellen i februar 2032 (52 måneder), over målet på ≤ 36 måneder i §8. Enkel tilbakebetaling på moden EBITDA er 31,9 måneder. Oppside er tilbakebetalt i modellen i januar 2031 (39 måneder). Målet er ikke endret.
+7. **Bemanningskontrollen** for Oslo er årssnittet etter sesong ved 85 % (17,49 FTE). Det stemmer med «ca. 17,5 FTE» i §4.
+8. **Hovedkontoret i 2032–33** har samme FTE som i 2031, inkludert utrullingsrollene, selv om det ikke åpnes flere klinikker. Lønnsveksten på 4 % gjelder fortsatt. Det er en konservativ forutsetning.
+9. **B2B-salg er delt i to rader:** første selger fra 2028 i alle scenarioer, og øvrige selgere fra 2029 som følger utrullingen og er slått av i Nedside.
+10. **Portene** måles på de faste beslutningsdatoene i §8 og §9 også i Nedside, der åpningene er forsinket. Utnyttelse er målraden før sesong, CAC er input, og pop-up-belegg er `inp_PopupUtn` (konstant per opphold). Operasjonelle deler er ikke modellert (se Porter).
+11. **Nedside** beholder de negative forutsetningene fra v1.0: pris 3 990 kr, −10 % volum, lab 700 kr, CAC 1 200 kr, Oslo-åpning 1.2.2028 og ingen suite nr. 5. Pop-up-kretsen er også utelatt, fordi pop-up-porten ikke nås. Kundeservice og utviklerteamet i hovedkontoret beholdes, slik at hovedkontoret koster 31,9 MNOK i 2033 for én klinikk.
+12. **Innsideforlengelsen** i Nedside (100 MNOK i juni 2029, pre-money 250) og **Oppside-prisen** på 5 290 kr fra 2029 er forutsetninger fra oppdraget og står ikke i BESLUTNINGER.
+13. **Prisstegvariantene** i tabell 6 beholder full utrulling. Ifølge §3 og §11 settes utrullingen etter København på vent uten prissteget, så variantene viser effekten av prisen, ikke et styringsscenario.
+14. **Pop-up i 2032–33:** opphold i Stavanger i mars og september begge årene. §8 vurderer Stavanger som fast klinikk i 2032, men det ligger ikke i Base.
+15. **FoU 2032–33:** ISO/MDR 1,0 MNOK og sensorprogram 2,0 MNOK per år. Sensorprogrammet er slått av i Nedside.
+16. **Videreført fra v1.0:**
+    - Suite nr. 5 i Oslo fra september 2029 i Base og Oppside (§8), med capex på 1,5 MNOK.
+    - Leasing av IT og felles utstyr (24 % av utstyret, 60 mnd., 9 %), til sammen 13,2 MNOK i 2027–2033.
+    - Lønnsindekser Danmark 1,30, Finland 0,85 og Irland 1,05 (notat 10 §3.5). Leieindekser fra notat 03, notat 09 §5.1 og notat 10 §3.5.
+    - Skifttillegg 7 % og vikarbuffer 3 %. Medisinsk direktør ligger i hovedkontoret. Prosjektleder for utrulling, sentral hudlege-hub, Krino Academy og landssjefer er lagt til fra 2029 som estimater.
+    - KPI +3 % per år fra 2029. Grunnleggerprisens sluttdato flyttes like mye som åpningen. Finland og Irland prises med €359 og €399 på prisnivå 2027–28. Inntekten i Danmark føres netto etter 25 % moms.
+    - Pop-up: åpningstid 44 % av Oslos, husleie 0,35 MNOK per år og drift 1,7 MNOK per år i aktive måneder, to opphold à 3 måneder i året.
+    - Sentralt merkevarebudsjett 2 % av omsetningen fra 2028, CAC 700 kr i Base, regulatorisk program fra 2028 (notat 11 §2.2), 2 % rente på innskudd.
+    - Pre-money for Series A (700) og Series B (2 250) er forutsetninger, ikke avtalte vilkår.
 
 ## Verifisering
 
-- Arbeidsboken er omregnet i LibreOffice 24.2 (headless): 35 110 formler gir 0 feilverdier. Filen inneholder bufrede verdier og `fullCalcOnLoad`, slik at Excel regner om når den åpnes.
+- Arbeidsboken er omregnet i LibreOffice 24.2 (headless): 49 290 formler gir 0 feilverdier, og alle formler har bufrede verdier. Filen har `fullCalcOnLoad`, slik at Excel regner om når den åpnes. Ingen tall er hardkodet i modellområdet i Månedlig.
 - Arket Kontroller (Base) viser «ALT OK» på alle punkter:
   - Antall feilverdier er 0.
-  - Kontantavstemmingen er 0: inngående kontanter + alle strømmer = utgående i 60 måneder, regnet uavhengig.
+  - Kontantavstemmingen er 0: inngående kontanter + alle strømmer = utgående i 84 måneder, regnet uavhengig.
   - Balansen er 0: kontanter + driftsmidler + garantier = gjeld + egenkapital.
   - Årlig = Månedlig for omsetning, EBITDA, netto kontantstrøm og målinger.
   - Kapasiteten overskrides aldri: minste ledige kapasitet er 88,6 målinger i en klinikkmåned.
   - Etableringsbudsjettet stemmer med Månedlig.
   - Eiertabellen summerer til 100 %.
-  - Kontantene er aldri negative.
-  - Trangeste punkt er 3,1 måneders brenning, over kravet på 3.
-- Scenariovelgeren er testet ved at Forside-cellen ble satt til hvert scenario og regnet om. Resultatene står i tabellen over og i `csv/resultater_alle_scenarioer.json`. Nedside gir «SJEKK» bare fordi kassen har 2,7 måneders brenning, under kravet på 3.
+  - Kontantene er aldri negative (laveste 9,3 MNOK).
+  - Trangeste punkt er 3,4 måneders brenning, over kravet på 3.
+- Scenariovelgeren er testet ved at Forside-cellen ble satt til hvert scenario og regnet om. Base og Oppside gir «ALT OK». Nedside gir «SJEKK» bare fordi kassen har 1,5 måneders brenning i juli 2033 (kontanter 5,0 MNOK, som er bufferen for standby-fasiliteten). Alle andre kontroller er OK i alle scenarioer, og avstemmingsrestene er under 1e-12. Resultatene står i tabellene over og i `csv/resultater_alle_scenarioer.json`.
+- De fem prisstegvariantene gir 0 feilverdier og «ALT OK».
+- **Founderens hurtigtest:** En 60-måneders kjøring med bare de nye inputene og den lineære opptrappingen (punkt 1–2 i oppdraget, med DKK 3 950) gjenskaper founderens tall for 2027–2031 eksakt: omsetning 2031 347,1 MNOK, klinikk-EBITDA 2031 10,7, konsern-EBITDA 2031 −48,2, kontanter des. 2031 331,7, Oslo klinikk-EBITDA −4,6 / 8,9 / 14,5 / 15,4 i 2028–2031, moden Oslo-EBITDA 9,5 MNOK (14,6 %), enkel tilbakebetaling 31,9 måneder og 3,4 måneders brenning i november 2028. Den lengre horisonten, Nedside-flaggene og porttabellen (punkt 3–5) endrer ikke Base i 2027–2031.
