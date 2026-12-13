@@ -9,7 +9,7 @@ Tallene i denne filen er hentet fra Base-scenariet etter omregning i LibreOffice
 | Fil | Innhold |
 |---|---|
 | `Krino_finansmodell.xlsx` | Modellen. Ti ark: Forside, Forutsetninger, Klinikker, Månedlig, Årlig, Oslo_enhet, Etablering_Oslo, Kapital, Sensitivitet og Kontroller |
-| `bygg_modell.py` | Generatoren. Bygger arbeidsboken på nytt, kjører alle tre scenarioer og seks ekstra varianter i LibreOffice, fyller de statiske tabellene og eksporterer CSV |
+| `bygg_modell.py` | Generatoren. Bygger arbeidsboken på nytt, kjører alle tre scenarioer og åtte ekstra varianter i LibreOffice, fyller de statiske tabellene og eksporterer CSV |
 | `csv/` | Uttrekk fra omregnede kopier: årlig sammendrag (Base og alle scenarioer), månedlig konsern, månedlig per klinikk, Oslo-enhetsøkonomi, etableringsbudsjett, kapital og eiertabell, sensitivitet, klinikkplan med porter og tilbakebetaling, porter for alle scenarioer, kontroller, Forside-sammendrag og resultater i JSON (`resultater_base.json`, `resultater_alle_scenarioer.json`, `scenarioresultater.json` og `varianter_prissteg.json`, som tross navnet holder alle variantene i tabell 6). Mappen tømmes og skrives på nytt ved hver kjøring |
 
 ## Slik bruker du modellen
@@ -167,6 +167,47 @@ Punkt 30–34 endrer ikke tallene. Grunnleggerprisen gjelder til 31.01.2028, og 
   - København 20,6 / 48 og Helsinki 21,8 / 47.
 - Omsetningen er uendret.
 - Ingen av forskjellene er vesentlige. Alle sju faste klinikker når fortsatt begge reglene, og 2032 er fortsatt første år med positiv konsern-EBITDA.
+
+## Tillegg etter kontrollen av v1.3 (BESLUTNINGER v1.3 §12 #35–38)
+
+Tillegget endrer ingen tall i Base, Nedside eller Oppside. Alle uttrekkene for scenarioene i `csv/` er byte for byte like før og etter, blant dem `aarlig_sammendrag.csv`, `aarlig_alle_scenarioer.csv`, `klinikker.csv` og `resultater_alle_scenarioer.json`. Bare tabell 6 i Sensitivitet har nye rader, og dermed `sensitivitet.csv`, `scenarioresultater.json` og `varianter_prissteg.json`.
+
+| # | Beslutning | I modellen |
+|---|---|---|
+| 35 | §3: moden Oslo-EBITDA uten prissteg er «4,7 mot 9,35 MNOK» | Ingen endring. Oslo_enhet gir 4,70 mot 9,35 MNOK med 4 suiter. Avvik 7 er dermed løst |
+| 36 | Pop-up-taket måles per kalenderår fra 2029, og oppstartsåret 2028 er unntatt. Brytes taket i prognosen, nedskaleres eller avvikles kretsen | Kontrollen målte allerede slik (`inp_PopupTakFraAar` = 2029, og 2028 står som opplysning). Kilden for inputen viser nå §8 og §12 #36. Nedskaleringen er testet utenfor modellen (se Pop-up-taket) |
+| 37 | Grunnleggerprisen krever at målingen er gjennomført innen 31.01.2028. En kunde som har betalt før fristen, men ikke får time fordi vi er fullbooket, beholder prisen til første ledige time | Base følger regelen: grunnleggerpris gis bare på målinger i måneder til og med sluttdatoen, 795,5 kunder i nov. 2027–jan. 2028. Regelen om fullbooket har ingen effekt, fordi Oslo har 25–32 % utnyttelse i de tre månedene. Nedside flytter sluttdatoen med åpningen (avvik 20) |
+| 38 | En by som ikke består pristesten, får egne varianter | To nye varianter i tabell 6: «Helsinki til neste bølge» og «København og Helsinki til neste bølge» (under) |
+
+**Variantene for neste bølge** (Base med prissteg 2029; byen åpnes ikke, og ingen by tar plassen):
+
+| Nøkkeltall | Base | Helsinki til neste bølge | København og Helsinki til neste bølge |
+|---|---|---|---|
+| Faste klinikker / land i 2033 | 7 / 3 | 6 / 2 | 5 / 1 |
+| Konsern-EBITDA 2031 / 2032 / 2033 | −34,3 / 6,7 / 20,4 | −31,4 / 0,2 / 11,4 | −33,4 / −7,3 / 3,2 |
+| Første år / første måned med positiv konsern-EBITDA | 2032 / feb. 2032 | 2032 / mai 2032 | 2033 / aug. 2032 |
+| Klinikk-EBITDA 2033 | 84,1 | 71,9 | 59,3 |
+| Omsetning 2033 | 513,6 | 446,7 | 370,7 |
+| Hovedkontor 2033 (HK-årsverk) | 60,7 (25,5) | 57,5 (24,5) | 53,1 (23,5) |
+| Kontanter des. 2031 / des. 2033 | 246,9 / 268,3 | 282,0 / 290,0 | 319,5 / 313,7 |
+| Dypeste akk. kontantstrøm før finansiering | −355,0 (nov. 2032) | −325,4 (nov. 2032) | −298,9 (aug. 2033) |
+| Færrest måneder brenning | 3,3 (nov. 2028) | 3,3 (nov. 2028) | 3,3 (nov. 2028) |
+| Faste klinikker som når (a) / (b) / begge | 7 / 7 / 7 av 7 | 6 / 6 / 6 av 6 | 5 / 5 / 5 av 5 |
+| Modellerte portdeler som ikke er oppfylt | 0 av 17 | 0 av 17 | 0 av 17 |
+| Kontroller | ALT OK | ALT OK | ALT OK |
+
+- **Slik er variantene laget:** Bare scenarioflagget for Base i Klinikker er satt til 0 (`inc_b` for Helsinki, eller for København og Helsinki).
+  - Alt som tilhører klinikken, er bundet til flagget og faller bort av seg selv: bemanning før åpning, rekruttering, husleie og garanti, compliance-etablering, lansering, capex, reinvestering, leasing og avskrivning. Compliance-etableringen er 0,5 MNOK per nytt land, og etter notat 11 §9 dekker den bindende momssvar i Danmark og lisens fra LVV i Finland.
+  - Landssjefen i landet er også bundet til flagget (raden «Nytt land» i Klinikker), og HK-drift følger HK-årsverkene.
+  - Modellen har ingen andre danske eller finske kostnader i hovedkontor, FoU eller compliance. Variantene trenger derfor ingen overstyring av HK-roller. Det er kontrollert i de omregnede kopiene: radene for landssjef og compliance-etablering er 0 i alle måneder for de klinikkene som ikke åpnes.
+- **Hovedkontoret 2033:** Landssjefen for Finland (1,65 MNOK) faller bort i begge variantene, og landssjefen for Danmark (2,53) i den andre. HK-drift blir 0,29 / 0,58 MNOK lavere, og sentral merkevare (2 % av omsetningen) 1,34 / 2,86 lavere. Lønnen til de andre HK-rollene er uendret (38,9 MNOK). Det gjelder også prosjektlederen for utrulling, fordi Trondheim og Stavanger fortsatt åpnes i 2031, og rollene som betjener alle klinikker. Det er konservativt, som i Base (avvik 11).
+- **Effekt:** Helsinki gir 12,3 MNOK i klinikk-EBITDA i 2033 i Base. Hovedkontoret sparer 3,3 MNOK, så konsern-EBITDA blir 9,0 MNOK lavere. Uten begge byene er tapet 17,2 MNOK (klinikk-EBITDA 24,8 minus 7,6 spart i hovedkontoret). I 2031 er variantene 2,9 og 0,9 MNOK bedre enn Base. Helsinki har fortsatt underskudd det året (−0,4), og hovedkontoret sparer 2,6 og 6,4 MNOK. København går i pluss i 2031 (5,8), så den andre varianten tjener mindre på å vente. Helsinki-varianten når 2032 som første positive år med bare 0,2 MNOK.
+- **Kassen** er høyere enn i Base, fordi capex (22,0 og 21,0 MNOK) og oppstartstapene faller bort, mens egenkapitalen er den samme (576 MNOK).
+- **Series B er beholdt** i begge variantene (215 MNOK i mai 2030, pre-money 1 500).
+  - I Helsinki-varianten er porten uendret. København-lokalet signeres i sep. 2029, før porten i mars 2030.
+  - I varianten uten København er portdelen «København-lokalet signert» (§9) ikke oppfylt. Den er operasjonell og ikke modellert, så porttabellen viser ikke bruddet. Runden krever da en endret port.
+  - Test utenfor tabell 6, med samme overstyring som «Base uten Series B»: Helsinki-varianten har laveste kasse 51,9 MNOK (nov. 2032) og 59,1 i des. 2033. Uten begge byene er tallene 80,3 (aug. 2033) og 82,8. Venturelånet trekkes ikke, og Kontroller viser ALT OK. Bare Stavanger-delen «Series B lukket» er da ikke nådd.
+- **Ikke modellert:** §11 sier at en norsk by eller pop-up-opphold tar plassen når en by flyttes. Variantene har ingen erstatning, slik §12 #38 angir. De viser hva det koster å la byen vente.
 
 ## Årstabell (Base)
 
@@ -494,7 +535,22 @@ Pop-up-belegget er `inp_PopupUtn` (70 % i Base), så Stavanger-porten er oppfylt
 | Nedside | ikke med | – | – | – | – | – | 0 OK |
 | Base uten prissteg (variant) | −1,57 (opplysning) | −1,99 | −1,67 | −1,72 | −1,78 | −1,84 | −1,99 FEIL |
 
-Taket er ikke justert for å passere. Base ligger 0,014 MNOK innenfor taket i 2029. 2028 er oppstartsåret (første opphold fra august 2028) og vises bare som opplysning. Telles 2028 med, bryter Base taket med 0,07 MNOK. Uten prissteget bryter pop-up-kretsen taket i alle år 2029–2033.
+Taket måles per kalenderår fra 2029, som er første hele driftsår. Oppstartsåret 2028 er unntatt (§8 og §12 #36). §8 budsjetterer 2028 til ca. −1,6 MNOK, og modellen gir −1,57. Taket er ikke justert for å passere. Base ligger 0,014 MNOK innenfor taket i 2029. Telles 2028 med, bryter Base taket med 0,07 MNOK. Uten prissteget bryter pop-up-kretsen taket i alle år 2029–2033. Pop-up-tallene er de samme i variantene for neste bølge som i Base.
+
+**Nedskalering av kretsen (§12 #36), testet utenfor modellen:** Inputen er kolonnen «Mnd» i tabellen over pop-up-oppholdene i Klinikker (blå, én per opphold). Testen kjørte kopier av generatoren med kortere opphold i «Base uten prissteg». Belegget (`inp_PopupUtn`) og alt annet er uendret.
+
+| Pop-up, klinikk-EBITDA (MNOK) | Aktive mnd. 2029–2033 | 2028 | 2029 | 2030 | 2031 | 2032 | 2033 | Kontroll (laveste 2029–2033) |
+|---|---|---|---|---|---|---|---|---|
+| Uten prissteg, som i modellen: 3 mnd. per opphold | 7 / 6 / 6 / 6 / 6 | −1,57 | −1,99 | −1,67 | −1,72 | −1,78 | −1,84 | −1,99 FEIL |
+| Uten prissteg, 3 + 2 mnd. per år (opphold 2, 4, 6, 8, 10 og 12 på 2 mnd.) | 5 / 5 / 5 / 5 / 5 | −1,57 | −1,43 | −1,39 | −1,44 | −1,49 | −1,54 | −1,54 FEIL (2033) |
+| Uten prissteg, 2 mnd. per opphold fra 2029 (opphold 3–12) | 5 / 4 / 4 / 4 / 4 | −1,57 | −1,43 | −1,11 | −1,15 | −1,19 | −1,23 | −1,43 OK |
+| Uten prissteg, 2 mnd. per opphold fra nov. 2028 (opphold 2–12) | 4 / 4 / 4 / 4 / 4 | −1,57 | −1,13 | −1,11 | −1,15 | −1,19 | −1,23 | −1,23 OK |
+| Base med prissteg, 2 mnd. per opphold fra nov. 2028 | 4 / 4 / 4 / 4 / 4 | −1,57 | −0,84 | −0,81 | −0,84 | −0,87 | −0,90 | −0,90 OK |
+
+- Kretsen taper ca. 0,28–0,31 MNOK per aktiv måned uten prissteg, og tapet vokser med lønnen. Med 4 aktive måneder i året (to opphold à 2 måneder) holder taket i alle år 2029–2033. Med 5 måneder brytes det i 2033.
+- Med 2 måneder per opphold gir kretsen ca. 410 målinger per opphold i stedet for ca. 620. Det er en tredjedel færre målinger som grunnlag for portene i Trondheim og Stavanger. I modellen er portene for pop-up-belegg uendret, fordi belegget er input.
+- Konsern-EBITDA bedres med ca. 0,6 MNOK per år i banen uten prissteg (−15,1 mot −15,7 MNOK i 2033), og Kontroller viser da ALT OK i den banen, fordi pop-up-taket var det eneste som ga SJEKK.
+- Modellen er ikke endret. For å gjenta testen: sett «Mnd» til 2 for opphold 2–12 i Klinikker, velg Base og sett `inp_NyListe2029` til 0 i kolonne D.
 
 ## Sensitivitet (arket Sensitivitet, Base)
 
@@ -549,7 +605,7 @@ Gapet ved 6 måneders forsinkelse (27,2 MNOK) er mindre enn standby-fasiliteten 
 | CAC per ny kunde | 400 / 1 200 kr | 11,8 / 5,3 |
 | Utnyttelse moden drift | 70 / 90 % | 5,8 / 10,5 |
 
-**6. Statiske varianter for konsernet (prissteg, pris og format i København og Helsinki, pause i utrullingen, reinvestering og Series B):**
+**6. Statiske varianter for konsernet (prissteg, pris og format i København og Helsinki, pause i utrullingen, by til neste bølge, reinvestering og Series B):**
 
 | Variant | Konsern-EBITDA 2031 / 2032 / 2033 | Første år positiv konsern-EBITDA | Klinikk-EBITDA 2033 | Kontanter des. 2033 | Oslo moden EBITDA | Færrest mnd. brenning | Dypeste akk. kontantstrøm før fin. | Faste klinikker (a) / (b) / begge |
 |---|---|---|---|---|---|---|---|---|
@@ -559,6 +615,8 @@ Gapet ved 6 måneders forsinkelse (27,2 MNOK) er mindre enn standby-fasiliteten 
 | Oppside uten prissteg (4 490 + KPI) | −44,4 / −15,9 / −7,6 | ikke innen 2033 | 55,7 | 206,8 | 5,8 | 4,9 | −397,7 | 6 / 3 / 3 av 7 |
 | Base med v1.2-pris og -format i København og Helsinki (DKK 3 950 flaggskip / EUR 359) | −42,8 / −4,9 / 8,1 | 2033 | 71,6 | 229,0 | 9,4 | 3,3 | −380,1 | 5 / 5 / 5 av 7 |
 | Base uten prissteg, utrulling pauset etter København | −32,8 / −27,0 / −27,4 | ikke innen 2033 | 27,8 | 247,0 | 4,7 | 3,3 | −359,3 | 0 / 0 / 0 av 4 |
+| Base, Helsinki til neste bølge (pristesten holder ikke; ingen erstatning) | −31,4 / 0,2 / 11,4 | 2032 | 71,9 | 290,0 | 9,4 | 3,3 | −325,4 | 6 / 6 / 6 av 6 |
+| Base, København og Helsinki til neste bølge (begge pristestene holder ikke; ingen erstatning) | −33,4 / −7,3 / 3,2 | 2033 | 59,3 | 313,7 | 9,4 | 3,3 | −298,9 | 5 / 5 / 5 av 5 |
 | Base uten reinvestering av utstyr | −34,3 / 6,7 / 20,4 | 2032 | 84,1 | 278,5 | 9,4 | 3,3 | −353,9 | 7 / 7 / 7 av 7 |
 | Base uten Series B | −34,3 / 6,7 / 20,4 | 2032 | 84,1 | 37,4 | 9,4 | 3,3 | −355,0 | 7 / 7 / 7 av 7 |
 
@@ -578,6 +636,7 @@ Gapet ved 6 måneders forsinkelse (27,2 MNOK) er mindre enn standby-fasiliteten 
   - Resultat: Omsetningen i 2033 er 285,0 MNOK. Konsern-EBITDA er lavere enn i «Base uten prissteg» (−27,4 mot −15,7 i 2033), fordi de tre klinikkene som ikke åpnes, ville gitt 19,5 MNOK i klinikk-EBITDA i 2033. Men kassen i des. 2033 er 247,0 mot 148,8 MNOK, og det dypeste finansieringsbehovet er −359,3 mot −452,7 MNOK.
   - Ingen av de fire faste klinikkene når tilbakebetalingsregelen. København har (a) 36,9 måneder og anslag (b) 78.
   - Kontroller viser SJEKK fordi pop-up-taket brytes (−1,99 MNOK i 2029). To portdeler er ikke nådd (Vika i feb. og mars 2030).
+- **Til neste bølge** (§8, §11 og §12 #38): Base med prissteg. Helsinki, eller København og Helsinki, åpnes ikke fordi den lokale pristesten ikke holder, og ingen by tar plassen. Bare scenarioflagget i Klinikker er 0. Klinikkens kostnader, compliance-etableringen og landssjefen i landet faller bort med flagget. De andre HK-rollene og Series B er som i Base. Tall og forklaring står under Tillegg etter kontrollen av v1.3.
 - **Uten reinvestering:** `inp_ReinvAndel` = 0, som i v1.1.
 - **Uten Series B:** `inp_BBelop` = 0 med driften uendret.
   - Kassen faller til 21,5 MNOK i 2032 og er 37,4 MNOK i desember 2033. Den går aldri under 20 MNOK, så venturelånet trekkes ikke.
@@ -585,9 +644,9 @@ Gapet ved 6 måneders forsinkelse (27,2 MNOK) er mindre enn standby-fasiliteten 
   - Stavanger-porten («Series B lukket») er da ikke nådd.
   - I v1.2 trakk samme variant 25,8 MNOK i venturelån og kom ned i 2,9 måneders brenning.
 - **Kontrollstatus:**
-  - ALT OK: Base, Oppside, v1.2-pris og -format, uten reinvestering og uten Series B.
+  - ALT OK: Base, Oppside, v1.2-pris og -format, de to variantene for neste bølge, uten reinvestering og uten Series B.
   - SJEKK: Base uten prissteg, Oppside uten prissteg og pausevarianten, fordi pop-up-kretsen bryter taket. Laveste år er −1,99, −1,52 og −1,99 MNOK, alle i 2029. Alle andre kontroller er OK i disse variantene.
-  - Portdeler som ikke nås: Uten prissteg har Vika negativ klinikk-EBITDA i Series B-porten, i februar og mars 2030 i Base (og i pausevarianten) og i februar 2030 i Oppside. Uten Series B nås ikke Stavanger-delen «Series B lukket». De andre variantene passerer alle 17 delene.
+  - Portdeler som ikke nås: Uten prissteg har Vika negativ klinikk-EBITDA i Series B-porten, i februar og mars 2030 i Base (og i pausevarianten) og i februar 2030 i Oppside. Uten Series B nås ikke Stavanger-delen «Series B lukket». De andre variantene passerer alle 17 delene. I varianten uten København er den operasjonelle delen «København-lokalet signert» i Series B-porten ikke oppfylt (ikke modellert).
 
 ## Nøkkelrisikoer i tall
 
@@ -603,13 +662,14 @@ Gapet ved 6 måneders forsinkelse (27,2 MNOK) er mindre enn standby-fasiliteten 
 6. **Prisen i København og Helsinki.** v1.3 hever prisene til DKK 4 250 og EUR 399 i 2027-nivå, ca. DKK 4 865 og EUR 457 ved åpning.
    - Begge prisene er forutsetninger. Pristestene i §8 er ikke gjennomført [resultat av lokal pristest].
    - Holder ikke betalingsviljen og byene åpnes likevel med v1.2-pris og -format, faller konsern-EBITDA i 2033 til 8,1 MNOK og kassen til 229,0 MNOK. Begge byene bryter da regel (a).
-   - Etter §8 flyttes byen i så fall til neste bølge i stedet. Det er ikke modellert som egen variant. Pausevarianten viser bare en pause etter København uten prissteg.
+   - Etter §8 flyttes byen i så fall til neste bølge i stedet. Det er modellert som to varianter (§12 #38). Med Helsinki til neste bølge blir konsern-EBITDA 11,4 MNOK i 2033 (9,0 lavere enn Base), og første positive år er fortsatt 2032, med 0,2 MNOK. Med København og Helsinki til neste bølge blir tallet 3,2 MNOK, og første positive år blir 2033. Kassen blir høyere (290,0 og 313,7 MNOK i des. 2033), fordi capex og oppstartstap faller bort. Alle gjenværende faste klinikker når begge reglene.
+   - Uten København er portdelen «København-lokalet signert» i Series B-porten (§9) ikke oppfylt. Series B krever da en endret port.
 7. **Lab og legetid.** Lab på 700 kr gir 6,4 MNOK, og 900 kr gir 3,5 MNOK. Med 30 legeminutter blir resultatet 6,8 MNOK.
 8. **Tilbakebetalingsregelen hviler på anslag.** Fire av sju klinikker (København, Helsinki, Trondheim og Stavanger) når regel (b) bare på det lineære anslaget (47–49 måneder). I desember 2033 har de fortsatt −3,5 til −17,1 MNOK igjen. Vika er tilbakebetalt i måned 55 av 60. Oppnås ikke klinikk-EBITDA på 2033-nivå videre, flytter anslagene seg.
 9. **Utrullingen.** Hver ny klinikk taper penger det første året: Vika −10,8 MNOK (2029), København −12,7 MNOK (2030) og Stavanger −9,0 MNOK (2031). I 2033 ligger de sju faste klinikkene på 10,4–16,0 MNOK. København (12,6) og Helsinki (12,3) er på nivå med de norske klinikkene med 4 suiter.
-10. **Series B er i hovedsak buffer.** Kassen er 158,8 MNOK rett før Series B (april 2030), og etter runden er den aldri under 246,5 MNOK (juli 2032). Uten Series B faller kassen til 21,5 MNOK i 2032 uten at venturelånet trekkes, og trangeste punkt er fortsatt 3,3 måneder. Stavanger-porten («Series B lukket») nås da ikke. Det stemmer med §9: beløpet dekker utrullingen og en buffer for forsinkelser og reinvestering.
+10. **Series B er i hovedsak buffer.** Kassen er 158,8 MNOK rett før Series B (april 2030), og etter runden er den aldri under 246,5 MNOK (juli 2032). Uten Series B faller kassen til 21,5 MNOK i 2032 uten at venturelånet trekkes, og trangeste punkt er fortsatt 3,3 måneder. Stavanger-porten («Series B lukket») nås da ikke. Det stemmer med §9: beløpet dekker utrullingen og en buffer for forsinkelser og reinvestering. I variantene for neste bølge er runden enda mer buffer: uten Series B er laveste kasse etter mai 2030 51,9 og 80,3 MNOK (testet utenfor tabell 6).
 11. **Reinvestering etter horisonten.** Innen 2033 byttes bare utstyret i Oslo (7,4 MNOK) og pop-up-settet (5,0). De andre seks klinikkene bytter utstyr i 2034–2036 for 39,3 MNOK til sammen: Vika mai 2034, Bergen nov. 2034, København mai 2035, Helsinki nov. 2035, Trondheim feb. 2036 og Stavanger aug. 2036. København er 6,5 MNOK etter fradrag, mot 7,4 i v1.2. Utstyret i suite nr. 5 (1,5 MNOK) byttes først i september 2034. Reinvesteringen er i nominelle kroner til samme kostnad som ved åpning (§5), uten prisstigning.
-12. **Pop-up-taket er nesten nådd.** I Base er pop-up-kretsen 0,014 MNOK innenfor taket i 2029 (−1,49 mot −1,5), og i oppstartsåret 2028 er tallet −1,57. Uten prissteget bryter kretsen taket i alle år (−1,67 til −1,99). Litt lavere belegg eller høyere drift i pop-up gir brudd.
+12. **Pop-up-taket er nesten nådd.** I Base er pop-up-kretsen 0,014 MNOK innenfor taket i 2029 (−1,49 mot −1,5), og i oppstartsåret 2028 er tallet −1,57. Uten prissteget bryter kretsen taket i alle år (−1,67 til −1,99). Litt lavere belegg eller høyere drift i pop-up gir brudd. Med to opphold à 2 måneder i året holder taket også uten prissteget (laveste år −1,23; se Pop-up-taket).
 
 ## Avvik og tillegg mot BESLUTNINGER v1.3
 
@@ -625,13 +685,13 @@ Gapet ved 6 måneders forsinkelse (27,2 MNOK) er mindre enn standby-fasiliteten 
    - (a) bruker effektiv capex ved åpning inkludert suite nr. 5 og klinikk-EBITDA i driftsmåned 25–36, annualisert uten sesongjustering når året ikke er fullt innen 2033.
    - (b) teller fra åpningsmåneden med akkumulert klinikk-EBITDA fra januar 2027. For klinikker uten 60 måneder i modellen er anslaget i kolonne M det som gjelder (§8, v1.3). Anslaget er lineært på klinikk-EBITDA i 2033, uten vekst.
    - Reinvesteringen er ikke med i noen av reglene.
-5. **Pop-up-taket** (§8 og §12 #27): Kontrollen gjelder kalenderårene 2029–2033 (`inp_PopupTakFraAar` = 2029), slik oppdraget angir. §8 nevner ikke noe startår. Oppstartsåret 2028 (−1,57 MNOK i Base) vises som opplysning og er over taket. Tas 2028 med, viser Base SJEKK.
+5. **Pop-up-taket** (§8 og §12 #27 og #36): Kontrollen gjelder kalenderårene 2029–2033 (`inp_PopupTakFraAar` = 2029). Det er nå beslutningen i §8 og §12 #36: taket måles per kalenderår fra 2029, og oppstartsåret 2028 er unntatt. Det er ikke lenger et avvik. Oppstartsåret (−1,57 MNOK i Base, ca. −1,6 i §8) vises som opplysning. Tas 2028 med, viser Base SJEKK.
 6. **Tillegget for ledende sykepleier** (§4 og §12 #29):
    - Satsen er 70 000 kr i året (2027) per fast klinikk, med sosiale kostnader, lønnsvekst og klinikkens lønnsindeks, fra samme måned som klinikkbemanningen før åpning.
    - Skifttillegg (7 %) og vikarbuffer (3 %) er ikke lagt på tillegget, fordi det gjelder én navngitt rolle og ikke bemanningen etter volum. Med dem ville tillegget vært ca. 0,08 MNOK høyere i 2033 for alle klinikkene samlet.
    - Pop-up har ikke tillegget.
    - Modellen gir 0,10 MNOK i Oslo i 2030 og 0,14 MNOK i København (lønnsindeks 1,30). §12 #29 sier «ca. 0,1 MNOK per klinikk per år».
-7. **§3-teksten** sier at moden Oslo-EBITDA uten prissteget blir «omtrent halvparten (4,8 mot 9,5 MNOK)». Med tillegget for ledende sykepleier er tallene 4,7 og 9,35 (9,4). «Omtrent halvparten» stemmer fortsatt, men tallene i parentesen er 0,1 MNOK for høye.
+7. **§3-teksten** (§12 #35): §3 sier nå at moden Oslo-EBITDA uten prissteget faller til omtrent halvparten, «4,7 mot 9,35 MNOK». Modellen gir 4,70 og 9,35. Avviket fra v1.3 er løst.
 8. **Reinvesteringen** (§5 og §12 #17) er effektiv utstyrscapex ved åpning × `inp_ReinvAndel` (100 %), kjøpt i driftsmåned 61 til nominelt samme kostnad. Den har samme mva-behandling og leasingandel (24 %) som ved åpning og avskrives over 60 måneder. Ombyggingen reinvesteres ikke, slik §5 sier. Utstyret i suite nr. 5 byttes først i 2034 og er utenfor horisonten.
 9. **Stavanger:** leieindeksen 0,55 er samme grunnlag som Bergen (notat 09 §5.1). Notatet har ikke leietall for Stavanger, så tallet må hentes fra meglere. Lønnsindeksen er 1,00, og Stavanger har ingen landssjef, fordi Norge allerede har ledelse.
 10. **Bemanningskontrollen** for Oslo er årssnittet etter sesong ved 85 % (17,49 FTE). Det stemmer med «ca. 17,5 FTE» i §4. Den ekstra plassen på felles målestasjon i fleksrommet når suite nr. 5 åpner (§4), er ikke modellert som egen kostnad. Den dekkes av capex for suite nr. 5 (1,5 MNOK), og bemanningen følger volumet.
@@ -644,6 +704,7 @@ Gapet ved 6 måneders forsinkelse (27,2 MNOK) er mindre enn standby-fasiliteten 
     - Prisstegvariantene beholder full utrulling og viser effekten av prisen, ikke et styringsscenario.
     - Pausevarianten viser styringssvaret i §3 og §11 med de valgene for hovedkontoret som er beskrevet under tabell 6.
     - Varianten uten Series B viser hvor mye av runden som er buffer.
+    - Variantene for neste bølge (§12 #38) viser hva det koster å la Helsinki, eller København og Helsinki, vente uten erstatning. De beholder Series B og HK-rollene som betjener alle klinikker.
 17. **Pop-up etter Stavanger:** opphold i Kristiansand i september 2031, 2032 og 2033 og i Tromsø i mars 2032 og 2033 (§12 #22), med samme økonomi og belegg (`inp_PopupUtn`) som de andre oppholdene. Ingen av byene er tatt inn som fast klinikk.
 18. **FoU 2032–33:** ISO/MDR 1,0 MNOK og sensorprogram 2,0 MNOK per år. Sensorprogrammet er slått av i Nedside.
 19. **Videreført fra v1.0–v1.2:**
@@ -655,10 +716,11 @@ Gapet ved 6 måneders forsinkelse (27,2 MNOK) er mindre enn standby-fasiliteten 
     - Pop-up: åpningstid 44 % av Oslos, husleie 0,35 MNOK per år og drift 1,7 MNOK per år i aktive måneder, to opphold à 3 måneder i året.
     - Sentralt merkevarebudsjett 2 % av omsetningen fra 2028, CAC 700 kr i Base, regulatorisk program fra 2028 (notat 11 §2.2), 2 % rente på innskudd.
     - Pre-money for Series A (700) og Series B (1 500) er forutsetninger, ikke avtalte vilkår.
+20. **Grunnleggerprisen i Nedside** (§3 og §12 #37): Sluttdatoen flyttes like mye som Oslo-åpningen (`inp_GrunnleggerSlutt` = 31.01.2028 + `inp_ForsinkelseOslo`). I Nedside åpner Oslo 1.2.2028, og modellen gir grunnleggerpris på 716 målinger i feb.–apr. 2028. §3 og §12 #37 har en fast frist, 31.01.2028, for gjennomført måling, og regelen om fullbooket gjelder kunder som har betalt før fristen. Modellen er ikke endret, fordi Nedside skal være uendret i dette tillegget. Founderen må avgjøre om en forsinket åpning skal behandles som «fullbooket». I Base og Oppside er forsinkelsen 0, og regelen følges.
 
 ## Verifisering
 
-- **Omregning:** Arbeidsboken er omregnet i LibreOffice 24.2 (headless) for Base, Nedside og Oppside og seks ekstra varianter.
+- **Omregning:** Arbeidsboken er omregnet i LibreOffice 24.2 (headless) for Base, Nedside og Oppside og åtte ekstra varianter.
   - 51 638 formler gir 0 feilverdier i alle ark i alle kjøringer.
   - Ingen formler mangler beregnet verdi i de omregnede kopiene.
   - Filen som ligger her, er skrevet av openpyxl uten bufrede verdier. Den har `fullCalcOnLoad`, slik at Excel og LibreOffice regner om når den åpnes. Tallene i denne filen og i `csv/` er lest fra de omregnede kopiene.
@@ -681,6 +743,10 @@ Gapet ved 6 måneders forsinkelse (27,2 MNOK) er mindre enn standby-fasiliteten 
   - Alle andre kontroller er OK i alle scenarioer, og avstemmingsrestene er under 1e-12.
   - Resultatene står i tabellene over og i `csv/resultater_alle_scenarioer.json`.
 - **Variantene i tabell 6** gir 0 feilverdier. Kontrollstatus står under tabell 6.
+- **Tillegget etter kontrollen av v1.3 (§12 #35–38)** er sjekket mot commit e2d67f1:
+  - 13 av 16 filer i `csv/` er byte for byte like. De tre som er endret (`sensitivitet.csv`, `scenarioresultater.json` og `varianter_prissteg.json`), har bare nye rader og nøkler for de to variantene og ny tekst i tabell 6. Alle eksisterende verdier i JSON-filene er uendret.
+  - I arbeidsboken er alle celler i Forside, Klinikker, Månedlig, Årlig, Oslo_enhet, Etablering_Oslo og Kapital like. Forutsetninger har én ny kildetekst (`inp_PopupTakFraAar`). Feilsjekken i Kontroller dekker tre rader mer i Sensitivitet. Antall formler er fortsatt 51 638, og navnene er like.
+  - Base og Oppside gir ALT OK, og Nedside gir SJEKK bare på kravet om 3 måneders brenning, som før.
 - **Håndkontroller v1.3** (regnet utenfor arbeidsboken og sammenlignet med cellene, avvik under 1e-12):
   - **København, oktober 2032** (driftsmåned 30):
     - Grunnlag: prisindeks 4 250 × 1,44 / 4 490, moms 25 %, variabel kost 738 + 561 / 1,25 = 1 186,8 kr (2027), lønnsindeks 1,30, husleie 450 × 4 325 × 0,85 = 1,654 MNOK i året (2027), og annen drift med arealskalering og fradrag for inngående moms.

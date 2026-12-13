@@ -1,6 +1,6 @@
 # Krino-appen – produktspesifikasjon
 
-*Versjon 1.2, 13.12.2026 (oppdatert til BESLUTNINGER v1.3 og finansmodell v1.3). Eier: CTO (ansettes jan. 2027). Klinisk eier: medisinsk direktør. Styrende dokumenter: `BESLUTNINGER.md` og `brand/brandplattform.md`. Der denne spesifikasjonen spriker fra dem, gjelder de. Klikkbar prototype: `app/index.html` (skjermbilder i `app/screens/`). Tall merket «estimat» er egne vurderinger.*
+*Versjon 1.3, 13.12.2026 (oppdatert til BESLUTNINGER v1.3 med tillegget i §12 #35–38 og finansmodell v1.3). Eier: CTO (ansettes jan. 2027). Klinisk eier: medisinsk direktør. Styrende dokumenter: `BESLUTNINGER.md` og `brand/brandplattform.md`. Der denne spesifikasjonen spriker fra dem, gjelder de. Klikkbar prototype: `app/index.html` (skjermbilder i `app/screens/`). Tall merket «estimat» er egne vurderinger.*
 
 ---
 
@@ -58,7 +58,7 @@ Neko Health har vist at formatet – én time, én pris, lege samme dag og en ap
 | **Lege, sykepleier, hudlege** | Klinisk personell i Krino Helse AS og eksterne hudleger | Bruker legedashbordet (ikke appen), men skriver det kunden leser |
 | **Fastlegen** | Mottar Fastlegebrevet (sendes som standard, kunden kan reservere seg) | Kort, strukturert epikrise via Norsk helsenett, ingen ekstra arbeid uten grunn |
 
-**Priser i spesifikasjonen og prototypen:** Prisene over og i prototypen er prislisten ved lansering, som gjelder 2027–2028: 4 490 kr, Grunnlegger 3 690 kr (de 2 000 første private kundene, og bare til 31.01.2028, det som inntreffer først), Medlem 3 790 kr/år, Sammen 8 290 kr og Bedrift 3 890 / 3 590 / 3 290 kr. Prisene følger prissteget og KPI (BESLUTNINGER §3). Hvis prisporten nås i november 2028, blir listeprisen 4 990 kr fra 1.1.2029, og alle segmentpriser øker med 11,1 %. Fra 2030 justeres prisene med KPI (3 %). Medlemmer som har betalt, beholder prisen til fornyelse. Et gavekort gjelder én Kroppsmåling uansett senere prisendring og er gyldig i 3 år fra kjøpet (BESLUTNINGER §3 og §12 #32). Prisene, grensen og sluttdatoen for grunnleggerprisen ligger derfor som konfigurasjon og ikke i koden.
+**Priser i spesifikasjonen og prototypen:** Prisene over og i prototypen er prislisten ved lansering, som gjelder 2027–2028: 4 490 kr, Grunnlegger 3 690 kr (de 2 000 første private kundene, og bare til 31.01.2028, det som inntreffer først; målingen må være gjennomført innen datoen, og en kunde som har betalt før fristen, men ikke får time før den fordi vi er fullbooket, beholder prisen til første ledige time, BESLUTNINGER §12 #37), Medlem 3 790 kr/år, Sammen 8 290 kr og Bedrift 3 890 / 3 590 / 3 290 kr. Prisene følger prissteget og KPI (BESLUTNINGER §3). Hvis prisporten nås i november 2028, blir listeprisen 4 990 kr fra 1.1.2029, og alle segmentpriser øker med 11,1 %. Fra 2030 justeres prisene med KPI (3 %). Medlemmer som har betalt, beholder prisen til fornyelse. Et gavekort gjelder én Kroppsmåling uansett senere prisendring og er gyldig i 3 år fra kjøpet (BESLUTNINGER §3 og §12 #32). Prisene, grensen og sluttdatoen for grunnleggerprisen ligger derfor som konfigurasjon og ikke i koden. Bookingen knytter grunnleggerprisen til datoen for timen, ikke kjøpsdatoen, og merker kunder som har betalt før fristen uten å få time før den.
 
 ### 2.2 Brukerhistorier
 

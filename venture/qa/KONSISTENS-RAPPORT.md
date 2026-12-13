@@ -93,3 +93,189 @@ Ingen tall i de avledede filene måtte rettes. Skribentene hadde fått med alle 
 | `venture/app/index.html` | Nei | Nei | Ingen konsollfeil, ingen overflyt |
 
 Bare tekst er endret i HTML-filene (ord-diff mot v1.2). Markup, stil og skript er uendret. Skribentene lot lysringen i Målerommet («lysring med 60 streker» og egen signallampe) og den personlige ringen (60 nøkkelmål) stå med vilje. Det er riktig, fordi ingen av dem er logoen.
+
+---
+
+## Tillegg: kontroll av §12 #35–38
+
+**Dato:** 13.12.2026
+**Rolle:** Uavhengig og kritisk kontroll av to trinn i arbeidsflyten: modellørens to nye varianter i finansmodellen og skribentenes oppdatering av de avledede dokumentene til BESLUTNINGER v1.3 §12 #35–38. Rapportene fra begge trinnene er ikke tatt for god fisk. Alt under er kontrollert i filene, mot `git diff HEAD` (commit e2d67f1).
+**Grunnlag:** BESLUTNINGER v1.3 §3, §8, §9, §11 og §12, særlig rad 35–38 («Tillegg etter kontrollen av v1.3»).
+**Ikke endret:** `BESLUTNINGER.md`, `research/`, modellen (`bygg_modell.py`, xlsx og `csv/`). I `finans/README.md` er bare én tekstfeil rettet.
+
+### T1. Metode
+
+1. **Base, Nedside og Oppside er uendret.**
+   - `git diff --quiet HEAD` og `git hash-object` gir samme blob for 13 av 16 filer i `finans/csv/`.
+   - De fem filene i oppdraget er også sammenlignet tall for tall mot HEAD, og ingen verdier avviker:
+
+     | Fil | Celler | Tallverdier | Avvik |
+     |---|---|---|---|
+     | `aarlig_sammendrag.csv` | 1 067 | 658 | 0 |
+     | `aarlig_alle_scenarioer.csv` | 414 | 322 | 0 |
+     | `klinikker.csv` | 2 016 | 591 | 0 |
+     | `resultater_alle_scenarioer.json` | 4 182 | 2 657 | 0 |
+     | `kontroller.csv` | 125 | 35 | 0 |
+
+   - Tre filer er endret:
+     - I `scenarioresultater.json` og `varianter_prissteg.json` er alle eksisterende nøkler sammenlignet rekursivt, med 0 avvik. De eneste nye nøklene er `base_hel_nb` og `base_dkfi_nb`.
+     - I `sensitivitet.csv` er bare tittelen på tabell 6 endret, og det er lagt til to rader og én merknad.
+   - **Arbeidsboken celle for celle mot HEAD:**
+     - Forside, Klinikker, Månedlig, Årlig, Oslo_enhet, Etablering_Oslo og Kapital har 0 endrede celler.
+     - Forutsetninger har én endret celle (H161, kildeteksten for `inp_PopupTakFraAar`). Kontroller har også én (B4, feilsjekken dekker nå Sensitivitet til rad 105).
+     - Sensitivitet er endret bare fra rad 43.
+     - Det er fortsatt 51 638 formler, og de navngitte områdene er like.
+2. **Egen omregning av modellen.** Kopier av den leverte generatoren er regnet om i LibreOffice i scratch-mappen, for Base, Nedside, `base_hel_nb` og `base_dkfi_nb`.
+   - **Variantene:** Konsern-EBITDA 2027–2033, kasse des. 2033 og dypeste akkumulerte kontantstrøm er like med `varianter_prissteg.json`.
+   - **Grunnleggerprisen:**
+     - Raden «herav grunnleggerpris» for Oslo gir 795,5 målinger i Base (231,5 / 265,2 / 298,8 i nov. 2027–jan. 2028) og 715,95 i Nedside (feb.–apr. 2028).
+     - Utnyttelsen i Oslo er 25,0 / 28,6 / 32,3 % i nov.–jan.
+   - **Testen uten Series B** er kjørt på nytt for begge variantene. Begge gir ALT OK, og venturelånet trekkes ikke. Bare Stavanger-delen «Series B lukket» er ikke nådd.
+
+     | Variant | Laveste kasse etter mai 2030 (MNOK) | Kasse des. 2033 (MNOK) |
+     |---|---|---|
+     | Helsinki til neste bølge | 51,9 (nov. 2032) | 59,1 |
+     | København og Helsinki til neste bølge | 80,3 (aug. 2033) | 82,8 |
+
+   - **Pop-up-testen** er lest i resultatfilene fra modellørens scratch-kjøring (`popup_out/E0–E5`), og alle tall i tabellen i README stemmer.
+     - Med 3 måneder per opphold gir hvert opphold 1 240 / 2 = 620 målinger. Med 2 måneder er tallet 827 / 2 ≈ 410.
+     - Konsern-EBITDA uten prissteg blir −15,07 mot −15,73 i 2033, altså ca. 0,6 MNOK bedre.
+     - Kretsen taper 0,28–0,31 MNOK per aktiv måned.
+3. **Nøkkeltallene for variantene** er regnet på nytt fra `varianter_prissteg.json`. Hver forekomst er kontrollert:
+   - FORRETNINGSPLAN kap. 13.7, 14.6 (tabell og lesning), 14.8 punkt 6, risiko 14 og vedlegg C rad 17–18
+   - PITCH vedlegg A1 og A2
+   - INVESTOR-FAQ sp. 10, 21 og 23
+   - FAKTAARK punkt 165–189
+   - `finans/README.md`
+
+   **Avstemming 2033 (MNOK):**
+
+   | | Helsinki til neste bølge | København og Helsinki til neste bølge |
+   |---|---|---|
+   | Konsern-EBITDA, fall mot Base (20,40) | 20,40 − 11,42 = 8,98 | 20,40 − 3,18 = 17,22 |
+   | Klinikk-EBITDA, fall mot Base (84,15) | 84,15 − 71,89 = 12,26 | 84,15 − 59,31 = 24,84 |
+   | HK-kostnad, besparelse mot Base (60,75) | 60,75 − 57,47 = 3,28 | 60,75 − 53,13 = 7,62 |
+   | Kontroll: klinikk-EBITDA minus HK-besparelse | 12,26 − 3,28 = 8,98 | 24,84 − 7,62 = 17,22 |
+
+   HK-besparelsen i 2033 består av:
+   - landssjef: 1,65 og 4,18
+   - HK-drift: 0,29 og 0,58
+   - sentral merkevare: 1,34 og 2,86
+
+   **2031:** Variantene er 2,93 og 0,90 MNOK bedre enn Base. Helsinki har −0,35 i klinikk-EBITDA og København +5,81, og hovedkontoret sparer 2,57 og 6,35.
+
+   **Øvrige tall:** Disse stemmer med JSON-filen.
+
+   | | Helsinki til neste bølge | København og Helsinki til neste bølge |
+   |---|---|---|
+   | Kasse des. 2031 / 2033 | 282,0 / 290,0 | 319,5 / 313,7 |
+   | Dypeste akkumulerte kontantstrøm | −325,4 (nov. 2032) | −298,9 (aug. 2033) |
+   | Første positive måned | mai 2032 | aug. 2032 |
+   | Klinikker som når (a) / (b) / begge | 6 / 6 / 6 av 6 | 5 / 5 / 5 av 5 |
+   | Faste klinikker / land i 2033 | 6 / 2 | 5 / 1 |
+   | Laveste år for pop-up | −1,49 (2029) | −1,49 (2029) |
+
+   - I begge variantene er pop-up-tallene de samme som i Base, og 0 av 17 modellerte portdeler er ikke nådd.
+4. **Ordlyden mot BESLUTNINGER:** Hver avledet fil er lest mot ordlyden i §3, §8 og §12 #35–38:
+   - pop-up-taket per kalenderår fra 2029, med 2028 unntatt, og at kretsen nedskaleres eller avvikles etter pågående opphold med kvartalsvis styrevedtak
+   - at målingen må være gjennomført innen 31.01.2028, og regelen om fullbooket
+   - 4,7 mot 9,35 MNOK
+   - de to variantene
+5. **Søk etter utdatert tekst** i alle md- og html-filer i `venture/`, uten `research/` og historikkradene i BESLUTNINGER:
+   - Søkeord: «ikke regnet», «ikke modellert», «ikke beregnet», «not modelled», «uavklart», «ikke avklart», «ikke avgjort», «startår», «avklares», «4,8 mot 9,5», «4,8 og 9,5», «9,5 MNOK», «egen variant», «ingen variant», «pop-up fortsetter», «bør bekrefte», «sier uttrykkelig om», «vilkårene skal si» og alle forekomster av «−1,5», «31.01.2028» og «31 January 2028».
+   - Hvert treff er lest i sammenheng.
+6. **HTML:**
+   - Den innebygde JavaScript-koden i `nettside/index.html` er syntakssjekket med `node --check`.
+   - Siden er røyktestet med et eget Playwright-skript: 10 ruter × nb og en × 1280 og 390 px gir 40 sidevisninger. Det var ingen konsollfeil, ingen horisontal overflyt, riktig `lang` overalt, og den nye teksten om grunnleggerprisen ble funnet på Forside, Priser, Bestill og Venteliste i begge språk.
+   - Denne kontrollen har ikke endret HTML.
+7. **Tabellsjekk:** Kolonnetallet i alle markdown-tabeller i de ti endrede md-filene er sjekket. Det ga ett gammelt avvik (rettelse T2.7).
+
+### T2. Rettelser
+
+Linjenummer gjelder filen etter rettelsen.
+
+| # | Fil:linje | Gammelt | Nytt | Grunnlag |
+|---|---|---|---|---|
+| T2.1 | `pitch/INVESTOR-FAQ.md:237` | «Pop-up-kretsen bryter da taket på −1,5 MNOK per år, så den nedskaleres …» | «… taket på −1,5 MNOK per kalenderår, så den nedskaleres …» | B §8, §12 #36. Måleperioden skal stå riktig i investorsvaret |
+| T2.2 | `pitch/INVESTOR-FAQ.md:239` | «*Kilder: BESLUTNINGER §3, §8, §11 og §12 #32;» | «*Kilder: BESLUTNINGER §3, §8, §11 og §12 #32 og #36;» | Svaret i sp. 10 viser til #36, men kildelinjen gjorde det ikke |
+| T2.3 | `FORRETNINGSPLAN.md:1503` | «De andre er tolkninger, tillegg eller estimater som planen bruker.» | «De andre er løst eller er tolkninger, tillegg eller estimater som planen bruker.» | Rad 2 og 15 i vedlegg C har status «Løst», og rad 16 «Følger beslutningen». Innledningen stemte ikke med tabellen |
+| T2.4 | `FORRETNINGSPLAN.md:1387` | «… (BESLUTNINGER §§ 8 og 11, kap. 13.7) \|» (risiko 14) | «… (BESLUTNINGER §§ 8 og 11, kap. 13.7 og 14.6) \|» | Raden har nå tallene for variantene, og de står i kap. 14.6 |
+| T2.5 | `finans/README.md:748` | «Feilskannet i Kontroller dekker …» | «Feilsjekken i Kontroller dekker …» | Tekstfeil i ny tekst. Stammen er det samme som i et forbudt kategoriord (B §10) |
+| T2.6 | `qa/MODELL-REVISJON-v1.1.md:319` | «… der feilskannet nå dekker …» | «… der feilsjekken nå dekker …» | Samme som T2.5 |
+| T2.7 | `qa/FAKTAARK-v1.3.md:118–119` | Punkt 75–80 sto med 3 celler i tabellen med 7 kolonner i del G | Ny tabellhode «\| # \| Fakta \| Kilde \|» foran punkt 75 | Gammel tabellfeil som skribentene meldte. Fakta og nummer er uendret |
+
+**Ordbudsjettet i planen:** 25 519 → 26 019 ord (+1,96 %), fortsatt under +2 %.
+
+**Ingen tall** i de avledede filene måtte rettes.
+
+### T3. Kontrollert uten avvik
+
+- **#35 (4,7 mot 9,35):**
+  - Tallene stemmer i planen (kap. 6.1, 14.1, risiko 3 og vedlegg C rad 15), i FAQ sp. 8 og 10 (4,70), i TEASER (4,7), i FAKTAARK punkt 30 og 165 og i README (avvik 7 og rad 35).
+  - «4,8 mot 9,5» står bare igjen som merket historikk: README «Endringer fra v1.1 til v1.2» rad 20, MODELL-REVISJON-seksjonene for v1.1 og v1.3, FAKTAARK punkt 30 og 165 («før §12 #35») og kap. 5 punkt 1 i denne rapporten.
+  - Vedlegg C rad 3 har ikke lenger tallene.
+- **#36 (pop-up-taket):** Måleperioden og hva som skjer når taket brytes, står likt med B §8:
+  - planen: kap. 13.1 punkt 3, 13.2, 13.7, 14.1, risiko 6, ordlisten og vedlegg C rad 16
+  - PITCH: slide 12
+  - FAQ: sp. 10 og 21
+  - FAKTAARK: punkt 68, 143 og 166–169
+  - README: avvik 5, Pop-up-taket og risiko 12
+
+  To steder viser ikke måleperioden: pop-up-raden i tabellen på slide 12 («per år») og raden «(tak −1,5)» i planens kap. 14.5. Ingen av dem er feil, og måleperioden står i teksten rett ved. Planens nedskaleringstall er −1,23 for laveste år (to opphold à 2 mnd. fra nov. 2028). Det stemmer med README.
+- **#37 (grunnleggerprisen):** Både vilkåret og regelen om fullbooket står i:
+  - planen: kap. 6.1, 11.2 og vedlegg C rad 17
+  - PITCH: slide 8, mens slide 10 bare har vilkåret
+  - LANSERINGSPLAN: fase 3, invitasjonsbølgene, merknaden om kapasitet, rettferdighetsraden og jan. 2028
+  - COMPLIANCE-SJEKKLISTE: I4
+  - TIDSPLAN-2027 og APP-SPEC §2.1
+  - FAKTAARK: punkt 20, 148 og 170–172
+
+  Nettsiden har vilkåret alle fem steder i hvert språk, og regelen om fullbooket i prislisten. Base-tallet 796 (795,5) og «25–32 %» er bekreftet ved omregning.
+- **#38 (variantene):**
+  - Navnene er brukt likt overalt.
+  - Planens tabell 6 har samme tall som README tabell 6 og `sensitivitet.csv`.
+  - Ingen fil sier lenger at varianten «ikke er regnet» eller «ikke er modellert». Treffene på «ikke modellert» gjelder nå bare erstatningen i §11, pristestene som operasjonelle portdeler, styrevedtaket i Nedside og portdelen «København-lokalet signert».
+- **Historiske punkter:** Disse står med v1.3-merking og følges opp i T4:
+  - kap. 5 punkt 2–5 i denne rapporten
+  - MODELL-REVISJON v1.3 punkt 6 og 9, fulgt opp i seksjonen «v1.3 tillegg»
+
+### T4. Punkter for founder
+
+1. **Grunnleggerprisen ved forsinket åpning** (README avvik 20, plan vedlegg C rad 17, TIDSPLAN-2027 og FAKTAARK 172). §3 og §12 #37 har bare den faste fristen 31.01.2028, med regelen om fullbooket for kunder som har betalt. Modellen flytter fristen like mye som Oslo-åpningen. Nedside gir derfor 716 målinger på grunnleggerpris i feb.–apr. 2028 (bekreftet ved omregning). To spørsmål må avgjøres før tilbudet åpner:
+   - **Forsinkelse kjent før lansering:** `drift/TIDSPLAN-2027.md:120` har fra før en regel om at styret vedtar en ny sluttdato hvis forsinkelsen kommer før uke 35. Det er samme mekanisme som modellen bruker, men §3 har den ikke.
+   - **Forsinkelse etter lansering:** Det er ikke avgjort om den regnes som «fullbooket».
+2. **Series B-porten uten København (§9).** I varianten «København og Helsinki til neste bølge» er portdelen «København-lokalet signert» ikke oppfylt. Etter §8 utsettes da runden, og Stavanger-porten krever at Series B er lukket. Modellen beholder runden, og det krever en endret port. Testen uten Series B gir laveste kasse på 80,3 MNOK, så runden er i den varianten mest buffer.
+3. **Erstatning etter §11:** At en norsk by eller et pop-up-opphold tar plassen, er ikke modellert (§12 #38 ber om varianter uten erstatning).
+4. **Nedskalering av pop-up er ikke en variant i modellen.** Tabellen i FAQ sp. 10 og tabell 6 viser kretsen i full skala i banene uten prissteg. Dette er forklart i det interne notatet og i README.
+5. **Helsinki-varianten er positiv i 2032 med bare 0,2 MNOK.** Det første positive året er derfor skjørt.
+6. **Kosmetisk feil i tilbakebetalingstabellen:** Kolonnen «Klinikk-EBITDA driftsår 3» viser «for tidlig» for klinikker som ikke er med. Tellingene er riktige.
+7. **Punktene i kap. 5 i denne rapporten:**
+   - punkt 1 er avgjort i #35
+   - punkt 2 og 3 er avgjort i #36
+   - punkt 4 er avgjort i #37, men punkt 1 over står åpent
+   - punkt 5 er avgjort i #38 for variantene, og regel (b) hviler fortsatt på det lineære anslaget for fire klinikker
+   - punkt 6 og 7 er uendret
+
+### T5. Filer endret i denne arbeidsflyten (`git diff --numstat` mot e2d67f1)
+
+| Fil | Linjer + / − | Endret av |
+|---|---|---|
+| `venture/FORRETNINGSPLAN.md` | 23 / 16 | Skribentene og denne kontrollen (T2.3 og T2.4) |
+| `venture/pitch/PITCH.md` | 9 / 9 | Skribentene |
+| `venture/nettside/index.html` | 12 / 12 | Skribentene, bare synlig tekst i nb og en. Denne kontrollen har ikke endret filen |
+| `venture/pitch/INVESTOR-FAQ.md` | 21 / 9 | Skribentene og denne kontrollen (T2.1 og T2.2) |
+| `venture/qa/FAKTAARK-v1.3.md` | 49 / 8 | Skribentene og denne kontrollen (T2.7) |
+| `venture/finans/README.md` | 77 / 11 | Modelløren og denne kontrollen (T2.5) |
+| `venture/qa/MODELL-REVISJON-v1.1.md` | 69 / 0 | Modelløren og denne kontrollen (T2.6) |
+| `venture/finans/bygg_modell.py` | 27 / 4 | Modelløren |
+| `venture/finans/Krino_finansmodell.xlsx` | binær (703 658 → 704 210 byte) | Modelløren, regenerert |
+| `venture/finans/csv/sensitivitet.csv` | 4 / 1 | Modelløren |
+| `venture/finans/csv/scenarioresultater.json` | 92 / 0 | Modelløren |
+| `venture/finans/csv/varianter_prissteg.json` | 3 584 / 0 | Modelløren |
+| `venture/drift/LANSERINGSPLAN.md` | 6 / 6 | Skribentene |
+| `venture/drift/COMPLIANCE-SJEKKLISTE.md` | 2 / 2 | Skribentene |
+| `venture/drift/TIDSPLAN-2027.md` | 2 / 2 | Skribentene |
+| `venture/app/APP-SPEC.md` | 2 / 2 | Skribentene |
+| `venture/qa/KONSISTENS-RAPPORT.md` | dette tillegget | Denne kontrollen |
+
+`pitch/TEASER.md`, `BESLUTNINGER.md` og `research/` er ikke endret. Ingenting er committet.

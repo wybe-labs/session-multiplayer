@@ -1,6 +1,6 @@
 # Krino – investorpresentasjon, seed 2027
 
-*Versjon 1.3, 13.12.2026. Oppdatert til founder-beslutninger v1.3 og finansmodellen v1.3. Utarbeidet for founder & CEO. Konfidensielt utkast, ikke for distribusjon før punktene under «Status før møter» er avklart.*
+*Versjon 1.3.1, 13.12.2026. Oppdatert til founder-beslutninger v1.3 med tillegget i §12 #35–38, og finansmodellen v1.3. Utarbeidet for founder & CEO. Konfidensielt utkast, ikke for distribusjon før punktene under «Status før møter» er avklart.*
 
 **Grunnlag og regler for dokumentet**
 
@@ -248,7 +248,7 @@ Founder har avgjort seed-størrelsen (81 MNOK), klinikktallet (7 faste klinikker
   | Sammen | 8 290 kr for to |
   | Bedrift | 3 890 / 3 590 / 3 290 kr per ansatt |
   | Forsikringspartner | 3 590 kr |
-  | Grunnleggerpris | 3 690 kr for de 2 000 første private kundene eller til 31.01.2028, det som inntreffer først. Base venter ca. 800 innen datoen |
+  | Grunnleggerpris | 3 690 kr for de 2 000 første private kundene eller til 31.01.2028, det som inntreffer først. Målingen må være gjennomført innen datoen. Har kunden betalt før fristen, men ikke fått time fordi vi er fullbooket, gjelder prisen til første ledige time. Base venter ca. 800 innen datoen |
   | Gavekort | 4 490 kr. Gjelder én Kroppsmåling uansett senere prisendring, også etter prissteget, og er gyldig i 3 år fra kjøpet |
   | Ordinær pris fra 1.1.2029 (Base, med port) | 4 990 kr. Segmentprisene følger listeprisen (+11,1 %), deretter KPI (3 %) fra 2030 |
   | København / Helsinki (2027-prisnivå, testes lokalt før leien signeres) | DKK 4 250 inkl. moms / EUR 399, ca. DKK 4 870 / EUR 455 ved åpning i 2030 |
@@ -332,7 +332,7 @@ Founder har avgjort seed-størrelsen (81 MNOK), klinikktallet (7 faste klinikker
   - Ventelisten åpner 15.01.2027. Den som verver, får prioritet, ikke rabatt.
   - Budsjettet er 2,8 MNOK i 2027.
   - Målene er 4 000 påmeldte etter 8 uker, 10 000 før transje 2 i mai 2027, og 15 000 påmeldte og 2 500 depositum før åpning.
-- **Pilot og grunnleggerpris:** I oktober 2027 tar vi 400 inviterte gjennom en pilot til 2 490 kr. Piloten validerer 45-minutters slot. Deretter gjelder grunnleggerpris på 3 690 kr for de 2 000 første private kundene eller til 31.01.2028, det som inntreffer først. Base venter ca. 800 private kunder innen datoen.
+- **Pilot og grunnleggerpris:** I oktober 2027 tar vi 400 inviterte gjennom en pilot til 2 490 kr. Piloten validerer 45-minutters slot. Deretter gjelder grunnleggerpris på 3 690 kr for de 2 000 første private kundene eller til 31.01.2028, det som inntreffer først. Målingen må være gjennomført innen datoen. Base venter ca. 800 private kunder innen datoen.
 - **Krino Bedrift:**
   - Bedriftsmålingene legges til hverdager kl. 07.30–11.
   - Målgruppen er kunnskapsbedrifter i Vika, Aker Brygge og Bjørvika.
@@ -408,7 +408,7 @@ Founder har avgjort seed-størrelsen (81 MNOK), klinikktallet (7 faste klinikker
 - **Portene** måles når leien eller runden signeres. Tersklene er satt slik at Base passerer med liten margin og Nedside ikke passerer. Base passerer alle 17 modellerte portdeler. Hvis en port ikke er nådd, flyttes datoen, ikke terskelen.
 - **Pris i nye land:** Prisen settes slik at klinikken når tilbakebetalingsregelen med lokale lønninger, husleie og moms, og den testes lokalt før leien signeres. Holder ikke betalingsviljen, flyttes byen til neste bølge i stedet for å åpnes med tap.
 - **Tilbakebetaling per klinikk:** enkel tilbakebetaling ≤ 36 mnd. på driftsår 3 (a) og akkumulert ≤ 60 mnd. fra åpning (b). I Base når alle 7 faste klinikker begge reglene. (a) ligger på 20,6–26,0 mnd. Oslo Majorstuen (53 mnd.), Vika (55) og Bergen (46) er tilbakebetalt innen des. 2033. København (48), Helsinki (47), Trondheim (47) og Stavanger (49) når (b) på modellens lineære anslag, fordi de har færre enn 60 måneder i modellen (§8). De fire har fortsatt 3,5–17,1 MNOK igjen i des. 2033. I v1.2 brøt København (44,8 mnd.) og Helsinki (46,9 mnd.) regel (a). Med pris og format i v1.3 er tallene 20,6 og 21,8 mnd.
-- **Pop-up-kretsen** er et test- og anskaffelsesverktøy, ikke en klinikk, og er utenfor tilbakebetalingsregelen. Den måles på belegg og venteliste i byene som vurderes for fast klinikk. Taket er −1,5 MNOK i klinikk-EBITDA per år, og i Base er det svakeste året −1,49 MNOK (2029).
+- **Pop-up-kretsen** er et test- og anskaffelsesverktøy, ikke en klinikk, og er utenfor tilbakebetalingsregelen. Den måles på belegg og venteliste i byene som vurderes for fast klinikk. Taket er −1,5 MNOK i klinikk-EBITDA per kalenderår fra 2029 (oppstartsåret 2028 er unntatt), og i Base er det svakeste året −1,49 MNOK (2029). Brytes taket i prognosen, nedskaleres eller avvikles kretsen.
 - **Neste bølge fra 2032 (ikke i Base):** Dublin, Stockholm og Zürich eller Hamburg, med samme tilbakebetalingsregel. Den finansieres med Series C eller egen kontantstrøm.
 - **Ett system for hele Europa:** én konseptbok («klinikk i boks»), én CE-merket utstyrsliste, Krino Academy for opplæring, en sentral hudlege-hub i Oslo som ren telemedisin (C-115/24) og en flerspråklig app.
 
@@ -422,7 +422,7 @@ Founder har avgjort seed-størrelsen (81 MNOK), klinikktallet (7 faste klinikker
 **Talenotat (ca. 85 sek.):**
 «Utrullingen følger ett prinsipp: vi går dit Neko har skapt etterspørsel, men ikke har klinikk, og vi venter med Stockholm, London og Tyskland. Innen utgangen av 2031 har vi sju faste klinikker i tre land: to i Oslo, Bergen, Trondheim, Stavanger, København og Helsinki, og en pop-up-krets som tester byene før vi bygger fast. Hver by må passere en port på datoen da leien signeres. Vika krever 55 prosent utnyttelse i Oslo og fem bedriftsavtaler. København krever 80 prosent i Oslo og bindende svar på dansk moms. Stavanger krever gode pop-up-tall og at Series B er lukket. Vi styrer også på tilbakebetaling per klinikk: maks tre år på tredje driftsår og maks fem år fra åpning. I forrige versjon av planen brøt København og Helsinki den regelen. Jeg bøyde ikke regelen. Jeg hevet prisen der og gjorde København til en standardklinikk. Nå når alle sju begge kravene i modellen, fire av dem på anslag. Prisen testes lokalt før leien signeres, og holder den ikke, venter byen til neste bølge. Modellen følger datoene, men vi styrer etter portene.»
 
-**Kilder:** BESLUTNINGER §8, §9, §11 og §12 #14–15, #18, #22 og #23–27; modellen, ark Klinikker (porttabell og tilbakebetaling per klinikk), Årlig og Kontroller (pop-up-taket); finans/README («Porter», «Tilbakebetaling per klinikk», risiko 6, 8 og 12); notat 09 §5.2–5.5; notat 10 §1, §3.4; notat 11 §1; notat 12 §1.
+**Kilder:** BESLUTNINGER §8, §9, §11 og §12 #14–15, #18, #22, #23–27 og #36; modellen, ark Klinikker (porttabell og tilbakebetaling per klinikk), Årlig og Kontroller (pop-up-taket); finans/README («Porter», «Tilbakebetaling per klinikk», risiko 6, 8 og 12); notat 09 §5.2–5.5; notat 10 §1, §3.4; notat 11 §1; notat 12 §1.
 
 ---
 
@@ -632,7 +632,7 @@ Founder har avgjort seed-størrelsen (81 MNOK), klinikktallet (7 faste klinikker
   - 5 290 kr fra 2029
   - CAC 600 kr
 - **Hvis prissteget ikke holder** og utrullingen fortsetter uendret, blir konsern-EBITDA −59,5 / −26,4 / −15,7 MNOK i 2031–2033, kassen i 2033 148,8 MNOK og det dypeste kontantbehovet −452,7 MNOK. Ingen av de sju faste klinikkene når da tilbakebetalingsregelen. Derfor settes utrullingen etter København på vent uten prissteget (§3). I den banen (Helsinki, Trondheim og Stavanger åpnes ikke) blir konsern-EBITDA −32,8 / −27,0 / −27,4 MNOK, kassen i 2033 247,0 MNOK og det dypeste kontantbehovet −359,3 MNOK, og ingen av de fire faste klinikkene når tilbakebetalingsregelen.
-- **Hvis København og Helsinki åpnes med v1.2-pris og -format** (DKK 3 950 flaggskip / EUR 359), blir konsern-EBITDA 2033 8,1 MNOK og kassen i 2033 229,0 MNOK, og begge byene bryter regel (a) med 45,8 og 47,8 mnd. Etter §8 flyttes byen da til neste bølge i stedet.
+- **Hvis København og Helsinki åpnes med v1.2-pris og -format** (DKK 3 950 flaggskip / EUR 359), blir konsern-EBITDA 2033 8,1 MNOK og kassen i 2033 229,0 MNOK, og begge byene bryter regel (a) med 45,8 og 47,8 mnd. Etter §8 flyttes byen da til neste bølge i stedet. Uten erstatning blir konsern-EBITDA 2033 da 11,4 MNOK uten Helsinki og 3,2 MNOK uten begge byene (§12 #38).
 - **Hvis Series A forsinkes** og driften er uendret, oppstår et gap på 4,0 MNOK ved 3 måneders forsinkelse og 27,2 MNOK ved 6 måneder. Standby-fasiliteten på minst 30 MNOK dekker begge.
 
 **Visuelt forslag:**
@@ -644,7 +644,7 @@ Founder har avgjort seed-størrelsen (81 MNOK), klinikktallet (7 faste klinikker
   - 5 290 kr (Oppside): 5,5 / 9,0 / 11,8 / 13,2 / 14,6
 - Fargeskalaen går fra Grafitt via Isbre til Polarnatt, uten rødt.
 
-**Kilder:** modellen, ark Sensitivitet (tabell 1, 4, 6 og 7); finans/README («Scenarioer», «Finansiering og laveste kontantbeholdning», «Sensitivitet»); BESLUTNINGER §3, §8, §11 og §12 #13, #21 og #23–25.
+**Kilder:** modellen, ark Sensitivitet (tabell 1, 4, 6 og 7); finans/README («Scenarioer», «Finansiering og laveste kontantbeholdning», «Sensitivitet»); BESLUTNINGER §3, §8, §11 og §12 #13, #21, #23–25 og #38.
 
 ### A2 – Risiko og tiltak
 
@@ -663,7 +663,7 @@ Founder har avgjort seed-størrelsen (81 MNOK), klinikktallet (7 faste klinikker
 | Series A forsinkes 3–6 måneder | Standby-fasilitet på minst 30 MNOK avtalt med seed, og venturelån med ramme 80 MNOK fra 2029 som bare trekkes hvis kassen ellers faller under 20 MNOK |
 | Forsinket åpning | Lokale som allerede er godkjent som legekontor, betalt sommerarbeid og kapital dimensjonert til P90 (feb. 2028) |
 | Mva- og momsreglene endres | Bindende forhåndsuttalelse i Norge (feb. 2027) og bindende momsafgørelse i Danmark før København-porten (sep. 2029) |
-| Betalingsviljen i København eller Helsinki er lavere enn prisen som trengs (DKK 4 250 / EUR 399 i 2027-prisnivå) | Lokal pristest før leien signeres: konverteringen må være ≥ 80 % av konverteringen på DKK 3 750 / EUR 349 (§8). Holder ikke prisen, flyttes byen til neste bølge, og en norsk by eller pop-up-opphold tar plassen |
+| Betalingsviljen i København eller Helsinki er lavere enn prisen som trengs (DKK 4 250 / EUR 399 i 2027-prisnivå) | Lokal pristest før leien signeres: konverteringen må være ≥ 80 % av konverteringen på DKK 3 750 / EUR 349 (§8). Holder ikke prisen, flyttes byen til neste bølge, og en norsk by eller pop-up-opphold tar plassen. Uten erstatning koster det 9,0 MNOK i konsern-EBITDA 2033 for Helsinki og 17,2 for begge byene |
 | En klinikk bærer ikke hovedkontoret | Det er forventet. Hovedkontoret bæres når de fleste av de sju klinikkene er modne, i Base fra 2032, og kapitalen er dimensjonert til det punktet |
 
-**Kilder:** BESLUTNINGER §3, §8, §9, §11 og §12 #23–26; finans/README («Nøkkelrisikoer i tall», risiko 6, og «Tilbakebetaling per klinikk»); notat 08 §9; notat 09 §7.
+**Kilder:** BESLUTNINGER §3, §8, §9, §11 og §12 #23–26 og #38; finans/README («Nøkkelrisikoer i tall», risiko 6, og «Tilbakebetaling per klinikk»); notat 08 §9; notat 09 §7.

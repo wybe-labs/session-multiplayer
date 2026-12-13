@@ -761,7 +761,7 @@ const NB = {
     ],
     priceH: 'Én pris',
     priceText: 'Målingene, legesamtalen og oppfølging av funnene våre i 12 måneder. Ingen tilleggstester i rommet.',
-    priceFounder: 'Grunnleggerpris 3 690 kr for de 2 000 første private kundene, til og med 31.01.2028 – det som kommer først.',
+    priceFounder: 'Grunnleggerpris 3 690 kr for de 2 000 første private kundene, til og med 31.01.2028 – det som kommer først. Målingen må være gjennomført innen 31.01.2028.',
     priceInc: ['Alle målingene i hud, hjerte og kar, kropp, øye og blod', '20 minutter med lege samme dag', 'Hudlegevurdering og ny kontroll ved behov i 12 måneder', 'Fastlegebrev via Norsk helsenett, med mindre du reserverer deg', 'Én følgeperson uten ekstra kostnad'],
     priceLink: 'Se alle priser',
     whyH: 'Hvorfor det er verdt å se',
@@ -799,7 +799,7 @@ const NB = {
     lead: 'Krino Kroppsmåling koster 4 490 kr. Det inkluderer målingene, legesamtalen og oppfølging av funnene våre i 12 måneder. Helsetjenester er unntatt fra merverdiavgift, så prisene er sluttpriser.',
     cards: [
       { id: 'kroppsmaling', name: 'Krino Kroppsmåling', p: '4 490', unit: 'kr', d: 'Én måling med legesamtale samme dag og 12 måneders oppfølging.', main: true },
-      { id: 'grunnlegger', name: 'Grunnleggerpris', p: '3 690', unit: 'kr', d: 'For de 2 000 første private kundene, til og med 31.01.2028 – det som kommer først.' },
+      { id: 'grunnlegger', name: 'Grunnleggerpris', p: '3 690', unit: 'kr', d: 'For de 2 000 første private kundene, til og med 31.01.2028 – det som kommer først. Målingen må være gjennomført innen datoen.' },
       { id: 'medlem', name: 'Krino Medlem', p: '3 790', unit: 'kr/år', d: 'Ny måling hvert år, med Bursdagstimen. Fornyes bare når du sier ja.' },
       { id: 'sammen', name: 'Krino Sammen', p: '8 290', unit: 'kr', d: 'To personer samme dag, med hver sin legesamtale.' }
     ],
@@ -808,7 +808,7 @@ const NB = {
     th: ['Tjeneste', 'Merknad', 'Pris'],
     rows: [
       ['Krino Kroppsmåling', 'Alt i målingen og legesamtalen, og oppfølging i 12 måneder', '4 490 kr'],
-      ['Grunnleggerpris', 'For de 2 000 første private kundene, til og med 31.01.2028 – det som kommer først', '3 690 kr'],
+      ['Grunnleggerpris', 'For de 2 000 første private kundene, til og med 31.01.2028 – det som kommer først. Målingen må være gjennomført innen 31.01.2028. Har du betalt før fristen, men ikke fått time fordi vi er fullbooket, beholder du prisen til første ledige time', '3 690 kr'],
       ['Krino Medlem', 'Ny måling hvert år. Fornyes bare med ditt uttrykkelige samtykke', '3 790 kr/år'],
       ['Krino Sammen', 'To personer samme dag', '8 290 kr'],
       ['Gavekort', 'Én Krino Kroppsmåling, også om prisen endres. Gyldig i 3 år. Fullpris – ingen kampanjer', '4 490 kr']
@@ -842,7 +842,7 @@ const NB = {
     p1H: 'Hva vil du bestille?',
     products: [
       { id: 'kroppsmaling', name: 'Krino Kroppsmåling', price: 4490, unit: '', d: 'Én måling, lege samme dag og 12 måneders oppfølging.' },
-      { id: 'grunnlegger', name: 'Grunnleggerpris', price: 3690, unit: '', d: 'For de 2 000 første private kundene, til og med 31.01.2028 – det som kommer først.' },
+      { id: 'grunnlegger', name: 'Grunnleggerpris', price: 3690, unit: '', d: 'For de 2 000 første private kundene, til og med 31.01.2028 – det som kommer først. Målingen må være gjennomført innen datoen.' },
       { id: 'sammen', name: 'Krino Sammen', price: 8290, unit: 'for to', d: 'To personer samme dag, med hver sin legesamtale.' },
       { id: 'medlem', name: 'Krino Medlem', price: 3790, unit: 'per år', d: 'Ny måling hvert år med Bursdagstimen. Fornyes bare når du sier ja.' }
     ],
@@ -1088,8 +1088,8 @@ const NB = {
   },
   waitlist: {
     h1: 'Kom på ventelisten',
-    lead: 'Krino Majorstuen åpner 1. november 2027. På ventelisten får du beskjed først, og de 2 000 første private kundene får grunnleggerpris til og med 31.01.2028.',
-    points: [['3 690 kr', 'Grunnleggerpris for de 2 000 første private kundene, til og med 31.01.2028'], ['400', 'fra ventelisten inviteres til pilotmåling i oktober 2027'], ['Prioritet', 'når du inviterer noen: tidligere invitasjon før åpning, 400 kr på neste måling etter åpning (maks 5)']],
+    lead: 'Krino Majorstuen åpner 1. november 2027. På ventelisten får du beskjed først, og de 2 000 første private kundene får grunnleggerpris på målinger gjennomført til og med 31.01.2028.',
+    points: [['3 690 kr', 'Grunnleggerpris for de 2 000 første private kundene, på målinger til og med 31.01.2028'], ['400', 'fra ventelisten inviteres til pilotmåling i oktober 2027'], ['Prioritet', 'når du inviterer noen: tidligere invitasjon før åpning, 400 kr på neste måling etter åpning (maks 5)']],
     fEmail: 'E-post', fZip: 'Postnummer', fZipHint: 'Fire siffer', fInterest: 'Jeg er interessert som',
     iPriv: 'Privatperson', iBiz: 'Bedrift',
     consent: 'Ja, send meg e-post om åpningen og invitasjonen min. Jeg kan melde meg av når som helst.',
@@ -1242,7 +1242,7 @@ const EN = {
     ],
     priceH: 'One price',
     priceText: 'The measurements, the consultation and follow-up of our findings for 12 months. No add-on tests in the room.',
-    priceFounder: 'Founding price NOK 3,690 for the first 2,000 private customers, until 31 January 2028 – whichever comes first.',
+    priceFounder: 'Founding price NOK 3,690 for the first 2,000 private customers, until 31 January 2028 – whichever comes first. The measurement must be completed by 31 January 2028.',
     priceInc: ['Every measurement of skin, heart and vessels, body, eyes and blood', '20 minutes with a doctor the same day', 'Dermatologist review and re-check when needed, for 12 months', 'GP letter through the Norwegian Health Network, unless you opt out', 'One companion at no extra cost'],
     priceLink: 'See all prices',
     whyH: 'Why it is worth looking',
@@ -1280,7 +1280,7 @@ const EN = {
     lead: 'Krino Baseline costs NOK 4,490. It includes the measurements, the consultation and follow-up of our findings for 12 months. Health services are exempt from VAT in Norway, so these are final prices.',
     cards: [
       { id: 'kroppsmaling', name: 'Krino Baseline', p: '4,490', unit: 'NOK', d: 'One measurement with a same-day consultation and 12 months of follow-up.', main: true },
-      { id: 'grunnlegger', name: 'Founding price', p: '3,690', unit: 'NOK', d: 'For the first 2,000 private customers, until 31 January 2028 – whichever comes first.' },
+      { id: 'grunnlegger', name: 'Founding price', p: '3,690', unit: 'NOK', d: 'For the first 2,000 private customers, until 31 January 2028 – whichever comes first. The measurement must be completed by that date.' },
       { id: 'medlem', name: 'Krino Member', p: '3,790', unit: 'NOK/yr', d: 'A new measurement every year, with the Birthday Visit. Renews only when you say yes.' },
       { id: 'sammen', name: 'Krino Together', p: '8,290', unit: 'NOK', d: 'Two people on the same day, each with their own consultation.' }
     ],
@@ -1289,7 +1289,7 @@ const EN = {
     th: ['Service', 'Note', 'Price'],
     rows: [
       ['Krino Baseline', 'Everything in the measurement and consultation, and 12 months of follow-up', 'NOK 4,490'],
-      ['Founding price', 'For the first 2,000 private customers, until 31 January 2028 – whichever comes first', 'NOK 3,690'],
+      ['Founding price', 'For the first 2,000 private customers, until 31 January 2028 – whichever comes first. The measurement must be completed by 31 January 2028. If you paid before the deadline but could not get an appointment because we were fully booked, you keep the price for the first available appointment', 'NOK 3,690'],
       ['Krino Member', 'A new measurement every year. Renews only with your explicit consent', 'NOK 3,790/yr'],
       ['Krino Together', 'Two people on the same day', 'NOK 8,290'],
       ['Gift card', 'One Krino Baseline, even if the price changes. Valid for 3 years. Full price – no campaigns', 'NOK 4,490']
@@ -1323,7 +1323,7 @@ const EN = {
     p1H: 'What would you like to book?',
     products: [
       { id: 'kroppsmaling', name: 'Krino Baseline', price: 4490, unit: '', d: 'One measurement, a same-day doctor and 12 months of follow-up.' },
-      { id: 'grunnlegger', name: 'Founding price', price: 3690, unit: '', d: 'For the first 2,000 private customers, until 31 January 2028 – whichever comes first.' },
+      { id: 'grunnlegger', name: 'Founding price', price: 3690, unit: '', d: 'For the first 2,000 private customers, until 31 January 2028 – whichever comes first. The measurement must be completed by that date.' },
       { id: 'sammen', name: 'Krino Together', price: 8290, unit: 'for two', d: 'Two people on the same day, each with their own consultation.' },
       { id: 'medlem', name: 'Krino Member', price: 3790, unit: 'per year', d: 'A new measurement every year with the Birthday Visit. Renews only when you say yes.' }
     ],
@@ -1569,8 +1569,8 @@ const EN = {
   },
   waitlist: {
     h1: 'Join the waitlist',
-    lead: 'Krino Majorstuen opens on 1 November 2027. On the waitlist you hear first, and the first 2,000 private customers get the founding price until 31 January 2028.',
-    points: [['NOK 3,690', 'Founding price for the first 2,000 private customers, until 31 January 2028'], ['400', 'people from the waitlist invited to a pilot measurement in October 2027'], ['Priority', 'when you invite someone: an earlier invitation before opening, NOK 400 off your next measurement after opening (max 5)']],
+    lead: 'Krino Majorstuen opens on 1 November 2027. On the waitlist you hear first, and the first 2,000 private customers get the founding price on measurements completed by 31 January 2028.',
+    points: [['NOK 3,690', 'Founding price for the first 2,000 private customers, on measurements by 31 January 2028'], ['400', 'people from the waitlist invited to a pilot measurement in October 2027'], ['Priority', 'when you invite someone: an earlier invitation before opening, NOK 400 off your next measurement after opening (max 5)']],
     fEmail: 'Email', fZip: 'Postcode', fZipHint: 'Four digits', fInterest: 'I am interested as',
     iPriv: 'An individual', iBiz: 'A company',
     consent: 'Yes, email me about the opening and my invitation. I can unsubscribe at any time.',

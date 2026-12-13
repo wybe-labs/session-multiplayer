@@ -34,7 +34,7 @@ Labkost per panel (kr);450;900;10.0824;3.5197;9.3532;;;;;
 Legeminutter per måling;20;30;9.9983;6.773;9.3532;;;;;
 CAC per ny kunde (kr);400;1200;11.7965;5.2811;9.3532;;;;;
 Utnyttelse moden drift;0.7;0.9;5.8119;10.5337;9.3532;;;;;
-"6. Statiske varianter for konsernet: prissteget 2029, v1.2-pris i København og Helsinki, pause etter København, reinvestering og Series B (ekstra LibreOffice-kjøringer; oppdateres når bygg_modell.py kjøres)";;;;;;;;;;
+"6. Statiske varianter for konsernet: prissteget 2029, v1.2-pris i København og Helsinki, pause etter København, by til neste bølge, reinvestering og Series B (ekstra LibreOffice-kjøringer; oppdateres når bygg_modell.py kjøres)";;;;;;;;;;
 Variant;Konsern-EBITDA 2031;Konsern-EBITDA 2032;Konsern-EBITDA 2033;Første år positiv konsern-EBITDA;Klinikk-EBITDA 2033;Kontanter des. 2033;Oslo moden EBITDA;Færrest mnd brenning;Største finansieringsbehov;Faste klinikker (a) / (b) / begge
 Base med prissteg (4 990 fra 1.1.2029);-34.3165;6.7343;20.4027;2032;84.1488;268.3455;9.3532;3.3409;-355.0398;7 / 7 / 7 av 7
 Base uten prissteg (4 490 + KPI);-59.4595;-26.4412;-15.7283;ikke innen 2033;47.2658;148.7971;4.7047;3.3409;-452.7129;0 / 0 / 0 av 7
@@ -42,9 +42,12 @@ Oppside med prissteg (5 290 fra 1.1.2029);5.2522;47.289;60.2383;2031;124.9455;43
 Oppside uten prissteg (4 490 + KPI);-44.401;-15.8806;-7.6316;ikke innen 2033;55.6627;206.7846;5.782;4.8512;-397.7138;6 / 3 / 3 av 7
 Base med v1.2-pris og -format i København og Helsinki (DKK 3 950 flaggskip / EUR 359);-42.7874;-4.9098;8.0619;2033;71.5666;229.0397;9.3532;3.3409;-380.1362;5 / 5 / 5 av 7
 "Base uten prissteg, utrulling pauset etter København (ikke Helsinki, Trondheim og Stavanger fast; pop-up fortsetter)";-32.821;-27.0038;-27.4041;ikke innen 2033;27.7566;246.9753;4.7047;3.3409;-359.2904;0 / 0 / 0 av 4
+"Base, Helsinki til neste bølge (pristesten i Helsinki holder ikke; ingen erstatning)";-31.3918;0.2153;11.4214;2032;71.8872;290.0199;9.3532;3.3409;-325.3822;6 / 6 / 6 av 6
+"Base, København og Helsinki til neste bølge (begge pristestene holder ikke; ingen erstatning)";-33.4185;-7.3186;3.1796;2033;59.3101;313.7132;9.3532;3.3409;-298.884;5 / 5 / 5 av 5
 Base uten reinvestering av utstyr (inp_ReinvAndel = 0);-34.3165;6.7343;20.4027;2032;84.1488;278.5019;9.3532;3.3409;-353.86;7 / 7 / 7 av 7
 "Base uten Series B (inp_BBelop = 0; venturelånet trekkes ved behov)";-34.3165;6.7343;20.4027;2032;84.1488;37.3853;9.3532;3.3409;-355.0398;7 / 7 / 7 av 7
 "«Uten prissteg» = inp_NyListe2029 satt til 0 (bare KPI fra 2029), alt annet likt. «v1.2-pris og -format»: København DKK 3 950, Flaggskip DK 567 m², 20,7 + 9,3 = 30 MNOK inkl. moms og Helsinki EUR 359 (begge 2027-prisnivå); viser effekten av v1.3-beslutningen (§12 #23-25). «Pause etter København»: uten prissteg, Helsinki, Trondheim og Stavanger fast ikke åpnet (BESLUTNINGER v1.3 §3 og §11), pop-up fortsetter; landssjef Finland faller bort og prosjektleder for utrulling er 0 fra 2031, øvrige HK-roller som før.";;;;;;;;;;
+"«Til neste bølge» (BESLUTNINGER v1.3 §8, §11 og §12 #38): Base med prissteg; Helsinki, eller København og Helsinki, åpnes ikke fordi den lokale pristesten ikke holder, og ingen by tar plassen (bare scenarioflagget er 0). Klinikkens kostnader, compliance-etablering og landssjefen i landet faller bort med flagget; øvrige HK-roller og prosjektleder for utrulling som i Base. Series B (€20 m, mai 2030) er beholdt, men uten København er portdelen «København-lokalet signert» (§9) ikke oppfylt, så runden krever en endret port.";;;;;;;;;;
 «Uten reinvestering» = inp_ReinvAndel satt til 0 (som v1.1). «Uten Series B» = inp_BBelop satt til 0, med driften uendret: viser hvor mye av runden som er buffer.;;;;;;;;;;
 7. Scenarioer - statisk tabell, beregnet i Python ved omregning i LibreOffice (oppdateres når bygg_modell.py kjøres);;;;;;;;;;
 Nøkkeltall;Base;Nedside;Oppside;;;;;;;

@@ -1,6 +1,6 @@
 # Tidsplan 2027 – fra stiftelse til åpning 1.11.2027
 
-*Versjon 1.2, 13.12.2026 (oppdatert til BESLUTNINGER v1.3 og finansmodell v1.3). Eier: founder & CEO. Klinikksjef eier byggeprosjektet fra juni 2027. Grunnlag: BESLUTNINGER §§ 5–7 og 9, notat 04 §§ 7 og 10, notat 09 §§ 2.5 og 3.2–3.4, og notat 05 §8.*
+*Versjon 1.3, 13.12.2026 (oppdatert til BESLUTNINGER v1.3 med tillegget i §12 #35–38 og finansmodell v1.3). Eier: founder & CEO. Klinikksjef eier byggeprosjektet fra juni 2027. Grunnlag: BESLUTNINGER §§ 5–7 og 9, notat 04 §§ 7 og 10, notat 09 §§ 2.5 og 3.2–3.4, og notat 05 §8.*
 
 **Datoer:** P50 = åpning **1.11.2027** og P90 = **februar 2028** (BESLUTNINGER §7). Kapitalen er dimensjonert for P90. Simuleringen i notat 09 §3.4 ga P50 24.10.2027 og P90 1.12.2027 for det raske løpet (godkjent legekontor i bygget), og P50 21.12.2027 og P90 25.02.2028 for det tregere løpet. Oscars gate 20 er valgt fordi bygget har godkjent bruk som legekontor (BESLUTNINGER §5). Det gjør det raske løpet mulig.
 
@@ -117,7 +117,7 @@ P90-kolonnen er regnet **bakover fra P90-åpningen 25.02.2028** (notat 09 §3.4)
 **Hva forsinkelse koster:** ca. 1,75 MNOK per måned når den er kjent tidlig og ca. 3,0 MNOK når den er kjent sent (notat 09 §3.4). Fra P50 til P90 er det ca. 4 måneder, som gir ca. 7–12 MNOK. Det dekkes av kapitalen, som er dimensjonert for P90 (BESLUTNINGER §7). I finansmodellen er kontantbehovet 44,6 MNOK til åpning og 54,8 MNOK til P90 (Base).
 
 **Følger hvis åpningen blir senere enn 1.12.2027:**
-- **Grunnleggerprisen** gjelder de 2 000 første private kundene og bare til 31.01.2028, det som inntreffer først (BESLUTNINGER §3). Sluttdatoen kan ikke flyttes uten at tilbudet blir villedende (markedsføringsloven § 7). **Sluttdatoen kommuniseres derfor først når midlertidig brukstillatelse er sannsynlig (uke 35).** Skjer forsinkelsen før det, vedtar styret en ny sluttdato før tilbudet lanseres.
+- **Grunnleggerprisen** gjelder de 2 000 første private kundene og bare til 31.01.2028, det som inntreffer først (BESLUTNINGER §3). Målingen må være gjennomført innen datoen. Har kunden betalt før fristen, men ikke fått time fordi vi er fullbooket, gjelder prisen til første ledige time (§12 #37). Sluttdatoen kan ikke flyttes uten at tilbudet blir villedende (markedsføringsloven § 7). **Sluttdatoen kommuniseres derfor først når midlertidig brukstillatelse er sannsynlig (uke 35).** Skjer forsinkelsen før det, vedtar styret en ny sluttdato før tilbudet lanseres. Om en forsinkelse etter lanseringen skal behandles som «fullbooket», er ikke avgjort. Modellen flytter sluttdatoen med åpningen i Nedside (finans/README, avvik 20), og founder må avgjøre det før tilbudet åpner.
 - **Julegavekort** til full pris kan selges uansett. De er gyldige i 3 år fra kjøpet og gjelder én Kroppsmåling uansett senere prisendring (BESLUTNINGER §3). Kjøperen får vite den planlagte åpningsdatoen.
 - **Series A** har term sheet i okt. 2028 og lukking i des. 2028. Porten måles i oktober 2028 (BESLUTNINGER §9):
   - Oslo ≥ 60 % utnyttelse i sep.–okt.

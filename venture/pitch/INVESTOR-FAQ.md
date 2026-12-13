@@ -1,6 +1,6 @@
 # Krino – investor-FAQ, seed 2027
 
-*Versjon 1.3, 13.12.2026. Oppdatert til founder-beslutninger v1.3 og finansmodellen v1.3. Forberedelse til investormøter. Svarene er skrevet for muntlig bruk, med 30–90 sekunder per svar, og kildene står etter hvert svar.*
+*Versjon 1.3.1, 13.12.2026. Oppdatert til founder-beslutninger v1.3 med tillegget i §12 #35–38, og finansmodellen v1.3. Forberedelse til investormøter. Svarene er skrevet for muntlig bruk, med 30–90 sekunder per svar, og kildene står etter hvert svar.*
 
 **Regler for svarene**
 - Vi sier aldri at vi har kunder, avtaler eller signerte personer før det faktisk er tilfelle.
@@ -234,11 +234,11 @@ Medlemmer som allerede har betalt, beholder sin pris til fornyelse. Gavekort gje
 | Dypeste akkumulerte kontantbehov før finansiering | −355,0 | −452,7 | −359,3 |
 | Faste klinikker som når tilbakebetalingsregelen, (a) / (b) / begge | 7 / 7 / 7 av 7 | 0 / 0 / 0 av 7 | 0 / 0 / 0 av 4 |
 
-**Hva vi gjør da:** Vi fortsetter med klinikkene til og med København hvis portene deres er nådd, og setter Helsinki, Trondheim og Stavanger på vent. Pop-up-kretsen fortsetter, og Series B er beholdt i banen. Den siste kolonnen viser den banen: kassen holder seg, men konsernet går ikke i pluss innen 2033, og ingen av de fire faste klinikkene når tilbakebetalingsregelen (København: (a) 36,9 mnd. og anslag 78 mnd. for (b)). Den midterste kolonnen beholder full utrulling og viser bare effekten av prisen (finans/README, avvik 16).
+**Hva vi gjør da:** Vi fortsetter med klinikkene til og med København hvis portene deres er nådd, og setter Helsinki, Trondheim og Stavanger på vent. Pop-up-kretsen bryter da taket på −1,5 MNOK per kalenderår, så den nedskaleres eller avvikles (§12 #36). Series B er beholdt i banen. Den siste kolonnen viser den banen: kassen holder seg, men konsernet går ikke i pluss innen 2033, og ingen av de fire faste klinikkene når tilbakebetalingsregelen (København: (a) 36,9 mnd. og anslag 78 mnd. for (b)). Den midterste kolonnen beholder full utrulling og viser bare effekten av prisen (finans/README, avvik 16).
 
-*Kilder: BESLUTNINGER §3, §8, §11 og §12 #32; modellen, ark Sensitivitet (tabell 3 og 6) og porttabellen i Klinikker; finans/README («Nøkkelrisikoer i tall», punkt 1, og «Sensitivitet», tabell 6).*
+*Kilder: BESLUTNINGER §3, §8, §11 og §12 #32 og #36; modellen, ark Sensitivitet (tabell 3 og 6) og porttabellen i Klinikker; finans/README («Nøkkelrisikoer i tall», punkt 1, og «Sensitivitet», tabell 6).*
 
-*Internt: Uten prissteget bryter pop-up-kretsen også taket på −1,5 MNOK per år (−1,99 MNOK i 2029), og Vika har negativ klinikk-EBITDA i Series B-porten i februar og mars 2030. Pausevarianten løser kassen, men ikke lønnsomheten. Vi bør ha en konkret plan for hva vi gjør med pop-up-kretsen og hovedkontoret i den banen før due diligence. En variant der en by flyttes til neste bølge etter mislykket pristest, er ikke regnet (finans/README, risiko 6).*
+*Internt: Uten prissteget bryter pop-up-kretsen også taket på −1,5 MNOK per kalenderår (−1,99 MNOK i 2029), og Vika har negativ klinikk-EBITDA i Series B-porten i februar og mars 2030. Pausevarianten løser kassen, men ikke lønnsomheten. For pop-up-kretsen er svaret nå besluttet: viser prognosen at taket brytes, nedskaleres kretsen eller avvikles etter pågående opphold, og styret vedtar det hvert kvartal (§8 og §12 #36). Med to opphold à 2 måneder i året holder taket også uten prissteget (laveste år −1,23 MNOK), men hvert opphold gir ca. 410 målinger i stedet for ca. 620 til portene i Trondheim og Stavanger. Med full utrulling uten prissteg bedrer det konsern-EBITDA med ca. 0,6 MNOK i året (−15,1 mot −15,7 i 2033). Tabellen over har kretsen i full skala. Nedskaleringen er testet utenfor modellen (finans/README, «Pop-up-taket»). For hovedkontoret i den banen bør vi fortsatt ha en konkret plan før due diligence.*
 
 ### 11. Hvorfor tror dere at 45 % kommer tilbake?
 
@@ -444,11 +444,11 @@ Den gamle regelen (≤ 36 måneder, uten definisjon) kunne ingen klinikk nå må
 - I Base når alle 7 faste klinikker begge reglene (7 / 7 / 7 av 7). Tre er tilbakebetalt innen desember 2033. De fire andre når (b) på anslaget og har fortsatt 3,5–17,1 MNOK igjen i desember 2033. Tallet for Stavanger mangler juli og er derfor litt for gunstig.
 - København og Helsinki brøt regel (a) i v1.2, med 44,8 og 46,9 måneder og anslag for (b) på ca. 89–90 måneder. Founder bøyde ikke regelen. Pris og format ble endret i v1.3 (se spørsmål 23), og tallene er nå 20,6 og 21,8 måneder.
 - I Oppside når alle 7 begge reglene. I Nedside når Oslo ingen av reglene. Uten prissteget når ingen av de sju regelen (se spørsmål 10).
-- Pop-up-kretsen er et test- og kundeanskaffelsesverktøy, ikke en klinikk, og telles ikke. Den har et tak på −1,5 MNOK i klinikk-EBITDA per år og måles på belegg og venteliste i byene som vurderes for fast klinikk. I Base taper den 1,49 MNOK i 2029 og 1,2–1,3 MNOK i året i 2030–2033.
+- Pop-up-kretsen er et test- og kundeanskaffelsesverktøy, ikke en klinikk, og telles ikke. Den har et tak på −1,5 MNOK i klinikk-EBITDA per kalenderår fra 2029, og oppstartsåret 2028 er unntatt (§12 #36). Den måles på belegg og venteliste i byene som vurderes for fast klinikk. I Base taper den 1,49 MNOK i 2029 og 1,2–1,3 MNOK i året i 2030–2033. Viser prognosen at taket brytes, nedskaleres kretsen eller avvikles.
 
-*Kilder: BESLUTNINGER §8 og §12 #18 og #23–27; modellen, ark Klinikker (tilbakebetaling per klinikk), Oslo_enhet og Kontroller (pop-up-taket); finans/README («Tilbakebetaling per klinikk», risiko 8 og 12); qa/MODELL-REVISJON-v1.1.md (§3 punkt 2).*
+*Kilder: BESLUTNINGER §8 og §12 #18, #23–27 og #36; modellen, ark Klinikker (tilbakebetaling per klinikk), Oslo_enhet og Kontroller (pop-up-taket); finans/README («Tilbakebetaling per klinikk», risiko 8 og 12); qa/MODELL-REVISJON-v1.1.md (§3 punkt 2).*
 
-*Internt: Regelen hviler på anslag for fire av sju klinikker. Anslagene er lineære, uten vekst etter 2033, og er derfor indikative (finans/README, avvik 4 og risiko 8). Vika har minst margin på (b), med måned 55 av 60. Pop-up-taket holder med 0,014 MNOK i 2029. Oppstartsåret 2028 (−1,57 MNOK) bryter taket og vises bare som opplysning, fordi kontrollen gjelder 2029–2033 (avvik 5).*
+*Internt: Regelen hviler på anslag for fire av sju klinikker. Anslagene er lineære, uten vekst etter 2033, og er derfor indikative (finans/README, avvik 4 og risiko 8). Vika har minst margin på (b), med måned 55 av 60. Pop-up-taket holder med 0,014 MNOK i 2029. Oppstartsåret 2028 (−1,57 MNOK) er over taket, men er unntatt etter §12 #36 og vises bare som opplysning (avvik 5).*
 
 ### 22. Hvorfor disse byene, og hvorfor ikke Stockholm eller London?
 
@@ -490,11 +490,23 @@ Fordi prisen i et nytt land settes slik at klinikken når tilbakebetalingsregele
 
 **Prisen må bevises før leien signeres.** Porten krever at konverteringen på DKK 4 250 er minst 80 % av konverteringen på DKK 3 750 i København (sep. 2029), og at EUR 399 gir minst 80 % av konverteringen på EUR 349 i Helsinki (mars 2030). Det er samme metode som prisporten i Oslo. Holder ikke betalingsviljen, flyttes byen til neste bølge i stedet for å åpnes med tap, og en norsk by eller pop-up-opphold tar plassen (§8 og §11).
 
+**Hva det koster hvis en pristest ikke holder** (Base med prissteg; byen åpnes ikke, og ingen by tar plassen, §12 #38):
+
+| MNOK | Base | Helsinki til neste bølge | København og Helsinki til neste bølge |
+|---|---|---|---|
+| Faste klinikker / land i 2033 | 7 / 3 | 6 / 2 | 5 / 1 |
+| Konsern-EBITDA 2031 / 2032 / 2033 | −34,3 / 6,7 / 20,4 | −31,4 / 0,2 / 11,4 | −33,4 / −7,3 / 3,2 |
+| Første år med positiv konsern-EBITDA | 2032 | 2032 | 2033 |
+| Kontanter des. 2033 | 268,3 | 290,0 | 313,7 |
+| Faste klinikker som når (a) / (b) / begge | 7 / 7 / 7 av 7 | 6 / 6 / 6 av 6 | 5 / 5 / 5 av 5 |
+
+Konsern-EBITDA 2033 blir 9,0 og 17,2 MNOK lavere enn i Base. Det er klinikk-EBITDA i byene som venter (12,3 og 24,8), minus det hovedkontoret sparer på landssjef, HK-drift og merkevare (3,3 og 7,6). Kassen blir høyere, fordi capex og oppstartstap faller bort. Series B beholdes i begge variantene. Uten København er portdelen «København-lokalet signert» ikke oppfylt, så runden krever da en endret port (§9).
+
 Vi vet ikke ennå om markedene tåler prisene. Testene er ikke gjennomført [resultat av lokal pristest].
 
-*Kilder: BESLUTNINGER §8, §11 og §12 #23–26; notat 10 §3.5 (lønnsindekser); modellen, ark Klinikker (tilbakebetaling per klinikk) og Sensitivitet (tabell 6); finans/README («Endringer fra v1.2 til v1.3», avvik 3 og risiko 6).*
+*Kilder: BESLUTNINGER §8, §9, §11 og §12 #23–26 og #38; notat 10 §3.5 (lønnsindekser); modellen, ark Klinikker (tilbakebetaling per klinikk) og Sensitivitet (tabell 6); finans/README («Endringer fra v1.2 til v1.3», «Tillegg etter kontrollen av v1.3», avvik 3 og risiko 6).*
 
-*Internt: Begge prisene er forutsetninger. København og Helsinki når (b) bare på anslag og har fortsatt 3,5 og 8,3 MNOK igjen i desember 2033 (finans/README, risiko 8). En variant der en by flyttes til neste bølge etter mislykket pristest, er ikke regnet (risiko 6). Tillegget for ledende sykepleier er høyere i København (0,14 MNOK) enn i Oslo (0,10 MNOK) på grunn av lønnsindeksen (avvik 6).*
+*Internt: Begge prisene er forutsetninger. København og Helsinki når (b) bare på anslag og har fortsatt 3,5 og 8,3 MNOK igjen i desember 2033 (finans/README, risiko 8). Variantene for neste bølge har ingen erstatning. At en norsk by eller pop-up-opphold tar plassen (§11), er ikke regnet. Helsinki-varianten er positiv i 2032 med bare 0,2 MNOK. Uten Series B er laveste kasse etter mai 2030 51,9 og 80,3 MNOK i de to variantene (testet utenfor tabell 6, finans/README risiko 10), så runden er der i hovedsak buffer. En endret Series B-port uten København er en founder-beslutning som ikke er tatt. Tillegget for ledende sykepleier er høyere i København (0,14 MNOK) enn i Oslo (0,10 MNOK) på grunn av lønnsindeksen (avvik 6).*
 
 ### 24. Hvorfor Stavanger før Dublin?
 

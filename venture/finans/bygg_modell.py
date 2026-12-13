@@ -461,8 +461,8 @@ INPUTS = [
            "tilbakebetalingsregelen)"),
     dict(n="inp_PopupTakFraAar", l="Pop-up-taket kontrolleres fra kalenderår (til og med siste modellår)", u="år",
          v=2029, f=FMT_YEAR,
-         s="Oppdrag v1.3 (2029-2033). 2028 er oppstartsåret (fra aug. 2028, med engangskostnader) og står i Kontroller "
-           "som opplysning"),
+         s="BESLUTNINGER v1.3 §8 og §12 #36 (per kalenderår fra 2029, første hele driftsår; oppstartsåret 2028 er "
+           "unntatt og budsjettert til ca. −1,6 MNOK). 2028 står i Kontroller som opplysning"),
 ]
 
 # Bemanningsmodell per klinikkrolle
@@ -2581,8 +2581,8 @@ class Model:
         st = self.static
         # Tabell 6: statisk - prissteget for konsernet
         section(ws, r, "6. Statiske varianter for konsernet: prissteget 2029, v1.2-pris i København og Helsinki, pause "
-                       "etter København, reinvestering og Series B (ekstra LibreOffice-kjøringer; oppdateres når "
-                       "bygg_modell.py kjøres)", 8)
+                       "etter København, by til neste bølge, reinvestering og Series B (ekstra LibreOffice-kjøringer; "
+                       "oppdateres når bygg_modell.py kjøres)", 8)
         r += 1
         header_row(ws, r, ["Variant"] + [lab for lab, _, _ in VAR_KEYS])
         r += 1
@@ -2599,6 +2599,14 @@ class Model:
                           "(§12 #23-25). «Pause etter København»: uten prissteg, Helsinki, Trondheim og Stavanger fast "
                           "ikke åpnet (BESLUTNINGER v1.3 §3 og §11), pop-up fortsetter; landssjef Finland faller bort og "
                           "prosjektleder for utrulling er 0 fra 2031, øvrige HK-roller som før.",
+                font=F_NOTE)
+            r += 1
+            put(ws, r, 1, "«Til neste bølge» (BESLUTNINGER v1.3 §8, §11 og §12 #38): Base med prissteg; Helsinki, eller "
+                          "København og Helsinki, åpnes ikke fordi den lokale pristesten ikke holder, og ingen by tar "
+                          "plassen (bare scenarioflagget er 0). Klinikkens kostnader, compliance-etablering og "
+                          "landssjefen i landet faller bort med flagget; øvrige HK-roller og prosjektleder for "
+                          "utrulling som i Base. Series B (€20 m, mai 2030) er beholdt, men uten København er "
+                          "portdelen «København-lokalet signert» (§9) ikke oppfylt, så runden krever en endret port.",
                 font=F_NOTE)
             r += 1
             put(ws, r, 1, "«Uten reinvestering» = inp_ReinvAndel satt til 0 (som v1.1). «Uten Series B» = inp_BBelop "
@@ -2960,6 +2968,17 @@ V12_DKFI = {("kl", "CPH", "lokalpris"): 3950, ("kl", "CPH", "format"): "Flaggski
 PAUSE = {("inp", "inp_NyListe2029"): 0, ("kl", "HEL", "inc_b"): 0, ("kl", "TRD", "inc_b"): 0,
          ("kl", "STV", "inc_b"): 0}
 PAUSE.update({("hk", "Utrulling og etablering (prosjektleder)", y): 0 for y in (2031, 2032, 2033)})
+# Neste bølge (BESLUTNINGER v1.3 §8, §11 og §12 #38): pristesten i byen holder ikke, byen flyttes til neste bølge
+# og ingen by tar plassen. Base med prissteg 2029. Bare scenarioflagget settes til 0. Alt som tilhører klinikken
+# faller bort av seg selv, fordi det er bundet til flagget: bemanning før åpning, rekruttering, husleie og garanti,
+# compliance-etablering (0,5 MNOK per nytt land; etter notat 11 §9 dekker det bindende momssvar i DK og lisens fra
+# LVV i FI), lansering, capex, reinvestering, leasing, avskrivning og landssjefen i landet (Klinikker rad «nyland»).
+# HK-drift følger HK-årsverkene og faller også for landssjefen. Modellen har ingen andre DK- eller FI-spesifikke HK-,
+# FoU- eller compliance-kostnader, så det trengs ingen HK-overstyring. Roller som betjener alle klinikker og
+# prosjektleder for utrulling beholdes som i Base (Trondheim og Stavanger åpnes fortsatt i 2031). Series B
+# (inp_BBelop, inp_BDato) er beholdt; se merknaden under tabell 6.
+NB_HEL = {("kl", "HEL", "inc_b"): 0}
+NB_DKFI = {("kl", "CPH", "inc_b"): 0, ("kl", "HEL", "inc_b"): 0}
 VARIANTS = [
     ("base_med", "Base med prissteg (4 990 fra 1.1.2029)", "Base", None),
     ("base_uten", "Base uten prissteg (4 490 + KPI)", "Base", {("inp", "inp_NyListe2029"): 0}),
@@ -2969,6 +2988,10 @@ VARIANTS = [
      V12_DKFI),
     ("base_pause", "Base uten prissteg, utrulling pauset etter København (ikke Helsinki, Trondheim og Stavanger fast; "
                    "pop-up fortsetter)", "Base", PAUSE),
+    ("base_hel_nb", "Base, Helsinki til neste bølge (pristesten i Helsinki holder ikke; ingen erstatning)", "Base",
+     NB_HEL),
+    ("base_dkfi_nb", "Base, København og Helsinki til neste bølge (begge pristestene holder ikke; ingen erstatning)",
+     "Base", NB_DKFI),
     ("base_ureinv", "Base uten reinvestering av utstyr (inp_ReinvAndel = 0)", "Base",
      {("inp", "inp_ReinvAndel"): 0}),
     ("base_utenB", "Base uten Series B (inp_BBelop = 0; venturelånet trekkes ved behov)", "Base",
