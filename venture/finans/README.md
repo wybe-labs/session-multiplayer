@@ -16,7 +16,7 @@ Tallene i denne filen er hentet fra Base-scenariet etter omregning i LibreOffice
 
 1. Åpne `Krino_finansmodell.xlsx` og velg scenario i den gule cellen på Forside (Base, Nedside eller Oppside). Alle ark regnes om.
 2. Globale forutsetninger ligger i Forutsetninger. Kolonne D–F holder verdiene per scenario, og kolonne G er aktiv verdi. Formlene bruker navngitte celler (for eksempel `inp_Listepris`, `inp_NyListe2029` og `inp_ABelop`). Hovedkontor- og FoU-tabellen har ett scenarioflagg per rolle (kolonne M–O, aktivt flagg i P), slik at utrullingsrollene kan slås av i Nedside.
-3. Klinikkplanen (åpningsdato, suiter, capex, lokal pris, lønns- og leieindeks, areal, bemanning før åpning og scenarioflagg) ligger i Klinikker, med én kolonne per klinikk. Pop-up-oppholdene og porttabellen ligger nederst i samme ark.
+3. Klinikkplanen (åpningsdato, suiter, capex, lokal pris, lønns- og leieindeks, areal, bemanning før åpning og scenarioflagg) ligger i Klinikker, med én kolonne per klinikk. Pop-up-oppholdene, porttabellen og tilbakebetaling per klinikk ligger nederst i samme ark.
 4. Månedlig er motoren. Den har én blokk per klinikk som ender i klinikk-EBITDA, og deretter konsern, finansiering (inkludert venturelån og standby-fasilitet), skatt, kontantstrøm og balanse. Blokkene kan foldes sammen.
 5. Kontroller skal vise «ALT OK».
 6. Slik bygger du modellen på nytt: `python3 bygg_modell.py`. Det krever `openpyxl` og LibreOffice (`soffice`). Valget `--kun-bygg` hopper over LibreOffice, og `--recalc-skript <sti>` skriver bufrede verdier inn i filen.
@@ -43,7 +43,7 @@ Fargekoder: blå tekst er input, svart er formel, gul celle er scenariovelgeren,
 
 Punkt 10 (klinikktall) var allerede fulgt i v1.0, og punkt 11 (fastlegebrev) har ingen økonomisk effekt i modellen.
 
-**Nytt i modellen:** standby-fasilitet i Månedlig og Kapital, dypeste akkumulerte kontantstrøm før finansiering, første måned og første år med positiv konsern-EBITDA, Oslo-tilbakebetaling som måned, nye nøkkeltall for 2032–33 på Forside og i scenariotabellen, sensitivitet for prissteget (tabell 3 og 6) og porttabell for alle scenarioer i `csv/porter_alle_scenarioer.csv`.
+**Nytt i modellen:** standby-fasilitet i Månedlig og Kapital, dypeste akkumulerte kontantstrøm før finansiering, første måned og første år med positiv konsern-EBITDA, Oslo-tilbakebetaling som måned, nye nøkkeltall for 2032–33 på Forside og i scenariotabellen, sensitivitet for prissteget (tabell 3 og 6), porttabell for alle scenarioer i `csv/porter_alle_scenarioer.csv` og tilbakebetaling per klinikk nederst i Klinikker (lagt til i revisjonen, se `../qa/MODELL-REVISJON-v1.1.md`).
 
 **Effekt i Base:**
 
@@ -277,7 +277,7 @@ Scenariotabellen ligger som statisk tabell 7 i Sensitivitet, beregnet i Python/L
 
 ## Porter (BESLUTNINGER v1.1 §3, §8 og §9)
 
-Porttabellen ligger nederst i Klinikker. Hver port måles på beslutningsdatoen i BESLUTNINGER v1.1. Utnyttelse er målraden før sesong i Månedlig («Utnyttelse (mål, andel av teoretisk)»), altså den lineære opptrappingen per driftsmåned. Pop-up-belegg er samme rad for pop-up-oppholdene før beslutningsdatoen. Portene er informative: Base og Oppside følger datoene i §8 og §9, og Nedside er portstyrt ved konstruksjon. Ingen terskel er endret.
+Porttabellen ligger nederst i Klinikker. Hver port måles på beslutningsdatoen i BESLUTNINGER v1.1. Der teksten ikke angir en snittperiode (Vika og København), måles beslutningsmåneden alene. Utnyttelse er målraden før sesong i Månedlig («Utnyttelse (mål, andel av teoretisk)»), altså den lineære opptrappingen per driftsmåned. Pop-up-belegg er samme rad for pop-up-oppholdene før beslutningsdatoen. Portene er informative: Base og Oppside følger datoene i §8 og §9, og Nedside er portstyrt ved konstruksjon. Ingen terskel er endret.
 
 | Port (beslutningsdato) | Modellert del | Krav | Base | Nedside | Oppside |
 |---|---|---|---|---|---|
@@ -311,6 +311,21 @@ Base og Oppside passerer alle 16 modellerte portdeler. Nedside passerer ingen. M
 - Dublin (§8): ingen Neko-klinikk annonsert i Dublin, eller bedre B2B-avtaler enn Neko.
 - Series A (§9): NPS ≥ 70, ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time, og ≥ 10 B2B-avtaler.
 - Series B (§9): Bergen åpnet på plan (følger av tidsplanen) og København-lokalet signert.
+
+**Tilbakebetaling per klinikk (Base).** §8 sier at vi styrer på tilbakebetaling per klinikk (≤ 36 mnd.). Tabellen nederst i Klinikker bruker samme definisjon som Oslo_enhet: akkumulert klinikk-EBITDA fra januar 2027 (inkludert kostnader før åpning) minus capex, talt i måneder fra åpning. Det er ikke en port, og ingen klinikk når målet i Base:
+
+| Klinikk | Åpning | Capex effektivt | Akk. EBITDA minus capex des. 2033 | Tilbakebetalt |
+|---|---|---|---|---|
+| Oslo Majorstuen | nov. 2027 | 26,65 | 29,4 | feb. 2032 (52 mnd.) |
+| Pop-up-krets | aug. 2028 | 5,0 | −13,2 | ikke innen des. 2033 |
+| Oslo Vika | mai 2029 | 21,0 | 2,2 | okt. 2033 (54 mnd.) |
+| Bergen | nov. 2029 | 21,0 | 4,8 | aug. 2033 (46 mnd.) |
+| København | mai 2030 | 24,0 | −24,7 | ikke innen des. 2033 |
+| Helsinki | nov. 2030 | 22,0 | −24,7 | ikke innen des. 2033 |
+| Trondheim | feb. 2031 | 21,0 | −10,6 | ikke innen des. 2033 |
+| Dublin | aug. 2031 | 24,0 | −35,9 | ikke innen des. 2033 |
+
+Capex for Oslo inkluderer suite nr. 5 (1,5 MNOK). Capex i København er 30 MNOK inkl. moms, 24,0 etter fradrag for inngående moms. I Oppside er Vika (35 mnd.), Bergen (31 mnd.) og Trondheim (31 mnd.) innenfor målet, Oslo bruker 39 måneder, og København, Helsinki, Dublin og pop-up-kretsen er ikke tilbakebetalt innen desember 2033.
 
 ## Sensitivitet (arket Sensitivitet, Base)
 
@@ -387,7 +402,9 @@ Gapet ved 6 måneders forsinkelse (27,0 MNOK) er mindre enn standby-fasiliteten 
 6. **København-prisen.** DKK 3 950 er lagt inn som prisnivå 2027–28 og følger prissteget og KPI, slik at prisen ved åpning blir ca. DKK 4 522. Hvis DKK 3 950 skal være prisen ved åpning, faller konsern-EBITDA i 2033 til −8,6 MNOK.
 7. **Lab og legetid.** Lab på 700 kr gir 6,5 MNOK og 900 kr gir 3,6 MNOK. Med 30 legeminutter blir resultatet 6,9 MNOK.
 8. **Tilbakebetaling i modellen.** Oslo er tilbakebetalt i februar 2032, 52 måneder etter åpning, mot målet på ≤ 36 måneder. Den enkle beregningen på moden EBITDA (31,9 måneder) er innenfor målet.
-9. **Utrullingen.** Hver ny klinikk taper penger det første året: Vika −10,7 MNOK (2029), København −14,6 MNOK (2030) og Dublin −12,9 MNOK (2031).
+9. **Utrullingen.** Hver ny klinikk taper penger det første året: Vika −10,7 MNOK (2029), København −14,6 MNOK (2030) og Dublin −12,9 MNOK (2031). Ingen klinikk er tilbakebetalt innen 36 måneder i Base (se tabellen under Porter). København (6,7 MNOK), Helsinki (5,8) og Dublin (3,8) har klart lavest klinikk-EBITDA i 2033, mot 10,5–12,3 MNOK for de andre klinikkene med 4 suiter.
+10. **Series B er større enn modellen trenger.** Kassen er 156,1 MNOK rett før Series B (april 2030) og er aldri under 321,8 MNOK etter runden (laveste i 2032, Årlig). Runden er 320 MNOK. Modellen har ingen utrulling etter 2031 som bruker kapitalen.
+11. **Ingen reinvestering.** Capex er 0 i 2032 og 2033. Utstyret i Oslo er ferdig avskrevet i oktober 2032 (60 mnd.) og pop-up-settet i juli 2033, men modellen har verken utskifting av utstyr eller nye leasingavtaler. Kontantstrømmen i 2032–33 er derfor noe for høy.
 
 ## Avvik og tillegg mot BESLUTNINGER v1.1
 
@@ -400,7 +417,7 @@ Gapet ved 6 måneders forsinkelse (27,0 MNOK) er mindre enn standby-fasiliteten 
 7. **Bemanningskontrollen** for Oslo er årssnittet etter sesong ved 85 % (17,49 FTE). Det stemmer med «ca. 17,5 FTE» i §4.
 8. **Hovedkontoret i 2032–33** har samme FTE som i 2031, inkludert utrullingsrollene, selv om det ikke åpnes flere klinikker. Lønnsveksten på 4 % gjelder fortsatt. Det er en konservativ forutsetning.
 9. **B2B-salg er delt i to rader:** første selger fra 2028 i alle scenarioer, og øvrige selgere fra 2029 som følger utrullingen og er slått av i Nedside.
-10. **Portene** måles på de faste beslutningsdatoene i §8 og §9 også i Nedside, der åpningene er forsinket. Utnyttelse er målraden før sesong, CAC er input, og pop-up-belegg er `inp_PopupUtn` (konstant per opphold). Operasjonelle deler er ikke modellert (se Porter).
+10. **Portene** måles på de faste beslutningsdatoene i §8 og §9 også i Nedside, der åpningene er forsinket. Der §8 ikke angir en snittperiode (Vika og København), måles beslutningsmåneden alene. Utnyttelse er målraden før sesong, CAC er input, og pop-up-belegg er `inp_PopupUtn` (konstant per opphold). Operasjonelle deler er ikke modellert (se Porter).
 11. **Nedside** beholder de negative forutsetningene fra v1.0: pris 3 990 kr, −10 % volum, lab 700 kr, CAC 1 200 kr, Oslo-åpning 1.2.2028 og ingen suite nr. 5. Pop-up-kretsen er også utelatt, fordi pop-up-porten ikke nås. Kundeservice og utviklerteamet i hovedkontoret beholdes, slik at hovedkontoret koster 31,9 MNOK i 2033 for én klinikk.
 12. **Innsideforlengelsen** i Nedside (100 MNOK i juni 2029, pre-money 250) og **Oppside-prisen** på 5 290 kr fra 2029 er forutsetninger fra oppdraget og står ikke i BESLUTNINGER.
 13. **Prisstegvariantene** i tabell 6 beholder full utrulling. Ifølge §3 og §11 settes utrullingen etter København på vent uten prissteget, så variantene viser effekten av prisen, ikke et styringsscenario.
@@ -431,4 +448,5 @@ Gapet ved 6 måneders forsinkelse (27,0 MNOK) er mindre enn standby-fasiliteten 
   - Trangeste punkt er 3,4 måneders brenning, over kravet på 3.
 - Scenariovelgeren er testet ved at Forside-cellen ble satt til hvert scenario og regnet om. Base og Oppside gir «ALT OK». Nedside gir «SJEKK» bare fordi kassen har 1,5 måneders brenning i juli 2033 (kontanter 5,0 MNOK, som er bufferen for standby-fasiliteten). Alle andre kontroller er OK i alle scenarioer, og avstemmingsrestene er under 1e-12. Resultatene står i tabellene over og i `csv/resultater_alle_scenarioer.json`.
 - De fem prisstegvariantene gir 0 feilverdier og «ALT OK».
+- **Uavhengig revisjon (13.12.2026):** se `../qa/MODELL-REVISJON-v1.1.md`. Revisjonen endret København-porten til beslutningsmåneden (sep. 2029), lot følgetjenestene følge listeprisen i sensitivitetene (tabell 1, 3 og 5, som nå stemmer med den fulle kjøringen i tabell 6: 4,8 MNOK uten prissteg), rettet merknaden til tabell 4 og la til tilbakebetaling per klinikk i Klinikker. Ingen forutsetninger eller terskler er endret, og Base-tallene i årstabellen er uendret.
 - **Founderens hurtigtest:** En 60-måneders kjøring med bare de nye inputene og den lineære opptrappingen (punkt 1–2 i oppdraget, med DKK 3 950) gjenskaper founderens tall for 2027–2031 eksakt: omsetning 2031 347,1 MNOK, klinikk-EBITDA 2031 10,7, konsern-EBITDA 2031 −48,2, kontanter des. 2031 331,7, Oslo klinikk-EBITDA −4,6 / 8,9 / 14,5 / 15,4 i 2028–2031, moden Oslo-EBITDA 9,5 MNOK (14,6 %), enkel tilbakebetaling 31,9 måneder og 3,4 måneders brenning i november 2028. Den lengre horisonten, Nedside-flaggene og porttabellen (punkt 3–5) endrer ikke Base i 2027–2031.
