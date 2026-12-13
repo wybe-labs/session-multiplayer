@@ -220,7 +220,7 @@ svg{--pl-sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvet
 <rect x="352" y="390.8" width="14.4" height="12.8" class="pl-furn"/>
 <rect x="300.8" y="349.2" width="19.2" height="12.8" class="pl-furn"/>
 <ellipse cx="310.4" cy="355.6" rx="6.14" ry="3.84" class="pl-furn"/>
-<line x1="324.8" y1="354" x2="324.8" y2="427.6" class="pl-curtain"/>
+<line x1="324.8" y1="354" x2="324.8" y2="418" class="pl-curtain"/>
 <rect x="243.84" y="392.4" width="5.12" height="16" class="pl-hatchwin"/>
 <rect x="163.2" y="350.8" width="19.2" height="105.6" class="pl-furn"/>
 <rect x="182.4" y="437.2" width="60.8" height="19.2" class="pl-furn"/>
@@ -725,9 +725,8 @@ svg{--pl-sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvet
 <circle cx="446.4" cy="525.2" r="24" class="pl-turn"/>
 <circle cx="192" cy="322" r="24" class="pl-turn"/>
 <circle cx="1144" cy="579.6" r="24" class="pl-turn"/>
-<circle cx="371.2" cy="635.6" r="24" class="pl-turn"/>
+<circle cx="374.4" cy="632.4" r="24" class="pl-turn"/>
 <circle cx="769.6" cy="635.6" r="24" class="pl-turn"/>
-<circle cx="1144" cy="397.2" r="24" class="pl-turn"/>
 <path d="M99.2 587.6 L188.8 587.6" class="pl-flow" marker-end="url(#pl-arr-c)"/>
 <path d="M216 603.6 L348.8 565.2 L348.8 475.6" class="pl-flow" marker-end="url(#pl-arr-c)"/>
 <path d="M360 480.4 L371.2 563.6 L380.8 634 L427.2 634" class="pl-flow" marker-end="url(#pl-arr-c)"/>
@@ -757,6 +756,7 @@ svg{--pl-sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvet
 <text x="155.2" y="321.04" class="pl-tag" text-anchor="end">Prøver til Fürst</text>
 <text x="595.2" y="588.36" class="pl-tag">Grunnlinjen – aluminium, strek per meter</text>
 <text x="201.6" y="640.8" class="pl-tag" text-anchor="middle">Vert</text>
+<text x="378.24" y="704.4" class="pl-tag" text-anchor="end">Måleringen</text>
 <text x="387.84" y="542.8" class="pl-tag" text-anchor="end">Kaffe</text>
 <text x="231.04" y="388.24" class="pl-tag" text-anchor="middle">Luke</text>
 <text x="815.36" y="682" class="pl-tag" text-anchor="middle" transform="rotate(-90 815.36 682)">Visningsvegg</text>
@@ -771,7 +771,7 @@ svg{--pl-sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvet
 <text class="pl-t pl-tm" text-anchor="middle"><tspan x="761.6" y="720.61"><tspan class="pl-num">09</tspan> <tspan class="pl-tn">Signalrom 1</tspan></tspan><tspan x="761.6" y="734.64"><tspan class="pl-a">17,2 m²</tspan></tspan></text>
 <text class="pl-t pl-tm" text-anchor="middle"><tspan x="889.6" y="720.61"><tspan class="pl-num">10</tspan> <tspan class="pl-tn">Signalrom 2</tspan></tspan><tspan x="889.6" y="734.64"><tspan class="pl-a">17,2 m²</tspan></tspan></text>
 <text class="pl-t pl-tm" text-anchor="middle"><tspan x="1017.6" y="720.61"><tspan class="pl-num">11</tspan> <tspan class="pl-tn">Signalrom 3</tspan></tspan><tspan x="1017.6" y="734.64"><tspan class="pl-a">17,2 m²</tspan></tspan></text>
-<text class="pl-t pl-ts" text-anchor="middle"><tspan x="619.2" y="654.1"><tspan class="pl-num">12</tspan> <tspan class="pl-tn">Fleksrom</tspan></tspan><tspan x="619.2" y="666.3"><tspan class="pl-sub">hudlege · B2B · gjentak</tspan></tspan><tspan x="619.2" y="678.5"><tspan class="pl-a">16,8 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="619.2" y="654.1"><tspan class="pl-num">12</tspan> <tspan class="pl-tn">Fleksrom</tspan></tspan><tspan x="619.2" y="666.3"><tspan class="pl-sub">hudlege og B2B</tspan></tspan><tspan x="619.2" y="678.5"><tspan class="pl-a">16,8 m²</tspan></tspan></text>
 <text class="pl-t pl-tm" text-anchor="middle"><tspan x="1124.8" y="650.21"><tspan class="pl-num">13</tspan> <tspan class="pl-tn">Stillerom</tspan></tspan><tspan x="1124.8" y="664.24"><tspan class="pl-a">11,6 m²</tspan></tspan></text>
 <text class="pl-t pl-ts" text-anchor="middle"><tspan x="211.2" y="517.8"><tspan class="pl-num">14</tspan> <tspan class="pl-tn">UU-WC</tspan></tspan><tspan x="211.2" y="530"><tspan class="pl-a">6,2 m²</tspan></tspan></text>
 <text class="pl-t pl-txs" text-anchor="middle"><tspan x="262.4" y="518.06"><tspan class="pl-num">15</tspan> <tspan class="pl-tn">WC 1</tspan></tspan><tspan x="262.4" y="529.04"><tspan class="pl-a">3,1 m²</tspan></tspan></text>
@@ -787,7 +787,7 @@ svg{--pl-sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvet
 <text class="pl-t pl-ts" text-anchor="middle"><tspan x="992" y="233.3"><tspan class="pl-num">25</tspan> <tspan class="pl-tn">Teknisk</tspan></tspan><tspan x="992" y="245.5"><tspan class="pl-sub">server · UPS</tspan></tspan><tspan x="992" y="257.7"><tspan class="pl-a">8,0 m²</tspan></tspan></text>
 <text class="pl-t pl-tm" text-anchor="middle"><tspan x="1088" y="240.61"><tspan class="pl-num">26</tspan> <tspan class="pl-tn">Lager</tspan></tspan><tspan x="1088" y="254.64"><tspan class="pl-a">18,0 m²</tspan></tspan></text>
 <text class="pl-t pl-ts" text-anchor="middle"><tspan x="1068.8" y="570.9"><tspan class="pl-tn">K1 Kundekorridor</tspan></tspan><tspan x="1068.8" y="583.1"><tspan class="pl-sub">fri bredde 1,8 m</tspan></tspan><tspan x="1068.8" y="595.3"><tspan class="pl-a">43,2 m²</tspan></tspan></text>
-<text class="pl-t pl-ts" text-anchor="middle"><tspan x="588.8" y="332.86"><tspan class="pl-tn">K2 Personalkorridor</tspan> <tspan class="pl-sub">· fri bredde 1,5 m</tspan> <tspan class="pl-a">· 47,3 m²</tspan></tspan></text>
+<text class="pl-t pl-ts" text-anchor="middle"><tspan x="521.6" y="332.86"><tspan class="pl-tn">K2 Personalkorridor</tspan> <tspan class="pl-sub">· fri bredde 1,5 m</tspan> <tspan class="pl-a">· 47,3 m²</tspan></tspan></text>
 <text class="pl-t pl-ts" text-anchor="middle" transform="rotate(-90 1152 448.4)"><tspan x="1152" y="451.9"><tspan class="pl-tn">K3 Tverrforbindelse</tspan> <tspan class="pl-a">· 9,6 m²</tspan></tspan></text>
 <text x="452.8" y="541.84" class="pl-tag" text-anchor="middle">Garderobe UU</text>
 <text x="592" y="541.84" class="pl-tag" text-anchor="middle">Garderobe</text>
