@@ -1,6 +1,6 @@
 # Krino – investor-FAQ, seed 2027
 
-*Versjon 1.3.1, 13.12.2026. Oppdatert til founder-beslutninger v1.3 med tillegget i §12 #35–38, og finansmodellen v1.3. Forberedelse til investormøter. Svarene er skrevet for muntlig bruk, med 30–90 sekunder per svar, og kildene står etter hvert svar.*
+*Versjon 1.3.1, 13.12.2026. Oppdatert til founder-beslutninger v1.3 med tillegget i §12 #35–40, og finansmodellen v1.3. Forberedelse til investormøter. Svarene er skrevet for muntlig bruk, med 30–90 sekunder per svar, og kildene står etter hvert svar.*
 
 **Regler for svarene**
 - Vi sier aldri at vi har kunder, avtaler eller signerte personer før det faktisk er tilfelle.
@@ -377,9 +377,9 @@ Fordi det er det utrullingen trenger, pluss en buffer. Series B var €60 m i v1
 - Kassen er 158,8 MNOK i april 2030, rett før runden, og 366,5 MNOK i mai 2030. Etter runden er den aldri under 246,5 MNOK (juli 2032).
 - Uten Series B faller kassen til 21,5 MNOK i 2032 og er 37,4 MNOK i desember 2033. Den går aldri under 20 MNOK, så venturelånet trekkes ikke, og trangeste punkt er fortsatt 3,3 måneders brenning (november 2028). Men Stavanger-porten krever at Series B er lukket, og den delen nås da ikke. Runden er altså i hovedsak buffer for forsinkelser og reinvestering.
 - En mindre runde gir mindre utvanning: B-investorene tar 12,5 % (215 av 1 715 MNOK post-money), og gründerne eier 28,2 % etter B. Modellen bruker nå en konservativ pre-money på 1 500 MNOK (ned fra 2 250, BESLUTNINGER §9 og §12 #28).
-- Porten for Series B (term sheet mars 2030) er positiv klinikk-EBITDA i Oslo og Vika i februar–mars, Bergen åpnet på plan og København-lokalet signert. Modellen gir 1,22 / 1,22 MNOK for Oslo og 0,03 / 0,13 MNOK for Vika.
+- Porten for Series B (term sheet mars 2030) er positiv klinikk-EBITDA i Oslo og Vika i februar–mars, Bergen åpnet på plan og København-lokalet signert. Består ikke København pristesten, erstattes den siste delen av en signert intensjonsavtale om lokale i Trondheim og et styrevedtak om neste marked (§12 #40). Modellen gir 1,22 / 1,22 MNOK for Oslo og 0,03 / 0,13 MNOK for Vika.
 
-*Kilder: BESLUTNINGER §9 og §12 #8, #16 og #28; modellen, ark Kapital, Månedlig og Sensitivitet (tabell 6); finans/README (risiko 10); qa/MODELL-REVISJON-v1.1.md.*
+*Kilder: BESLUTNINGER §9 og §12 #8, #16, #28 og #40; modellen, ark Kapital, Månedlig og Sensitivitet (tabell 6); finans/README (risiko 10); qa/MODELL-REVISJON-v1.1.md.*
 
 *Internt: Vika-marginen i februar 2030 er bare 0,03 MNOK. En litt tregere opptrapping i Vika flytter Series B (finans/README, risiko 3). Pre-money 1 500 er en forutsetning, ikke et tilbud. Se Internt under spørsmål 26.*
 
@@ -500,13 +500,13 @@ Fordi prisen i et nytt land settes slik at klinikken når tilbakebetalingsregele
 | Kontanter des. 2033 | 268,3 | 290,0 | 313,7 |
 | Faste klinikker som når (a) / (b) / begge | 7 / 7 / 7 av 7 | 6 / 6 / 6 av 6 | 5 / 5 / 5 av 5 |
 
-Konsern-EBITDA 2033 blir 9,0 og 17,2 MNOK lavere enn i Base. Det er klinikk-EBITDA i byene som venter (12,3 og 24,8), minus det hovedkontoret sparer på landssjef, HK-drift og merkevare (3,3 og 7,6). Kassen blir høyere, fordi capex og oppstartstap faller bort. Series B beholdes i begge variantene. Uten København er portdelen «København-lokalet signert» ikke oppfylt, så runden krever da en endret port (§9).
+Konsern-EBITDA 2033 blir 9,0 og 17,2 MNOK lavere enn i Base. Det er klinikk-EBITDA i byene som venter (12,3 og 24,8), minus det hovedkontoret sparer på landssjef, HK-drift og merkevare (3,3 og 7,6). Kassen blir høyere, fordi capex og oppstartstap faller bort. Series B beholdes i begge variantene. Uten København erstattes portdelen «København-lokalet signert» av en signert intensjonsavtale om lokale i Trondheim og et styrevedtak om neste marked (§9 og §12 #40).
 
 Vi vet ikke ennå om markedene tåler prisene. Testene er ikke gjennomført [resultat av lokal pristest].
 
-*Kilder: BESLUTNINGER §8, §9, §11 og §12 #23–26 og #38; notat 10 §3.5 (lønnsindekser); modellen, ark Klinikker (tilbakebetaling per klinikk) og Sensitivitet (tabell 6); finans/README («Endringer fra v1.2 til v1.3», «Tillegg etter kontrollen av v1.3», avvik 3 og risiko 6).*
+*Kilder: BESLUTNINGER §8, §9, §11 og §12 #23–26, #38 og #40; notat 10 §3.5 (lønnsindekser); modellen, ark Klinikker (tilbakebetaling per klinikk) og Sensitivitet (tabell 6); finans/README («Endringer fra v1.2 til v1.3», «Tillegg etter kontrollen av v1.3», avvik 3 og risiko 6).*
 
-*Internt: Begge prisene er forutsetninger. København og Helsinki når (b) bare på anslag og har fortsatt 3,5 og 8,3 MNOK igjen i desember 2033 (finans/README, risiko 8). Variantene for neste bølge har ingen erstatning. At en norsk by eller pop-up-opphold tar plassen (§11), er ikke regnet. Helsinki-varianten er positiv i 2032 med bare 0,2 MNOK. Uten Series B er laveste kasse etter mai 2030 51,9 og 80,3 MNOK i de to variantene (testet utenfor tabell 6, finans/README risiko 10), så runden er der i hovedsak buffer. En endret Series B-port uten København er en founder-beslutning som ikke er tatt. Tillegget for ledende sykepleier er høyere i København (0,14 MNOK) enn i Oslo (0,10 MNOK) på grunn av lønnsindeksen (avvik 6).*
+*Internt: Begge prisene er forutsetninger. København og Helsinki når (b) bare på anslag og har fortsatt 3,5 og 8,3 MNOK igjen i desember 2033 (finans/README, risiko 8). Variantene for neste bølge har ingen erstatning. At en norsk by eller pop-up-opphold tar plassen (§11), er ikke regnet. Helsinki-varianten er positiv i 2032 med bare 0,2 MNOK. Uten Series B er laveste kasse etter mai 2030 51,9 og 80,3 MNOK i de to variantene (testet utenfor tabell 6, finans/README risiko 10), så runden er der i hovedsak buffer. Series B-porten uten København er avgjort i §12 #40: en mislykket pristest skal ikke stoppe hele runden, og resten av porten er uendret. Tillegget for ledende sykepleier er høyere i København (0,14 MNOK) enn i Oslo (0,10 MNOK) på grunn av lønnsindeksen (avvik 6).*
 
 ### 24. Hvorfor Stavanger før Dublin?
 

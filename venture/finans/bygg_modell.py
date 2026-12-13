@@ -267,7 +267,7 @@ INPUTS = [
                        "Nedside: ikke bygget"),
     dict(n="inp_GrunnleggerSlutt", l="Grunnleggerpris: sluttdato justert for forsinkelse (beregnet)", u="dato",
          calc="=EDATE(inp_GrunnleggerSluttPlan,inp_ForsinkelseOslo)", f=FMT_DATEF,
-         s="Modellvalg: flyttes like mye som åpningen"),
+         s="BESLUTNINGER v1.3 §3 og §12 #39: flyttes like mye som åpningen (forsinkelsen kjent før uke 35)"),
 
     ("#", "7. Bemanning og lønn (globale parametre; roller i tabell under)"),
     dict(n="inp_Legeminutter", l="Legeminutter per måling (20 samtale + 2 forberedelse)", u="min", v=22,
@@ -1693,7 +1693,9 @@ class Model:
             put(ws, r, 2, f"={self.K(cid, 'open')}", fmt=FMT_DATE)
             put(ws, r, 3, f"={self.K(cid, 'capex')}", fmt=FMT_MNOK2)
             put(ws, r, 4, f'=COUNTIFS({dm},">="&{lo},{dm},"<="&{hi})', fmt=FMT_INT)
-            put(ws, r, 5, f'=IF(D{r}=0,"for tidlig",SUMIFS({eb},{dm},">="&{lo},{dm},"<="&{hi})*12/D{r})',
+            # Klinikk som ikke er med i aktivt scenario (incl = 0): «ikke med», som i kolonne F og J, ikke «for tidlig»
+            put(ws, r, 5, f'=IF({incl}=0,"ikke med",IF(D{r}=0,"for tidlig",'
+                          f'SUMIFS({eb},{dm},">="&{lo},{dm},"<="&{hi})*12/D{r}))',
                 fmt=FMT_MNOK2)
             put(ws, r, 6, f'=IF({incl}=0,"ikke med",IF(D{r}=0,"for tidlig",IF(E{r}>0,C{r}/(E{r}/12),'
                           f'"ingen (EBITDA ≤ 0)")))', font=F_CALC_B, fmt="0.0")
@@ -2605,8 +2607,9 @@ class Model:
                           "København og Helsinki, åpnes ikke fordi den lokale pristesten ikke holder, og ingen by tar "
                           "plassen (bare scenarioflagget er 0). Klinikkens kostnader, compliance-etablering og "
                           "landssjefen i landet faller bort med flagget; øvrige HK-roller og prosjektleder for "
-                          "utrulling som i Base. Series B (€20 m, mai 2030) er beholdt, men uten København er "
-                          "portdelen «København-lokalet signert» (§9) ikke oppfylt, så runden krever en endret port.",
+                          "utrulling som i Base. Series B (€20 m, mai 2030) er beholdt. Uten København erstattes "
+                          "portdelen «København-lokalet signert» (§9) av en signert intensjonsavtale om lokale i "
+                          "Trondheim og et styrevedtak om neste marked (§12 #40, ikke modellert).",
                 font=F_NOTE)
             r += 1
             put(ws, r, 1, "«Uten reinvestering» = inp_ReinvAndel satt til 0 (som v1.1). «Uten Series B» = inp_BBelop "

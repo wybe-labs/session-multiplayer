@@ -244,15 +244,18 @@ Linjenummer gjelder filen etter rettelsen.
 1. **Grunnleggerprisen ved forsinket åpning** (README avvik 20, plan vedlegg C rad 17, TIDSPLAN-2027 og FAKTAARK 172). §3 og §12 #37 har bare den faste fristen 31.01.2028, med regelen om fullbooket for kunder som har betalt. Modellen flytter fristen like mye som Oslo-åpningen. Nedside gir derfor 716 målinger på grunnleggerpris i feb.–apr. 2028 (bekreftet ved omregning). To spørsmål må avgjøres før tilbudet åpner:
    - **Forsinkelse kjent før lansering:** `drift/TIDSPLAN-2027.md:120` har fra før en regel om at styret vedtar en ny sluttdato hvis forsinkelsen kommer før uke 35. Det er samme mekanisme som modellen bruker, men §3 har den ikke.
    - **Forsinkelse etter lansering:** Det er ikke avgjort om den regnes som «fullbooket».
+   - **Avgjort etter kontrollen (§12 #39):** Sluttdatoen kommuniseres først i uke 35. Kommer forsinkelsen før det, flytter styret sluttdatoen like mye som åpningen. Kommer den etter, regnes den som fullbooket. Modellens Nedside tilsvarer det første tilfellet, og ingen tall endres.
 2. **Series B-porten uten København (§9).** I varianten «København og Helsinki til neste bølge» er portdelen «København-lokalet signert» ikke oppfylt. Etter §8 utsettes da runden, og Stavanger-porten krever at Series B er lukket. Modellen beholder runden, og det krever en endret port. Testen uten Series B gir laveste kasse på 80,3 MNOK, så runden er i den varianten mest buffer.
+   - **Avgjort etter kontrollen (§12 #40):** Består ikke København pristesten, erstattes portdelen «København-lokalet signert» av en signert intensjonsavtale om lokale i Trondheim og et styrevedtak om neste marked. Resten av porten er uendret, og ingen tall endres.
 3. **Erstatning etter §11:** At en norsk by eller et pop-up-opphold tar plassen, er ikke modellert (§12 #38 ber om varianter uten erstatning).
 4. **Nedskalering av pop-up er ikke en variant i modellen.** Tabellen i FAQ sp. 10 og tabell 6 viser kretsen i full skala i banene uten prissteg. Dette er forklart i det interne notatet og i README.
 5. **Helsinki-varianten er positiv i 2032 med bare 0,2 MNOK.** Det første positive året er derfor skjørt.
 6. **Kosmetisk feil i tilbakebetalingstabellen:** Kolonnen «Klinikk-EBITDA driftsår 3» viser «for tidlig» for klinikker som ikke er med. Tellingene er riktige.
+   - **Rettet etter kontrollen:** Kolonnen viser nå «ikke med», og ingen tall endres (MODELL-REVISJON, «v1.3 tillegg» punkt 6).
 7. **Punktene i kap. 5 i denne rapporten:**
    - punkt 1 er avgjort i #35
    - punkt 2 og 3 er avgjort i #36
-   - punkt 4 er avgjort i #37, men punkt 1 over står åpent
+   - punkt 4 er avgjort i #37, men punkt 1 over står åpent (avgjort etter kontrollen i #39)
    - punkt 5 er avgjort i #38 for variantene, og regel (b) hviler fortsatt på det lineære anslaget for fire klinikker
    - punkt 6 og 7 er uendret
 
