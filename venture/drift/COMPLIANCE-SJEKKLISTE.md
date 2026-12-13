@@ -1,6 +1,6 @@
 # Compliance-sjekkliste – fra stiftelse til åpning 1.11.2027
 
-*Versjon 1.1, 13.12.2026 (oppdatert til BESLUTNINGER v1.2 og finansmodell v1.2). Eier: founder & CEO. Medisinsk direktør eier de kliniske punktene fra mai 2027, og kvalitet og regulatorisk fra januar 2028. Grunnlag: BESLUTNINGER §§ 1, 5, 7 og 11, notat 02 (§§ 2–3), notat 04 (§§ 6–7), notat 05, notat 08 (§§ 3–5), notat 09 (§§ 2–4) og notat 11. Kostnadene er eks. mva med mindre annet står. «Lav–høy» er spennet i kildenotatet. Mva er ikke fradragsberettiget for Krino Helse AS (mval. § 3-2).*
+*Versjon 1.2, 13.12.2026 (oppdatert til BESLUTNINGER v1.3 og finansmodell v1.3). Eier: founder & CEO. Medisinsk direktør eier de kliniske punktene fra mai 2027, og kvalitet og regulatorisk fra januar 2028. Grunnlag: BESLUTNINGER §§ 1, 5, 7 og 11, notat 02 (§§ 2–3), notat 04 (§§ 6–7), notat 05, notat 08 (§§ 3–5), notat 09 (§§ 2–4) og notat 11. Kostnadene er eks. mva med mindre annet står. «Lav–høy» er spennet i kildenotatet. Mva er ikke fradragsberettiget for Krino Helse AS (mval. § 3-2).*
 
 **Statuskoder:** [ ] ikke startet · [~] pågår · [x] ferdig. Frister henger sammen med `TIDSPLAN-2027.md`.
 
@@ -12,7 +12,7 @@
 
 | # | Steg | Hjemmel | Eier | Frist | Kostnad | Kilde | Status |
 |---|---|---|---|---|---|---|---|
-| A1 | Stifte **Krino Group AS** (holding og opsjoner) og **Krino Tech AS** (IP, app og plattform) | Aksjeloven | CEO | **Des. 2026** | 6 825 kr i Brreg-gebyr per selskap. Aksjekapital 30 000 kr per selskap | BESLUTNINGER §1, notat 02 §3 #1 | [ ] |
+| A1 | Søke opp navnene «Krino Group» og «Krino Tech» i Brønnøysundregistrene, og deretter stifte **Krino Group AS** (holding og opsjoner) og **Krino Tech AS** (IP, app og plattform) | Aksjeloven, foretaksnavneloven | CEO | **Des. 2026** (søket før stiftelsen) | 6 825 kr i Brreg-gebyr per selskap. Aksjekapital 30 000 kr per selskap | BESLUTNINGER §1, notat 02 §3 #1 | [ ] |
 | A2 | Stifte **Krino Helse AS**: driftsselskap, behandlingsansvarlig og arbeidsgiver for klinisk personell | Aksjeloven | CEO | **Jan. 2027** | 6 825 kr + 30 000 kr aksjekapital | BESLUTNINGER §1 | [ ] |
 | A3 | Engasjere advokat for helserett, personvern, mva og kontrakter gjennom hele etableringen | – | CEO | Jan.–feb. 2027 | 250 000–800 000 (mid 450 000) | notat 02 §3 #2 | [ ] |
 | A4 | Konserninterne avtaler: lisens for IP og plattform fra Tech til Helse, og management fee fra Group. Prising på armlengdes avstand | Sktl. § 13-1 | CEO og revisor | Mar. 2027 | Inngår i A3 | notat 11 §7.3 | [ ] |
@@ -36,7 +36,7 @@
 | # | Steg | Hjemmel | Eier | Frist | Kostnad | Kilde | Status |
 |---|---|---|---|---|---|---|---|
 | C1 | Klarering av KRINO hos varemerkefullmektig **før noe trykkes** | Varemerkeloven | CEO | **Jan. 2027**, før profilmateriell bestilles | Inngår i C4 | BESLUTNINGER §1 | [ ] |
-| C2 | Søke **KRINO hos Patentstyret** i klasse 44, 9, 42 og 10 | Varemerkeloven | CEO, fullmektig | **Jan. 2027** | Fra 3 800 kr | BESLUTNINGER §1, notat 11 §8 | [ ] |
+| C2 | Søke **KRINO hos Patentstyret** i klasse 44, 9, 42, 10 og 35. Klasse 35 dekker medlemsprogrammet og administrasjonen av Krino Bedrift | Varemerkeloven | CEO, fullmektig | **Jan. 2027** | Fra 3 800 kr | BESLUTNINGER §1 og §12 #33, notat 11 §8 | [ ] |
 | C3 | Defensiv registrering av reservenavnet **Lenge** | Varemerkeloven | CEO | Jan. 2027 | Som C2 | BESLUTNINGER §1 | [ ] |
 | C4 | **Madrid-søknad** for EU, UK og CH, basert på den norske søknaden | Madridprotokollen | Fullmektig | **Innen 6 mnd., senest jul. 2027** | Grunnavgift CHF 653 + utpekinger. Totalt 60 000–120 000 kr med fullmektig | BESLUTNINGER §1, notat 11 §8 | [ ] |
 | C5 | Domener: krino.no, krino.health, krinohelse.no, krino.clinic, krino.fi, krino.is og lenge.no. Krino.com via megler | – | CEO | **Des. 2026** | Lav. krino.com: pris ukjent | BESLUTNINGER §1 | [ ] |
@@ -54,7 +54,7 @@
 | D7 | **Ekstern faglig revisjon** før kundepiloten | – | Medisinsk direktør, styret | **Uke 37–39 i 2027** | [Tilbud innhentes]. Dekkes av compliance-rammen | BESLUTNINGER §11, `KLINISK-STYRING.md` §7 | [ ] |
 | D8 | **Melde virksomheten til NPE** senest én uke etter at vi begynner å yte helsehjelp. Piloten på ansatte er helsehjelp | Pasientskadeloven, hpl. § 20, NPE-forskriften §§ 6 og 9 | Klinikksjef | **Før piloten på ansatte (uke 39 i 2027)** | Ca. 0,20–0,27 MNOK per år. 3,5 lege-FTE à 27 800 kr (uten spesialitet) eller 76 000 kr (spesialist), + 7 FTE à 560 kr. Risikoklassen kontrolleres med NPE | notat 02 §2.5 | [ ] |
 | D9 | Melde bemanningen til NPE hvert år innen 1. februar | NPE-forskriften § 9 | Klinikksjef | 1.2.2028 | – | notat 02 §2.5 | [ ] |
-| D10 | Rutiner for meldeplikt: Helsetilsynet og Ukom **straks** ved dødsfall eller svært alvorlig skade med uventet utfall (spesialisthelsetjenesteloven § 3-3 a; notat 02 oppgir feilaktig 5 virkedager). DMP (håndteringsforskriften § 16) og Datatilsynet (art. 33, 72 timer) | Se kolonnen | Medisinsk direktør | Aug. 2027 | Intern | `KLINISK-STYRING.md` §4.2 | [ ] |
+| D10 | Rutiner for meldeplikt: Helsetilsynet og Ukom **straks** ved dødsfall eller svært alvorlig skade med uventet utfall (spesialisthelsetjenesteloven § 3-3 a; notat 02 §2.3 oppgir feilaktig 5 virkedager til Statsforvalteren, se BESLUTNINGER §11). DMP (håndteringsforskriften § 16) og Datatilsynet (art. 33, 72 timer) | Se kolonnen | Medisinsk direktør | Aug. 2027 | Intern | BESLUTNINGER §11, `KLINISK-STYRING.md` §4.2 | [ ] |
 | D11 | HPR-sjekk av alt helsepersonell ved ansettelse og deretter hvert år | Hpl. § 48 | Klinikksjef | Ved hver ansettelse | Intern | notat 02 §4 | [ ] |
 | D12 | Avtaler med hudlegepanel (2–3 konsulenter, 350 kr per sak, svar innen 48 t) og øyelege-partner (ca. 50 kr per måling) | Hpl. § 4 | Medisinsk direktør | Jul. 2027 | Variabel kostnad | BESLUTNINGER §2, notat 05 §7, notat 06 §7 | [ ] |
 
@@ -123,8 +123,9 @@
 | I1 | Godkjenningsprosess for markedsføring i drift, med logg og liste over forbudte påstander | Hpl. § 13, markedsføringsloven §§ 6–7 | CEO, medisinsk direktør (signert) | **14.01.2027** | 0,08 MNOK inkl. mva i 2027 | notat 08 §5.4, `KLINISK-STYRING.md` §9 | [ ] |
 | I2 | Vilkår for depositum-testen: full refusjon, kunden får prisen som ble vist, og testen er ikke et tidsbegrenset tilbud | Markedsføringsloven § 7 | CEO, advokat | Feb. 2027 | Inngår i A3 | notat 08 §5.3 | [ ] |
 | I3 | **Angrerettvilkår:** 14 dager. Ved time innen 14 dager kreves uttrykkelig samtykke, og kunden bekrefter at angreretten går tapt når tjenesten er levert. Informasjonen må være komplett, ellers blir fristen 12 måneder | Angrerettloven §§ 21 og 22 c | Advokat, CTO | **Før booking åpner (sep. 2027)** | Inngår i A3 | notat 02 §2.11 | [ ] |
-| I4 | Vilkår for gavekort (gyldige i 3 år, full pris), medlemskap (fornyes bare med uttrykkelig samtykke), uteblivelse og grunnleggerpris (de 2 000 første, fast sluttdato 31.01.2028). Vilkårene må også dekke prissteget 1.1.2029: 4 990 kr for nye kjøp hvis porten nås, og deretter KPI fra 2030. Medlemmer som har betalt, beholder prisen til fornyelse. For gavekort kjøpt før 1.1.2029 gjelder [vilkår fastsettes av founder] | Angrerettloven, markedsføringsloven § 7 | Advokat | Sep. 2027 | Inngår i A3 | BESLUTNINGER §3, notat 07 §7.5 | [ ] |
+| I4 | Vilkår for gavekort (full pris, gyldige i 3 år fra kjøpet), medlemskap (fornyes bare med uttrykkelig samtykke), uteblivelse og grunnleggerpris (de 2 000 første private kundene og bare til 31.01.2028, det som inntreffer først; vilkårene sier uttrykkelig om målingen må være gjennomført innen datoen). Vilkårene må også dekke prissteget 1.1.2029: 4 990 kr for nye kjøp hvis porten nås, og deretter KPI fra 2030. Medlemmer som har betalt, beholder prisen til fornyelse. Et gavekort gjelder én Kroppsmåling uansett senere prisendring, også etter prissteget (BESLUTNINGER §12 #32) | Angrerettloven, markedsføringsloven § 7 | Advokat | Sep. 2027 | Inngår i A3 | BESLUTNINGER §3, notat 07 §7.5 | [ ] |
 | I5 | Avtalemaler for B2B og forsikring: bare aggregat ved 20 eller flere, ingen individdata | GDPR, hpl. § 21 | Advokat | Okt. 2027 | Inngår i A3 | BESLUTNINGER §3 | [ ] |
+| I6 | **Etterprøvbar CAC for Series A-porten:** betalt markedsføring føres på egne konti, atskilt fra lanseringsbudsjettet, PR og piloten. Nye betalende kunder telles fra bookingsystemet. CAC rapporteres hver måned som glidende 3 måneder. Kanalattribusjon bare med samtykke til informasjonskapsler (E1) | Regnskapsloven, markedsføringsloven § 15 | CEO, markedssjef, regnskapsfører | Kontoplan **jan. 2027**. Måling fra nov. 2027, port okt. 2028 | Inngår i A7 | BESLUTNINGER §9 og §12 #31, `LANSERINGSPLAN.md` §8 | [ ] |
 
 ## J. Forsikring og garantier
 
@@ -155,7 +156,7 @@
 | Måned | Må være ferdig |
 |---|---|
 | Des. 2026 | A1, C5, D2 (signering) |
-| Jan. 2027 | A2, A3, A7, B5, C1–C3, D1, E1, E7 (anbud), E8 (venteliste), H1–H3, I1 |
+| Jan. 2027 | A2, A3, A7, B5, C1–C3, D1, E1, E7 (anbud), E8 (venteliste), H1–H3, I1, I6 (kontoplan) |
 | Feb. 2027 | A5, B1, B2, E2, G1, G2, I2 |
 | Mar.–apr. 2027 | A4, B3, B6, E7 (valg), F4, F5, G3, G4, G8 (bestilling) |
 | Mai–jun. 2027 | A6, D5, D6, E5 (søknad), E11, F1 |

@@ -8,22 +8,22 @@ Oslo Vika (§8, leien signeres);2028-08-01;(samlet);;;;;OK;IKKE OK;OK;"Operasjon
 Oslo Vika (§8, leien signeres);2028-08-01;Oslo utnyttelse ≥ 55 %, aug. 2028;0.55;0.5773;0.4214;0.6582;OK;IKKE OK;OK;
 Bergen fast (§8);2029-03-01;(samlet);;;;;OK;IKKE OK;OK;Operasjonell – ikke modellert: ventelisteforhold ≥ 3:1
 Bergen fast (§8);2029-03-01;Pop-up Bergen belegg ≥ 65 % (opphold før beslutningsdato);0.65;0.7;0;0.8;OK;IKKE OK;OK;
-København (§8);2029-09-01;(samlet);;;;;OK;IKKE OK;OK;"Operasjonell – ikke modellert: Series B-prosess startet; bindende momsafgørelse (prisen holdes på DKK 3 950 også ved 25 % moms)"
+København (§8);2029-09-01;(samlet);;;;;OK;IKKE OK;OK;"Operasjonell – ikke modellert: Series B-prosess startet; bindende momsafgørelse (prisen holdes også ved 25 % moms); lokal pristest i København: konverteringen på DKK 4 250 ≥ 80 % av konverteringen på DKK 3 750 (§8 og §12 #26)"
 København (§8);2029-09-01;"Oslo utnyttelse ≥ 80 %, sep. 2029 (beslutningsmåneden; §8 angir ikke snittperiode)";0.8;0.8318;0.6995;0.8655;OK;IKKE OK;OK;
 København (§8);2029-09-01;Vika utnyttelse ≥ 35 %, sep. 2029 (beslutningsmåneden);0.35;0.3955;0;0.5036;OK;IKKE OK;OK;
-Helsinki (§8);2030-03-01;(samlet);;;;;ikke modellert;ikke modellert;ikke modellert;Operasjonell – ikke modellert: lisens fra LVV/Valvira og pilotavtale med forsikringsselskap
+Helsinki (§8);2030-03-01;(samlet);;;;;ikke modellert;ikke modellert;ikke modellert;"Operasjonell – ikke modellert: lisens fra LVV/Valvira og pilotavtale med forsikringsselskap; lokal pristest i Helsingfors: konverteringen på EUR 399 ≥ 80 % av konverteringen på EUR 349 (§8 og §12 #26)"
 Trondheim fast (§8);2030-06-01;(samlet);;;;;OK;IKKE OK;OK;-
 Trondheim fast (§8);2030-06-01;Pop-up Trondheim belegg ≥ 65 % (opphold før beslutningsdato);0.65;0.7;0;0.8;OK;IKKE OK;OK;
-Stavanger fast (§8, leien signeres);2030-12-01;(samlet);;;;;OK;IKKE OK;OK;Begge deler er modellert (BESLUTNINGER v1.2 §8 og §12 #14)
+Stavanger fast (§8, leien signeres);2030-12-01;(samlet);;;;;OK;IKKE OK;OK;Begge deler er modellert (BESLUTNINGER v1.3 §8 og §12 #14)
 Stavanger fast (§8, leien signeres);2030-12-01;Pop-up Stavanger belegg ≥ 65 % (opphold før beslutningsdato);0.65;0.7;0;0.8;OK;IKKE OK;OK;
 Stavanger fast (§8, leien signeres);2030-12-01;Series B lukket innen beslutningsdatoen (1 = ja);1;1;0;1;OK;IKKE OK;OK;
 Series A, term sheet okt. 2028 (§9);2028-10-01;(samlet);;;;;OK;IKKE OK;OK;"Operasjonell – ikke modellert: NPS ≥ 70; ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time; ≥ 10 B2B-avtaler"
 Series A, term sheet okt. 2028 (§9);2028-10-01;Oslo utnyttelse ≥ 60 %, snitt sep.-okt. 2028;0.6;0.6318;0.4705;0.7045;OK;IKKE OK;OK;
-Series A, term sheet okt. 2028 (§9);2028-10-01;Oslo klinikk-EBITDA ≥ -0,1 MNOK, sep. 2028;-0.1;-0.0825;-1.2292;0.1308;OK;IKKE OK;OK;
-Series A, term sheet okt. 2028 (§9);2028-10-01;Oslo klinikk-EBITDA ≥ -0,1 MNOK, okt. 2028;-0.1;0.0255;-1.1835;0.1942;OK;IKKE OK;OK;
+Series A, term sheet okt. 2028 (§9);2028-10-01;Oslo klinikk-EBITDA ≥ -0,1 MNOK, sep. 2028;-0.1;-0.0903;-1.237;0.123;OK;IKKE OK;OK;
+Series A, term sheet okt. 2028 (§9);2028-10-01;Oslo klinikk-EBITDA ≥ -0,1 MNOK, okt. 2028;-0.1;0.0178;-1.1913;0.1865;OK;IKKE OK;OK;
 Series A, term sheet okt. 2028 (§9);2028-10-01;CAC ≤ 800 kr (input i modellen);800;700;1200;600;OK;IKKE OK;OK;
 Series B, term sheet mars 2030 (§9);2030-03-01;(samlet);;;;;OK;IKKE OK;OK;Operasjonell – ikke modellert: Bergen åpnet på plan (følger av tidsplanen) og København-lokalet signert
-Series B, term sheet mars 2030 (§9);2030-03-01;Oslo klinikk-EBITDA > 0, feb. 2030;0;1.2262;-0.7598;1.7866;OK;IKKE OK;OK;
-Series B, term sheet mars 2030 (§9);2030-03-01;Oslo klinikk-EBITDA > 0, mars 2030;0;1.2311;-0.7445;1.7893;OK;IKKE OK;OK;
-Series B, term sheet mars 2030 (§9);2030-03-01;Vika klinikk-EBITDA > 0, feb. 2030;0;0.0364;0;0.5398;OK;IKKE OK;OK;
-Series B, term sheet mars 2030 (§9);2030-03-01;Vika klinikk-EBITDA > 0, mars 2030;0;0.1341;0;0.6061;OK;IKKE OK;OK;
+Series B, term sheet mars 2030 (§9);2030-03-01;Oslo klinikk-EBITDA > 0, feb. 2030;0;1.2178;-0.7682;1.7782;OK;IKKE OK;OK;
+Series B, term sheet mars 2030 (§9);2030-03-01;Oslo klinikk-EBITDA > 0, mars 2030;0;1.2227;-0.7529;1.7809;OK;IKKE OK;OK;
+Series B, term sheet mars 2030 (§9);2030-03-01;Vika klinikk-EBITDA > 0, feb. 2030;0;0.028;0;0.5314;OK;IKKE OK;OK;
+Series B, term sheet mars 2030 (§9);2030-03-01;Vika klinikk-EBITDA > 0, mars 2030;0;0.1257;0;0.5977;OK;IKKE OK;OK;

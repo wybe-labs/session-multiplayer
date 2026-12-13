@@ -1,6 +1,6 @@
 # Måleprotokoll – Krino Kroppsmåling
 
-*Versjon 0.9.1 – **UTKAST**, 13.12.2026. Oppdatert til BESLUTNINGER v1.2: 22 legeminutter, digital innsjekk med BankID og forhåndsbetaling, 12 vertsminutter og Fastlegebrev som standard. Protokollen eies av medisinsk direktør (BESLUTNINGER §2). Den er ikke gyldig før medisinsk direktør har signert den. Planen er signering innen 1.8.2027, ekstern faglig revisjon i september og validering med tidsstudie i piloten i oktober 2027. Grunnlag: BESLUTNINGER §§ 2 og 4, notat 01 §3 (Nekos kundereise), notat 02 §§ 2.3–2.4 og 2.7, notat 05 §3 og brandplattform §9.*
+*Versjon 0.9.2 – **UTKAST**, 13.12.2026. Oppdatert til BESLUTNINGER v1.3: 22 legeminutter, digital innsjekk med BankID og forhåndsbetaling, 12 vertsminutter og Fastlegebrev som standard. Protokollen eies av medisinsk direktør (BESLUTNINGER §2). Den er ikke gyldig før medisinsk direktør har signert den. Planen er signering innen 1.8.2027, ekstern faglig revisjon i september og validering med tidsstudie i piloten i oktober 2027. Grunnlag: BESLUTNINGER §§ 2 og 4, notat 01 §3 (Nekos kundereise), notat 02 §§ 2.3–2.4 og 2.7, notat 05 §3 og brandplattform §9.*
 
 **Om terskelverdiene:** Dette dokumentet beskriver **prinsipper** for terskler. Konkrete grenseverdier står som plassholdere `[T-xx]` i kapittel 5. Medisinsk direktør fastsetter dem etter nasjonale retningslinjer, og medisinsk faglig råd gjennomgår dem. **Ingen terskel i dette utkastet kan brukes klinisk.**
 
@@ -250,7 +250,7 @@ Piloten med 400 målinger à 2 490 kr er tidsstudien som validerer slot-lengden 
 |---|---|---|
 | Tid i suiten (fra omkledning til påkledning) | P90 ≤ 38 min (4 + 30 + 4) | Flyten justeres. Hudmodulen forenkles, eller sloten forlenges til 50 min. Kapasiteten i finansmodellen oppdateres |
 | Tid med kunden på stasjonen | P50 ≤ 11 min | Det trengs en ekstra helsesekretær i topptimene fra ca. 70 % utnyttelse (`BEMANNING.md` §6.3) |
-| Legetid per kunde | P50 ≤ 22 min (2 forberedelse og godkjenning + 20 samtale) | Den ferdigstrukturerte signalrapporten og brevutkastet forbedres (notat 06 §9.3), eller legekapasiteten økes. Med 30 min faller klinikk-EBITDA for Oslo i moden drift fra 9,5 til 6,9 MNOK (finansmodellen, sensitivitet 2) |
+| Legetid per kunde | P50 ≤ 22 min (2 forberedelse og godkjenning + 20 samtale) | Den ferdigstrukturerte signalrapporten og brevutkastet forbedres (notat 06 §9.3), eller legekapasiteten økes. Med 30 min faller klinikk-EBITDA for Oslo i moden drift fra 9,35 til 6,8 MNOK (finansmodellen, sensitivitet 2) |
 | Vertstid per kunde | P50 ≤ 12 min | 3,0 vert-FTE dekker ca. 17 min per kunde med 4 suiter og ca. 14 min med 5 suiter (`BEMANNING.md` §5.3). Ellers forbedres innsjekken i appen, eller vertsbemanningen økes |
 | Andel med fullført digital innsjekk og forhåndsbetaling før ankomst | ≥ [mål fastsettes] % | Innsjekkflyten i appen forbedres. Verten hjelper på nettbrett |
 | Datakomplettering | ≥ [mål fastsettes] % uten mangler | Opplæring og sjekkliste |

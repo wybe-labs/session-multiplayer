@@ -4,7 +4,7 @@
        symbolets diameter = 1,35 × ordmerkets høyde (grunnlinje til topp av «k»): 1,35 × 218 = 294.3
        avstand symbol–ordmerke = bredden på «n»: 145.5
        symbolet er sentrert vertikalt på ordmerkets høyde. Frisone = symbolets radius (147.15). -->
-  <!-- Måleringen: 60 målestreker + nullpunktstreken klokka 12 -->
+  <!-- Måleringen: 60 posisjoner – 59 målestreker + nullpunktstreken klokka 12 -->
   <g transform="translate(-22.6385 -22.6385) scale(2.829808)">
     <path d="M62.5121 12.0658A48 48 0 1 1 57.4879 12.0658" fill="none" stroke="#F4F6F5" stroke-width="8"
           stroke-dasharray="1.6 3.42655" stroke-dashoffset="3.31327"/>

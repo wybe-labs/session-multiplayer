@@ -10,9 +10,16 @@ Balanse: sum |eiendeler - gjeld - egenkapital| over 84 mnd;0;0;OK;Kontanter + dr
 Kapasitet: minste ledige kapasitet i noen klinikk/måned (≥ 0);88.572;0;OK;Målinger overstiger aldri teoretisk kapasitet
 Etablering: sum poster = kumulativ kontantstrøm fra Månedlig;0;0;OK;
 Eiertabell summerer til 100 % etter Series B;0;0;OK;
-Reinvestering: capex i Månedlig = sum per klinikk i Klinikker (kjøpt innen des. 2033);0;0;OK;BESLUTNINGER v1.2 §5: utstyr byttes etter 5 år (driftsmåned 61)
+Reinvestering: capex i Månedlig = sum per klinikk i Klinikker (kjøpt innen des. 2033);0;0;OK;BESLUTNINGER v1.3 §5: utstyr byttes etter 5 år (driftsmåned 61)
 Laveste kontantbeholdning ≥ 0 (MNOK);9.2776;0;OK;Ingen måned med negative kontanter
-Laveste kontantbeholdning i måneder brenning (minste verdi over 84 mnd av kontanter / snitt brenning siste 6 mnd);3.3815;3;OK;"BESLUTNINGER v1.2 §9 (kassen før Series A aldri under 3 mnd brenning); sjekkes over hele perioden"
+Laveste kontantbeholdning i måneder brenning (minste verdi over 84 mnd av kontanter / snitt brenning siste 6 mnd);3.3409;3;OK;"BESLUTNINGER v1.3 §9 (kassen før Series A aldri under 3 mnd brenning); sjekkes over hele perioden"
   Måned med færrest måneder brenning;2028-11-01;;;
-  Kontanter i den måneden (MNOK);12.5129;;;
+  Kontanter i den måneden (MNOK);12.3886;;;
+Pop-up-krets: laveste klinikk-EBITDA i et kalenderår fra inp_PopupTakFraAar til 2033 (MNOK) ≥ tak inp_PopupTak;-1.4861;-1.5;OK;"BESLUTNINGER v1.3 §8 og §12 #27 (tak −1,5 MNOK klinikk-EBITDA per år). Ikke justert for å passere; verdiene per år står under"
+  Pop-up klinikk-EBITDA 2028 (MNOK) - oppstartsår, ikke i kontrollen;-1.5683;;;opplysning
+  Pop-up klinikk-EBITDA 2029 (MNOK);-1.4861;;;innenfor taket
+  Pop-up klinikk-EBITDA 2030 (MNOK);-1.218;;;innenfor taket
+  Pop-up klinikk-EBITDA 2031 (MNOK);-1.2589;;;innenfor taket
+  Pop-up klinikk-EBITDA 2032 (MNOK);-1.3021;;;innenfor taket
+  Pop-up klinikk-EBITDA 2033 (MNOK);-1.3478;;;innenfor taket
 Samlet status;;;ALT OK;

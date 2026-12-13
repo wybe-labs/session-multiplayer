@@ -1,6 +1,6 @@
 # Brandplattform: KRINO
 
-*Endelig merkevareplattform, versjon 1.1. Dato: 13.12.2026. Selskapsnavn, Fastlegebrevet og Europa er oppdatert til `BESLUTNINGER.md` v1.2 (versjon 1.0: 12.12.2026). Utarbeidet av merkevaredommer (nordisk merkevarestrateg og varemerkekyndig jurist) på grunnlag av tre uavhengige konsepter:*
+*Endelig merkevareplattform, versjon 1.2. Dato: 13.12.2026. Selskapsnavn, Fastlegebrevet og Europa ble oppdatert til `BESLUTNINGER.md` v1.2 i versjon 1.1. Logo-teksten, varemerkeklassene og navnesøket er oppdatert til v1.3 i versjon 1.2 (versjon 1.0: 12.12.2026). Utarbeidet av merkevaredommer (nordisk merkevarestrateg og varemerkekyndig jurist) på grunnlag av tre uavhengige konsepter:*
 - *A, Nordisk natur:* `konsept-nordisk-natur.md`
 - *B, Klinisk presisjon:* `konsept-klinisk-presisjon.md`
 - *C, Menneskelig varme:* `konsept-menneskelig-varme.md`
@@ -19,7 +19,7 @@
 | **Slagord** | **Mer signal. Mindre støy.** På engelsk: *More signal. Less noise.* |
 | **Løfte** | Vi måler det som kan endre en beslutning. En lege forteller deg samme dag hva som betyr noe, og hva som ikke gjør det. |
 | **Kategoriord** | *Kroppsmåling.* Vi sier ikke «skanning» (det får folk til å tenke på røntgen og stråling), og heller ikke «screening» eller «longevity». |
-| **Visuell signatur** | **Måleringen**: 60 målestreker og én signalstrek klokka 12. |
+| **Visuell signatur** | **Måleringen** – 60 posisjoner: 59 målestreker og én signalstrek klokka 12. |
 | **Signaturopplevelse** | **Signalrommet**. Lyset dempes, ringen din tegner seg, nesten alt blir stille, og maks tre signaler lyser opp. Til slutt kommer dagslyset tilbake, og dere lager planen. |
 | **Primærdomener** | **krino.no** og **krino.health**. Begge var ledige 12.12.2026 og må registreres nå. |
 | **Navnerisiko** | **Middels.** I Norge og Norden fant vi ingen konflikt. Risikoen ligger i USA og i at Patentstyret og EUIPO ikke er søkt formelt (se 1.4 og 11). |
@@ -294,12 +294,12 @@ Alle skriftene er gratis (SIL Open Font License 1.1), støtter æ, ø og å og *
 
 **Symbolet «Måleringen»** (`krino-symbol-maaleringen.svg`, fra 48 px):
 - `viewBox 0 0 120 120`, sentrum i (60, 60).
-- 60 radielle målestreker med jevn avstand (én per 6°) fra radius 44 til 52, hver 1,6 enheter bred med rette ender. Fargen er Polarnatt, eller Isbre på mørk bunn. Teknisk lages de som en sirkel med `r=48`, `fill none`, `stroke-width 8`, `stroke-dasharray "1.6 3.42655"`, `stroke-dashoffset 0.8` og `transform rotate(-90 60 60)`, slik at første strek står nøyaktig klokka 12.
+- 60 posisjoner med jevn avstand (én per 6°): 59 radielle målestreker og nullpunktstreken klokka 12 (BESLUTNINGER §10). Målestrekene går fra radius 44 til 52, hver 1,6 enheter bred med rette ender. Fargen er Polarnatt, eller Isbre på mørk bunn. Teknisk lages de som en sirkel med `r=48`, `fill none`, `stroke-width 8`, `stroke-dasharray "1.6 3.42655"`, `stroke-dashoffset 0.8` og `transform rotate(-90 60 60)`, slik at første posisjon står nøyaktig klokka 12, under nullpunktstreken. De endelige filene i `assets/` tegner en bue fra 3° til 357°, slik at det ikke ligger en skjult strek under nullpunktstreken (`assets/README.md` kap. 10).
 - **Nullpunktstreken** er ett rektangel i Krino Signal `#19B3A1`: `x 58.25`, `y 8`, bredde 3,5 og høyde 26. Den går fra radius 52 inn til radius 26, er tre ganger så lang som de andre og peker mot sentrum.
 - **Sentrum er tomt.** Det er plassen til mennesket.
 - **Betydning:** skalaen på et presisjonsinstrument, 360°-målingen av kroppen, de mange målingene og det ene signalet.
 
-**Liten versjon** (`krino-symbol-liten.svg`, under 48 px, favicon): 12 streker (`r 47`, `stroke-width 12`, `dasharray "7 17.6"`, `dashoffset 3.5`) og en signalstrek på 9 × 32.
+**Liten versjon** (`krino-symbol-liten.svg`, under 48 px, favicon): 12 posisjoner, 11 streker (`r 47`, `stroke-width 12`, `dasharray "7 17.6"`, `dashoffset 3.5`) og en signalstrek på 9 × 32.
 
 **App-ikon:** symbolet i Isbre på Polarnatt, signalstreken i Krino Signal, og symbolet fyller 70 % av ikonet.
 
@@ -412,15 +412,15 @@ Hvert besøk ender på samme måte. Opplevelsen bygger på Krinos «Måleringen 
 
 ### 11.2 Varemerke: neste steg, i rekkefølge
 
-1. **Denne uka:** gi en varemerkefullmektig oppdrag om full klarering av KRINO, både som ordmerke og figurmerke (Måleringen), i Patentstyret, EUIPO/TMview og WIPO Global Brand Database. Vi sjekker også status for den amerikanske søknaden 99539685. Klassene i søknaden er **44** (medisinske tjenester), **9** (app og programvare), **42** (SaaS og plattform) og **10** (medisinsk utstyr, hvis vi merker eget utstyr) (BESLUTNINGER §1). Klasse **35** (bedriftshelsetilbud og markedsføring) vurderes av fullmektigen. Budsjett: cirka 15 000–30 000 kr (estimat, egen vurdering).
-2. **Er klareringen grønn:** søk om norsk registrering hos Patentstyret i januar 2027 i de fire klassene (BESLUTNINGER §1). Patentstyrets avgift er etter deres gjeldende prisliste (sjekkes).
+1. **Denne uka:** gi en varemerkefullmektig oppdrag om full klarering av KRINO, både som ordmerke og figurmerke (Måleringen), i Patentstyret, EUIPO/TMview og WIPO Global Brand Database. Vi sjekker også status for den amerikanske søknaden 99539685. Klassene i søknaden er **44** (medisinske tjenester), **9** (app og programvare), **42** (SaaS og plattform), **10** (medisinsk utstyr, hvis vi merker eget utstyr) og **35** (medlemsprogrammet og administrasjonen av Krino Bedrift) (BESLUTNINGER §1 og §12 #33). Budsjett: cirka 15 000–30 000 kr (estimat, egen vurdering).
+2. **Er klareringen grønn:** søk om norsk registrering hos Patentstyret i januar 2027 i de fem klassene (BESLUTNINGER §1). Patentstyrets avgift er etter deres gjeldende prisliste (sjekkes).
 3. **Innen seks måneder:** en Madrid-søknad for EU, Storbritannia og Sveits, basert på den norske søknaden (BESLUTNINGER §1). Kostnaden står i `drift/COMPLIANCE-SJEKKLISTE.md` C4. Til sammenligning er EUIPOs offisielle avgift for en direkte EU-søknad €850 for første klasse, €50 for andre og €150 for hver klasse fra den tredje. Før USA gjør vi egen klarering.
 4. **Er klareringen rød i klasse 44 eller 9 i Norge eller EU:** bytt til reservenavnet **Lenge**. Klarer det heller ikke testen, kjør en ny navnerunde. Vi trykker ingenting før klareringen er ferdig.
 5. **Språktest:** 5–10 personer hver i Norge, Sverige, Danmark, Tyskland og Storbritannia tester uttale og assosiasjoner. Dette er særlig viktig for «krise» og «kino».
 
 ### 11.3 Foretaksnavn
 
-Vi registrerer **Krino Group AS** og **Krino Tech AS** i desember 2026 og **Krino Helse AS** i januar 2027 i Foretaksregisteret (BESLUTNINGER §1). Brreg viser ingen forvekslingsbare navn i helse. KRINO INVEST AS (eiendom) er i en helt annen bransje. Navnene «Krino Group» og «Krino Tech» ble ikke søkt opp 12.12.2026, og vi sjekker dem i Brreg før stiftelsen.
+Vi registrerer **Krino Group AS** og **Krino Tech AS** i desember 2026 og **Krino Helse AS** i januar 2027 i Foretaksregisteret (BESLUTNINGER §1). Brreg viser ingen forvekslingsbare navn i helse. KRINO INVEST AS (eiendom) er i en helt annen bransje. Navnene «Krino Group» og «Krino Tech» ble ikke søkt opp 12.12.2026. De søkes opp i Brønnøysundregistrene før stiftelsen (BESLUTNINGER §1).
 
 ### 11.4 Selskapsstruktur som støtter merkevaren
 

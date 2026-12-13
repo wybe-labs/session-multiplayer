@@ -1,91 +1,94 @@
-Sensitivitet;;;;;;;;;
-Tabell 1-5 er formelbaserte og regnes om når forutsetningene endres. Tabell 6 og 7 er statiske (brun tekst), beregnet i Python ved omregning i LibreOffice.;;;;;;;;;
-"1. Oslo klinikk-EBITDA moden drift (MNOK) - listepris 2029 x utnyttelse (alle segmentpriser skaleres med listeprisen; deretter KPI)";;;;;;;;;
-Listepris 2029 (kr) \ utnyttelse;0.6;0.7;0.8;0.85;0.9;;;;
-3990;-6.0816;-4.567;-3.7032;-3.2713;-2.8393;Prisport-fallback (Nedside-pris);;;
-4490;-1.5903;0.6728;2.2852;3.0914;3.8976;Uten prissteg og uten KPI i 2029 (KPI fra 2030);;;
-4624.7;-0.3804;2.0844;3.8985;4.8055;5.7125;Uten prissteg (4 490 + KPI fra 2029, som inp_NyListe2029 = 0);;;
-4990;2.901;5.9127;8.2736;9.454;10.6345;Med prissteg (Base, BESLUTNINGER v1.2 §3);;;
-5290;5.5957;9.0566;11.8666;13.2716;14.6766;Oppside;;;
-2. Oslo klinikk-EBITDA moden drift (MNOK) - labkost per panel x legeminutter per måling (utnyttelse og pris som i aktivt scenario);;;;;;;;;
-Labkost (kr) \ legeminutter;20;22;25;30;35;;;;
-450;10.8283;10.1832;9.2156;7.6029;5.9903;;;;
-500;10.0991;9.454;8.4864;6.8738;5.2611;;;;
-650;7.9115;7.2665;6.2989;4.6862;3.0735;;;;
-700;7.1823;6.5373;5.5697;3.957;2.3443;;;;
-900;4.2656;3.6205;2.6529;1.0403;-0.5724;;;;
-3. Oslo klinikk-EBITDA moden drift (MNOK) med og uten prissteget 2029 - labkost per panel (utnyttelse og analyseår som i Oslo_enhet);;;;;;;;;
-Labkost (kr);Uten prissteg;Med prissteg;Effekt av prissteget;Margin uten;Margin med;;;;
-Listepris 2029 (kr);4624.7;4990;;;;Uten = 4 490 + KPI (Nedside-mekanikk). Med = 4 990 (BESLUTNINGER v1.2 §3);;;
-450;5.5347;10.1832;4.6485;0.0923;0.1573;;;;
-500;4.8055;9.454;4.6485;0.0801;0.1461;;;;
-650;2.6179;7.2665;4.6485;0.0436;0.1123;;;;
-700;1.8887;6.5373;4.6485;0.0315;0.101;;;;
-"4. Konsernets laveste kontantbeholdning (MNOK) ved forsinket Series A (driften uendret; ekskl. renteeffekt; Nedside: innsideforlengelsen)";;;;;;;;;
-Forsinkelse Series A (mnd);Laveste kontanter (MNOK);Måned;;;;;;;
-0;9.2776;2027-01-01;;;;;;;
-3;-3.8345;2029-02-01;;;;;;;
-6;-27.0442;2029-05-01;;;;;;;
-Negativ verdi = finansieringsgap som må dekkes av standby-fasiliteten eller venturelånet før runden. Tabellen trekker bare rundebeløpet ut av kassen i forsinkelsesmånedene: venturelån og standby reagerer ikke på forsinkelsen, og renteeffekten er ikke med.;;;;;;;;;
-5. Enkeltvariabler: Oslo klinikk-EBITDA moden drift (MNOK);;;;;;;;;
-Variabel;Lav;Høy;EBITDA lav;EBITDA høy;Basis;;;;
-Listepris 2029 (uten prissteg / Oppside);4624.7;5290;4.8055;13.2716;9.454;;;;
-Labkost per panel (kr);450;900;10.1832;3.6205;9.454;;;;
-Legeminutter per måling;20;30;10.0991;6.8738;9.454;;;;
-CAC per ny kunde (kr);400;1200;11.8973;5.3819;9.454;;;;
-Utnyttelse moden drift;0.7;0.9;5.9127;10.6345;9.454;;;;
-"6. Statiske varianter for konsernet: prissteget 2029, København-pris, reinvestering og Series B (ekstra LibreOffice-kjøringer; oppdateres når bygg_modell.py kjøres)";;;;;;;;;
-Variant;Konsern-EBITDA 2031;Konsern-EBITDA 2032;Konsern-EBITDA 2033;Første år positiv konsern-EBITDA;Klinikk-EBITDA 2033;Kontanter des. 2033;Oslo moden EBITDA;Færrest mnd brenning;Største finansieringsbehov
-Base med prissteg (4 990 fra 1.1.2029);-42.0816;-4.1304;8.8725;2033;72.3772;232.2568;9.454;3.3815;-377.4966
-Base uten prissteg (4 490 + KPI);-66.6557;-36.5061;-26.4092;ikke innen 2033;36.3611;115.1233;4.8055;3.3815;-485.3202
-Oppside med prissteg (5 290 fra 1.1.2029);-3.9778;35.3399;47.6622;2032;112.106;397.33;14.5797;4.8984;-292.9403
-Oppside uten prissteg (4 490 + KPI);-52.4692;-26.3193;-18.6173;ikke innen 2033;44.4469;170.9591;5.8827;4.8984;-432.3794
-Base, men København DKK 3 950 som pris ved åpning (lokalpris ≈ DKK 3 453);-48.7234;-12.5222;0.2983;2033;63.6245;205.4474;9.454;3.3815;-400.392
-Base uten reinvestering av utstyr (inp_ReinvAndel = 0);-42.0816;-4.1304;8.8725;2033;72.3772;242.4132;9.454;3.3815;-372.4611
-"Base uten Series B (inp_BBelop = 0; venturelånet trekkes ved behov)";-42.0816;-4.1304;8.8725;2033;72.3772;23.066;9.454;2.8891;-377.4966
-«Uten prissteg» = inp_NyListe2029 satt til 0 (bare KPI fra 2029), alt annet likt. København-varianten: lokalpris satt slik at prisen ved åpning mai 2030 er DKK 3 950 (§8 sier nå 2027-prisnivå, så dette er en sensitivitet). «Uten reinvestering» = inp_ReinvAndel satt til 0 (som v1.1 og founderens hurtigtest). «Uten Series B» = inp_BBelop satt til 0, med driften uendret: viser hvor mye av runden som er buffer.;;;;;;;;;
-7. Scenarioer - statisk tabell, beregnet i Python ved omregning i LibreOffice (oppdateres når bygg_modell.py kjøres);;;;;;;;;
-Nøkkeltall;Base;Nedside;Oppside;;;;;;
-Åpning Oslo;2027-11-01;2028-02-01;2027-11-01;;;;;;
-Faste klinikker i drift ved utgangen av 2033;7;1;7;;;;;;
-Målinger 2028;9111.57;5980.585;10676.22;;;;;;
-Målinger 2031;70418.7355;12011.571;77071.792;;;;;;
-Målinger 2033;97487.4855;12011.571;101182.164;;;;;;
-Omsetning 2028 (MNOK);38.988;21.8146;45.5779;;;;;;
-Omsetning 2031 (MNOK);347.575;49.0237;399.0603;;;;;;
-Omsetning 2033 (MNOK);501.5635;51.6471;548.5235;;;;;;
-Klinikk-EBITDA 2029 (MNOK);-10.0493;-10.6044;2.7328;;;;;;
-Klinikk-EBITDA 2031 (MNOK);14.6685;-7.2304;53.8021;;;;;;
-Klinikk-EBITDA 2033 (MNOK);72.3772;-7.2858;112.106;;;;;;
-Konsern-EBITDA 2031 (MNOK);-42.0816;-37.851;-3.9778;;;;;;
-Konsern-EBITDA 2032 (MNOK);-4.1304;-38.8119;35.3399;;;;;;
-Konsern-EBITDA 2033 (MNOK);8.8725;-40.2055;47.6622;;;;;;
-Første måned med positiv konsern-EBITDA;2032-06-01;ikke innen 2033;2031-08-01;;;;;;
-Konsern-EBITDA positiv i alle måneder fra og med;2033-08-01;ikke innen 2033;2033-08-01;;;;;;
-Første år med positiv konsern-EBITDA;2033;ikke innen 2033;2032;;;;;;
-Første år med positiv klinikk-EBITDA (sum klinikker);2031;ikke innen 2033;2029;;;;;;
-Oslo klinikk-EBITDA moden drift (MNOK);9.454;-8.3205;14.5797;;;;;;
-Oslo klinikk-EBITDA-margin moden drift;0.1461;-0.1723;0.2068;;;;;;
-Oslo break-even (målinger/år);8260.7206;Ikke innen kapasitet;7443.3175;;;;;;
-Oslo enkel tilbakebetaling, enhetsanalyse 4 suiter (mnd);31.9229;Ingen (EBITDA ≤ 0);20.7;;;;;;
-Oslo (a) enkel tilbakebetaling, driftsår 3 i modellen (mnd);22.4207;ingen (EBITDA ≤ 0);15.4452;;;;;;
-Oslo (b) akkumulert tilbakebetaling fra åpning (mnd);52;ikke innen des. 2033;39;;;;;;
-Oslo tilbakebetalt i modellen (måned);2032-02-01;-;2031-01-01;;;;;;
-Faste klinikker med (a) ≤ 36 mnd / (b) ≤ 60 mnd / begge;5 / 3 / 3 av 7;0 / 0 / 0 av 1;7 / 4 / 4 av 7;;;;;;
-Kontantbehov til åpning (MNOK);44.5636;49.532;44.5636;;;;;;
-Kontantbehov til P90 (MNOK);54.7491;52.6969;53.2032;;;;;;
-Laveste kontanter (MNOK);9.2776;5;9.2776;;;;;;
-Måned for laveste kontanter;2027-01-01;2033-06-01;2027-01-01;;;;;;
-Laveste kontanter før Series A / forlengelse (MNOK);9.2776;9.6609;9.2776;;;;;;
-Måned for laveste kontanter før Series A / forlengelse;2027-01-01;2027-01-01;2027-01-01;;;;;;
-Færrest måneder brenning i kassen;3.3815;1.0862;4.8984;;;;;;
-Måned for færrest måneder brenning;2028-11-01;2033-07-01;2028-11-01;;;;;;
-Største finansieringsbehov: dypeste akk. kontantstrøm før finansiering (MNOK);-377.4966;-278.2927;-292.9403;;;;;;
-Måned for største finansieringsbehov;2032-11-01;2033-12-01;2031-07-01;;;;;;
-Egenkapital hentet totalt (MNOK);576;191;576;;;;;;
-Venturelån trukket (MNOK);0;80;0;;;;;;
-Standby-fasilitet trukket (MNOK);0;28.67;0;;;;;;
-Kontanter des. 2031 (MNOK);234.2209;20;316.1609;;;;;;
-Kontanter des. 2033 (MNOK);232.2568;5;397.33;;;;;;
-Porter: modellerte deler som ikke er oppfylt;0;17;0;;;;;;
-Kontrollstatus;ALT OK;SJEKK;ALT OK;;;;;;
+Sensitivitet;;;;;;;;;;
+Tabell 1-5 er formelbaserte og regnes om når forutsetningene endres. Tabell 6 og 7 er statiske (brun tekst), beregnet i Python ved omregning i LibreOffice.;;;;;;;;;;
+"1. Oslo klinikk-EBITDA moden drift (MNOK) - listepris 2029 x utnyttelse (alle segmentpriser skaleres med listeprisen; deretter KPI)";;;;;;;;;;
+Listepris 2029 (kr) \ utnyttelse;0.6;0.7;0.8;0.85;0.9;;;;;
+3990;-6.1824;-4.6678;-3.8039;-3.372;-2.9401;Prisport-fallback (Nedside-pris);;;;
+4490;-1.6911;0.5721;2.1844;2.9906;3.7968;Uten prissteg og uten KPI i 2029 (KPI fra 2030);;;;
+4624.7;-0.4812;1.9837;3.7977;4.7047;5.6117;Uten prissteg (4 490 + KPI fra 2029, som inp_NyListe2029 = 0);;;;
+4990;2.8002;5.8119;8.1728;9.3532;10.5337;Med prissteg (Base, BESLUTNINGER v1.3 §3);;;;
+5290;5.4949;8.9558;11.7658;13.1708;14.5758;Oppside;;;;
+2. Oslo klinikk-EBITDA moden drift (MNOK) - labkost per panel x legeminutter per måling (utnyttelse og pris som i aktivt scenario);;;;;;;;;;
+Labkost (kr) \ legeminutter;20;22;25;30;35;;;;;
+450;10.7275;10.0824;9.1148;7.5022;5.8895;;;;;
+500;9.9983;9.3532;8.3856;6.773;5.1603;;;;;
+650;7.8107;7.1657;6.1981;4.5854;2.9727;;;;;
+700;7.0816;6.4365;5.4689;3.8562;2.2436;;;;;
+900;4.1648;3.5197;2.5521;0.9395;-0.6732;;;;;
+3. Oslo klinikk-EBITDA moden drift (MNOK) med og uten prissteget 2029 - labkost per panel (utnyttelse og analyseår som i Oslo_enhet);;;;;;;;;;
+Labkost (kr);Uten prissteg;Med prissteg;Effekt av prissteget;Margin uten;Margin med;;;;;
+Listepris 2029 (kr);4624.7;4990;;;;Uten = 4 490 + KPI (Nedside-mekanikk). Med = 4 990 (BESLUTNINGER v1.3 §3);;;;
+450;5.4339;10.0824;4.6485;0.0906;0.1558;;;;;
+500;4.7047;9.3532;4.6485;0.0784;0.1445;;;;;
+650;2.5171;7.1657;4.6485;0.042;0.1107;;;;;
+700;1.7879;6.4365;4.6485;0.0298;0.0994;;;;;
+"4. Konsernets laveste kontantbeholdning (MNOK) ved forsinket Series A (driften uendret; ekskl. renteeffekt; Nedside: innsideforlengelsen)";;;;;;;;;;
+Forsinkelse Series A (mnd);Laveste kontanter (MNOK);Måned;;;;;;;;
+0;9.2776;2027-01-01;;;;;;;;
+3;-3.9833;2029-02-01;;;;;;;;
+6;-27.2423;2029-05-01;;;;;;;;
+Negativ verdi = finansieringsgap som må dekkes av standby-fasiliteten eller venturelånet før runden. Tabellen trekker bare rundebeløpet ut av kassen i forsinkelsesmånedene: venturelån og standby reagerer ikke på forsinkelsen, og renteeffekten er ikke med.;;;;;;;;;;
+5. Enkeltvariabler: Oslo klinikk-EBITDA moden drift (MNOK);;;;;;;;;;
+Variabel;Lav;Høy;EBITDA lav;EBITDA høy;Basis;;;;;
+Listepris 2029 (uten prissteg / Oppside);4624.7;5290;4.7047;13.1708;9.3532;;;;;
+Labkost per panel (kr);450;900;10.0824;3.5197;9.3532;;;;;
+Legeminutter per måling;20;30;9.9983;6.773;9.3532;;;;;
+CAC per ny kunde (kr);400;1200;11.7965;5.2811;9.3532;;;;;
+Utnyttelse moden drift;0.7;0.9;5.8119;10.5337;9.3532;;;;;
+"6. Statiske varianter for konsernet: prissteget 2029, v1.2-pris i København og Helsinki, pause etter København, reinvestering og Series B (ekstra LibreOffice-kjøringer; oppdateres når bygg_modell.py kjøres)";;;;;;;;;;
+Variant;Konsern-EBITDA 2031;Konsern-EBITDA 2032;Konsern-EBITDA 2033;Første år positiv konsern-EBITDA;Klinikk-EBITDA 2033;Kontanter des. 2033;Oslo moden EBITDA;Færrest mnd brenning;Største finansieringsbehov;Faste klinikker (a) / (b) / begge
+Base med prissteg (4 990 fra 1.1.2029);-34.3165;6.7343;20.4027;2032;84.1488;268.3455;9.3532;3.3409;-355.0398;7 / 7 / 7 av 7
+Base uten prissteg (4 490 + KPI);-59.4595;-26.4412;-15.7283;ikke innen 2033;47.2658;148.7971;4.7047;3.3409;-452.7129;0 / 0 / 0 av 7
+Oppside med prissteg (5 290 fra 1.1.2029);5.2522;47.289;60.2383;2031;124.9455;437.8631;14.4789;4.8512;-282.6283;7 / 7 / 7 av 7
+Oppside uten prissteg (4 490 + KPI);-44.401;-15.8806;-7.6316;ikke innen 2033;55.6627;206.7846;5.782;4.8512;-397.7138;6 / 3 / 3 av 7
+Base med v1.2-pris og -format i København og Helsinki (DKK 3 950 flaggskip / EUR 359);-42.7874;-4.9098;8.0619;2033;71.5666;229.0397;9.3532;3.3409;-380.1362;5 / 5 / 5 av 7
+"Base uten prissteg, utrulling pauset etter København (ikke Helsinki, Trondheim og Stavanger fast; pop-up fortsetter)";-32.821;-27.0038;-27.4041;ikke innen 2033;27.7566;246.9753;4.7047;3.3409;-359.2904;0 / 0 / 0 av 4
+Base uten reinvestering av utstyr (inp_ReinvAndel = 0);-34.3165;6.7343;20.4027;2032;84.1488;278.5019;9.3532;3.3409;-353.86;7 / 7 / 7 av 7
+"Base uten Series B (inp_BBelop = 0; venturelånet trekkes ved behov)";-34.3165;6.7343;20.4027;2032;84.1488;37.3853;9.3532;3.3409;-355.0398;7 / 7 / 7 av 7
+"«Uten prissteg» = inp_NyListe2029 satt til 0 (bare KPI fra 2029), alt annet likt. «v1.2-pris og -format»: København DKK 3 950, Flaggskip DK 567 m², 20,7 + 9,3 = 30 MNOK inkl. moms og Helsinki EUR 359 (begge 2027-prisnivå); viser effekten av v1.3-beslutningen (§12 #23-25). «Pause etter København»: uten prissteg, Helsinki, Trondheim og Stavanger fast ikke åpnet (BESLUTNINGER v1.3 §3 og §11), pop-up fortsetter; landssjef Finland faller bort og prosjektleder for utrulling er 0 fra 2031, øvrige HK-roller som før.";;;;;;;;;;
+«Uten reinvestering» = inp_ReinvAndel satt til 0 (som v1.1). «Uten Series B» = inp_BBelop satt til 0, med driften uendret: viser hvor mye av runden som er buffer.;;;;;;;;;;
+7. Scenarioer - statisk tabell, beregnet i Python ved omregning i LibreOffice (oppdateres når bygg_modell.py kjøres);;;;;;;;;;
+Nøkkeltall;Base;Nedside;Oppside;;;;;;;
+Åpning Oslo;2027-11-01;2028-02-01;2027-11-01;;;;;;;
+Faste klinikker i drift ved utgangen av 2033;7;1;7;;;;;;;
+Målinger 2028;9111.57;5980.585;10676.22;;;;;;;
+Målinger 2031;70418.7355;12011.571;77071.792;;;;;;;
+Målinger 2033;97487.4855;12011.571;101182.164;;;;;;;
+Omsetning 2028 (MNOK);38.988;21.8146;45.5779;;;;;;;
+Omsetning 2031 (MNOK);355.5778;49.0237;408.5685;;;;;;;
+Omsetning 2033 (MNOK);513.6359;51.6471;561.6862;;;;;;;
+Klinikk-EBITDA 2029 (MNOK);-10.2593;-10.7014;2.5228;;;;;;;
+Klinikk-EBITDA 2031 (MNOK);22.5938;-7.3352;63.2222;;;;;;;
+Klinikk-EBITDA 2033 (MNOK);84.1488;-7.3991;124.9455;;;;;;;
+Konsern-EBITDA 2031 (MNOK);-34.3165;-37.9558;5.2522;;;;;;;
+Konsern-EBITDA 2032 (MNOK);6.7343;-38.9209;47.289;;;;;;;
+Konsern-EBITDA 2033 (MNOK);20.4027;-40.3189;60.2383;;;;;;;
+Første måned med positiv konsern-EBITDA;2032-02-01;ikke innen 2033;2031-03-01;;;;;;;
+Konsern-EBITDA positiv i alle måneder fra og med;2033-08-01;ikke innen 2033;2032-08-01;;;;;;;
+Første år med positiv konsern-EBITDA;2032;ikke innen 2033;2031;;;;;;;
+Første år med positiv klinikk-EBITDA (sum klinikker);2031;ikke innen 2033;2029;;;;;;;
+Oslo klinikk-EBITDA moden drift (MNOK);9.3532;-8.4212;14.4789;;;;;;;
+Oslo klinikk-EBITDA-margin moden drift;0.1445;-0.1744;0.2054;;;;;;;
+Oslo break-even (målinger/år);8295.341;Ikke innen kapasitet;7474.5122;;;;;;;
+Oslo enkel tilbakebetaling, enhetsanalyse 4 suiter (mnd);32.2669;Ingen (EBITDA ≤ 0);20.8441;;;;;;;
+Oslo (a) enkel tilbakebetaling, driftsår 3 i modellen (mnd);22.5792;ingen (EBITDA ≤ 0);15.5203;;;;;;;
+Oslo (b) akkumulert tilbakebetaling fra åpning (mnd);53;ikke innen des. 2033;39;;;;;;;
+Oslo tilbakebetalt i modellen (måned);2032-03-01;-;2031-01-01;;;;;;;
+Faste klinikker med (a) ≤ 36 mnd / (b) ≤ 60 mnd / begge;7 / 7 / 7 av 7;0 / 0 / 0 av 1;7 / 7 / 7 av 7;;;;;;;
+Pop-up: laveste klinikk-EBITDA i et kalenderår 2029-2033 (tak −1,5 MNOK);-1.4861;0;-0.4856;;;;;;;
+Kontantbehov til åpning (MNOK);44.586;49.5547;44.586;;;;;;;
+Kontantbehov til P90 (MNOK);54.8019;52.7274;53.2561;;;;;;;
+Laveste kontanter (MNOK);9.2776;5;9.2776;;;;;;;
+Måned for laveste kontanter;2027-01-01;2033-06-01;2027-01-01;;;;;;;
+Laveste kontanter før Series A / forlengelse (MNOK);9.2776;9.6609;9.2776;;;;;;;
+Måned for laveste kontanter før Series A / forlengelse;2027-01-01;2027-01-01;2027-01-01;;;;;;;
+Færrest måneder brenning i kassen;3.3409;1.084;4.8512;;;;;;;
+Måned for færrest måneder brenning;2028-11-01;2033-07-01;2028-11-01;;;;;;;
+Største finansieringsbehov: dypeste akk. kontantstrøm før finansiering (MNOK);-355.0398;-278.9257;-282.6283;;;;;;;
+Måned for største finansieringsbehov;2032-11-01;2033-12-01;2031-07-01;;;;;;;
+Egenkapital hentet totalt (MNOK);576;191;576;;;;;;;
+Venturelån trukket (MNOK);0;80;0;;;;;;;
+Standby-fasilitet trukket (MNOK);0;29.4954;0;;;;;;;
+Kontanter des. 2031 (MNOK);246.8565;20;330.9792;;;;;;;
+Kontanter des. 2033 (MNOK);268.3455;5;437.8631;;;;;;;
+Porter: modellerte deler som ikke er oppfylt;0;17;0;;;;;;;
+Kontrollstatus;ALT OK;SJEKK;ALT OK;;;;;;;

@@ -4,7 +4,7 @@
        nullpunktstreken i Krino Signal. Ringens ytre diameter = 70 % av ikonet (716,8 px).
        Avrundet hjørne rx 229 (≈ 22,4 %) er for presentasjon og nettside. Til App Store / Google Play
        eksporteres flaten uten avrunding (fjern rx) – operativsystemet legger på sin egen maske.
-       Ved ikonstørrelser under ca. 70 px (ringen under 48 px): bruk 12-strekversjonen (krino-symbol-small.svg). -->
+       Ved ikonstørrelser under ca. 70 px (ringen under 48 px): bruk versjonen med 12 posisjoner (krino-symbol-small.svg). -->
   <rect width="1024" height="1024" rx="229" fill="#0E1A24"/>
   <!-- Mastersymbolet (viewBox 120) skalert 716,8 / 104 = 6,892308 og sentrert -->
   <g transform="translate(98.4615 98.4615) scale(6.892308)">

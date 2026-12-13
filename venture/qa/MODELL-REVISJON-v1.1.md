@@ -173,3 +173,101 @@ Dato: 13.12.2026. Gjelder modellen etter BESLUTNINGER.md v1.2 (§12 #14–22 og 
 11. §4 gir felles målestasjon en ekstra plass når suite nr. 5 åpner. Det er ikke modellert som egen kostnad.
 12. Uendret.
 13. Tallene i hurtigtesten for v1.2 står i oppdraget og ikke i BESLUTNINGER.md. Modellen treffer dem.
+
+## v1.3
+
+Dato: 13.12.2026. Gjelder modellen etter BESLUTNINGER.md v1.3 (§12 #23–34 og endret tekst i §3, §4, §8, §9 og §11). Endringene er gjort i `bygg_modell.py`, og modellen er bygget på nytt med `python3 bygg_modell.py`. xlsx-filen er ikke redigert for hånd. Tallene nedenfor er hentet fra de omregnede kopiene (LibreOffice 24.2, én kjøring per scenario og variant). Dette er modellørens egne kontroller, ikke en ny uavhengig revisjon.
+
+### Hva er endret
+
+1. **København** (§8 og §12 #23–24):
+   - Lokalprisen er DKK 4 250 inkl. moms i 2027-prisnivå (fra 3 950). Den følger prisstigen, så prisen ved åpning i mai 2030 er 4 865.
+   - Formatet er «Standard» med 450 m² (fra «Flaggskip DK» og 567 m²).
+   - Ombygging 18,1 + utstyr 8,1 = 26,2 MNOK inkl. moms (fra 30,0). Etter fradrag for inngående moms er capex 20,96.
+   - Moms 25 %, lønnsindeks 1,30, leieindeks 0,85, lansering 2,8, compliance 0,5 og landssjef er uendret. Kilden er «BESLUTNINGER v1.3 §8 og §12 #23-24».
+2. **Helsinki** (§8 og §12 #25): EUR 399 i 2027-prisnivå (fra 359), som gir 456,7 ved åpning. §8 sier ca. EUR 455, og kildeteksten i modellen viser begge tallene.
+3. **Portene** (§12 #26): Den lokale pristesten (DKK 4 250 mot 3 750 og EUR 399 mot 349, konvertering ≥ 80 %) er lagt inn som operasjonell del i portene for København og Helsinki. Den er ikke modellert.
+4. **Pop-up** (§8 og §12 #27):
+   - Nye inputs: `inp_PopupTak` = −1,5 og `inp_PopupTakFraAar` = 2029.
+   - Ny kontroll i Kontroller: `MINIFS` over pop-up-kretsens klinikk-EBITDA i Årlig for årene fra og med 2029, mot taket. Kontrollen har en underrad per år for 2028–2033, og 2028 er merket som oppstartsår og opplysning. Kontrollen har navnet `KTR_PopupMin`.
+   - Nøkkeltallet står på Forside og i de statiske resultattabellene.
+   - I tilbakebetalingstabellen står pop-up som «ikke relevant (test- og anskaffelsesverktøy)» i (a) og (b), med ny merknad. Den telles ikke.
+   - Taket er ikke brukt til å justere noe.
+5. **Series B** (§9 og §12 #28): `inp_BPre` = 1 500 (fra 2 250). Beløpet er fortsatt 215 MNOK i mai 2030.
+6. **Ledende sykepleier** (§4 og §12 #29):
+   - Ny input `inp_LedSplTillegg` = 70 000 kr/år (2027).
+   - Ny rad i Klinikker: `n_lead`, som er 1 for de sju faste klinikkene og 0 for pop-up.
+   - Ny rad i hver klinikkblokk i Månedlig: tillegg × sosialfaktor × lønnsvekst × klinikkens lønnsindeks / 12, fra `klead` måneder før åpning. Raden inngår i klinikk-EBITDA.
+   - Konsernraden for klinikklønn inkluderer tillegget, og raden «herav tillegg ledende sykepleier» står i Månedlig og Årlig.
+   - Oslo_enhet har tillegget per måling og i MNOK, og Etablering_Oslo har det i klinikklønnen før åpning.
+7. **Regel (b)** (§8): Klinikker uten 60 måneder innen des. 2033 vurderes på det lineære anslaget i kolonne M.
+   - Status er «OK (anslag N mnd)» eller «IKKE OK (anslag N mnd)», og merknaden sier «(b) vurdert på anslag: H av 60 mnd i modellen».
+   - Tellingene bruker `LEFT(status;2)="OK"`. Teksten på Forside, i Klinikker og i metodenotatet er oppdatert.
+   - Målene er ikke endret.
+8. **Tabell 6:**
+   - Varianten «Base, CPH DKK 3 950 ved åpning» er erstattet av «Base med v1.2-pris og -format i København og Helsinki (DKK 3 950 flaggskip / EUR 359)».
+   - Ny variant: «Base uten prissteg, utrulling pauset etter København». Her åpnes ikke Helsinki, Trondheim og Stavanger som faste klinikker, og pop-up-kretsen fortsetter. Landssjefen for Finland faller bort av seg selv, og prosjektlederen for utrulling er satt til 0 FTE i 2031–2033. Andre HK-roller er beholdt.
+   - `set_scenario` kan nå overstyre FTE for en HK-rolle i et år (`("hk", rolle, år)`).
+   - Tabellen har en ny kolonne: faste klinikker (a) / (b) / begge.
+9. **Kilder:** Alle «BESLUTNINGER v1.2» i generatoren er endret til «BESLUTNINGER v1.3».
+10. **Merknaden om capex i København** i tilbakebetalingstabellen er nå en formel på ombygging + utstyr inkl. moms. Før var den fast tekst. Varianten med v1.2-format viser derfor 30,0 og Base 26,2.
+
+### Egne kontroller
+
+- **Omregning:** 51 638 formler (v1.2: 50 844). Det er 0 feilverdier i alle ark for Base, Nedside, Oppside og de seks variantene, og ingen formler mangler beregnet verdi i de omregnede kopiene. Filen er lagret uten bufrede verdier og med `fullCalcOnLoad`. README sa i v1.2 at alle formler hadde bufrede verdier. Det gjaldt bare de omregnede kopiene, og teksten er rettet.
+- **Base: ALT OK.**
+  - Avstemming og balanse er 0, og Årlig = Månedlig.
+  - Minste ledige kapasitet er 88,6. Etablering og reinvestering avviker med 0, og eiertabellen summerer til 100 %.
+  - Laveste kontantbeholdning er 9,28 MNOK, og trangeste punkt er 3,34 måneder (nov. 2028; v1.2: 3,38).
+  - Pop-up: laveste år er 2029 med −1,486 MNOK, mot taket −1,5. Verdiene per år er −1,568 (2028, opplysning), −1,486, −1,218, −1,259, −1,302 og −1,348.
+- **Oppside: ALT OK.** Trangeste punkt er 4,85 måneder (nov. 2028), og pop-up har −0,486 som laveste år (2029).
+- **Nedside: SJEKK bare på kravet om 3 måneders brenning.**
+  - Det er 1,08 måneder i juli 2033, med kontanter 5,0 MNOK.
+  - Pop-up-kontrollen er OK, fordi kretsen ikke er med (0).
+  - Avstemmingsrestene er 9,4e-14 og 4,9e-14.
+  - Venturelånet er brukt opp i februar 2033, og standby trekkes med 29,5 MNOK (v1.2: 28,7). Forskjellen er tillegget for ledende sykepleier i Oslo.
+- **Variantene:**
+  - «Base uten prissteg», «Oppside uten prissteg» og pausevarianten gir SJEKK, bare fordi pop-up bryter taket i 2029 (−1,990, −1,524 og −1,990). Alle andre kontroller er OK.
+  - «v1.2-pris og -format», «uten reinvestering» og «uten Series B» gir ALT OK.
+  - Uten Series B trekkes ikke lenger venturelånet, fordi kassen har laveste punkt 21,5 MNOK i 2032. I v1.2 trakk samme variant 25,8 MNOK og fikk 2,9 måneder. Stavanger-porten («Series B lukket») er ikke nådd i den varianten.
+- **Founderens hurtigtest** (punkt 1–3 uten tillegget): Kjøringen med `inp_LedSplTillegg` = 0 gir nøyaktig founderens tall:
+  - konsern-EBITDA −33,61 / 7,51 / 21,21
+  - klinikk-EBITDA 2033 84,96 og omsetning 2033 513,64
+  - kontanter des. 2033 271,56
+  - København (a) 20,33 / anslag 47 og Helsinki 21,65 / 46
+  - 7 / 7 / 7.
+- **Med tillegget (v1.3):**
+  - Konsern-EBITDA er −34,32 / 6,73 / 20,40. Forskjellen er −0,71 / −0,78 / −0,81, som er summen av tilleggene i de sju klinikkene.
+  - Kassen er 268,35, altså 3,21 lavere: tillegget 3,08 og tapt innskuddsrente ca. 0,13.
+  - København er 20,57 / 48 og Helsinki 21,82 / 47.
+  - Ingen status endres.
+- **København regnet for hånd, oktober 2032** (driftsmåned 30). Alle radene stemmer på ca. 1e-13.
+  - Grunnlag: prisindeks 4 250 × 1,44 / 4 490, moms 25 %, variabel kost 738 + 561 / 1,25 = 1 186,8 kr (2027), lønnsindeks 1,30, husleie 450 × 4 325 × 0,85 = 1,654 MNOK i året (2027) og annen drift (1,63 + 1,15 × 450 / 567 + 0,81) / 1,25.
+  - Resultat: utnyttelse 85 %, 1 140,7 målinger (538,7 gjentak og 602,0 nye), omsetning 6,077 + 0,302 = 6,379, variabel kost −1,690, 17,84 FTE, lønn −2,691, tillegg −0,0118, personalkost −0,0097, husleie −0,160, annen drift −0,259, markedsføring −0,489 og klinikk-EBITDA 1,068.
+- **Helsinki regnet for hånd, mars 2032** (driftsmåned 17): utnyttelse 72,27 %, 969,9 målinger, omsetning 4,630 + 0,225 = 4,855, variabel kost −1,550, 15,77 FTE, lønn −1,540, tillegg −0,0077, husleie −0,121, annen drift −0,324, markedsføring −0,593 og klinikk-EBITDA 0,710.
+- **Tillegget i Oslo:**
+  - 2027 har fem måneder (aug.–des., `klead` = 3 før åpning i nov.): −0,0373.
+  - 2028: −0,0932, det vil si −0,0077653 per måned = 70 000 × 1,28 × 1,04 / 12.
+  - Oslo_enhet (2030): −0,1008 MNOK. Moden Oslo-EBITDA er 9,353 (v1.2: 9,454).
+- **Eiertabellen etter B:**
+  - Post-money er 1 715, så B tar 12,54 %.
+  - Gründerne eier 32,20 % × 0,8746 = 28,16 %, ESOP 10,50 %, broen 3,27 %, seed 21,19 %, A 24,35 % og B 12,54 %. Sum 100 %.
+  - Gründerverdien er 32,20 % × 1 500 = 483,0 MNOK (v1.2: 724,5).
+- **Grunnleggerprisen** (§12 #30): Modellen har 795,5 kunder på grunnleggerpris til og med januar 2028. Grensen på 2 000 binder ikke, og det stemmer med «ca. 800» i §3.
+
+### Status for punktene i avsnitt 3 og v1.2
+
+1. **Løst:** Tilbakebetalingsavviket for København og Helsinki fra v1.2. Med v1.3-pris og -format når begge (a), med 20,6 og 21,8 måneder, og (b) på anslag (48 og 47). Alle sju faste klinikker når begge reglene (7 / 7 / 7). Fire av dem (København, Helsinki, Trondheim og Stavanger) når (b) bare på det lineære anslaget, og Vika er tilbakebetalt i måned 55 av 60.
+2. København (12,6) og Helsinki (12,3) er ikke lenger lavest i 2033. Klinikkene ligger på 10,4–16,0 MNOK.
+3. Base går i pluss for et helt år i 2032 (6,7 MNOK), og første positive måned er februar 2032. 2033 gir 20,4 MNOK.
+4. Kassen er aldri under 246,5 MNOK etter Series B. Uten Series B klarer Base seg uten venturelån, med laveste kasse 21,5 MNOK i 2032.
+5. Uendret: reinvesteringen etter horisonten er nå 39,3 MNOK, fordi utstyret i København er 8,1 mot 9,3 MNOK inkl. moms.
+6. **Løst i §12 #27:** Pop-up er et verktøy med tak. Base ligger 0,014 MNOK innenfor taket i 2029. **Åpent:** 2028 (−1,57) er over taket, og kontrollen begynner i 2029 etter oppdraget, mens §8 ikke angir noe startår. Uten prissteget bryter kretsen taket i alle år.
+7. Uendret. Pop-up-belegget er input, så Stavanger-porten tester ikke noe i modellen.
+8. **Løst i §12 #23:** Varianten med DKK 3 950 ved åpning er tatt ut og erstattet av v1.2-varianten. Den gir 8,1 MNOK i 2033, og København og Helsinki bryter da (a) med 45,8 og 47,8 måneder.
+9. Ny merknad: Tallene i parentesen i §3 («4,8 mot 9,5 MNOK») er nå 4,7 og 9,35 i modellen, på grunn av tillegget. «Omtrent halvparten» stemmer.
+10. Uendret. Styrevedtaket innen 31.03.2029 er ikke modellert.
+11. Uendret.
+12. Uendret.
+13. Tallene i hurtigtesten for v1.3 står i oppdraget og ikke i BESLUTNINGER.md. Modellen treffer dem uten tillegget. Med tillegget er avvikene små og forklart over.
+14. Ny merknad: Tillegget for ledende sykepleier har ikke skifttillegg og vikarbuffer (ca. 0,08 MNOK i 2033 for alle klinikkene). Det er dokumentert som avvik i README.

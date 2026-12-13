@@ -1,6 +1,6 @@
 # Bemanning – Krino Majorstuen og hovedkontoret, 2027–2029 (HK-årsverk til 2033)
 
-*Versjon 1.1, 13.12.2026. Oppdatert til BESLUTNINGER v1.2 og finansmodell v1.2 (Base). Eier: founder & CEO, med medisinsk direktør (faglig linje) og klinikksjef (driftslinje). Styrende kilder er `BESLUTNINGER.md` (§§ 2, 4, 6 og 7) og finansmodellen (`finans/README.md` og `finans/csv/`). Der research-notatene spriker, gjelder BESLUTNINGER. Bakgrunnstall kommer fra notat 06 (personale), notat 08 (avstemt økonomi) og notat 02 (regulering). Alle beløp er i 2027-kroner med mindre annet står.*
+*Versjon 1.2, 13.12.2026. Oppdatert til BESLUTNINGER v1.3 og finansmodell v1.3 (Base). Eier: founder & CEO, med medisinsk direktør (faglig linje) og klinikksjef (driftslinje). Styrende kilder er `BESLUTNINGER.md` (§§ 2, 4, 6 og 7) og finansmodellen (`finans/README.md` og `finans/csv/`). Der research-notatene spriker, gjelder BESLUTNINGER. Bakgrunnstall kommer fra notat 06 (personale), notat 08 (avstemt økonomi) og notat 02 (regulering). Alle beløp er i 2027-kroner med mindre annet står.*
 
 **Ingen personer er navngitt i dette dokumentet.** Stillinger beskrives som roller. Navn settes inn når avtaler er signert.
 
@@ -304,7 +304,7 @@ Suitestartene forskyves med ca. 11 minutter (:00, :11, :22, :34), slik at stasjo
 - To suiter i 45-minutters takt gir 2,67 kunder per time. Én lege på vakt kan derfor betjene 2 suiter i full takt, men med bare ca. 1 minutt slakk i timen. Forsinkelser tas igjen i neste time eller av lege nr. 2 i topptimene.
 - Med én lege i alle åpningstimer er maks ca. 58 % av den teoretiske kapasiteten (2,7 × 69,5 t × 49,5 uker ≈ 9 400 målinger).
 - Ved full drift med 4 suiter trengs ca. 117 legeminutter i timen (5,3 oppstarter × 22), altså ca. 2 leger samtidig. Med 5 suiter trengs ca. 147 minutter, altså ca. 2,5 leger. Begge deler passer med 3 Signalrom (BESLUTNINGER §4).
-- Legetiden er den viktigste driveren for lønnsomheten. Med 30 legeminutter i stedet for 22 faller klinikk-EBITDA for Oslo i moden drift fra 9,5 til 6,9 MNOK (finansmodellen, sensitivitet 2). Tidsstudien i piloten måler derfor legetiden separat (`MALEPROTOKOLL.md` §8).
+- Legetiden er den viktigste driveren for lønnsomheten. Med 30 legeminutter i stedet for 22 faller klinikk-EBITDA for Oslo i moden drift fra 9,35 til 6,8 MNOK (finansmodellen, sensitivitet 2). Tidsstudien i piloten måler derfor legetiden separat (`MALEPROTOKOLL.md` §8).
 - Oppfølgingen i 12 måneder (telefon eller video, alvorlige funn og panelsvar) er ikke med i de 22 minuttene. Den finansieres av posten «inkludert oppfølging» på 100 kr per måling (BESLUTNINGER §4). Det tilsvarer ca. 5 legeminutter (1 230 kr per produktiv time, notat 06 §5.1).
 
 ### 6.3 Stasjonen er en mulig flaskehals over ca. 70 %
@@ -405,7 +405,7 @@ Budsjettet er BESLUTNINGER §4 der det finnes. Spennet følger ellers notat 06 �
 | Medisinsk direktør | 1 550 000–1 950 000 | **1 750 000** + opsjoner | BESLUTNINGER §4, notat 06 §4.3 | |
 | Lege (100 %, deltid pro rata) | 1 200 000–1 550 000 | **1 350 000** | BESLUTNINGER §4, notat 06 §4.3 | Bistilling på timebasis: 1 350 000 / 1 950 t ≈ 692 kr/t + tillegg og feriepenger |
 | Klinikksjef | 850 000–950 000 | **900 000** | BESLUTNINGER §4 | Notat 06 anbefalte 950 000. Smalere bånd gir rekrutteringsrisiko, se kap. 11 |
-| Ledende sykepleier | 740 000–850 000 | **790 000** | notat 06 §4.3 (teamleder) | Ikke satt i BESLUTNINGER. Finansmodellen budsjetterer rollen som sykepleier (720 000). Merkostnaden er ca. 0,1 MNOK per år, se kap. 9 |
+| Ledende sykepleier | 740 000–850 000 | **790 000** | BESLUTNINGER §4, notat 06 §4.3 (teamleder) | Ett tillegg på 70 000 kr per klinikk over sykepleierlønnen (720 000). Tillegget ligger i finansmodellen fra v1.3, ca. 0,1 MNOK per klinikk per år, se kap. 9 |
 | Sykepleier | 670 000–780 000 | **720 000** | BESLUTNINGER §4, notat 06 §4.3 | Over minstesatsene i NHO Geneo–NSF (542 520–643 500 kr fra 1.5.2026, notat 06 §4.2) |
 | Bioingeniør | 670 000–780 000 | **720 000** | BESLUTNINGER §4 | |
 | Helsesekretær | 550 000–620 000 | (innenfor 720 000) | SSB-snitt 550 000 (notat 06 §4.1) | Under budsjettet per stilling |
@@ -490,18 +490,19 @@ Beregningen følger finansmodellen. For skiftrollene er den grunnlønn × 1,07 (
 | Bioingeniører/helsesekretærer | 2,0 | 720 000 | 1,97 |
 | Verter | 3,0 | 520 000 | 2,14 |
 | Buffer for vikar og overtid (3 %) | | | 0,44 |
-| **Sum klinikk (finansmodellen)** | **13,5** | | **15,26** |
+| Tillegg ledende sykepleier (790 000 mot 720 000, ikke eget årsverk) | | 70 000 | 0,09 |
+| **Sum klinikk (finansmodellen)** | **13,5** | | **15,35** |
 | Medisinsk direktør (HK i modellen) | 1,0 | 1 750 000 | 2,24 |
-| **Sum klinikk inkl. medisinsk direktør** | **14,5** | | **17,50** |
+| **Sum klinikk inkl. medisinsk direktør** | **14,5** | | **17,59** |
 | CEO, CTO | 2,0 | 1 400 000 | 3,58 |
 | Utviklere | 3,0 | 1 050 000 | 4,03 |
 | Produktdesigner | 1,0 | 900 000 | 1,15 |
 | Markedssjef | 1,0 | 1 000 000 | 1,28 |
 | Kundeservice | 1,0 | 620 000 | 0,79 |
 | **Sum HK ekskl. medisinsk direktør** | **8,0** | | **10,84** |
-| **Totalt** | **22,5** | | **28,34** |
+| **Totalt** | **22,5** | | **28,43** |
 
-Summene er regnet før avrunding. Det årlige lønnsnivået ved åpning er dermed ca. 28,3 MNOK. I v1.0 sto det 28,06 MNOK, men da ble faktoren 1,071 brukt også for klinikksjef og kundeservice, ledende sykepleier lå inne med 790 000 kr, og det var ingen vikarbuffer. Lønner vi ledende sykepleier etter båndet (790 000 kr), øker kostnaden med ca. 0,1 MNOK per år. Det ligger ikke i modellen.
+Summene er regnet før avrunding. Det årlige lønnsnivået ved åpning er dermed ca. 28,4 MNOK. I v1.0 sto det 28,06 MNOK, men da ble faktoren 1,071 brukt også for klinikksjef og kundeservice, og det var ingen vikarbuffer. Ledende sykepleier lønnes etter båndet (790 000 kr, BESLUTNINGER v1.3 §4 og §12 #29). Modellen fører det som et tillegg på 70 000 kr per fast klinikk med faktor 1,28, uten skifttillegg og vikarbuffer, fra august 2027. Det er ca. 0,09 MNOK per år ved åpning og 0,10 MNOK i Oslo i 2030 (finansmodellen v1.3).
 
 Lønn før åpning (jan.–okt. 2027) er 11,5 MNOK i modellen: HK 9,1 MNOK (inkl. medisinsk direktør fra mai) og klinikk 2,4 MNOK. Notat 08 §2.1 hadde 12,1 MNOK.
 
@@ -571,9 +572,8 @@ Opplæringen tar 4–6 uker (notat 06 §10.4). Fra 2029 samles den i Krino Acade
 | Lønn for klinikksjef er 900 000 kr, mot anbefalt 950 000 kr | Færre kvalifiserte søkere | Opsjoner. Headhunteren rapporterer søkergrunnlaget før signering | CEO | Mar. 2027 |
 | Stasjonstid over 11 min | +1,0 FTE ved moden drift | Tidsstudie i piloten (`MALEPROTOKOLL.md` §8) | Klinikksjef | Okt. 2027 |
 | Legen er flaskehals over ca. 60 % | Utnyttelsen stopper opp | Bistillinger signeres løpende. Vikarpoolen holdes varm | Medisinsk direktør | Løpende |
-| Legetiden blir mer enn 22 min (20 + 2) | Med 30 min faller klinikk-EBITDA for Oslo i moden drift fra 9,5 til 6,9 MNOK, og det trengs ca. 1,2 flere lege-FTE | Tidsstudie i piloten. Plattformen ferdigstrukturerer signalrapporten, og legen ser flaggene fortløpende | Medisinsk direktør, CTO | Okt. 2027 |
+| Legetiden blir mer enn 22 min (20 + 2) | Med 30 min faller klinikk-EBITDA for Oslo i moden drift fra 9,35 til 6,8 MNOK, og det trengs ca. 1,2 flere lege-FTE | Tidsstudie i piloten. Plattformen ferdigstrukturerer signalrapporten, og legen ser flaggene fortløpende | Medisinsk direktør, CTO | Okt. 2027 |
 | Vertstid over 12 min per kunde (digital innsjekk virker ikke som planlagt) | Med 3,0 FTE er det plass til ca. 17 min med 4 suiter og ca. 14 min med 5 | Tidsstudie i piloten. Måle andelen som sjekker inn digitalt | Klinikksjef, CTO | Okt. 2027 |
 | Vikarpoolen dekker stasjonen fram til apr. 2029 | Bruker det meste av vikarbufferen på 3 % | Månedlig oppfølging. Ansette +0,5 tidligere ved behov (ca. 0,5 MNOK per år) | Klinikksjef | Løpende |
-| Ledende sykepleier: båndet har 790 000 kr, modellen 720 000 kr | ca. 0,1 MNOK per år over modellen | Avklares med CEO før utlysning i mars 2027 | CEO | Mar. 2027 |
 | Opsjoner for ansatte i datterselskap og deltid under 25 t/uke | Incitament for leger | Revisor vurderer | CEO | Feb. 2027 |
 | Tariffkrav fra NSF | Høyere kost, mindre fleksibilitet | Lønn over NHO Geneo-satsene. God dialog (notat 06 §6.1) | CEO | Løpende |

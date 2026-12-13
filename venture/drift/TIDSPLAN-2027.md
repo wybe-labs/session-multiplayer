@@ -1,6 +1,6 @@
 # Tidsplan 2027 – fra stiftelse til åpning 1.11.2027
 
-*Versjon 1.1, 13.12.2026 (oppdatert til BESLUTNINGER v1.2 og finansmodell v1.2). Eier: founder & CEO. Klinikksjef eier byggeprosjektet fra juni 2027. Grunnlag: BESLUTNINGER §§ 5–7 og 9, notat 04 §§ 7 og 10, notat 09 §§ 2.5 og 3.2–3.4, og notat 05 §8.*
+*Versjon 1.2, 13.12.2026 (oppdatert til BESLUTNINGER v1.3 og finansmodell v1.3). Eier: founder & CEO. Klinikksjef eier byggeprosjektet fra juni 2027. Grunnlag: BESLUTNINGER §§ 5–7 og 9, notat 04 §§ 7 og 10, notat 09 §§ 2.5 og 3.2–3.4, og notat 05 §8.*
 
 **Datoer:** P50 = åpning **1.11.2027** og P90 = **februar 2028** (BESLUTNINGER §7). Kapitalen er dimensjonert for P90. Simuleringen i notat 09 §3.4 ga P50 24.10.2027 og P90 1.12.2027 for det raske løpet (godkjent legekontor i bygget), og P50 21.12.2027 og P90 25.02.2028 for det tregere løpet. Oscars gate 20 er valgt fordi bygget har godkjent bruk som legekontor (BESLUTNINGER §5). Det gjør det raske løpet mulig.
 
@@ -12,10 +12,10 @@
 
 | # | Aktivitet | Des | Jan | Feb | Mar | Apr | Mai | Jun | Jul | Aug | Sep | Okt | Nov | Eier | Kilde |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Stifte Group AS og Tech AS ◆, Helse AS ◆ | ◆ | ◆ | | | | | | | | | | | CEO | BESLUTNINGER §1 |
+| 1 | Navnesøk for «Krino Group» og «Krino Tech» i Brønnøysundregistrene, deretter stifte Group AS og Tech AS ◆, Helse AS ◆ | ◆ | ◆ | | | | | | | | | | | CEO | BESLUTNINGER §1 |
 | 2 | Bro på 10 MNOK (konvertibel) | ▓ | ▓ | | | | | | | | | | | CEO | BESLUTNINGER §9 |
 | 3 | Medisinsk direktør signert ◆, starter senest mai ◆ | ◆ | ◆ | | | | ◆ | | | | | | | CEO | BESLUTNINGER §6 |
-| 4 | Domener ◆, varemerke hos Patentstyret ◆, Madrid ◆ | ◆ | ◆ | | | | | | ◆ | | | | | CEO | BESLUTNINGER §1 |
+| 4 | Domener ◆, varemerke hos Patentstyret i klasse 44, 9, 42, 10 og 35 ◆, Madrid ◆ | ◆ | ◆ | | | | | | ◆ | | | | | CEO | BESLUTNINGER §1 |
 | 5 | Ventelisten åpner 15.1 ◆, deretter løpende | | ◆ | ▓ | ▓ | ▓ | ▓ | ▓ | ▓ | ▓ | ▓ | ▓ | | Markedssjef | BESLUTNINGER §7 |
 | 6 | Forespørsler (RFQ) for utstyr og EPJ. Tilbud senest 31.1 ◆ | ▓ | ◆ | | | | | | | | | | | CEO, CTO | `LEVERANDORER.md` |
 | 7 | Demoer, referanser og valg av leverandør | | | ▓ | ▓ | | | | | | | | | CTO, medisinsk direktør | notat 05 §8 |
@@ -59,8 +59,8 @@ Ukenumrene er ISO-uker. Varighetene følger notat 04 §10, med leieavtalen som u
 
 | Uke (2027) | Datoer | Kritisk linje | Parallelt | Milepæl og port |
 |---|---|---|---|---|
-| 50–53 (2026) | 7.12–3.1 | Due diligence på Oscars gate 20: saksinnsyn, påbyggsaken 202518426, tekniske data og LOI | Stiftelse av Group og Tech. Bro. RFQ sendes (uke 51). Signering av medisinsk direktør | ◆ Selskaper stiftet. ◆ Medisinsk direktør signert |
-| 1–4 | 4.1–31.1 | Forhandling om leie: TI ≥ 2 000 kr/m², 5 mnd. leiefritt, forbehold om tiltak | Stiftelse av Helse AS. Varemerke. Hdir-brev. Anbud på EPJ. Venteliste 15.1 (uke 2). SkatteFUNN | ◆ **Tilbud fra leverandører innen 31.1** (uke 4) |
+| 50–53 (2026) | 7.12–3.1 | Due diligence på Oscars gate 20: saksinnsyn, påbyggsaken 202518426, tekniske data og LOI | Navnesøk i Brønnøysundregistrene, deretter stiftelse av Group og Tech. Bro. RFQ sendes (uke 51). Signering av medisinsk direktør | ◆ Selskaper stiftet. ◆ Medisinsk direktør signert |
+| 1–4 | 4.1–31.1 | Forhandling om leie: TI ≥ 2 000 kr/m², 5 mnd. leiefritt, forbehold om tiltak | Stiftelse av Helse AS. Varemerke (5 klasser). Hdir-brev. Anbud på EPJ. Venteliste 15.1 (uke 2). SkatteFUNN | ◆ **Tilbud fra leverandører innen 31.1** (uke 4) |
 | 5–6 | 1.2–14.2 | Arkitekter inviteres (med forbehold om leie). Kontrakten ferdigforhandles | Evaluering av tilbud. Forberedelse til seed T1 | – |
 | **7** | **15.2–21.2** | **Leieavtale signert 15.02** | BFU sendes. Depositum-test starter | ◆ **Leie.** ◆ **Seed T1** (feb.) og standby ≥ 30 MNOK avtalt |
 | 7–10 | 15.2–14.3 | Minikonkurranse: 3 skisser | Demoer av utstyr. Venteliste: 4 000 innen 12.3 (8 uker) | ◆ Vinner valgt (uke 10) |
@@ -114,22 +114,22 @@ P90-kolonnen er regnet **bakover fra P90-åpningen 25.02.2028** (notat 09 §3.4)
 | Kundepilot | Uke 40–43 | Uke 2–6 i 2028 | Midlertidig brukstillatelse og revisjon |
 | **Åpning** | **1.11.2027** | **25.02.2028** | Summen av risikoene over |
 
-**Hva forsinkelse koster:** ca. 1,75 MNOK per måned når den er kjent tidlig og ca. 3,0 MNOK når den er kjent sent (notat 09 §3.4). Fra P50 til P90 er det ca. 4 måneder, som gir ca. 7–12 MNOK. Det dekkes av kapitalen, som er dimensjonert for P90 (BESLUTNINGER §7). I finansmodellen er kontantbehovet 44,6 MNOK til åpning og 54,7 MNOK til P90 (Base).
+**Hva forsinkelse koster:** ca. 1,75 MNOK per måned når den er kjent tidlig og ca. 3,0 MNOK når den er kjent sent (notat 09 §3.4). Fra P50 til P90 er det ca. 4 måneder, som gir ca. 7–12 MNOK. Det dekkes av kapitalen, som er dimensjonert for P90 (BESLUTNINGER §7). I finansmodellen er kontantbehovet 44,6 MNOK til åpning og 54,8 MNOK til P90 (Base).
 
 **Følger hvis åpningen blir senere enn 1.12.2027:**
-- **Grunnleggerprisen** har fast sluttdato 31.01.2028 (BESLUTNINGER §3). Den kan ikke flyttes uten at tilbudet blir villedende (markedsføringsloven § 7). **Sluttdatoen kommuniseres derfor først når midlertidig brukstillatelse er sannsynlig (uke 35).** Skjer forsinkelsen før det, vedtar styret en ny sluttdato før tilbudet lanseres.
-- **Julegavekort** til full pris og gyldige i 3 år kan selges uansett. Kjøperen får vite den planlagte åpningsdatoen.
+- **Grunnleggerprisen** gjelder de 2 000 første private kundene og bare til 31.01.2028, det som inntreffer først (BESLUTNINGER §3). Sluttdatoen kan ikke flyttes uten at tilbudet blir villedende (markedsføringsloven § 7). **Sluttdatoen kommuniseres derfor først når midlertidig brukstillatelse er sannsynlig (uke 35).** Skjer forsinkelsen før det, vedtar styret en ny sluttdato før tilbudet lanseres.
+- **Julegavekort** til full pris kan selges uansett. De er gyldige i 3 år fra kjøpet og gjelder én Kroppsmåling uansett senere prisendring (BESLUTNINGER §3). Kjøperen får vite den planlagte åpningsdatoen.
 - **Series A** har term sheet i okt. 2028 og lukking i des. 2028. Porten måles i oktober 2028 (BESLUTNINGER §9):
   - Oslo ≥ 60 % utnyttelse i sep.–okt.
   - Klinikk-EBITDA ≥ −0,1 MNOK per måned i sep.–okt.
   - NPS ≥ 70
   - ≥ 40 % av de første kundene har forhåndsbetalt medlemskap eller ny time
-  - CAC ≤ 800 kr
+  - CAC ≤ 800 kr, målt som løpende betalt CAC, glidende 3 måneder (betalt markedsføring uten lanseringsbudsjett, PR og pilot, delt på nye betalende kunder)
   - ≥ 10 B2B-avtaler
 
   Med åpning 1.11.2027 er Oslo på 61,4 % og 65,0 % i september og oktober 2028, med snitt 63,2 % (finansmodellen). Ved P90-åpning i februar 2028 er september–oktober bare driftsmåned 8–9, med ca. 50 % og 54 % (snitt ca. 52 %). Da nås ikke porten på datoen. Med samme opptrapping nås den i driftsmåned 11–12, altså ca. 3 måneder senere. Pop-up-porten (juni 2028) og Vika-porten (aug. 2028) flyttes på samme måte. Datoene flyttes, ikke tersklene (BESLUTNINGER §8).
 
-  Tre måneders forsinkelse av Series A gir et kassegap på 3,8 MNOK, og seks måneder gir 27,0 MNOK. Standby-fasiliteten på 30 MNOK, som avtales sammen med seed, dekker begge (finansmodellen, sensitivitet 4).
+  Tre måneders forsinkelse av Series A gir et kassegap på 4,0 MNOK, og seks måneder gir 27,2 MNOK. Standby-fasiliteten på 30 MNOK, som avtales sammen med seed, dekker begge (finansmodellen, sensitivitet 4).
 
 ---
 

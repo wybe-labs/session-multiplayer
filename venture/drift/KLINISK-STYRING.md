@@ -1,6 +1,6 @@
 # Klinisk styring – Krino Helse AS
 
-*Versjon 1.1, 13.12.2026 (oppdatert til BESLUTNINGER v1.2: Fastlegebrev som standard med reservasjonsrett, 22 legeminutter og varslingsplikt etter spesialisthelsetjenesteloven § 3-3 a). Eier: medisinsk direktør. Ansvarlig for at systemet finnes og virker: daglig leder i Krino Helse AS og styret (forskrift om ledelse og kvalitetsforbedring § 3). Grunnlag: BESLUTNINGER §§ 2, 10 og 11, notat 02 §§ 2.3–2.4, 2.8–2.9 og 3–4, og Helsetilsynets vedtak i Austad-saken 24.09.2026 (notat 02 §2.4), som er kravspesifikasjonen vår (BESLUTNINGER §2).*
+*Versjon 1.2, 13.12.2026 (oppdatert til BESLUTNINGER v1.3: Fastlegebrev som standard med reservasjonsrett, 22 legeminutter og varslingsplikt etter spesialisthelsetjenesteloven § 3-3 a, der feilen i notat 02 §2.3 nå er registrert i BESLUTNINGER §11). Eier: medisinsk direktør. Ansvarlig for at systemet finnes og virker: daglig leder i Krino Helse AS og styret (forskrift om ledelse og kvalitetsforbedring § 3). Grunnlag: BESLUTNINGER §§ 2, 10 og 11, notat 02 §§ 2.3–2.4, 2.8–2.9 og 3–4, og Helsetilsynets vedtak i Austad-saken 24.09.2026 (notat 02 §2.4), som er kravspesifikasjonen vår (BESLUTNINGER §2).*
 
 ---
 
@@ -65,7 +65,7 @@ Helsetilsynet fant fem brudd hos Austad (notat 02 §2.4). Før åpning skal vi k
 
 | Hendelse | Meldes til | Frist | Ansvar | Kilde |
 |---|---|---|---|---|
-| Dødsfall eller svært alvorlig skade på pasient (uventet) | Ukom og Helsetilsynet | **Straks** (lovens krav). Det gjelder når utfallet er uventet ut fra påregnelig risiko, og varselet går til både Helsetilsynet og Ukom. Intern frist: *samme dag* som hendelsen er kjent. Merk: notat 02 §2.3 oppgir feilaktig 5 virkedager og Statsforvalteren. Lovteksten gjelder | Medisinsk direktør | Spesialisthelsetjenesteloven § 3-3 a |
+| Dødsfall eller svært alvorlig skade på pasient (uventet) | Ukom og Helsetilsynet | **Straks** (lovens krav). Det gjelder når utfallet er uventet ut fra påregnelig risiko, og varselet går til både Helsetilsynet og Ukom. Intern frist: *samme dag* som hendelsen er kjent. Merk: notat 02 §2.3 oppgir feilaktig 5 virkedager og Statsforvalteren. Feilen er registrert i BESLUTNINGER §11, og lovteksten gjelder | Medisinsk direktør | Spesialisthelsetjenesteloven § 3-3 a |
 | Hendelse med medisinsk utstyr som førte til eller kunne ført til død eller alvorlig helseforringelse | DMP. Utstyret tas vare på | Uten unødig opphold | Klinikksjef og medisinsk direktør | Håndteringsforskriften § 16 |
 | Brudd på personopplysningssikkerheten | Datatilsynet, og den registrerte ved høy risiko | 72 timer | Personvernombud og CTO | Personvernforordningen art. 33–34 |
 | Pasientskade | Pasienten informeres om NPE. Krino bistår | Løpende | Lege | Hpl. § 10, pasientskadeloven |

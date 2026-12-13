@@ -1,6 +1,6 @@
 # Stillingsannonser – Krino
 
-*Versjon 1.1, 13.12.2026 (oppdatert til BESLUTNINGER v1.2). Klare til publisering etter at feltene i [klammer] er fylt ut. Lønn og vilkår følger båndene i `BEMANNING.md` §8.1, som bygger på BESLUTNINGER §4. **Ingen annonse lover mer enn båndet.** Klinisk tekst godkjennes av medisinsk direktør før publisering (hpl. § 13 gjelder også rekrutteringsmateriell som omtaler tjenesten). Ordlisten fra brandplattform §6 gjelder: kroppsmåling, ikke «skanning». Vert, ikke «ekspert». Ingen superlativer.*
+*Versjon 1.2, 13.12.2026 (oppdatert til BESLUTNINGER v1.3). Klare til publisering etter at feltene i [klammer] er fylt ut. Lønn og vilkår følger båndene i `BEMANNING.md` §8.1, som bygger på BESLUTNINGER §4. **Ingen annonse lover mer enn båndet.** Klinisk tekst godkjennes av medisinsk direktør før publisering (hpl. § 13 gjelder også rekrutteringsmateriell som omtaler tjenesten). Ordlisten fra brandplattform §6 gjelder: kroppsmåling, ikke «skanning». Vert, ikke «ekspert». Ingen superlativer.*
 
 **Publiseringsplan (se `BEMANNING.md` §10.1):**
 

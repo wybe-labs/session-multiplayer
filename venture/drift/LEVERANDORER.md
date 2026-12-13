@@ -1,6 +1,6 @@
 # Leverandører – kortliste og forespørsler (RFQ)
 
-*Versjon 1.1, 13.12.2026 (oppdatert til BESLUTNINGER v1.2 og finansmodell v1.2). Eier: founder & CEO, med CTO for IT og medisinsk direktør for klinisk utstyr og laboratorium. Grunnlag: BESLUTNINGER §§ 2, 4 og 5, notat 05 (§§ 3–9), notat 08 §§ 2.1 og 3, og notat 09 §§ 2.2 og 3.3. Prisene er eks. mva. (k) = hentet fra kilde, (e) = estimat i notat 05. **Ingen leverandør er valgt, og ingen tilbud er mottatt per 12.12.2026.***
+*Versjon 1.2, 13.12.2026 (oppdatert til BESLUTNINGER v1.3 og finansmodell v1.3). Eier: founder & CEO, med CTO for IT og medisinsk direktør for klinisk utstyr og laboratorium. Grunnlag: BESLUTNINGER §§ 2, 4 og 5, notat 05 (§§ 3–9), notat 08 §§ 2.1 og 3, og notat 09 §§ 2.2 og 3.3. Prisene er eks. mva. (k) = hentet fra kilde, (e) = estimat i notat 05. **Ingen leverandør er valgt, og ingen tilbud er mottatt per 12.12.2026.***
 
 ---
 

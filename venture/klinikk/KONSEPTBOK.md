@@ -1,6 +1,6 @@
 # Krino konseptbok: klinikk i boks
 
-*Versjon 1.1 · 13.12.2026 (oppdatert etter BESLUTNINGER v1.2) · Eier: klinikksjef (drift) og medisinsk direktør (klinisk innhold) · Status: grunnlag for arkitektkonkurransen i mars–april 2027.*
+*Versjon 1.2 · 13.12.2026 (oppdatert etter BESLUTNINGER v1.3: København bygges som Standard, og Oslo er eneste flaggskip) · Eier: klinikksjef (drift) og medisinsk direktør (klinisk innhold) · Status: grunnlag for arkitektkonkurransen i mars–april 2027.*
 
 Boken beskriver hvordan en Krino-klinikk ser ut, hvordan den høres ut og hvordan den fungerer. Første utgave bygger på Oslo Majorstuen: Oscars gate 20, 3. etasje, 567 m², åpning 1.11.2027. Den er skrevet for å kopieres: til en Standard-klinikk med fire suiter og til en Pop-up med to suiter som flytter mellom byer.
 
@@ -407,20 +407,20 @@ Medisinsk utstyr og IT byttes etter 5 år til samme kostnad som ved åpning: i O
 
 ## 12. Utrullingsformater
 
-| | **Flaggskip** (Oslo) | **Standard** | **Pop-up** |
+| | **Flaggskip** (bare Oslo) | **Standard** | **Pop-up** |
 |---|---|---|---|
 | Suiter | 4 + forberedt suite 5 | 4 | 2 |
-| Areal | 567 m² | ca. 420–480 m² | ca. 150–220 m² i leid legekontor *(e)* |
+| Areal | 567 m² | ca. 420–480 m² (København ca. 450 m²) | ca. 150–220 m² i leid legekontor *(e)* |
 | Signalrom | 3 + fleksrom | 3 + fleksrom | 2 (ett per suite) |
 | Kapasitet | 5,33 kunder i timen | 5,33 kunder i timen | 2,67 kunder i timen |
-| Capex inkl. mva | 25,1 MNOK + garanti 1,2 (Oslo). København 30 MNOK | 21 MNOK (Helsinki 22 MNOK) | ca. 5 MNOK, gjenbrukbart sett |
+| Capex inkl. mva | 25,1 MNOK + garanti 1,2 | 21 MNOK (Helsinki 22 MNOK, København 26,2 MNOK inkl. 25 % dansk moms, ca. 21,0 MNOK etter fradrag) | ca. 5 MNOK, gjenbrukbart sett |
 | Reinvestering | Utstyr og IT etter 5 år (Oslo nov. 2032, 7,4 MNOK) | Utstyr og IT etter 5 år | Settet etter 5 år (aug. 2033, 5,0 MNOK) |
-| Brukes | Oslo 2027. København 2030 Q2 som Flaggskip DK ([suiter og areal fastsettes]) | Vika 2029 Q2, Bergen 2029 Q4, Helsinki 2030 Q4, Trondheim 2031 Q1 og Stavanger 2031 Q3 | Bergen aug.–okt. 2028, deretter Stavanger og Trondheim til 2031 og så Kristiansand og Tromsø. 3 måneder per opphold |
-| Kilde | BESLUTNINGER §5 og §8 | BESLUTNINGER §5 og §8 | BESLUTNINGER §5 og §8, research/09 |
+| Brukes | Oslo 2027. Oslo er eneste flaggskip. Nye land bruker Standard, fordi et nytt land skal bevise økonomien, ikke arkitekturen | Vika 2029 Q2, Bergen 2029 Q4, København 2030 Q2, Helsinki 2030 Q4, Trondheim 2031 Q1 og Stavanger 2031 Q3 | Bergen aug.–okt. 2028, deretter Stavanger og Trondheim til 2031 og så Kristiansand og Tromsø. 3 måneder per opphold |
+| Kilde | BESLUTNINGER §5, §8 og §12 #24 | BESLUTNINGER §5, §8 og §12 #24 | BESLUTNINGER §5 og §8, research/09 |
 
 ### 12.1 Standard (4 suiter, ca. 440 m²)
 
-Standard er Oslo uten reservesuite og med strammere bakrom. Kundeveien, suitene og Signalrommet er like, og det er det kunden merker.
+Standard er Oslo uten reservesuite og med strammere bakrom. Kundeveien, suitene og Signalrommet er like, og det er det kunden merker. København (2030 Q2) bygges også som Standard, på ca. 450 m² (BESLUTNINGER §8 og §12 #24).
 
 | Rom | Standard m² | Oslo m² | Merknad |
 |---|---|---|---|
@@ -592,7 +592,7 @@ Tidslinjen følger BESLUTNINGER §7: installasjon og test i september 2027, pilo
 
 ## 16. Kilder
 
-- `BESLUTNINGER.md` v1.1, 12.12.2026: §2 produkt, §4 drift og kapasitet, §5 lokaler, oppussing og utstyr, §7 tidslinje, §8 utrulling, §11 risiko.
+- `BESLUTNINGER.md` v1.3, 13.12.2026: §2 produkt, §4 drift og kapasitet, §5 lokaler, oppussing og utstyr, §7 tidslinje, §8 utrulling og format, §11 risiko, §12 #24 (København som Standard).
 - `brand/brandplattform.md`: §8 klinikkinteriør, §9 Signalrommet, palett, typografi og logo.
 - `research/03-lokaler-oslo.md`: Oscars gate 20, 3. etasje, ca. 567 m².
 - `research/04-oppussing.md`: budsjettabell A–F, NS 8175:2012 klasse C, TEK17 §§ 11-2, 12-6, 12-9, 12-13 og 13-3, NEK 400-7-710, NS-EN 12464-1, tidslinje.

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="48" height="48">
-  <title>Krino – symbol, forenklet for favicon/app-ikon under 48 px (12 streker)</title>
+  <title>Krino – symbol, forenklet for favicon/app-ikon under 48 px (12 posisjoner: 11 målestreker og signalstreken)</title>
   <circle cx="60" cy="60" r="47" fill="none" stroke="#0E1A24" stroke-width="12"
           stroke-dasharray="7 17.6" stroke-dashoffset="3.5" transform="rotate(-90 60 60)"/>
   <rect x="55.5" y="6" width="9" height="32" fill="#19B3A1"/>

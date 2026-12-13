@@ -1,6 +1,6 @@
 # Krino-appen – produktspesifikasjon
 
-*Versjon 1.1, 13.12.2026 (oppdatert til BESLUTNINGER v1.2 og finansmodell v1.2). Eier: CTO (ansettes jan. 2027). Klinisk eier: medisinsk direktør. Styrende dokumenter: `BESLUTNINGER.md` og `brand/brandplattform.md`. Der denne spesifikasjonen spriker fra dem, gjelder de. Klikkbar prototype: `app/index.html` (skjermbilder i `app/screens/`). Tall merket «estimat» er egne vurderinger.*
+*Versjon 1.2, 13.12.2026 (oppdatert til BESLUTNINGER v1.3 og finansmodell v1.3). Eier: CTO (ansettes jan. 2027). Klinisk eier: medisinsk direktør. Styrende dokumenter: `BESLUTNINGER.md` og `brand/brandplattform.md`. Der denne spesifikasjonen spriker fra dem, gjelder de. Klikkbar prototype: `app/index.html` (skjermbilder i `app/screens/`). Tall merket «estimat» er egne vurderinger.*
 
 ---
 
@@ -58,7 +58,7 @@ Neko Health har vist at formatet – én time, én pris, lege samme dag og en ap
 | **Lege, sykepleier, hudlege** | Klinisk personell i Krino Helse AS og eksterne hudleger | Bruker legedashbordet (ikke appen), men skriver det kunden leser |
 | **Fastlegen** | Mottar Fastlegebrevet (sendes som standard, kunden kan reservere seg) | Kort, strukturert epikrise via Norsk helsenett, ingen ekstra arbeid uten grunn |
 
-**Priser i spesifikasjonen og prototypen:** Prisene over og i prototypen er prislisten ved lansering, som gjelder 2027–2028: 4 490 kr, Grunnlegger 3 690 kr, Medlem 3 790 kr/år, Sammen 8 290 kr og Bedrift 3 890 / 3 590 / 3 290 kr. Prisene følger prissteget og KPI (BESLUTNINGER §3). Hvis prisporten nås i november 2028, blir listeprisen 4 990 kr fra 1.1.2029, og alle segmentpriser øker med 11,1 %. Fra 2030 justeres prisene med KPI (3 %). Medlemmer som har betalt, beholder prisen til fornyelse. Prisene ligger derfor som konfigurasjon og ikke i koden.
+**Priser i spesifikasjonen og prototypen:** Prisene over og i prototypen er prislisten ved lansering, som gjelder 2027–2028: 4 490 kr, Grunnlegger 3 690 kr (de 2 000 første private kundene, og bare til 31.01.2028, det som inntreffer først), Medlem 3 790 kr/år, Sammen 8 290 kr og Bedrift 3 890 / 3 590 / 3 290 kr. Prisene følger prissteget og KPI (BESLUTNINGER §3). Hvis prisporten nås i november 2028, blir listeprisen 4 990 kr fra 1.1.2029, og alle segmentpriser øker med 11,1 %. Fra 2030 justeres prisene med KPI (3 %). Medlemmer som har betalt, beholder prisen til fornyelse. Et gavekort gjelder én Kroppsmåling uansett senere prisendring og er gyldig i 3 år fra kjøpet (BESLUTNINGER §3 og §12 #32). Prisene, grensen og sluttdatoen for grunnleggerprisen ligger derfor som konfigurasjon og ikke i koden.
 
 ### 2.2 Brukerhistorier
 
@@ -121,7 +121,7 @@ Neko Health har vist at formatet – én time, én pris, lege samme dag og en ap
 - Bursdagstimen-påminnelse etter 12 måneder og fornyelse av Krino Medlem med uttrykkelig samtykke (første utsendelse sep.–okt. 2028).
 - Krino Hud-bestilling fra legens anbefaling, med inkluderte kontroller til 0 kr.
 - Video- og telefonoppfølging ved avvik, bestilt fra signalet.
-- Krino Bedrift (arbeidsgiverkode), Krino Sammen og innløsning av gavekort.
+- Krino Bedrift (arbeidsgiverkode), Krino Sammen og innløsning av gavekort. Gavekortet løses inn som én Kroppsmåling, ikke som et beløp, og innløsningen sjekker bare at det er gyldig (3 år fra kjøpet). Slik gjelder det også etter prissteget.
 - Valg av klinikk og pop-up (Bergen og Stavanger, 2. halvår 2028).
 - Ny prisliste fra 1.1.2029 legges inn i 4. kvartal 2028 hvis prisporten nås. Listeprisen blir 4 990 kr og segmentprisene +11,1 %, mens betalte medlemmer beholder prisen til fornyelse (BESLUTNINGER §3). Prisene er konfigurasjon og krever ingen ny appversjon.
 - Valgfri produktstatistikk (av som standard), se 13.
