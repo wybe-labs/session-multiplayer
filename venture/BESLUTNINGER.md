@@ -1,6 +1,6 @@
 # Krino – founder-beslutninger v1.3
 
-*Dato: 13.12.2026 (v1.1 og v1.2 12.12.2026 etter første og andre kjøring av finansmodellen og revisjonen av den; v1.3 13.12.2026 etter konsistenskontrollen av v1.2; se §12). Forfatter: founder & CEO. Dette dokumentet er styrende for alle andre leveranser (finansmodell, forretningsplan, nettside, app, brandbook, klinikkonsept, pitch). Der research-notatene (`research/01–12`) spriker, gjelder tallene her. Grunnlaget for hvert valg står i notatene; de viktigste korreksjonene kommer fra `research/08-oppfolging-1.md` og `research/09-oppfolging-2.md`.*
+*Dato: 13.12.2026 (v1.1 og v1.2 12.12.2026 etter første og andre kjøring av finansmodellen og revisjonen av den; v1.3 13.12.2026 etter konsistenskontrollen av v1.2, med punkt 35–38 etter kontrollen av v1.3; se §12). Forfatter: founder & CEO. Dette dokumentet er styrende for alle andre leveranser (finansmodell, forretningsplan, nettside, app, brandbook, klinikkonsept, pitch). Der research-notatene (`research/01–12`) spriker, gjelder tallene her. Grunnlaget for hvert valg står i notatene; de viktigste korreksjonene kommer fra `research/08-oppfolging-1.md` og `research/09-oppfolging-2.md`.*
 
 ---
 
@@ -64,7 +64,7 @@ Vi kopierer formatet til Neko Health: én time, én pris, lege samme dag og en a
 |---|---|---|
 | **Krino Kroppsmåling** | **4 490 kr** | Én totalpris med alt i tabellen over, inkludert oppfølging i 12 måneder. Vi selger ingen tilleggstester i rommet |
 | **Krino Medlem** | **3 790 kr/år** | Ny måling hvert år, med Bursdagstimen. Fornyes bare med uttrykkelig samtykke |
-| **Grunnleggerpris** | **3 690 kr** | For de 2 000 første private kundene, og bare til 31.01.2028 – det som inntreffer først. Base venter ca. 800 private kunder innen datoen, så det er datoen som i praksis avslutter tilbudet |
+| **Grunnleggerpris** | **3 690 kr** | For de 2 000 første private kundene, og bare til 31.01.2028 – det som inntreffer først. Base venter ca. 800 private kunder innen datoen, så det er datoen som i praksis avslutter tilbudet. Målingen må være gjennomført innen 31.01.2028. En kunde som har betalt før fristen, men ikke får time før den fordi vi er fullbooket, beholder prisen til første ledige time |
 | **Pilot** | 2 490 kr | 400 inviterte fra ventelisten i oktober 2027. Brukes til tidsstudie og kalibrering |
 | **Krino Sammen** | 8 290 kr for to | To personer samme dag |
 | **Krino Bedrift** | 3 890 / 3 590 / 3 290 kr per ansatt | For 10–49, 50–249 og 250+ ansatte. Brukes helst på hverdager kl. 07.30–11. Arbeidsgiver får aldri individdata, bare anonymisert aggregat ved 20 eller flere |
@@ -76,7 +76,7 @@ Vi kopierer formatet til Neko Health: én time, én pris, lege samme dag og en a
 
 - **Snittpris i modellen:** ca. 4 040 kr per måling i 2028, pluss 200 kr i følgetjenester fra år 2. Realisert snittpris etter prissteget står i finansmodellen.
 - **Prisport:** En betalingsvilje-studie (n ≈ 1 000) og en A/B-test av depositum på ventelisten gjennomføres før prisen låses 1.6.2027. Testen har tre armer: 3 990 / 4 490 / 4 990 kr. Hvis konverteringen på 4 490 kr er under 80 % av konverteringen på 3 990 kr, går vi tilbake til 3 990 kr og strammer inn driften.
-- **Prissteget 2029 (Base):** Listeprisen løftes til 4 990 kr 1.1.2029 når etterspørselen er større enn kapasiteten. Porten måles i november 2028: konverteringen i 4 990-armen i 2027-testen var ≥ 85 % av 4 490-armen, Oslo har ≥ 60 % utnyttelse i oktober–november 2028, og NPS er ≥ 70. Medlemmer som allerede har betalt, beholder sin pris til fornyelse. Uten prissteget faller moden Oslo-EBITDA til omtrent halvparten (4,8 mot 9,5 MNOK med 4 suiter, se §12), og utrullingen etter København settes da på vent.
+- **Prissteget 2029 (Base):** Listeprisen løftes til 4 990 kr 1.1.2029 når etterspørselen er større enn kapasiteten. Porten måles i november 2028: konverteringen i 4 990-armen i 2027-testen var ≥ 85 % av 4 490-armen, Oslo har ≥ 60 % utnyttelse i oktober–november 2028, og NPS er ≥ 70. Medlemmer som allerede har betalt, beholder sin pris til fornyelse. Uten prissteget faller moden Oslo-EBITDA til omtrent halvparten (4,7 mot 9,35 MNOK med 4 suiter i finansmodell v1.3, se §12), og utrullingen etter København settes da på vent.
 
 ---
 
@@ -159,7 +159,7 @@ Vi kopierer formatet til Neko Health: én time, én pris, lege samme dag og en a
 - Neko-tette markeder (Stockholm, London, Tyskland) venter til 2030 eller senere. Nederland venter på grunn av WBO, og Tyskland på grunn av GOÄ.
 - Vi går dit Neko har skapt etterspørsel men ikke har klinikk.
 - Hver ny by må passere sin port, og vi styrer på tilbakebetaling per klinikk og capex. Kravet er **enkel tilbakebetaling ≤ 36 måneder** på moden klinikk-EBITDA (driftsår 3) og **akkumulert tilbakebetaling ≤ 60 måneder** fra åpning, inkludert kostnader før åpning. En by som ikke kan nå begge i modellen, tas ikke inn i Base. For klinikker som ikke har hatt 60 måneder innen modellhorisonten (des. 2033), brukes modellens lineære anslag for regel (b).
-- **Pop-up-kretsen** er et test- og kundeanskaffelsesverktøy, ikke en klinikk, og tilbakebetalingsregelen gjelder ikke for den. Den har et tak på −1,5 MNOK i klinikk-EBITDA per år og måles på det den skal avgjøre: belegg og venteliste i byene som vurderes for fast klinikk.
+- **Pop-up-kretsen** er et test- og kundeanskaffelsesverktøy, ikke en klinikk, og tilbakebetalingsregelen gjelder ikke for den. Den har et tak på −1,5 MNOK i klinikk-EBITDA per kalenderår fra 2029, som er første hele driftsår. Oppstartsåret 2028 er unntatt og budsjettert til ca. −1,6 MNOK. Viser prognosen at taket brytes, for eksempel i banen uten prissteg, nedskaleres kretsen eller avvikles etter pågående opphold. Det vedtas på styremøtet hvert kvartal. Kretsen måles på det den skal avgjøre: belegg og venteliste i byene som vurderes for fast klinikk.
 - **Pris i nye land** settes slik at klinikken når tilbakebetalingsregelen med lokale lønninger, husleie og moms, og prisen testes lokalt før leien signeres (samme metode som prisporten i Oslo). Holder ikke betalingsviljen, flyttes byen til neste bølge i stedet for å åpnes med tap.
 
 Portene måles på **beslutningsdatoen**, det vil si når leien må signeres (8 måneder før åpning) eller når en runde signeres. Tersklene er satt slik at Base passerer med liten margin og Nedside ikke passerer. Hvis en port ikke er nådd, utsettes klinikken eller runden. Datoene flyttes da, ikke tersklene.
@@ -272,7 +272,7 @@ Som founder endrer jeg derfor følgende:
 | 21 | Nedside | Uavklart → **styrevedtak innen 31.03.2029** om restrukturering, salg eller avvikling | Venturelån i Nedside er urealistisk; scenariet viser behovet for å handle |
 | 22 | Pop-up etter 2031 | Stavanger → **Kristiansand og Tromsø** | Stavanger blir fast klinikk |
 
-### v1.3 (13.12.2026, etter konsistenskontrollen av v1.2, `qa/KONSISTENS-RAPPORT.md`)
+### v1.3 (13.12.2026, etter konsistenskontrollen av v1.2, `qa/KONSISTENS-RAPPORT.md` i commit 2073910)
 
 Kontrollen viste at København og Helsinki brøt min egen regel i §8: enkel tilbakebetaling 44,8 og 46,9 måneder mot ≤ 36, og akkumulert anslått til ca. 90 måneder mot ≤ 60. Jeg bøyer ikke regelen. Jeg endrer pris og format, og legger en lokal pristest inn i portene.
 
@@ -290,4 +290,13 @@ Kontrollen viste at København og Helsinki brøt min egen regel i §8: enkel til
 | 32 | Gavekort | Uavklart ved prissteg → **gjelder én måling, gyldig i 3 år** | Kunden skal ikke tape på prissteget |
 | 33 | Varemerke | 4 klasser → **5 (+ klasse 35)** | Medlemskap og bedriftsprogram |
 | 34 | Logo-tekst | «60 streker og én signalstrek» → **«60 posisjoner: 59 streker og én signalstrek»** | Slik er filene tegnet siden v1.0 |
+
+**Tillegg etter kontrollen av v1.3** (`qa/KONSISTENS-RAPPORT.md`, v1.3):
+
+| # | Endring | Fra → til | Hvorfor |
+|---|---|---|---|
+| 35 | §3-tall for prissteget | «4,8 mot 9,5 MNOK» → **«4,7 mot 9,35 MNOK»** | Tillegget for ledende sykepleier er nå med i modellen. «Omtrent halvparten» gjelder fortsatt |
+| 36 | Pop-up-tak, måleperiode | Uavklart → **per kalenderår fra 2029**, oppstartsåret 2028 unntatt. Brytes taket i prognosen, nedskaleres eller avvikles kretsen | Base ligger 0,014 MNOK innenfor taket i 2029. Uten prissteg brytes det (ca. −2,0 MNOK) |
+| 37 | Grunnleggerpris, gjennomføring | Uavklart → **målingen gjennomført innen 31.01.2028**. Betalt før fristen, men fullbooket: prisen gjelder til første ledige time | Vilkåret må stå før tilbudet åpner. Base-tallet på ca. 800 forutsetter det |
+| 38 | By som ikke består pristesten | Ikke regnet → **egne varianter i modellen** («Helsinki til neste bølge» og «København og Helsinki til neste bølge») | Styret skal se hva det koster å la en by vente, før porten måles |
 
